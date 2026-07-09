@@ -1,7 +1,7 @@
 services:
   almanac:
     container_name: almanac
-    image: ghcr.io/xinput/almanac:dev
+    image: ghcr.io/xinput/almanac:main
     restart: unless-stopped
     depends_on:
       - redis
