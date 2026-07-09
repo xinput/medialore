@@ -126,7 +126,7 @@ class IntegrationTest(StaticLiveServerTestCase):
         )
         self.page.get_by_role("combobox").select_option("In progress")
         self.page.get_by_role("button", name="Create Entry").click()
-        expect(self.page.locator(".scheme-dark")).to_contain_text(
+        expect(self.page.locator("html")).to_contain_text(
             "Friends added successfully.",
         )
 
@@ -207,7 +207,7 @@ class IntegrationTest(StaticLiveServerTestCase):
         self.page.get_by_role("button", name="Save Preferences").click()
 
         # Verify success message
-        expect(self.page.locator(".scheme-dark")).to_contain_text("Settings updated")
+        expect(self.page.locator("html")).to_contain_text("Settings updated")
 
         # Verify setting persisted
         self.page.get_by_role("link", name="Preferences").click()
@@ -237,7 +237,7 @@ class IntegrationTest(StaticLiveServerTestCase):
             self.page.get_by_role("button", name="Save Preferences").click()
 
             # Verify success message
-            expect(self.page.locator(".scheme-dark")).to_contain_text(
+            expect(self.page.locator("html")).to_contain_text(
                 "Settings updated"
             )
 

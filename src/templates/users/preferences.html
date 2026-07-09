@@ -7,6 +7,30 @@
 {% endblock title %}
 
 {% block settings_content %}
+  <div class="bg-surface-raised rounded-lg p-6 mb-5">
+    <div class="flex items-center justify-between">
+      <div>
+        <p class="font-medium">Theme</p>
+        <p class="text-sm text-faint mt-1">Choose how Almanac looks on this device</p>
+      </div>
+      <div class="flex rounded-md overflow-hidden border border-border"
+           x-data="{ active: (window.AlmanacTheme ? window.AlmanacTheme.get() : 'system') }">
+        <button type="button"
+                @click="active = 'light'; window.AlmanacTheme.set('light')"
+                :class="active === 'light' ? 'bg-indigo-600 text-white' : 'bg-surface-raised text-muted hover:bg-surface-hover'"
+                class="px-3 py-1.5 text-sm transition-colors cursor-pointer">Light</button>
+        <button type="button"
+                @click="active = 'dark'; window.AlmanacTheme.set('dark')"
+                :class="active === 'dark' ? 'bg-indigo-600 text-white' : 'bg-surface-raised text-muted hover:bg-surface-hover'"
+                class="px-3 py-1.5 text-sm transition-colors cursor-pointer border-x border-border">Dark</button>
+        <button type="button"
+                @click="active = 'system'; window.AlmanacTheme.set('system')"
+                :class="active === 'system' ? 'bg-indigo-600 text-white' : 'bg-surface-raised text-muted hover:bg-surface-hover'"
+                class="px-3 py-1.5 text-sm transition-colors cursor-pointer">System</button>
+      </div>
+    </div>
+  </div>
+
   <div class="bg-[#2a2f35] rounded-lg p-6">
     <div class="flex items-center mb-4">
       {% include "app/icons/vertical-sliders.svg" with classes="w-6 h-6 text-indigo-400 mr-3" %}

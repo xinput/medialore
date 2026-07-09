@@ -42,7 +42,10 @@
     --color-indigo-500: oklch(58.5% 0.233 277.117);
     --color-indigo-600: oklch(51.1% 0.262 276.966);
     --color-indigo-700: oklch(45.7% 0.24 277.023);
+    --color-violet-300: oklch(81.1% 0.111 293.571);
+    --color-violet-400: oklch(70.2% 0.183 293.541);
     --color-violet-600: oklch(54.1% 0.281 293.009);
+    --color-violet-700: oklch(49.1% 0.27 292.581);
     --color-purple-400: oklch(71.4% 0.203 305.504);
     --color-fuchsia-400: oklch(74% 0.238 322.16);
     --color-fuchsia-600: oklch(59.1% 0.293 322.896);
@@ -98,6 +101,14 @@
     --default-transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
     --default-font-family: var(--font-sans);
     --default-mono-font-family: var(--font-mono);
+    --color-surface-raised: #2a2f35;
+    --color-surface-input: #39404b;
+    --color-surface-hover: #454d5a;
+    --color-border: #2c3136;
+    --color-secondary: #d1d5db;
+    --color-muted: #9ca3af;
+    --color-faint: #6b7280;
+    --color-accent: #818cf8;
   }
 }
 @layer base {
@@ -231,6 +242,9 @@
   }
   ::-webkit-datetime-edit, ::-webkit-datetime-edit-year-field, ::-webkit-datetime-edit-month-field, ::-webkit-datetime-edit-day-field, ::-webkit-datetime-edit-hour-field, ::-webkit-datetime-edit-minute-field, ::-webkit-datetime-edit-second-field, ::-webkit-datetime-edit-millisecond-field, ::-webkit-datetime-edit-meridiem-field {
     padding-block: 0;
+  }
+  ::-webkit-calendar-picker-indicator {
+    line-height: 1;
   }
   :-moz-ui-invalid {
     box-shadow: none;
@@ -1167,6 +1181,10 @@
     border-style: var(--tw-border-style);
     border-width: 2px;
   }
+  .border-x {
+    border-inline-style: var(--tw-border-style);
+    border-inline-width: 1px;
+  }
   .border-t {
     border-top-style: var(--tw-border-style);
     border-top-width: 1px;
@@ -1201,6 +1219,9 @@
   .border-\[\#2c3136\] {
     border-color: #2c3136;
   }
+  .border-border {
+    border-color: var(--color-border);
+  }
   .border-gray-300 {
     border-color: var(--color-gray-300);
   }
@@ -1230,6 +1251,9 @@
   }
   .border-transparent {
     border-color: transparent;
+  }
+  .border-violet-400 {
+    border-color: var(--color-violet-400);
   }
   .border-white\/30 {
     border-color: color-mix(in srgb, #fff 30%, transparent);
@@ -1444,6 +1468,12 @@
   .bg-sky-600 {
     background-color: var(--color-sky-600);
   }
+  .bg-surface-raised {
+    background-color: var(--color-surface-raised);
+  }
+  .bg-violet-400 {
+    background-color: var(--color-violet-400);
+  }
   .bg-violet-600 {
     background-color: var(--color-violet-600);
   }
@@ -1480,6 +1510,10 @@
     --tw-gradient-from: var(--color-sky-400);
     --tw-gradient-stops: var(--tw-gradient-via-stops, var(--tw-gradient-position), var(--tw-gradient-from) var(--tw-gradient-from-position), var(--tw-gradient-to) var(--tw-gradient-to-position));
   }
+  .from-violet-400 {
+    --tw-gradient-from: var(--color-violet-400);
+    --tw-gradient-stops: var(--tw-gradient-via-stops, var(--tw-gradient-position), var(--tw-gradient-from) var(--tw-gradient-from-position), var(--tw-gradient-to) var(--tw-gradient-to-position));
+  }
   .via-indigo-400\/45 {
     --tw-gradient-via: color-mix(in srgb, oklch(67.3% 0.182 276.935) 45%, transparent);
     @supports (color: color-mix(in lab, red, red)) {
@@ -1496,6 +1530,14 @@
     --tw-gradient-via-stops: var(--tw-gradient-position), var(--tw-gradient-from) var(--tw-gradient-from-position), var(--tw-gradient-via) var(--tw-gradient-via-position), var(--tw-gradient-to) var(--tw-gradient-to-position);
     --tw-gradient-stops: var(--tw-gradient-via-stops);
   }
+  .via-violet-400\/45 {
+    --tw-gradient-via: color-mix(in srgb, oklch(70.2% 0.183 293.541) 45%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      --tw-gradient-via: color-mix(in oklab, var(--color-violet-400) 45%, transparent);
+    }
+    --tw-gradient-via-stops: var(--tw-gradient-position), var(--tw-gradient-from) var(--tw-gradient-from-position), var(--tw-gradient-via) var(--tw-gradient-via-position), var(--tw-gradient-to) var(--tw-gradient-to-position);
+    --tw-gradient-stops: var(--tw-gradient-via-stops);
+  }
   .to-indigo-400\/8 {
     --tw-gradient-to: color-mix(in srgb, oklch(67.3% 0.182 276.935) 8%, transparent);
     @supports (color: color-mix(in lab, red, red)) {
@@ -1507,6 +1549,13 @@
     --tw-gradient-to: color-mix(in srgb, oklch(74.6% 0.16 232.661) 8%, transparent);
     @supports (color: color-mix(in lab, red, red)) {
       --tw-gradient-to: color-mix(in oklab, var(--color-sky-400) 8%, transparent);
+    }
+    --tw-gradient-stops: var(--tw-gradient-via-stops, var(--tw-gradient-position), var(--tw-gradient-from) var(--tw-gradient-from-position), var(--tw-gradient-to) var(--tw-gradient-to-position));
+  }
+  .to-violet-400\/8 {
+    --tw-gradient-to: color-mix(in srgb, oklch(70.2% 0.183 293.541) 8%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      --tw-gradient-to: color-mix(in oklab, var(--color-violet-400) 8%, transparent);
     }
     --tw-gradient-stops: var(--tw-gradient-via-stops, var(--tw-gradient-position), var(--tw-gradient-from) var(--tw-gradient-from-position), var(--tw-gradient-to) var(--tw-gradient-to-position));
   }
@@ -1626,6 +1675,9 @@
   }
   .pr-12 {
     padding-right: calc(var(--spacing) * 12);
+  }
+  .pb-2 {
+    padding-bottom: calc(var(--spacing) * 2);
   }
   .pb-3 {
     padding-bottom: calc(var(--spacing) * 3);
@@ -1751,6 +1803,9 @@
   .text-emerald-400 {
     color: var(--color-emerald-400);
   }
+  .text-faint {
+    color: var(--color-faint);
+  }
   .text-fuchsia-400 {
     color: var(--color-fuchsia-400);
   }
@@ -1790,6 +1845,9 @@
   .text-lime-400 {
     color: var(--color-lime-400);
   }
+  .text-muted {
+    color: var(--color-muted);
+  }
   .text-orange-400 {
     color: var(--color-orange-400);
   }
@@ -1817,6 +1875,12 @@
   .text-slate-200 {
     color: var(--color-slate-200);
   }
+  .text-violet-300 {
+    color: var(--color-violet-300);
+  }
+  .text-violet-400 {
+    color: var(--color-violet-400);
+  }
   .text-white {
     color: var(--color-white);
   }
@@ -1831,9 +1895,6 @@
   }
   .italic {
     font-style: italic;
-  }
-  .underline {
-    text-decoration-line: underline;
   }
   .placeholder-gray-500 {
     &::placeholder {
@@ -2321,6 +2382,20 @@
     &:hover {
       @media (hover: hover) {
         background-color: var(--color-sky-700);
+      }
+    }
+  }
+  .hover\:bg-surface-hover {
+    &:hover {
+      @media (hover: hover) {
+        background-color: var(--color-surface-hover);
+      }
+    }
+  }
+  .hover\:bg-violet-700 {
+    &:hover {
+      @media (hover: hover) {
+        background-color: var(--color-violet-700);
       }
     }
   }
@@ -2961,6 +3036,34 @@
     }
   }
 }
+:root[data-theme="light"] {
+  --color-canvas: #f7f7f9;
+  --color-surface: #ffffff;
+  --color-surface-raised: #f1f2f5;
+  --color-surface-input: #eceef2;
+  --color-surface-hover: #e2e4e9;
+  --color-border: #e2e4e9;
+  --color-primary: #16181d;
+  --color-secondary: #4b4f58;
+  --color-muted: #6b7280;
+  --color-faint: #9aa0ab;
+  --color-accent: #4f46e5;
+}
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme]) {
+    --color-canvas: #f7f7f9;
+    --color-surface: #ffffff;
+    --color-surface-raised: #f1f2f5;
+    --color-surface-input: #eceef2;
+    --color-surface-hover: #e2e4e9;
+    --color-border: #e2e4e9;
+    --color-primary: #16181d;
+    --color-secondary: #4b4f58;
+    --color-muted: #6b7280;
+    --color-faint: #9aa0ab;
+    --color-accent: #4f46e5;
+  }
+}
 [x-cloak] {
   display: none !important;
 }
@@ -3010,9 +3113,9 @@
   width: 2.5rem;
   height: 2.5rem;
   border-radius: 9999px;
-  background-color: #2a2f35;
+  background-color: var(--color-surface-raised);
   box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.3), 0 4px 6px -4px rgb(0 0 0 / 0.3);
-  color: #818cf8;
+  color: var(--color-accent);
   transform: translate(-50%, -3rem);
   transition: transform 0.15s ease-out;
 }
@@ -3069,8 +3172,8 @@
   border-radius: var(--radius-md);
   border-style: var(--tw-border-style);
   border-width: 1px;
-  border-color: var(--color-gray-600);
-  background-color: #39404b;
+  border-color: var(--color-border);
+  background-color: var(--color-surface-input);
   font-size: var(--text-base);
   line-height: var(--tw-leading, var(--text-base--line-height));
   &:focus-within {
@@ -3090,10 +3193,10 @@
 .select2-container--tailwindcss-4 .select2-results__message {
   font-size: var(--text-sm);
   line-height: var(--tw-leading, var(--text-sm--line-height));
-  color: var(--color-gray-400);
+  color: var(--color-muted);
 }
 .select2-container--tailwindcss-4 .select2-results__option--highlighted {
-  background-color: #454d5a;
+  background-color: var(--color-surface-hover);
   color: var(--color-white);
 }
 .select2-container--tailwindcss-4 .select2-selection--multiple {
@@ -3105,7 +3208,7 @@
   @supports (color: color-mix(in lab, red, red)) {
     border-color: color-mix(in oklab, var(--color-white) 10%, transparent);
   }
-  background-color: #39404b;
+  background-color: var(--color-surface-input);
   padding: calc(var(--spacing) * 1.5);
   font-size: var(--text-base);
   line-height: var(--tw-leading, var(--text-base--line-height));
@@ -3136,13 +3239,13 @@
   @supports (color: color-mix(in lab, red, red)) {
     border-color: color-mix(in oklab, var(--color-indigo-500) 20%, transparent);
   }
-  background-color: #454d5a;
+  background-color: var(--color-surface-hover);
   padding-block: calc(var(--spacing) * 1);
   padding-right: calc(var(--spacing) * 1);
   padding-left: calc(var(--spacing) * 2);
   font-size: var(--text-sm);
   line-height: var(--tw-leading, var(--text-sm--line-height));
-  color: var(--color-gray-200);
+  color: var(--color-secondary);
 }
 .select2-container--tailwindcss-4 .select2-selection--multiple .select2-selection__choice__remove {
   margin-right: calc(var(--spacing) * 1);
@@ -3189,7 +3292,7 @@
     line-height: calc(var(--spacing) * 6);
   }
   &::placeholder {
-    color: var(--color-gray-500);
+    color: var(--color-faint);
   }
   &:focus {
     --tw-ring-shadow: var(--tw-ring-inset,) 0 0 0 calc(0px + var(--tw-ring-offset-width)) var(--tw-ring-color, currentcolor);

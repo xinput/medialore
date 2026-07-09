@@ -2,7 +2,7 @@
 {% load app_tags %}
 
 <!DOCTYPE html>
-<html lang="en" class="scheme-dark bg-[#212529]">
+<html lang="en">
   <head>
     {# Required meta tags #}
     <meta charset="UTF-8">
@@ -22,6 +22,19 @@
 
     {% block extra_head %}
     {% endblock extra_head %}
+
+    <script>
+      (function () {
+        var t = localStorage.getItem('almanac-theme');
+        var root = document.documentElement;
+        if (t === 'light' || t === 'dark') {
+          root.setAttribute('data-theme', t);
+          root.style.colorScheme = t;
+        } else {
+          root.style.colorScheme = 'light dark';
+        }
+      })();
+    </script>
 
     <link rel="stylesheet"
           type="text/css"
@@ -51,6 +64,7 @@
     <meta name="msapplication-config"
           content="{% static "favicon/browserconfig.xml" %}">
     <meta name="theme-color" content="#14131c">
+    <script src="{% static 'js/themeSwitcher.js' %}"></script>
 
   </head>
 
