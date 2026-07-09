@@ -1,0 +1,33 @@
+{% if now_playing %}
+  <div id="now-playing-banner"
+       hx-get="{% url 'now_playing' %}"
+       hx-trigger="every 15s"
+       hx-swap="outerHTML"
+       class="flex items-center gap-4 rounded-lg bg-[#2a2f35] border border-gray-700 p-4">
+    <img src="{{ now_playing.image }}"
+         alt="{{ now_playing.title }}"
+         class="h-20 w-14 shrink-0 rounded object-cover bg-[#39404b]">
+    <div class="flex-1 min-w-0">
+      <div class="flex items-center gap-2">
+        <p class="font-semibold text-white truncate">{{ now_playing.title }}</p>
+        {% if now_playing.subtitle %}
+          <span class="text-sm text-gray-400 shrink-0">{{ now_playing.subtitle }}</span>
+        {% endif %}
+        {% if now_playing.state == "paused" %}
+          <span class="shrink-0 rounded-full bg-gray-700 px-2 py-0.5 text-xs text-gray-300">Paused</span>
+        {% endif %}
+      </div>
+      <div class="mt-2 h-1.5 w-full overflow-hidden rounded-full bg-gray-700">
+        <div class="h-full rounded-full {% if now_playing.state == "paused" %}bg-gray-500{% else %}bg-indigo-500{% endif %}"
+             style="width: {% widthratio now_playing.progress 1 100 %}%">
+        </div>
+      </div>
+    </div>
+  </div>
+{% else %}
+  <div id="now-playing-banner"
+       hx-get="{% url 'now_playing' %}"
+       hx-trigger="every 15s"
+       hx-swap="outerHTML">
+  </div>
+{% endif %}

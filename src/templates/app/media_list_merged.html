@@ -1,0 +1,19 @@
+{% extends "app/media_list.html" %}
+{% load app_tags %}
+
+{% block title %}
+  {% if request.user != target_user %}{{ target_user.username }}'s{% endif %}
+  Anime - Yamtrack
+{% endblock title %}
+
+{% block content %}
+  {% if animeseries_section %}
+    <h1 class="text-3xl font-bold mb-6">
+      {% if request.user != target_user %}{{ target_user.username }}'s{% endif %}
+      Anime
+    </h1>
+    {% with media_type=animeseries_section.media_type media_type_plural=animeseries_section.media_type_plural media_list=animeseries_section.media_list current_layout=animeseries_section.current_layout layout_class=animeseries_section.layout_class current_sort=animeseries_section.current_sort current_status=animeseries_section.current_status sort_choices=animeseries_section.sort_choices status_choices=animeseries_section.status_choices %}
+      {% include "app/components/media_list_section.html" %}
+    {% endwith %}
+  {% endif %}
+{% endblock content %}

@@ -1,0 +1,521 @@
+from unittest.mock import patch
+
+from django.contrib.auth import get_user_model
+from django.test import TestCase
+from django.urls import reverse
+from django.utils import timezone
+
+from app.models import (
+    Anime,
+    AnimeSeason,
+    AnimeSeries,
+    Episode,
+    Item,
+    MediaTypes,
+    Movie,
+    Season,
+    Sources,
+    Status,
+)
+from users.models import HomeSortChoices
+
+
+class HomeViewTests(TestCase):
+    """Test the home view."""
+
+    def setUp(self):
+        """Create a user and log in."""
+        self.credentials = {"username": "test", "password": "12345"}
+        self.user = get_user_model().objects.create_user(**self.credentials)
+        self.client.login(**self.credentials)
+        self.metadata_patcher = patch("app.providers.services.get_media_metadata")
+        self.mock_get_media_metadata = self.metadata_patcher.start()
+        self.addCleanup(self.metadata_patcher.stop)
+
+        def mock_get_media_metadata(
+            media_type,
+            _media_id,
+            _source,
+            season_numbers=None,
+            _episode_number=None,
+        ):
+            if media_type == MediaTypes.TV.value:
+                return {
+                    "title": "Test TV Show",
+                    "image": "http://example.com/image.jpg",
+                    "details": {"seasons": 1},
+                    "related": {
+                        "seasons": [
+                            {
+                                "season_number": 1,
+                                "image": "http://example.com/image.jpg",
+                            },
+                        ],
+                    },
+                }
+
+            if media_type == "tv_with_seasons":
+                season_number = season_numbers[0]
+                return {
+                    "title": "Test TV Show",
+                    "image": "http://example.com/image.jpg",
+                    "details": {"seasons": 1},
+                    f"season/{season_number}": {
+                        "episodes": [{"id": i} for i in range(1, 11)],
+                    },
+                    "related": {
+                        "seasons": [
+                            {
+                                "season_number": season_number,
+                                "image": "http://example.com/image.jpg",
+                            },
+                        ],
+                    },
+                }
+
+            if media_type == MediaTypes.SEASON.value:
+                return {
+                    "title": "Test TV Show",
+                    "image": "http://example.com/image.jpg",
+                    "max_progress": 10,
+                    "season/1": {
+                        "episodes": [{"id": i} for i in range(1, 11)],
+                    },
+                }
+
+            if media_type == MediaTypes.ANIME.value:
+                return {
+                    "title": "Test Anime",
+                    "image": "http://example.com/image.jpg",
+                    "max_progress": 24,
+                }
+
+            if media_type == MediaTypes.MOVIE.value:
+                return {
+                    "title": "Planned Movie",
+                    "image": "http://example.com/image.jpg",
+                    "max_progress": 1,
+                }
+
+            return {"max_progress": None}
+
+        self.mock_get_media_metadata.side_effect = mock_get_media_metadata
+
+        season_item = Item.objects.create(
+            media_id="1668",
+            source=Sources.TMDB.value,
+            media_type=MediaTypes.SEASON.value,
+            title="Test TV Show",
+            image="http://example.com/image.jpg",
+            season_number=1,
+        )
+        season = Season.objects.create(
+            item=season_item,
+            user=self.user,
+            status=Status.IN_PROGRESS.value,
+        )
+
+        base_watched_at = timezone.now()
+        for i in range(1, 6):  # Create 5 episodes
+            episode_item = Item.objects.create(
+                media_id="1668",
+                source=Sources.TMDB.value,
+                media_type=MediaTypes.EPISODE.value,
+                title="Test TV Show",
+                image="http://example.com/image.jpg",
+                season_number=1,
+                episode_number=i,
+            )
+            Episode.objects.create(
+                item=episode_item,
+                related_season=season,
+                end_date=base_watched_at - timezone.timedelta(days=6 - i),
+            )
+
+        anime_item = Item.objects.create(
+            media_id="1",
+            source=Sources.MAL.value,
+            media_type=MediaTypes.ANIME.value,
+            title="Test Anime",
+            image="http://example.com/image.jpg",
+        )
+        Anime.objects.create(
+            item=anime_item,
+            user=self.user,
+            status=Status.IN_PROGRESS.value,
+            progress=10,
+        )
+
+        movie_item = Item.objects.create(
+            media_id="10",
+            source=Sources.TMDB.value,
+            media_type=MediaTypes.MOVIE.value,
+            title="Planned Movie",
+            image="http://example.com/image.jpg",
+        )
+        Movie.objects.create(
+            item=movie_item,
+            user=self.user,
+            status=Status.PLANNING.value,
+        )
+
+    def test_home_view(self):
+        """Test the home view displays in-progress and planning media."""
+        response = self.client.get(reverse("home"))
+
+        self.assertEqual(response.status_code, 200)
+        self.assertTemplateUsed(response, "app/home.html")
+
+        self.assertIn("home_sections", response.context)
+
+        sections_by_key = {
+            section["key"]: section for section in response.context["home_sections"]
+        }
+        self.assertIn(Status.IN_PROGRESS.value, sections_by_key)
+        self.assertIn(Status.PLANNING.value, sections_by_key)
+
+        in_progress_section = sections_by_key[Status.IN_PROGRESS.value]
+        planning_section = sections_by_key[Status.PLANNING.value]
+
+        self.assertIn(MediaTypes.SEASON.value, in_progress_section["media_types"])
+        self.assertIn(MediaTypes.ANIME.value, in_progress_section["media_types"])
+        self.assertIn(MediaTypes.MOVIE.value, planning_section["media_types"])
+
+        self.assertIn("sort_choices", response.context)
+        self.assertEqual(response.context["sort_choices"], HomeSortChoices.choices)
+        self.assertEqual(in_progress_section["count"], 2)
+        self.assertEqual(planning_section["count"], 1)
+
+        season = in_progress_section["media_types"][MediaTypes.SEASON.value]
+        self.assertEqual(len(season["items"]), 1)
+        self.assertEqual(season["items"][0].progress, 5)
+
+        planning_movies = planning_section["media_types"][MediaTypes.MOVIE.value]
+        self.assertEqual(len(planning_movies["items"]), 1)
+        self.assertEqual(planning_movies["items"][0].status, Status.PLANNING.value)
+
+    def test_home_view_with_sort(self):
+        """Test the home view with sorting parameter."""
+        response = self.client.get(reverse("home") + "?sort=completion")
+
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(response.context["current_sort"], "completion")
+
+        self.user.refresh_from_db()
+        self.assertEqual(self.user.home_sort, "completion")
+
+    @patch("app.providers.services.get_media_metadata")
+    def test_home_view_htmx_load_more(self, mock_get_media_metadata):
+        """Test the HTMX load more functionality."""
+        mock_get_media_metadata.return_value = {
+            "title": "Test TV Show",
+            "image": "http://example.com/image.jpg",
+            "season/1": {
+                "episodes": [{"id": 1}, {"id": 2}, {"id": 3}],  # 3 episodes
+            },
+            "related": {
+                "seasons": [
+                    {"season_number": 1, "image": "http://example.com/image.jpg"},
+                ],  # Only one season
+            },
+        }
+
+        for i in range(6, 20):  # Create 14 more TV shows (we already have 1)
+            season_item = Item.objects.create(
+                media_id=str(i),
+                source=Sources.TMDB.value,
+                media_type=MediaTypes.SEASON.value,
+                title=f"Test TV Show {i}",
+                image="http://example.com/image.jpg",
+                season_number=1,
+            )
+            season = Season.objects.create(
+                item=season_item,
+                user=self.user,
+                status=Status.IN_PROGRESS.value,
+            )
+
+            episode_item = Item.objects.create(
+                media_id=str(i),
+                source=Sources.TMDB.value,
+                media_type=MediaTypes.EPISODE.value,
+                title=f"Test TV Show {i}",
+                image="http://example.com/image.jpg",
+                season_number=1,
+                episode_number=1,
+            )
+            Episode.objects.create(
+                item=episode_item,
+                related_season=season,
+                end_date=timezone.now(),
+            )
+
+        # Now test the load more functionality
+        response = self.client.get(
+            reverse("home") + "?load_media_type=season", headers={"hx-request": "true"}
+        )
+
+        self.assertEqual(response.status_code, 200)
+        self.assertTemplateUsed(response, "app/components/home_grid.html")
+
+        self.assertIn("media_list", response.context)
+        self.assertEqual(response.context["home_status"], Status.IN_PROGRESS.value)
+
+        self.assertIn("items", response.context["media_list"])
+        self.assertIn("total", response.context["media_list"])
+
+        # Since we're loading more (items after the first 14),
+        # we should have at least 1 item in the response
+        self.assertEqual(len(response.context["media_list"]["items"]), 1)
+        self.assertEqual(
+            response.context["media_list"]["total"],
+            15,
+        )  # 15 TV shows total
+
+    def test_home_view_includes_planning_animeseason(self):
+        """Test the planning section includes an AnimeSeason on the watchlist."""
+        series_item = Item.objects.create(
+            media_id="267440",
+            source=Sources.TVDB.value,
+            media_type=MediaTypes.ANIME_SERIES.value,
+            title="Attack on Titan",
+            image="http://example.com/image.jpg",
+        )
+        series = AnimeSeries.objects.create(
+            item=series_item,
+            user=self.user,
+            status=Status.PLANNING.value,
+        )
+        season_item = Item.objects.create(
+            media_id="267440",
+            source=Sources.TVDB.value,
+            media_type=MediaTypes.ANIME_SEASON.value,
+            title="Attack on Titan",
+            image="http://example.com/image.jpg",
+            season_number=1,
+        )
+        AnimeSeason.objects.create(
+            item=season_item,
+            user=self.user,
+            related_series=series,
+            status=Status.PLANNING.value,
+        )
+
+        response = self.client.get(reverse("home"))
+
+        self.assertEqual(response.status_code, 200)
+        sections_by_key = {
+            section["key"]: section for section in response.context["home_sections"]
+        }
+        planning_section = sections_by_key[Status.PLANNING.value]
+
+        self.assertIn(
+            MediaTypes.ANIME_SEASON.value,
+            planning_section["media_types"],
+        )
+        animeseasons = planning_section["media_types"][MediaTypes.ANIME_SEASON.value]
+        self.assertEqual(len(animeseasons["items"]), 1)
+        self.assertEqual(animeseasons["items"][0].status, Status.PLANNING.value)
+
+    def test_home_view_htmx_load_more_for_planning(self):
+        """Test the HTMX load more functionality for planning media."""
+        for i in range(1, 16):
+            movie_item = Item.objects.create(
+                media_id=f"planning-{i}",
+                source=Sources.TMDB.value,
+                media_type=MediaTypes.MOVIE.value,
+                title=f"Planned Movie {i}",
+                image="http://example.com/image.jpg",
+            )
+            Movie.objects.create(
+                item=movie_item,
+                user=self.user,
+                status=Status.PLANNING.value,
+            )
+
+        response = self.client.get(
+            reverse("home")
+            + (
+                f"?load_status={Status.PLANNING.value}"
+                f"&load_media_type={MediaTypes.MOVIE.value}"
+            ),
+            headers={"hx-request": "true"},
+        )
+
+        self.assertEqual(response.status_code, 200)
+        self.assertTemplateUsed(response, "app/components/home_grid.html")
+        self.assertEqual(response.context["home_status"], Status.PLANNING.value)
+        self.assertIn("media_list", response.context)
+        self.assertEqual(len(response.context["media_list"]["items"]), 2)
+        self.assertEqual(response.context["media_list"]["total"], 16)
+
+    def test_home_view_recently_watched_section(self):
+        """Test Recently Watched includes any-status items, sorted by recency
+        regardless of the sort query param."""
+        old_movie_item = Item.objects.create(
+            media_id="900",
+            source=Sources.TMDB.value,
+            media_type=MediaTypes.MOVIE.value,
+            title="A Old Movie",
+            image="http://example.com/image.jpg",
+        )
+        old_movie = Movie.objects.create(
+            item=old_movie_item,
+            user=self.user,
+            status=Status.COMPLETED.value,
+        )
+        Movie.objects.filter(pk=old_movie.pk).update(
+            progressed_at=timezone.now() - timezone.timedelta(days=30),
+        )
+
+        new_movie_item = Item.objects.create(
+            media_id="901",
+            source=Sources.TMDB.value,
+            media_type=MediaTypes.MOVIE.value,
+            title="Z New Movie",
+            image="http://example.com/image.jpg",
+        )
+        new_movie = Movie.objects.create(
+            item=new_movie_item,
+            user=self.user,
+            status=Status.COMPLETED.value,
+        )
+        Movie.objects.filter(pk=new_movie.pk).update(
+            progressed_at=timezone.now(),
+        )
+
+        # sort=title would put "A Old Movie" before "Z New Movie" - Recently
+        # Watched must ignore that and stay sorted by recency.
+        response = self.client.get(reverse("home") + "?sort=title")
+
+        self.assertEqual(response.context["current_sort"], "title")
+
+        sections_by_key = {
+            section["key"]: section for section in response.context["home_sections"]
+        }
+        self.assertIn("recently_watched", sections_by_key)
+        recently_watched = sections_by_key["recently_watched"]
+        self.assertEqual(recently_watched["display"]["label"], "Recently Watched")
+
+        movies = recently_watched["media_types"][MediaTypes.MOVIE.value]["items"]
+        titles_in_order = [movie.item.title for movie in movies]
+
+        self.assertLess(
+            titles_in_order.index("Z New Movie"),
+            titles_in_order.index("A Old Movie"),
+        )
+
+    def test_home_view_htmx_load_more_for_recently_watched(self):
+        """Test the HTMX load more functionality for the Recently Watched section."""
+        for i in range(1, 16):
+            movie_item = Item.objects.create(
+                media_id=f"recent-{i}",
+                source=Sources.TMDB.value,
+                media_type=MediaTypes.MOVIE.value,
+                title=f"Recent Movie {i}",
+                image="http://example.com/image.jpg",
+            )
+            Movie.objects.create(
+                item=movie_item,
+                user=self.user,
+                status=Status.COMPLETED.value,
+            )
+
+        response = self.client.get(
+            reverse("home") + "?load_status=recently_watched&load_media_type=movie",
+            headers={"hx-request": "true"},
+        )
+
+        self.assertEqual(response.status_code, 200)
+        self.assertTemplateUsed(response, "app/components/home_grid.html")
+        self.assertEqual(response.context["home_status"], "recently_watched")
+        self.assertIn("media_list", response.context)
+        # 15 new completed movies + 1 planning movie from setUp = 16 total.
+        self.assertEqual(response.context["media_list"]["total"], 16)
+
+    def test_home_view_renders_all_three_section_labels(self):
+        """Test all three section headers render, including the new one."""
+        response = self.client.get(reverse("home"))
+
+        self.assertContains(response, "In Progress")
+        self.assertContains(response, "Planning")
+        self.assertContains(response, "Recently Watched")
+
+    def test_home_view_last_watched_caption_only_on_recently_watched_cards(self):
+        """Test the 'Last watched' caption appears once per Recently Watched
+        item that has watch data, and nowhere else on the page."""
+        response = self.client.get(reverse("home"))
+
+        sections_by_key = {
+            section["key"]: section for section in response.context["home_sections"]
+        }
+        recently_watched_items_count = sum(
+            1
+            for media_list in sections_by_key["recently_watched"]["media_types"].values()
+            for media in media_list["items"]
+            if media.progressed_at
+        )
+
+        self.assertContains(
+            response,
+            "Last watched:",
+            count=recently_watched_items_count,
+        )
+
+    def test_home_view_no_last_watched_caption_when_progressed_at_is_none(self):
+        """Test the 'Last watched' caption is hidden (not rendered as
+        'Last watched: None') for a Recently Watched item with no watch data."""
+        season_item = Item.objects.create(
+            media_id="9999",
+            source=Sources.TMDB.value,
+            media_type=MediaTypes.SEASON.value,
+            title="Unwatched Season",
+            image="http://example.com/image.jpg",
+            season_number=1,
+        )
+        season = Season.objects.create(
+            item=season_item,
+            user=self.user,
+            status=Status.PLANNING.value,
+        )
+        self.assertIsNone(season.progressed_at)
+
+        response = self.client.get(reverse("home"))
+
+        self.assertEqual(response.status_code, 200)
+        self.assertNotContains(response, "Last watched: None")
+
+    def test_home_view_recently_watched_excludes_never_watched_items(self):
+        """Test a Season with zero watched episodes (progressed_at is None,
+        e.g. a newly added, unwatched TV season) never appears in the
+        Recently Watched section, even though HomeSortChoices.RECENT falls
+        back to created_at for items with no progressed_at."""
+        season_item = Item.objects.create(
+            media_id="9999",
+            source=Sources.TMDB.value,
+            media_type=MediaTypes.SEASON.value,
+            title="Unwatched Season",
+            image="http://example.com/image.jpg",
+            season_number=1,
+        )
+        Season.objects.create(
+            item=season_item,
+            user=self.user,
+            status=Status.PLANNING.value,
+        )
+
+        response = self.client.get(reverse("home"))
+
+        sections_by_key = {
+            section["key"]: section for section in response.context["home_sections"]
+        }
+        recently_watched_seasons = sections_by_key["recently_watched"][
+            "media_types"
+        ].get(MediaTypes.SEASON.value)
+        titles = (
+            [media.item.title for media in recently_watched_seasons["items"]]
+            if recently_watched_seasons
+            else []
+        )
+
+        self.assertNotIn("Unwatched Season", titles)
