@@ -1,7 +1,7 @@
 {% load app_tags %}
 
 {% for media in media_list %}
-  <tr class="hover:bg-[#39404b] transition-colors cursor-pointer hover-tap"
+  <tr class="hover:bg-surface-input transition-colors cursor-pointer hover-tap"
       x-data="{ trackOpen: false }"
       {% if forloop.last and media_list.has_next %} hx-get="{% url 'medialist' target_user.username media_type %}?page={{ media_list.next_page_number }}" hx-trigger="revealed threshold:200px" hx-swap="afterend" hx-include="#filter-form-{{ media_type }}" hx-indicator="#loading-indicator-{{ media_type }}" {% endif %}>
     <td class="p-2 relative">
@@ -31,7 +31,7 @@
     <td class="p-2 pe-8 font-medium">
       <div class=" flex justify-between items-center">
         <a href="{{ media.item|media_url }}"
-           class="hover:text-indigo-400 transition-colors line-clamp-1">{{ media.item }}</a>
+           class="hover:text-accent transition-colors line-clamp-1">{{ media.item }}</a>
 
         {% if media.repeats > 1 %}
           <div class="flex items-center">
@@ -51,7 +51,7 @@
     {% else %}
       <td class="p-2 text-center">
         <div class="flex items-center justify-center">
-          {% include "app/icons/star.svg" with classes="w-4 h-4 text-gray-400 mr-1 fill-current" %}
+          {% include "app/icons/star.svg" with classes="w-4 h-4 text-muted mr-1 fill-current" %}
         </div>
       </td>
     {% endif %}
@@ -71,7 +71,7 @@
       <td class="p-2 text-center">{{ media.start_date|date_format:target_user }}</td>
     {% else %}
       <td class="p-2 text-center">
-        <span class="text-gray-500">-</span>
+        <span class="text-faint">-</span>
       </td>
     {% endif %}
 
@@ -79,7 +79,7 @@
       <td class="p-2 text-center">{{ media.end_date|date_format:target_user }}</td>
     {% else %}
       <td class="p-2 text-center">
-        <span class="text-gray-500">-</span>
+        <span class="text-faint">-</span>
       </td>
     {% endif %}
   </tr>

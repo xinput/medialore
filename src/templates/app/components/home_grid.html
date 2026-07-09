@@ -1,7 +1,7 @@
 {% load app_tags %}
 
 {% for media in media_list.items %}
-  <div class="bg-[#2a2f35] rounded-lg overflow-hidden shadow-lg transition-all duration-300"
+  <div class="bg-surface-raised rounded-lg overflow-hidden shadow-lg transition-all duration-300"
        x-data="{ trackOpen: false, listsOpen: false, historyOpen: false }">
     <div class="relative">
       <a href="{{ media.item|media_url }}">
@@ -16,7 +16,7 @@
           {% if home_status == Status.PLANNING.value %}
             {% include "app/icons/clock.svg" with classes="w-3.5 h-3.5 text-sky-400" %}
           {% else %}
-            {% include "app/icons/clock.svg" with classes="w-3.5 h-3.5 text-indigo-400" %}
+            {% include "app/icons/clock.svg" with classes="w-3.5 h-3.5 text-accent" %}
           {% endif %}
           <span class="text-xs font-medium text-white drop-shadow-sm truncate">
             {% if media.next_event.content_number %}
@@ -60,12 +60,12 @@
 
     <div class="p-3">
       <a href="{{ media.item|media_url }}"
-         class="line-clamp-2 min-h-10 text-center text-sm font-semibold text-white transition duration-300 {% if home_status == Status.PLANNING.value %}hover:text-sky-400{% else %}hover:text-indigo-400{% endif %}"
+         class="line-clamp-2 min-h-10 text-center text-sm font-semibold text-white transition duration-300 {% if home_status == Status.PLANNING.value %}hover:text-sky-400{% else %}hover:text-accent{% endif %}"
          title="{{ media }}">{{ media }}</a>
     </div>
 
     {% if home_status == "recently_watched" and media.progressed_at %}
-      <p class="px-3 pb-2 text-center text-xs text-gray-400">
+      <p class="px-3 pb-2 text-center text-xs text-muted">
         Last watched: {{ media.progressed_at|natural_day:user }}
       </p>
     {% endif %}

@@ -4,16 +4,16 @@
   <div class="space-y-4">
     <div class="flex items-center justify-between gap-4">
       <div class="flex items-center gap-3">
-        <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-[#39404b] {% if section.key == Status.IN_PROGRESS.value %}{{ Status.IN_PROGRESS.value|status_color }}{% elif section.key == Status.PLANNING.value %}{{ Status.PLANNING.value|status_color }}{% else %}text-violet-400{% endif %}">
+        <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-surface-input {% if section.key == Status.IN_PROGRESS.value %}{{ Status.IN_PROGRESS.value|status_color }}{% elif section.key == Status.PLANNING.value %}{{ Status.PLANNING.value|status_color }}{% else %}text-violet-400{% endif %}">
           {% include section.display.icon with classes="h-5 w-5" %}
         </div>
         <div>
           <h2 class="text-2xl font-semibold text-white">{{ section.display.label }}</h2>
         </div>
       </div>
-      <span class="inline-flex items-center gap-2 rounded-full border border-gray-700 bg-[#39404b] px-3 py-1 text-sm text-gray-300">
+      <span class="inline-flex items-center gap-2 rounded-full border border-border bg-surface-input px-3 py-1 text-sm text-secondary">
         {% if section.key == Status.IN_PROGRESS.value %}
-          {% include section.display.count_icon with classes="h-4 w-4 text-indigo-400" %}
+          {% include section.display.count_icon with classes="h-4 w-4 text-accent" %}
         {% elif section.key == Status.PLANNING.value %}
           {% include section.display.count_icon with classes="h-4 w-4 text-sky-400" %}
         {% else %}
@@ -52,7 +52,7 @@
                       hx-indicator="#loading-indicator-{{ section.id }}-{{ media_type }}"
                       hx-trigger="click"
                       type="button"
-                      class="rounded-md border border-gray-700 bg-[#2a2f35] px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-[#313842] cursor-pointer"
+                      class="rounded-md border border-border bg-surface-raised px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-surface-raised cursor-pointer"
                       hx-on:click="this.remove()">Load all ({{ media_list.total }})</button>
               <div id="loading-indicator-{{ section.id }}-{{ media_type }}"
                    class="htmx-indicator hidden text-center">
@@ -67,10 +67,10 @@
       {% endfor %}
     </div>
   {% else %}
-    <div class="flex flex-col items-center justify-center rounded-lg border border-dashed border-gray-700 bg-[#2a2f35] px-6 py-16 text-center">
-      <div class="mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-[#39404b]">
+    <div class="flex flex-col items-center justify-center rounded-lg border border-dashed border-border bg-surface-raised px-6 py-16 text-center">
+      <div class="mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-surface-input">
         {% if section.key == Status.IN_PROGRESS.value %}
-          {% include section.display.count_icon with classes="h-8 w-8 text-indigo-300" %}
+          {% include section.display.count_icon with classes="h-8 w-8 text-accent" %}
         {% elif section.key == Status.PLANNING.value %}
           {% include section.display.count_icon with classes="h-8 w-8 text-sky-400" %}
         {% else %}
@@ -78,7 +78,7 @@
         {% endif %}
       </div>
       <h3 class="text-xl font-semibold text-white">{{ section.display.empty_title }}</h3>
-      <p class="mt-2 max-w-md text-sm text-gray-400">{{ section.display.empty_body }}</p>
+      <p class="mt-2 max-w-md text-sm text-muted">{{ section.display.empty_body }}</p>
       <div class="mt-6">
         <a href="{{ section.display.browse_media_type|sample_search }}"
            class="inline-flex items-center gap-2 rounded-md {% if section.key == Status.IN_PROGRESS.value %}bg-indigo-600 hover:bg-indigo-700{% elif section.key == Status.PLANNING.value %}bg-sky-600 hover:bg-sky-700{% else %}bg-violet-600 hover:bg-violet-700{% endif %} px-4 py-2 text-sm font-medium text-white transition-colors">

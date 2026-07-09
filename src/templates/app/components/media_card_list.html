@@ -1,12 +1,12 @@
 {% load app_tags %}
 
-<div class="bg-[#2a2f35] rounded-lg overflow-hidden hover:bg-[#39404b] transition-colors duration-200"
+<div class="bg-surface-raised rounded-lg overflow-hidden hover:bg-surface-input transition-colors duration-200"
      x-data="{ trackOpen: false, listsOpen: false, historyOpen: false }">
   <div class="flex items-center p-4 gap-4">
     <div class="shrink-0 relative">
       <a href="{{ item|media_url }}">
         <img alt="{{ title }}"
-             class="lazyload w-16 h-24 object-cover rounded shadow-md bg-[#3e454d]"
+             class="lazyload w-16 h-24 object-cover rounded shadow-md bg-surface-input"
              data-src="{{ item.image }}"
              src="{{ IMG_NONE }}">
       </a>
@@ -17,10 +17,10 @@
         <div class="flex-1 min-w-0">
           <h3 class="text-lg font-semibold text-white mb-2 line-clamp-2">
             <a href="{{ item|media_url }}"
-               class="hover:text-indigo-400 transition-colors">{{ title }}</a>
+               class="hover:text-accent transition-colors">{{ title }}</a>
           </h3>
 
-          <div class="flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-gray-400">
+          <div class="flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-muted">
             <span class="flex items-center gap-1">
               {% icon item.media_type is_active=False extra_classes="w-4 h-4" %}
               {{ item.media_type|media_type_readable }}

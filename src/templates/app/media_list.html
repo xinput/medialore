@@ -22,7 +22,7 @@
 
 {% block sidebar_external_media_view %}
   {% if target_user != request.user %}
-    <ul class="space-y-1 mb-6 {% if request.user.is_authenticated %}border-t border-[#2c3136] pt-4{% endif %}">
+    <ul class="space-y-1 mb-6 {% if request.user.is_authenticated %}border-t border-border pt-4{% endif %}">
       <li>
         <span class="flex font-bold items-center space-x-3 px-4 py-2 rounded-md transition-colors duration-200 text-sm text-white">{{ target_user.username }}'s Media:</span>
       </li>
@@ -30,7 +30,7 @@
       {% for item in sidebar_media_types %}
         <li>
           <a href="{% url 'medialist' username=target_user.username media_type=item.media_type %}"
-             class="flex items-center space-x-3 px-4 py-2 rounded-md transition-colors duration-200 text-sm {% if media_type == item.media_type %}text-white bg-[#2c3136]{% else %}text-gray-400 hover:text-white hover:bg-[#23272b]{% endif %}">
+             class="flex items-center space-x-3 px-4 py-2 rounded-md transition-colors duration-200 text-sm {% if media_type == item.media_type %}text-white bg-surface-raised{% else %}text-muted hover:text-white hover:bg-surface-raised{% endif %}">
             {% icon item.media_type is_active=media_type|str_equals:item.media_type %}
             <span>{{ item.display_name }}</span>
           </a>
@@ -50,7 +50,7 @@
 
 {% block anonymous_login %}
   {% if not request.user.is_authenticated %}
-    <div class="p-4 border-t border-[#2c3136] mt-auto">
+    <div class="p-4 border-t border-border mt-auto">
       <div class="space-y-2">
         <a href="/accounts/login/?next={{ request.path }}"
            class="mt-4 p-3 rounded-lg w-full flex items-center justify-center gap-2 text-white duration-300 cursor-pointer bg-indigo-600 hover:bg-indigo-700 ">

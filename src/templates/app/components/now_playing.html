@@ -3,18 +3,18 @@
        hx-get="{% url 'now_playing' %}"
        hx-trigger="every 15s"
        hx-swap="outerHTML"
-       class="flex items-center gap-4 rounded-lg bg-[#2a2f35] border border-gray-700 p-4">
+       class="flex items-center gap-4 rounded-lg bg-surface-raised border border-border p-4">
     <img src="{{ now_playing.image }}"
          alt="{{ now_playing.title }}"
-         class="h-20 w-14 shrink-0 rounded object-cover bg-[#39404b]">
+         class="h-20 w-14 shrink-0 rounded object-cover bg-surface-input">
     <div class="flex-1 min-w-0">
       <div class="flex items-center gap-2">
         <p class="font-semibold text-white truncate">{{ now_playing.title }}</p>
         {% if now_playing.subtitle %}
-          <span class="text-sm text-gray-400 shrink-0">{{ now_playing.subtitle }}</span>
+          <span class="text-sm text-muted shrink-0">{{ now_playing.subtitle }}</span>
         {% endif %}
         {% if now_playing.state == "paused" %}
-          <span class="shrink-0 rounded-full bg-gray-700 px-2 py-0.5 text-xs text-gray-300">Paused</span>
+          <span class="shrink-0 rounded-full bg-gray-700 px-2 py-0.5 text-xs text-secondary">Paused</span>
         {% endif %}
       </div>
       <div class="mt-2 h-1.5 w-full overflow-hidden rounded-full bg-gray-700">
