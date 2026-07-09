@@ -1,4 +1,4 @@
-"""Django settings for Yamtrack project."""
+"""Django settings for Almanac project."""
 
 import json
 import sys
@@ -148,8 +148,8 @@ MIDDLEWARE = [
     "app.middleware.ProviderAPIErrorMiddleware",
 ]
 
-YAMTRACK_AUTO_LOGIN_USERNAME = config("YAMTRACK_AUTO_LOGIN_USERNAME", default=None)
-if YAMTRACK_AUTO_LOGIN_USERNAME:
+ALMANAC_AUTO_LOGIN_USERNAME = config("ALMANAC_AUTO_LOGIN_USERNAME", default=None)
+if ALMANAC_AUTO_LOGIN_USERNAME:
     _index = MIDDLEWARE.index("django.contrib.auth.middleware.AuthenticationMiddleware")
     # This allows auto-login if the user is not already authenticated.
     MIDDLEWARE.insert(_index + 1, "app.middleware.AutoLoginMiddleware")
@@ -328,7 +328,7 @@ LOGIN_REDIRECT_URL = "home"
 
 AUTH_USER_MODEL = "users.User"
 
-# Yamtrack settings
+# Almanac settings
 
 # For CSV imports
 FILE_UPLOAD_MAX_MEMORY_SIZE = 10 * 1024 * 1024  # 10 MB

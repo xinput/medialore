@@ -1,6 +1,4 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" class="{{ classes }}">
-  <circle cx="50" cy="50" r="38" fill="none" stroke="#6366f1" stroke-width="15"
-          stroke-linecap="round" stroke-dasharray="188 51"
-          transform="rotate(-95 50 50)" />
-  <path d="M38 26 L38 74 L75 50 Z" fill="currentColor" />
+  <path fill="currentColor" d="M86.465 66.465A40 40 0 0 1 33.535 13.535a40.005 40.005 0 1 0 52.93 52.93Z" />
+  <path fill="#D9A441" d="M78 18l2.6 6.9L87 27.5l-6.4 2.6L78 37l-2.6-6.9L69 27.5l6.4-2.6z" />
 </svg>

@@ -1,6 +1,6 @@
 # Development
 
-This page covers working on Yamtrack from source.
+This page covers working on Almanac from source.
 
 ## Prerequisites
 
@@ -14,8 +14,8 @@ This page covers working on Yamtrack from source.
 ### Clone the repository
 
 ```bash
-git clone https://github.com/FuzzyGrim/Yamtrack.git
-cd Yamtrack
+git clone <this-repo-url>
+cd tracker-project
 ```
 
 ### Start Redis

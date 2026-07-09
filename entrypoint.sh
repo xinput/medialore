@@ -10,7 +10,7 @@ PGID=${PGID:-1000}
 groupmod -o -g "$PGID" abc
 usermod -o -u "$PUID" abc
 
-chown abc:abc /yamtrack
+chown abc:abc /almanac
 chown -R abc:abc db
 chown -R abc:abc staticfiles
 chown -R abc:abc /var/log/nginx

@@ -1,5 +1,5 @@
 [project]
-name = "yamtrack"
+name = "almanac"
 version = "0.25.3"
 description = "A self hosted media tracker."
 readme = "README.md"

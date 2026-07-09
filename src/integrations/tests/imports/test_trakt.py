@@ -651,14 +651,14 @@ class ImportTrakt(TestCase):
 
         access_token = get_access_token(
             encrypted_token,
-            redirect_uri="https://yamtrack.example.com/import/trakt/private",
+            redirect_uri="https://almanac.example.com/import/trakt/private",
         )
 
         self.assertEqual(access_token, "access-token")
         params = mock_api_request.call_args.kwargs["params"]
         self.assertEqual(
             params["redirect_uri"],
-            "https://yamtrack.example.com/import/trakt/private",
+            "https://almanac.example.com/import/trakt/private",
         )
 
     @patch("integrations.imports.trakt.TraktImporter._make_api_request")
