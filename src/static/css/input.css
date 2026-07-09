@@ -166,12 +166,12 @@
 
 /* Hover state */
 .select2-container--tailwindcss-4 .select2-results__option--highlighted {
-  @apply text-white bg-surface-hover;
+  @apply text-primary bg-surface-hover;
 }
 
 /* Multiple selection */
 .select2-container--tailwindcss-4 .select2-selection--multiple {
-  @apply rounded-md text-base sm:text-sm/6 bg-surface-input p-1.5 cursor-default text-white border border-white/10;
+  @apply rounded-md text-base sm:text-sm/6 bg-surface-input p-1.5 cursor-default text-primary border border-border;
 }
 
 /* Multiple selection list */

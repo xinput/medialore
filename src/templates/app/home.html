@@ -14,7 +14,7 @@
            x-data="{ open: false }">
         <button @click="open = !open"
                 @click.outside="open = false"
-                class="flex items-center gap-2 rounded-md border border-border bg-surface-input px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-surface-hover cursor-pointer">
+                class="flex items-center gap-2 rounded-md border border-border bg-surface-input px-4 py-2 text-sm font-medium text-primary transition-colors hover:bg-surface-hover cursor-pointer">
           {% include "app/icons/arrows-up-down.svg" with classes="w-4 h-4" %}
           <span>{{ current_sort|no_underscore|title }}</span>
           {% include "app/icons/chevron-down.svg" with classes="w-4 h-4 text-muted" %}
@@ -29,7 +29,7 @@
              class="absolute right-0 z-10 mt-2 w-52 overflow-hidden rounded-md border border-border bg-surface-input py-1 shadow-lg">
           {% for value, label in sort_choices %}
             <a href="{% url 'home' %}?sort={{ value }}"
-               class="block w-full px-4 py-2 text-left text-sm transition-colors {% if current_sort == value %}bg-indigo-600 text-white font-medium{% else %}text-secondary hover:bg-surface-hover hover:text-white{% endif %}">
+               class="block w-full px-4 py-2 text-left text-sm transition-colors {% if current_sort == value %}bg-indigo-600 text-white font-medium{% else %}text-secondary hover:bg-surface-hover hover:text-primary{% endif %}">
               {{ label }}
             </a>
           {% endfor %}

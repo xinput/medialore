@@ -96,7 +96,7 @@
               <ul class="space-y-1 mb-6">
                 <li>
                   <a href="{% url 'home' %}"
-                     class="flex items-center space-x-3 px-4 py-2 rounded-md transition-colors duration-200 text-sm {% if request.path == "/" %}text-white bg-surface-raised{% else %}text-muted hover:text-white hover:bg-surface-raised{% endif %}">
+                     class="flex items-center space-x-3 px-4 py-2 rounded-md transition-colors duration-200 text-sm {% if request.path == "/" %}text-primary bg-surface-raised{% else %}text-muted hover:text-primary hover:bg-surface-raised{% endif %}">
                     {% if request.path|str_equals:"/" %}
                       {% include "app/icons/house.svg" with classes="w-5 h-5 text-accent " %}
 
@@ -113,13 +113,13 @@
                   <li>
                     {% if target_user is None or target_user == request.user %}
                       <a href="{% url 'medialist' username=user.username media_type=item.media_type %}"
-                         class="flex items-center space-x-3 px-4 py-2 rounded-md transition-colors duration-200 text-sm {% if media_type == item.media_type %}text-white bg-surface-raised{% else %}text-muted hover:text-white hover:bg-surface-raised{% endif %}">
+                         class="flex items-center space-x-3 px-4 py-2 rounded-md transition-colors duration-200 text-sm {% if media_type == item.media_type %}text-primary bg-surface-raised{% else %}text-muted hover:text-primary hover:bg-surface-raised{% endif %}">
                         {% icon item.media_type is_active=media_type|str_equals:item.media_type %}
                         <span>{{ item.display_name }}</span>
                       </a>
                     {% else %}
                       <a href="{% url 'medialist' username=user.username media_type=item.media_type %}"
-                         class="flex items-center space-x-3 px-4 py-2 rounded-md transition-colors duration-200 text-sm text-muted hover:text-white hover:bg-surface-raised">
+                         class="flex items-center space-x-3 px-4 py-2 rounded-md transition-colors duration-200 text-sm text-muted hover:text-primary hover:bg-surface-raised">
                         {% icon item.media_type is_active=False %}
                         <span>{{ item.display_name }}</span>
                       </a>
@@ -138,7 +138,7 @@
                   {% url 'create_entry' as create_entry_url %}
                   <li>
                     <a href="{{ create_entry_url }}"
-                       class="flex items-center space-x-3 px-4 py-2 rounded-md transition-colors duration-200 text-sm {% if request.path == create_entry_url %}text-white bg-surface-raised{% else %}text-muted hover:text-white hover:bg-surface-raised{% endif %}">
+                       class="flex items-center space-x-3 px-4 py-2 rounded-md transition-colors duration-200 text-sm {% if request.path == create_entry_url %}text-primary bg-surface-raised{% else %}text-muted hover:text-primary hover:bg-surface-raised{% endif %}">
                       {% if request.path|str_equals:create_entry_url %}
                         {% include "app/icons/circle-plus.svg" with classes="w-5 h-5 text-accent " %}
 
@@ -153,7 +153,7 @@
                   {% url 'statistics' as statistics_url %}
                   <li>
                     <a href="{{ statistics_url }}"
-                       class="flex items-center space-x-3 px-4 py-2 rounded-md transition-colors duration-200 text-sm {% if request.path == statistics_url %}text-white bg-surface-raised{% else %}text-muted hover:text-white hover:bg-surface-raised{% endif %}">
+                       class="flex items-center space-x-3 px-4 py-2 rounded-md transition-colors duration-200 text-sm {% if request.path == statistics_url %}text-primary bg-surface-raised{% else %}text-muted hover:text-primary hover:bg-surface-raised{% endif %}">
                       {% if request.path|str_equals:statistics_url %}
                         {% include "app/icons/bars-pyramid.svg" with classes="w-5 h-5 text-accent " %}
 
@@ -168,7 +168,7 @@
                   {% url 'lists' as lists_url %}
                   <li>
                     <a href="{{ lists_url }}"
-                       class="flex items-center space-x-3 px-4 py-2 rounded-md transition-colors duration-200 text-sm {% if request.path == lists_url %}text-white bg-surface-raised{% else %}text-muted hover:text-white hover:bg-surface-raised{% endif %}">
+                       class="flex items-center space-x-3 px-4 py-2 rounded-md transition-colors duration-200 text-sm {% if request.path == lists_url %}text-primary bg-surface-raised{% else %}text-muted hover:text-primary hover:bg-surface-raised{% endif %}">
                       {% if request.path|str_equals:lists_url %}
                         {% include "app/icons/folder-plus.svg" with classes="w-5 h-5 text-accent " %}
 
@@ -183,7 +183,7 @@
                   {% url 'calendar' as calendar_url %}
                   <li>
                     <a href="{{ calendar_url }}"
-                       class="flex items-center space-x-3 px-4 py-2 rounded-md transition-colors duration-200 text-sm {% if request.path == calendar_url %}text-white bg-surface-raised{% else %}text-muted hover:text-white hover:bg-surface-raised{% endif %}">
+                       class="flex items-center space-x-3 px-4 py-2 rounded-md transition-colors duration-200 text-sm {% if request.path == calendar_url %}text-primary bg-surface-raised{% else %}text-muted hover:text-primary hover:bg-surface-raised{% endif %}">
                       {% if request.path|str_equals:calendar_url %}
                         {% include "app/icons/calendar.svg" with classes="w-5 h-5 text-accent " %}
 
@@ -209,7 +209,7 @@
                 {% url 'import_data' as import_url %}
                 {% url 'export_data' as export_url %}
                 <a href="{{ account_url }}"
-                   class="flex items-center space-x-3 px-4 py-2 rounded-md transition-colors duration-200 text-sm {% if request.path == account_url or request.path == notifications_url or request.path == sidebar_url or request.path == integrations_url or request.path == import_url or request.path == export_url %}text-white bg-surface-raised{% else %}text-muted hover:text-white hover:bg-surface-raised{% endif %}">
+                   class="flex items-center space-x-3 px-4 py-2 rounded-md transition-colors duration-200 text-sm {% if request.path == account_url or request.path == notifications_url or request.path == sidebar_url or request.path == integrations_url or request.path == import_url or request.path == export_url %}text-primary bg-surface-raised{% else %}text-muted hover:text-primary hover:bg-surface-raised{% endif %}">
                   {% if request.path == account_url or request.path == notifications_url or request.path == sidebar_url or request.path == integrations_url or request.path == import_url or request.path == export_url %}
                     {% include "app/icons/settings.svg" with classes="w-5 h-5 text-accent " %}
 
@@ -223,7 +223,7 @@
                 <form method="post" action="{% url 'account_logout' %}" class="w-full">
                   {% csrf_token %}
                   <button type="submit"
-                          class="w-full flex items-center space-x-3 px-4 py-2 rounded-md text-muted hover:bg-surface-raised hover:text-white transition-colors duration-200 text-sm cursor-pointer">
+                          class="w-full flex items-center space-x-3 px-4 py-2 rounded-md text-muted hover:bg-surface-raised hover:text-primary transition-colors duration-200 text-sm cursor-pointer">
                     {% include "app/icons/logout.svg" with classes="w-5 h-5" %}
 
                     <span>Logout</span>
@@ -245,7 +245,7 @@
               <div class="flex items-center justify-between lg:justify-center h-16">
                 {# Mobile: sidebar toggle button #}
                 <button @click="isMobileMenuOpen = !isMobileMenuOpen"
-                        class="lg:hidden pe-3 text-muted hover:text-white transition-colors duration-200">
+                        class="lg:hidden pe-3 text-muted hover:text-primary transition-colors duration-200">
                   {% include "app/icons/hamburger.svg" with classes="w-6 h-6" %}
 
                 </button>
@@ -282,7 +282,7 @@
                                  :placeholder="getPlaceholder()"
                                  class="w-full py-2 pl-10 pr-4 text-sm text-secondary bg-surface-raised rounded-l-md focus:outline-none focus:ring-2 focus:ring-[#4a9eff] focus:ring-inset placeholder-gray-500">
                           <button type="submit"
-                                  class="absolute left-2 top-1/2 transform -translate-y-1/2 text-muted hover:text-white transition-colors duration-200 focus:outline-none cursor-pointer">
+                                  class="absolute left-2 top-1/2 transform -translate-y-1/2 text-muted hover:text-primary transition-colors duration-200 focus:outline-none cursor-pointer">
                             {% include "app/icons/magnifying-glass.svg" with classes="w-5 h-5" %}
 
                           </button>

@@ -35,7 +35,7 @@
     </div>
     <button @click="showModal = true"
             class="px-4 py-2 bg-surface-input hover:bg-surface-hover rounded-md transition-colors flex items-center gap-2 text-sm group cursor-pointer">
-      {% include "app/icons/horizontal-sliders.svg" with classes="w-4 h-4 text-muted group-hover:text-white transition-colors" %}
+      {% include "app/icons/horizontal-sliders.svg" with classes="w-4 h-4 text-muted group-hover:text-primary transition-colors" %}
       <span>Edit List</span>
     </button>
     {% include "lists/components/list_form.html" %}
@@ -64,7 +64,7 @@
       <div class="relative flex-1">
         <input id="search-input"
                placeholder="Search in collection..."
-               class="w-full py-2 pl-10 pr-4 bg-surface-input rounded-md text-white focus:outline-none focus:ring-2 focus:ring-[#4a9eff] appearance-none"
+               class="w-full py-2 pl-10 pr-4 bg-surface-input rounded-md text-primary focus:outline-none focus:ring-2 focus:ring-[#4a9eff] appearance-none"
                type="text"
                x-model="query"
                autocomplete="off"
@@ -129,7 +129,7 @@
                       hx-include="#filter-form"
                       hx-indicator="#loading-indicator"
                       class="block w-full px-4 py-2 text-left text-sm transition-colors cursor-pointer"
-                      :class="status === '{{ value }}' ? 'bg-indigo-600 text-white font-medium' : 'text-secondary hover:bg-surface-hover hover:text-white'"
+                      :class="status === '{{ value }}' ? 'bg-indigo-600 text-white font-medium' : 'text-secondary hover:bg-surface-hover hover:text-primary'"
                       @click="status = '{{ value }}'; open = false"
                       type="button">{{ label }}</button>
             {% endfor %}
@@ -161,7 +161,7 @@
                     hx-include="#filter-form"
                     hx-indicator="#loading-indicator"
                     class="block w-full px-4 py-2 text-left text-sm transition-colors cursor-pointer"
-                    :class="type === 'all' ? 'bg-indigo-600 text-white font-medium' : 'text-secondary hover:bg-surface-hover hover:text-white'"
+                    :class="type === 'all' ? 'bg-indigo-600 text-white font-medium' : 'text-secondary hover:bg-surface-hover hover:text-primary'"
                     @click="type = 'all'; open = false"
                     type="button">All</button>
             {% for media_type in media_types %}
@@ -170,7 +170,7 @@
                       hx-include="#filter-form"
                       hx-indicator="#loading-indicator"
                       class="block w-full px-4 py-2 text-left text-sm transition-colors cursor-pointer"
-                      :class="type === '{{ media_type }}' ? 'bg-indigo-600 text-white font-medium' : 'text-secondary hover:bg-surface-hover hover:text-white'"
+                      :class="type === '{{ media_type }}' ? 'bg-indigo-600 text-white font-medium' : 'text-secondary hover:bg-surface-hover hover:text-primary'"
                       @click="type = '{{ media_type }}'; open = false"
                       type="button">{{ media_type|media_type_readable_plural }}</button>
             {% endfor %}
@@ -204,7 +204,7 @@
                       hx-include="#filter-form"
                       hx-indicator="#loading-indicator"
                       class="block w-full px-4 py-2 text-left text-sm transition-colors cursor-pointer"
-                      :class="sort === '{{ value }}' ? 'bg-indigo-600 text-white font-medium' : 'text-secondary hover:bg-surface-hover hover:text-white'"
+                      :class="sort === '{{ value }}' ? 'bg-indigo-600 text-white font-medium' : 'text-secondary hover:bg-surface-hover hover:text-primary'"
                       @click="sort = '{{ value }}'; open = false"
                       type="button">{{ label }}</button>
             {% endfor %}

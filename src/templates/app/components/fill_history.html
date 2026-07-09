@@ -2,8 +2,8 @@
 
 <div class="bg-surface-raised p-6 rounded-lg max-h-[70svh] overflow-y-auto">
   <div class="flex items-center justify-between mb-6">
-    <h2 class="text-2xl font-bold text-white">Activity History</h2>
-    <button class="text-muted hover:text-white cursor-pointer"
+    <h2 class="text-2xl font-bold text-primary">Activity History</h2>
+    <button class="text-muted hover:text-primary cursor-pointer"
             @click="historyOpen = false">{% include "app/icons/x.svg" with classes="w-6 h-6" %}</button>
   </div>
   <ul class="space-y-4">
@@ -22,7 +22,7 @@
                   hx-target="#history-{{ entry.id }}"
                   hx-swap="outerHTML">{% include "app/icons/trashcan.svg" with classes="w-5 h-5" %}</button>
         </div>
-        {% for change in entry.changes %}<p class="text-white">{{ change.description }}</p>{% endfor %}
+        {% for change in entry.changes %}<p class="text-primary">{{ change.description }}</p>{% endfor %}
       </li>
     {% empty %}
       <li class="bg-surface-input p-4 rounded-lg text-center text-muted">You haven't started tracking it yet.</li>

@@ -17,7 +17,7 @@
               {% if attrs.name %}name="{{ attrs.name }}"{% endif %}
               {% if attrs.id %}id="{{ attrs.id }}"{% endif %}
               {% if attrs.placeholder %}placeholder="{{ attrs.placeholder }}"{% endif %}
-              class="w-full p-3 bg-surface-input rounded-md text-white border {% if attrs.errors %}border-red-500{% else %}border-border{% endif %} focus:border-indigo-500 focus:ring focus:ring-indigo-200 focus:ring-opacity-50">{% slot value %}{% endslot %}</textarea>
+              class="w-full p-3 bg-surface-input rounded-md text-primary border {% if attrs.errors %}border-red-500{% else %}border-border{% endif %} focus:border-indigo-500 focus:ring focus:ring-indigo-200 focus:ring-opacity-50">{% slot value %}{% endslot %}</textarea>
   {% elif attrs.type == "password" %}
     <div class="relative">
       <input {% if attrs.required %}required=""{% endif %}
@@ -30,11 +30,11 @@
              {% if attrs.value is not None %}value="{{ attrs.value }}"{% endif %}
              type="password"
              x-bind:type="{% if attrs.name == 'password2' %}showConfirmPassword{% else %}showPassword{% endif %} ? 'text' : 'password'"
-             class="w-full p-3 pr-10 bg-surface-input rounded-md text-white border {% if attrs.errors %}border-red-500{% else %}border-border{% endif %} focus:border-indigo-500 focus:ring focus:ring-indigo-200 focus:ring-opacity-50">
+             class="w-full p-3 pr-10 bg-surface-input rounded-md text-primary border {% if attrs.errors %}border-red-500{% else %}border-border{% endif %} focus:border-indigo-500 focus:ring focus:ring-indigo-200 focus:ring-opacity-50">
       <button type="button"
               tabindex="-1"
               @click="{% if attrs.name == 'password2' %}showConfirmPassword = !showConfirmPassword{% else %}showPassword = !showPassword{% endif %}"
-              class="absolute inset-y-0 right-0 px-3 flex items-center text-muted hover:text-white cursor-pointer">
+              class="absolute inset-y-0 right-0 px-3 flex items-center text-muted hover:text-primary cursor-pointer">
         <!-- Show when password is hidden -->
         <div x-show="{% if attrs.name == 'password2' %}!showConfirmPassword{% else %}!showPassword{% endif %}">
           {% include "app/icons/eye.svg" with classes="w-5 h-5" %}
@@ -73,7 +73,7 @@
            {% if attrs.autocomplete %}autocomplete="{{ attrs.autocomplete }}"{% endif %}
            {% if attrs.value is not None %}value="{{ attrs.value }}"{% endif %}
            type="{{ attrs.type }}"
-           class="w-full p-3 bg-surface-input rounded-md text-white border {% if attrs.errors %}border-red-500{% else %}border-border{% endif %} focus:border-indigo-500 focus:ring focus:ring-indigo-200 focus:ring-opacity-50">
+           class="w-full p-3 bg-surface-input rounded-md text-primary border {% if attrs.errors %}border-red-500{% else %}border-border{% endif %} focus:border-indigo-500 focus:ring focus:ring-indigo-200 focus:ring-opacity-50">
   {% endif %}
 
   {% if attrs.errors %}

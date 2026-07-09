@@ -23,7 +23,7 @@
             <label class="block text-sm text-muted mb-2">Import Frequency</label>
             <div class="relative">
               <select x-model="importFrequency"
-                      class="w-full py-2 px-3 bg-surface-raised rounded-md text-white text-sm border border-border focus:border-indigo-500 focus:ring focus:ring-indigo-200 focus:ring-opacity-50 appearance-none">
+                      class="w-full py-2 px-3 bg-surface-raised rounded-md text-primary text-sm border border-border focus:border-indigo-500 focus:ring focus:ring-indigo-200 focus:ring-opacity-50 appearance-none">
                 <option value="once">One Time Import</option>
                 <option value="daily">Every Day</option>
                 <option value="2days">Every 2 Days</option>
@@ -33,7 +33,7 @@
             <div x-cloak class="mt-4" x-show="importFrequency !== 'once'">
               <label class="block text-sm text-muted mb-2">Import Time</label>
               <input x-model="importTime"
-                     class="w-full py-2 px-3 bg-surface-raised rounded-md text-white text-sm border border-border focus:border-indigo-500 focus:ring focus:ring-indigo-200 focus:ring-opacity-50 scheme-dark"
+                     class="w-full py-2 px-3 bg-surface-raised rounded-md text-primary text-sm border border-border focus:border-indigo-500 focus:ring focus:ring-indigo-200 focus:ring-opacity-50 scheme-dark"
                      type="time">
             </div>
           </div>
@@ -41,7 +41,7 @@
             <label class="block text-sm text-muted mb-2">Import Mode</label>
             <div class="relative">
               <select x-model="importMode"
-                      class="w-full py-2 px-3 bg-surface-raised rounded-md text-white text-sm border border-border focus:border-indigo-500 focus:ring focus:ring-indigo-200 focus:ring-opacity-50 appearance-none">
+                      class="w-full py-2 px-3 bg-surface-raised rounded-md text-primary text-sm border border-border focus:border-indigo-500 focus:ring focus:ring-indigo-200 focus:ring-opacity-50 appearance-none">
                 <option value="new">Only Sync New Items</option>
                 <option value="overwrite">Sync New Items and Overwrite Existing</option>
               </select>
@@ -92,7 +92,7 @@
             <div class="flex w-full">
               <input placeholder="Public Trakt username"
                      name="user"
-                     class="relative w-full py-2 px-3 bg-surface-raised rounded-l-md text-white text-sm border border-border focus:border-indigo-500 focus:ring focus:ring-indigo-200 focus:ring-opacity-50"
+                     class="relative w-full py-2 px-3 bg-surface-raised rounded-l-md text-primary text-sm border border-border focus:border-indigo-500 focus:ring focus:ring-indigo-200 focus:ring-opacity-50"
                      type="text"
                      required>
               <button type="submit"
@@ -148,7 +148,7 @@
             <div class="flex w-full">
               <input placeholder="MAL username"
                      name="user"
-                     class="relative w-full py-2 px-3 bg-surface-raised rounded-l-md text-white text-sm border border-border focus:border-indigo-500 focus:ring focus:ring-indigo-200 focus:ring-opacity-50"
+                     class="relative w-full py-2 px-3 bg-surface-raised rounded-l-md text-primary text-sm border border-border focus:border-indigo-500 focus:ring focus:ring-indigo-200 focus:ring-opacity-50"
                      type="text">
               <button type="submit"
                       class="px-3 py-2 bg-indigo-600 text-white rounded-r-md hover:bg-indigo-700 transition-colors text-sm border border-indigo-600 cursor-pointer">
@@ -185,7 +185,7 @@
             <div class="flex w-full">
               <input placeholder="Public AniList username"
                      name="user"
-                     class="relative w-full py-2 px-3 bg-surface-raised rounded-l-md text-white text-sm border border-border focus:border-indigo-500 focus:ring focus:ring-indigo-200 focus:ring-opacity-50"
+                     class="relative w-full py-2 px-3 bg-surface-raised rounded-l-md text-primary text-sm border border-border focus:border-indigo-500 focus:ring focus:ring-indigo-200 focus:ring-opacity-50"
                      type="text"
                      required>
               <button type="submit"
@@ -225,7 +225,7 @@
             <div class="relative flex-1">
               <input placeholder="Kitsu user ID"
                      name="user"
-                     class="w-full py-2 px-3 bg-surface-raised rounded-l-md text-white text-sm border border-border focus:border-indigo-500 focus:ring focus:ring-indigo-200 focus:ring-opacity-50"
+                     class="w-full py-2 px-3 bg-surface-raised rounded-l-md text-primary text-sm border border-border focus:border-indigo-500 focus:ring focus:ring-indigo-200 focus:ring-opacity-50"
                      type="text">
               <div class="group absolute right-2 top-1/2 -translate-y-1/2">
                 {% include "app/icons/info.svg" with classes="w-4 h-4 text-muted" %}
@@ -317,7 +317,7 @@
             <div class="relative flex-1">
               <input placeholder="Steam 64-bit ID"
                      name="user"
-                     class="w-full py-2 px-3 bg-surface-raised rounded-l-md text-white text-sm border border-border focus:border-indigo-500 focus:ring focus:ring-indigo-200 focus:ring-opacity-50"
+                     class="w-full py-2 px-3 bg-surface-raised rounded-l-md text-primary text-sm border border-border focus:border-indigo-500 focus:ring focus:ring-indigo-200 focus:ring-opacity-50"
                      type="text">
               <div class="group absolute right-2 top-1/2 -translate-y-1/2">
                 {% include "app/icons/info.svg" with classes="w-4 h-4 text-muted" %}

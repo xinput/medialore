@@ -152,7 +152,7 @@
             <div class="flex items-center justify-center">
               {% include "app/icons/star.svg" with classes="w-5 h-5 mr-1.5 text-yellow-400 fill-yellow-400" %}
               {% if media.score is not None %}
-                <span class="text-lg font-bold text-white">{{ media.score }}</span><span class="text-muted ml-0.5 text-sm">/10</span>
+                <span class="text-lg font-bold text-primary">{{ media.score }}</span><span class="text-muted ml-0.5 text-sm">/10</span>
               {% else %}
                 <span class="text-lg font-bold text-muted">-</span>
               {% endif %}
@@ -175,7 +175,7 @@
                 {% include "app/icons/star.svg" with classes="w-5 h-5 mr-1.5 text-yellow-400 fill-yellow-400" %}
                 <template x-if="rating">
                   <div class="flex items-baseline">
-                    <span class="text-lg font-bold text-white" x-text="rating"></span>
+                    <span class="text-lg font-bold text-primary" x-text="rating"></span>
                     <span class="text-muted ml-0.5 text-sm">/10</span>
                   </div>
                 </template>
@@ -306,7 +306,7 @@
                       </div>
 
                       <div x-data="{ trackOpen: false }">
-                        <button class="p-1 text-muted hover:text-white transition-colors cursor-pointer"
+                        <button class="p-1 text-muted hover:text-primary transition-colors cursor-pointer"
                                 hx-get="{% media_view_url 'track_modal' media %}"
                                 hx-vals='{"return_url": "{{ request.get_full_path|urlencode }}", "instance_id": "{{ user_media.id }}"}'
                                 hx-target="#{% component_id 'track' media user_media.id %}"
@@ -532,7 +532,7 @@
                 <div class="p-2.5 bg-indigo-600 text-white rounded-full mb-3">
                   {% include "app/icons/external-link.svg" with classes="w-6 h-6" %}
                 </div>
-                <span class="text-sm font-semibold text-white">View all</span>
+                <span class="text-sm font-semibold text-primary">View all</span>
                 <span class="text-xs text-muted mt-1">{{ media.total_cast_count }} cast members</span>
               </a>
             {% endif %}

@@ -262,7 +262,7 @@
                       This username (or several, comma separated) will be used to filter which events are sent to your webhook.
                     </p>
                     <input name="plex_usernames"
-                           class="w-full py-2 px-3 bg-surface-input rounded-md text-white text-sm border {% if user.plex_usernames.errors %}border-red-500{% else %}border-border{% endif %} focus:border-indigo-500 focus:ring focus:ring-indigo-200 focus:ring-opacity-50"
+                           class="w-full py-2 px-3 bg-surface-input rounded-md text-primary text-sm border {% if user.plex_usernames.errors %}border-red-500{% else %}border-border{% endif %} focus:border-indigo-500 focus:ring focus:ring-indigo-200 focus:ring-opacity-50"
                            type="text"
                            placeholder="username1, username2, username3"
                            value="{{ request.user.plex_usernames }}">

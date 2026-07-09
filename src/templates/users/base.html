@@ -13,56 +13,56 @@
           <nav class="p-2 space-y-1">
             {% url 'account' as account_url %}
             <a href="{{ account_url }}"
-               class="w-full flex items-center space-x-3 px-2 py-2 rounded-md transition-colors text-left border-l-2 cursor-pointer text-sm {% if request.path == account_url %}bg-surface-input text-white border-indigo-500{% else %}text-muted border-transparent hover:bg-surface-raised hover:text-white{% endif %}">
+               class="w-full flex items-center space-x-3 px-2 py-2 rounded-md transition-colors text-left border-l-2 cursor-pointer text-sm {% if request.path == account_url %}bg-surface-input text-primary border-indigo-500{% else %}text-muted border-transparent hover:bg-surface-raised hover:text-primary{% endif %}">
               {% include "app/icons/person.svg" with classes="w-5 h-5" %}
               <span>Account</span>
             </a>
 
             {% url 'preferences' as preferences_url %}
             <a href="{{ preferences_url }}"
-               class="w-full flex items-center space-x-3 px-2 py-2 rounded-md transition-colors text-left border-l-2 cursor-pointer text-sm {% if request.path == preferences_url %}bg-surface-input text-white border-indigo-500{% else %}text-muted border-transparent hover:bg-surface-raised hover:text-white{% endif %}">
+               class="w-full flex items-center space-x-3 px-2 py-2 rounded-md transition-colors text-left border-l-2 cursor-pointer text-sm {% if request.path == preferences_url %}bg-surface-input text-primary border-indigo-500{% else %}text-muted border-transparent hover:bg-surface-raised hover:text-primary{% endif %}">
               {% include "app/icons/vertical-sliders.svg" with classes="w-5 h-5" %}
               <span>Preferences</span>
             </a>
 
             {% url 'notifications' as notifications_url %}
             <a href="{{ notifications_url }}"
-               class="w-full flex items-center space-x-3 px-2 py-2 rounded-md transition-colors text-left border-l-2 cursor-pointer text-sm {% if request.path == notifications_url %}bg-surface-input text-white border-indigo-500{% else %}text-muted border-transparent hover:bg-surface-raised hover:text-white{% endif %}">
+               class="w-full flex items-center space-x-3 px-2 py-2 rounded-md transition-colors text-left border-l-2 cursor-pointer text-sm {% if request.path == notifications_url %}bg-surface-input text-primary border-indigo-500{% else %}text-muted border-transparent hover:bg-surface-raised hover:text-primary{% endif %}">
               {% include "app/icons/bell.svg" with classes="w-5 h-5" %}
               <span>Notifications</span>
             </a>
 
             {% url 'integrations' as integrations_url %}
             <a href="{{ integrations_url }}"
-               class="w-full flex items-center space-x-3 px-2 py-2 rounded-md transition-colors text-left border-l-2 cursor-pointer text-sm {% if request.path == integrations_url %}bg-surface-input text-white border-indigo-500{% else %}text-muted border-transparent hover:bg-surface-raised hover:text-white{% endif %}">
+               class="w-full flex items-center space-x-3 px-2 py-2 rounded-md transition-colors text-left border-l-2 cursor-pointer text-sm {% if request.path == integrations_url %}bg-surface-input text-primary border-indigo-500{% else %}text-muted border-transparent hover:bg-surface-raised hover:text-primary{% endif %}">
               {% include "app/icons/database.svg" with classes="w-5 h-5" %}
               <span>Integrations</span>
             </a>
 
             {% url 'import_data' as import_url %}
             <a href="{{ import_url }}"
-               class="w-full flex items-center space-x-3 px-2 py-2 rounded-md transition-colors text-left border-l-2 cursor-pointer text-sm {% if request.path == import_url %}bg-surface-input text-white border-indigo-500{% else %}text-muted border-transparent hover:bg-surface-raised hover:text-white{% endif %}">
+               class="w-full flex items-center space-x-3 px-2 py-2 rounded-md transition-colors text-left border-l-2 cursor-pointer text-sm {% if request.path == import_url %}bg-surface-input text-primary border-indigo-500{% else %}text-muted border-transparent hover:bg-surface-raised hover:text-primary{% endif %}">
               {% include "app/icons/import.svg" with classes="w-5 h-5" %}
               <span>Import Data</span>
             </a>
 
             {% url 'export_data' as export_url %}
             <a href="{{ export_url }}"
-               class="w-full flex items-center space-x-3 px-2 py-2 rounded-md transition-colors text-left border-l-2 cursor-pointer text-sm {% if request.path == export_url %}bg-surface-input text-white border-indigo-500{% else %}text-muted border-transparent hover:bg-surface-raised hover:text-white{% endif %}">
+               class="w-full flex items-center space-x-3 px-2 py-2 rounded-md transition-colors text-left border-l-2 cursor-pointer text-sm {% if request.path == export_url %}bg-surface-input text-primary border-indigo-500{% else %}text-muted border-transparent hover:bg-surface-raised hover:text-primary{% endif %}">
               {% include "app/icons/export.svg" with classes="w-5 h-5" %}
               <span>Export Data</span>
             </a>
 
             {% url 'advanced' as advanced_url %}
             <a href="{{ advanced_url }}"
-               class="w-full flex items-center space-x-3 px-2 py-2 rounded-md transition-colors text-left border-l-2 cursor-pointer text-sm {% if request.path == advanced_url %}bg-surface-input text-white border-indigo-500{% else %}text-muted border-transparent hover:bg-surface-raised hover:text-white{% endif %}">
+               class="w-full flex items-center space-x-3 px-2 py-2 rounded-md transition-colors text-left border-l-2 cursor-pointer text-sm {% if request.path == advanced_url %}bg-surface-input text-primary border-indigo-500{% else %}text-muted border-transparent hover:bg-surface-raised hover:text-primary{% endif %}">
               {% include "app/icons/shield-alert.svg" with classes="w-5 h-5" %}
               <span>Advanced</span>
             </a>
 
             {% url 'about' as about_url %}
             <a href="{{ about_url }}"
-               class="w-full flex items-center space-x-3 px-2 py-2 rounded-md transition-colors text-left border-l-2 cursor-pointer text-sm {% if request.path == about_url %}bg-surface-input text-white border-indigo-500{% else %}text-muted border-transparent hover:bg-surface-raised hover:text-white{% endif %}">
+               class="w-full flex items-center space-x-3 px-2 py-2 rounded-md transition-colors text-left border-l-2 cursor-pointer text-sm {% if request.path == about_url %}bg-surface-input text-primary border-indigo-500{% else %}text-muted border-transparent hover:bg-surface-raised hover:text-primary{% endif %}">
               {% include "app/icons/info.svg" with classes="w-5 h-5" %}
               <span>About</span>
             </a>

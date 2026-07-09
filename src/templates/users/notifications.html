@@ -55,7 +55,7 @@
             </p>
           </div>
 
-          {{ form.notification_urls|add_class:"w-full p-3 bg-surface-input rounded-md text-white text-sm border border-border focus:border-indigo-500 focus:ring focus:ring-indigo-200 focus:ring-opacity-50 min-h-[150px]" }}
+          {{ form.notification_urls|add_class:"w-full p-3 bg-surface-input rounded-md text-primary text-sm border border-border focus:border-indigo-500 focus:ring focus:ring-indigo-200 focus:ring-opacity-50 min-h-[150px]" }}
           <p class="mt-1 text-xs text-muted">
             Enter each Apprise URL on a separate line to send notifications to multiple services.
           </p>
@@ -136,7 +136,7 @@
 
         <div class="pt-4 border-t border-border flex justify-between">
           <a href="{% url 'test_notification' %}"
-             class="flex items-center px-4 py-2 bg-surface-input text-white rounded-md hover:bg-surface-hover transition-colors text-sm cursor-pointer">
+             class="flex items-center px-4 py-2 bg-surface-input text-primary rounded-md hover:bg-surface-hover transition-colors text-sm cursor-pointer">
             {% include "app/icons/bell.svg" with classes="w-4 h-4 mr-2" %}
             Test Notifications
           </a>
@@ -160,7 +160,7 @@
 
       <div class="relative mb-4">
         <input placeholder="Search for media to exclude..."
-               class="w-full p-2 pl-8 bg-surface-input rounded-md text-white border border-border focus:border-indigo-500 focus:ring focus:ring-indigo-200 focus:ring-opacity-50 text-sm"
+               class="w-full p-2 pl-8 bg-surface-input rounded-md text-primary border border-border focus:border-indigo-500 focus:ring focus:ring-indigo-200 focus:ring-opacity-50 text-sm"
                name="q"
                type="text"
                autocomplete="off"
@@ -195,11 +195,11 @@
         </button>
         <button type="button"
                 id="unsubscribe-push-btn"
-                class="flex items-center px-4 py-2 bg-surface-input text-white rounded-md hover:bg-surface-hover transition-colors text-sm cursor-pointer">
+                class="flex items-center px-4 py-2 bg-surface-input text-primary rounded-md hover:bg-surface-hover transition-colors text-sm cursor-pointer">
           Unsubscribe this browser
         </button>
         <a href="{% url 'test_push' %}"
-           class="flex items-center px-4 py-2 bg-surface-input text-white rounded-md hover:bg-surface-hover transition-colors text-sm cursor-pointer">
+           class="flex items-center px-4 py-2 bg-surface-input text-primary rounded-md hover:bg-surface-hover transition-colors text-sm cursor-pointer">
           Test Push
         </a>
       </div>

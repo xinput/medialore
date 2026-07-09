@@ -31,10 +31,10 @@
       <!-- Tabs -->
       <div class="flex border-b border-border">
         <button @click="activeTab = 'predefined'"
-                :class="{'text-white border-b-2 border-indigo-500': activeTab === 'predefined', 'text-muted hover:text-secondary': activeTab !== 'predefined'}"
+                :class="{'text-primary border-b-2 border-indigo-500': activeTab === 'predefined', 'text-muted hover:text-secondary': activeTab !== 'predefined'}"
                 class="flex-1 py-3 text-sm font-medium transition-colors cursor-pointer">Predefined Ranges</button>
         <button @click="activeTab = 'custom'"
-                :class="{'text-white border-b-2 border-indigo-500': activeTab === 'custom', 'text-muted hover:text-secondary': activeTab !== 'custom'}"
+                :class="{'text-primary border-b-2 border-indigo-500': activeTab === 'custom', 'text-muted hover:text-secondary': activeTab !== 'custom'}"
                 class="flex-1 py-3 text-sm font-medium transition-colors cursor-pointer">Custom Range</button>
       </div>
 
@@ -61,14 +61,14 @@
               <label class="block text-sm font-medium mb-2 text-secondary">Start Date</label>
               <input x-model="startDate"
                      @change="updateDateRange()"
-                     class="w-full p-2.5 bg-surface-input rounded-md text-white border border-border focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 text-sm scheme-dark"
+                     class="w-full p-2.5 bg-surface-input rounded-md text-primary border border-border focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 text-sm scheme-dark"
                      type="date">
             </div>
             <div>
               <label class="block text-sm font-medium mb-2 text-secondary">End Date</label>
               <input x-model="endDate"
                      @change="updateDateRange()"
-                     class="w-full p-2.5 bg-surface-input rounded-md text-white border border-border focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 text-sm scheme-dark"
+                     class="w-full p-2.5 bg-surface-input rounded-md text-primary border border-border focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 text-sm scheme-dark"
                      type="date">
             </div>
           </div>

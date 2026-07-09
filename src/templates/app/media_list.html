@@ -24,13 +24,13 @@
   {% if target_user != request.user %}
     <ul class="space-y-1 mb-6 {% if request.user.is_authenticated %}border-t border-border pt-4{% endif %}">
       <li>
-        <span class="flex font-bold items-center space-x-3 px-4 py-2 rounded-md transition-colors duration-200 text-sm text-white">{{ target_user.username }}'s Media:</span>
+        <span class="flex font-bold items-center space-x-3 px-4 py-2 rounded-md transition-colors duration-200 text-sm text-primary">{{ target_user.username }}'s Media:</span>
       </li>
       {% get_sidebar_media_types target_user as sidebar_media_types %}
       {% for item in sidebar_media_types %}
         <li>
           <a href="{% url 'medialist' username=target_user.username media_type=item.media_type %}"
-             class="flex items-center space-x-3 px-4 py-2 rounded-md transition-colors duration-200 text-sm {% if media_type == item.media_type %}text-white bg-surface-raised{% else %}text-muted hover:text-white hover:bg-surface-raised{% endif %}">
+             class="flex items-center space-x-3 px-4 py-2 rounded-md transition-colors duration-200 text-sm {% if media_type == item.media_type %}text-primary bg-surface-raised{% else %}text-muted hover:text-primary hover:bg-surface-raised{% endif %}">
             {% icon item.media_type is_active=media_type|str_equals:item.media_type %}
             <span>{{ item.display_name }}</span>
           </a>

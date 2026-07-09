@@ -10,8 +10,8 @@
 
       {# Modal Header #}
       <div class="flex items-center justify-between mb-4">
-        <h2 class="text-xl font-bold text-white">Track Episode</h2>
-        <button class="text-muted hover:text-white transition-colors cursor-pointer"
+        <h2 class="text-xl font-bold text-primary">Track Episode</h2>
+        <button class="text-muted hover:text-primary transition-colors cursor-pointer"
                 @click="trackOpen = false">{% include "app/icons/x.svg" with classes="w-5 h-5" %}</button>
       </div>
 
@@ -44,7 +44,7 @@
           <div class="max-h-[200px] overflow-y-auto space-y-2">
             {% for entry in episode.history %}
               <div class="flex items-center justify-between bg-surface-input rounded-md p-3 border border-border">
-                <div class="text-sm text-white">
+                <div class="text-sm text-primary">
                   {% if entry.end_date %}
                     {{ entry.end_date|datetime_format:request.user }}
                   {% else %}
@@ -94,7 +94,7 @@
 
         {# Watch Date Input with Inline Clear Button #}
         <div class="relative">
-          <input class="w-full p-3 bg-surface-input rounded-md text-white border border-border focus:outline-none focus:ring-2 focus:ring-[#4a9eff] appearance-none"
+          <input class="w-full p-3 bg-surface-input rounded-md text-primary border border-border focus:outline-none focus:ring-2 focus:ring-[#4a9eff] appearance-none"
                  x-bind:type="inputType"
                  name="end_date"
                  @pointerdown="pointerOnPickerIcon = $event.clientX >= $el.getBoundingClientRect().right - 40"

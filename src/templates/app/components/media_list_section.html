@@ -27,7 +27,7 @@
     <!-- Search -->
     <div class="relative grow">
       <input placeholder="Search {{ media_type_plural }} in {% if target_user != request.user %}{{ target_user.username }}'s {% else %}your {% endif %}list..."
-             class="w-full py-2 pl-10 pr-4 bg-surface-input rounded-md text-white focus:outline-none focus:ring-2 focus:ring-[#4a9eff] appearance-none"
+             class="w-full py-2 pl-10 pr-4 bg-surface-input rounded-md text-primary focus:outline-none focus:ring-2 focus:ring-[#4a9eff] appearance-none"
              type="text"
              x-model="search"
              hx-get="{% url 'medialist' target_user.username media_type %}"
@@ -69,7 +69,7 @@
                     hx-include="#filter-form-{{ media_type }}"
                     hx-indicator="#loading-indicator-{{ media_type }}"
                     class="block w-full px-4 py-2 text-left text-sm transition-colors cursor-pointer"
-                    :class="status === '{{ value }}' ? 'bg-indigo-600 text-white font-medium' : 'text-secondary hover:bg-surface-hover hover:text-white'"
+                    :class="status === '{{ value }}' ? 'bg-indigo-600 text-white font-medium' : 'text-secondary hover:bg-surface-hover hover:text-primary'"
                     @click="status = '{{ value }}'; open = false"
                     type="button">{{ label }}</button>
           {% endfor %}
@@ -102,7 +102,7 @@
                     hx-include="#filter-form-{{ media_type }}"
                     hx-indicator="#loading-indicator-{{ media_type }}"
                     class="block w-full px-4 py-2 text-left text-sm transition-colors cursor-pointer"
-                    :class="sort === '{{ value }}' ? 'bg-indigo-600 text-white font-medium' : 'text-secondary hover:bg-surface-hover hover:text-white'"
+                    :class="sort === '{{ value }}' ? 'bg-indigo-600 text-white font-medium' : 'text-secondary hover:bg-surface-hover hover:text-primary'"
                     @click="sort = '{{ value }}'; open = false"
                     type="button">{{ label }}</button>
           {% endfor %}

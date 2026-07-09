@@ -28,7 +28,7 @@
                  class="block text-sm font-medium mb-2 text-secondary">Username</label>
           <input id="{{ user_form.username.id_for_label }}"
                  name="{{ user_form.username.html_name }}"
-                 class="w-full py-2 px-3 bg-surface-input rounded-md text-white text-sm border {% if user_form.username.errors %}border-red-500{% else %}border-border{% endif %} focus:border-indigo-500 focus:ring focus:ring-indigo-200 focus:ring-opacity-50"
+                 class="w-full py-2 px-3 bg-surface-input rounded-md text-primary text-sm border {% if user_form.username.errors %}border-red-500{% else %}border-border{% endif %} focus:border-indigo-500 focus:ring focus:ring-indigo-200 focus:ring-opacity-50"
                  type="text"
                  value="{{ user_form.username.value|default:user.username }}">
           {% if user_form.username.errors %}
@@ -92,13 +92,13 @@
           <div class="relative">
             <input id="{{ password_form.old_password.id_for_label }}"
                    name="{{ password_form.old_password.html_name }}"
-                   class="w-full py-2 px-3 pr-10 bg-surface-input rounded-md text-white text-sm border {% if password_form.old_password.errors %}border-red-500{% else %}border-border{% endif %} focus:border-indigo-500 focus:ring focus:ring-indigo-200 focus:ring-opacity-50"
+                   class="w-full py-2 px-3 pr-10 bg-surface-input rounded-md text-primary text-sm border {% if password_form.old_password.errors %}border-red-500{% else %}border-border{% endif %} focus:border-indigo-500 focus:ring focus:ring-indigo-200 focus:ring-opacity-50"
                    :type="showCurrentPassword ? 'text' : 'password'"
                    value="">
             <button type="button"
                     tabindex="-1"
                     @click="showCurrentPassword = !showCurrentPassword"
-                    class="absolute inset-y-0 right-0 px-3 flex items-center text-muted hover:text-white cursor-pointer">
+                    class="absolute inset-y-0 right-0 px-3 flex items-center text-muted hover:text-primary cursor-pointer">
               <!-- Show when password is hidden -->
               <div x-show="!showCurrentPassword">{% include "app/icons/eye.svg" with classes="w-4 h-4" %}</div>
               <!-- Show when password is visible -->
@@ -116,13 +116,13 @@
           <div class="relative">
             <input id="{{ password_form.new_password1.id_for_label }}"
                    name="{{ password_form.new_password1.html_name }}"
-                   class="w-full py-2 px-3 pr-10 bg-surface-input rounded-md text-white text-sm border {% if password_form.new_password1.errors %}border-red-500{% else %}border-border{% endif %} focus:border-indigo-500 focus:ring focus:ring-indigo-200 focus:ring-opacity-50"
+                   class="w-full py-2 px-3 pr-10 bg-surface-input rounded-md text-primary text-sm border {% if password_form.new_password1.errors %}border-red-500{% else %}border-border{% endif %} focus:border-indigo-500 focus:ring focus:ring-indigo-200 focus:ring-opacity-50"
                    :type="showNewPassword ? 'text' : 'password'"
                    value="">
             <button type="button"
                     tabindex="-1"
                     @click="showNewPassword = !showNewPassword"
-                    class="absolute inset-y-0 right-0 px-3 flex items-center text-muted hover:text-white cursor-pointer">
+                    class="absolute inset-y-0 right-0 px-3 flex items-center text-muted hover:text-primary cursor-pointer">
               <!-- Show when password is hidden -->
               <div x-show="!showNewPassword">{% include "app/icons/eye.svg" with classes="w-4 h-4" %}</div>
               <!-- Show when password is visible -->
@@ -140,13 +140,13 @@
           <div class="relative">
             <input id="{{ password_form.new_password2.id_for_label }}"
                    name="{{ password_form.new_password2.html_name }}"
-                   class="w-full py-2 px-3 pr-10 bg-surface-input rounded-md text-white text-sm border {% if password_form.new_password2.errors %}border-red-500{% else %}border-border{% endif %} focus:border-indigo-500 focus:ring focus:ring-indigo-200 focus:ring-opacity-50"
+                   class="w-full py-2 px-3 pr-10 bg-surface-input rounded-md text-primary text-sm border {% if password_form.new_password2.errors %}border-red-500{% else %}border-border{% endif %} focus:border-indigo-500 focus:ring focus:ring-indigo-200 focus:ring-opacity-50"
                    :type="showConfirmPassword ? 'text' : 'password'"
                    value="">
             <button type="button"
                     tabindex="-1"
                     @click="showConfirmPassword = !showConfirmPassword"
-                    class="absolute inset-y-0 right-0 px-3 flex items-center text-muted hover:text-white cursor-pointer">
+                    class="absolute inset-y-0 right-0 px-3 flex items-center text-muted hover:text-primary cursor-pointer">
               <!-- Show when password is hidden -->
               <div x-show="!showConfirmPassword">{% include "app/icons/eye.svg" with classes="w-4 h-4" %}</div>
               <!-- Show when password is visible -->
