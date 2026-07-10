@@ -36,20 +36,28 @@ class Command(BaseCommand):
     end_date rather than reading the stored field, so they were never
     displaying the wrong value even though the same gap existed underneath.
 
-    This is a one-time backfill for rows already imported before that fix:
-    for each row whose stored progressed_at doesn't match its own most
-    recent historical record's history_date (which *was* honoring the real
-    date all along, since `_history_date` was never dropped, only never
-    copied to the live field), progressed_at is set to that history_date.
-    Using the most recent record (not the earliest) matters for a row
-    that's been genuinely touched again since the buggy import - a later
-    real save() already set progressed_at correctly and created a second,
-    more recent history record to match; comparing against the earliest
-    record instead would see a mismatch and wrongly revert a correct row
-    back to its original import date.
+    This is a one-time backfill for rows already imported before that fix.
+    The correct date is recovered per row, preferring the most reliable
+    source available:
+
+    1. end_date - a plain DateTimeField every import path sets directly
+       from the real source data (e.g. Trakt's watched_at, the Yamtrack
+       CSV's own end_date column). It was never subject to the
+       progressed_at bug, so where present it's the ground truth.
+    2. Falling back to the row's most recent historical record's
+       history_date, for rows with no end_date (e.g. a still-in-progress
+       item). Using the most recent record (not the earliest) matters for
+       a row that's been genuinely touched again since the buggy import -
+       comparing against the earliest record would see a mismatch and
+       wrongly revert an already-correct row back to its original import
+       date. Historical-record archaeology is also the less reliable of
+       the two sources: a row can carry more than one history record for
+       reasons unrelated to "when did I actually watch this" (a later
+       score edit, a second import attempt), so it's used only when
+       end_date isn't available at all, never in preference to it.
 
     Dry-run by default - writes nothing unless --apply is passed. Rows with
-    no historical records (nothing to recover a date from) are skipped.
+    neither an end_date nor a historical record are skipped.
     """
 
     help = (
@@ -86,18 +94,14 @@ class Command(BaseCommand):
         """
         label = f"{type(instance).__name__} #{instance.pk} ({instance.item})"
 
-        # HistoricalRecords' default ordering is (-history_date, -history_id),
-        # so .first() is the most recent record - see the class docstring for
-        # why that (not the earliest) is the correct date to compare against.
-        most_recent = instance.history.first()
-        if most_recent is None:
-            return label, "SKIPPED: no historical record"
+        correct_date, source = self._determine_correct_date(instance)
+        if correct_date is None:
+            return label, "SKIPPED: no reliable date found"
 
-        correct_date = most_recent.history_date
         if abs(instance.progressed_at - correct_date) <= MISMATCH_TOLERANCE:
             return label, "already correct"
 
-        outcome_detail = f"{instance.progressed_at} -> {correct_date}"
+        outcome_detail = f"{instance.progressed_at} -> {correct_date} (from {source})"
 
         if not apply_changes:
             return label, f"WOULD REPAIR: {outcome_detail}"
@@ -106,6 +110,24 @@ class Command(BaseCommand):
             progressed_at=correct_date,
         )
         return label, f"REPAIRED: {outcome_detail}"
+
+    @staticmethod
+    def _determine_correct_date(instance):
+        """Return (date, source_label), preferring end_date over history.
+
+        See the class docstring for why end_date is the more reliable
+        source and history is only a fallback.
+        """
+        if instance.end_date is not None:
+            return instance.end_date, "end_date"
+
+        # HistoricalRecords' default ordering is (-history_date,
+        # -history_id), so .first() is the most recent record.
+        most_recent = instance.history.first()
+        if most_recent is not None:
+            return most_recent.history_date, "history"
+
+        return None, None
 
     def _print_report(self, results, apply_changes):
         """Print the per-row outcomes and an aggregate summary."""

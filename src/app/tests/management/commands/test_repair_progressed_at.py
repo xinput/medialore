@@ -19,11 +19,22 @@ class RepairProgressedAtTests(TestCase):
             password="12345",  # noqa: S106
         )
 
-    def _create_bug_affected_movie(self, media_id, real_watched_at):
+    def _create_bug_affected_movie(
+        self,
+        media_id,
+        real_watched_at,
+        history_date=None,
+    ):
         """Build a Movie exactly as the pre-fix import bug left it: the live
-        progressed_at defaults to "now" (construction time) while its
-        historical snapshot correctly carries the real watched date, since
-        `_history_date` was always honored - only progressed_at wasn't.
+        progressed_at defaults to "now" (construction time) while end_date
+        - a plain field every import path sets directly from the real
+        source data - correctly carries the real watched date, since only
+        progressed_at was ever affected.
+
+        `history_date` lets a test give the row's historical snapshot a
+        date that DIFFERS from end_date, to prove end_date (not history
+        archaeology) is what the repair actually relies on. Defaults to
+        real_watched_at when not given.
         """
         item = Item.objects.create(
             media_id=str(media_id),
@@ -37,8 +48,9 @@ class RepairProgressedAtTests(TestCase):
             user=self.user,
             status=Status.COMPLETED.value,
             progress=1,
+            end_date=real_watched_at,
         )
-        movie._history_date = real_watched_at
+        movie._history_date = history_date or real_watched_at
         bulk_create_with_history([movie], Movie, default_user=self.user)
         return Movie.objects.get(item=item)
 
@@ -57,8 +69,8 @@ class RepairProgressedAtTests(TestCase):
         self.assertIn("WOULD REPAIR", out.getvalue())
         self.assertIn(str(real_watched_at), out.getvalue())
 
-    def test_apply_repairs_a_mismatched_movie(self):
-        """Test --apply backfills progressed_at from the historical record."""
+    def test_apply_repairs_a_mismatched_movie_from_end_date(self):
+        """Test --apply backfills progressed_at from end_date."""
         real_watched_at = datetime(2019, 5, 4, 11, 27, tzinfo=UTC)
         movie = self._create_bug_affected_movie(2, real_watched_at)
 
@@ -68,9 +80,61 @@ class RepairProgressedAtTests(TestCase):
         movie.refresh_from_db()
         self.assertEqual(movie.progressed_at, real_watched_at)
         self.assertIn("REPAIRED", out.getvalue())
+        self.assertIn("from end_date", out.getvalue())
+
+    def test_apply_prefers_end_date_over_a_misleading_history_record(self):
+        """The real bug this reproduces: a row can carry a historical record
+        from an event unrelated to "when did I actually watch this" (e.g. a
+        later score edit, or a second import attempt) - its date must never
+        be preferred over end_date, which is always the real watched date.
+        """
+        real_watched_at = datetime(2019, 5, 4, 11, 27, tzinfo=UTC)
+        misleading_history_date = datetime(2024, 6, 17, 15, 51, tzinfo=UTC)
+        movie = self._create_bug_affected_movie(
+            8,
+            real_watched_at,
+            history_date=misleading_history_date,
+        )
+
+        out = StringIO()
+        call_command("repair_progressed_at", "--apply", stdout=out)
+
+        movie.refresh_from_db()
+        self.assertEqual(movie.progressed_at, real_watched_at)
+        self.assertNotEqual(movie.progressed_at, misleading_history_date)
+
+    def test_apply_falls_back_to_history_when_end_date_is_absent(self):
+        """A still-in-progress row has no end_date yet - the only date to
+        recover progressed_at from is its historical record.
+        """
+        item = Item.objects.create(
+            media_id="9",
+            source=Sources.TMDB.value,
+            media_type=MediaTypes.MOVIE.value,
+            title="In Progress Movie",
+            image="http://example.com/movie.jpg",
+        )
+        started_at = datetime(2019, 5, 4, 11, 27, tzinfo=UTC)
+        movie = Movie(
+            item=item,
+            user=self.user,
+            status=Status.IN_PROGRESS.value,
+            progress=0,
+        )
+        movie._history_date = started_at
+        bulk_create_with_history([movie], Movie, default_user=self.user)
+        movie = Movie.objects.get(item=item)
+        self.assertIsNone(movie.end_date)
+
+        out = StringIO()
+        call_command("repair_progressed_at", "--apply", stdout=out)
+
+        movie.refresh_from_db()
+        self.assertEqual(movie.progressed_at, started_at)
+        self.assertIn("from history", out.getvalue())
 
     def test_apply_leaves_an_already_correct_row_alone(self):
-        """Test a row whose progressed_at already matches its history is untouched."""
+        """Test a row whose progressed_at already matches end_date is untouched."""
         item = Item.objects.create(
             media_id="3",
             source=Sources.TMDB.value,
@@ -94,35 +158,33 @@ class RepairProgressedAtTests(TestCase):
         self.assertNotIn("REPAIRED", out.getvalue())
         self.assertNotIn("WOULD REPAIR", out.getvalue())
 
-    def test_apply_leaves_a_since_updated_row_alone(self):
-        """A row re-touched by a real save() after the buggy import must not
-        be reverted back to its original (now-stale) import date.
+    def test_apply_leaves_a_re_watched_row_alone(self):
+        """A row genuinely re-watched after the buggy import has a new,
+        correct end_date and a matching progressed_at (set by whatever real
+        save() recorded the re-watch) - it must not be touched, even though
+        its historical record still carries the original, now-superseded
+        watched date from the buggy import.
 
-        The buggy import leaves an EARLIEST history record with the real
-        2019 watched date, but a later genuine progress update creates a
-        SECOND, more recent history record whose date matches the row's
-        current (correct) progressed_at. The command must compare against
-        that most recent record, not the earliest one, or it would wrongly
-        revert this already-correct row back to 2019.
+        Constructed directly via .update() rather than by driving a second
+        real save() through Media.save()/process_progress(), which makes
+        provider-API calls unrelated to what this test checks: the
+        command's own comparison logic against the row's *current* state.
         """
         original_watched_at = datetime(2019, 5, 4, 11, 27, tzinfo=UTC)
         movie = self._create_bug_affected_movie(7, original_watched_at)
 
-        # Simulate a genuine later update: a normal save() correctly sets
-        # progressed_at to now and appends a second, more recent history
-        # record with a matching date - exactly what a real re-watch does.
-        movie.score = 8
-        movie.save()
+        re_watched_at = datetime(2024, 1, 10, 20, 0, tzinfo=UTC)
+        Movie.objects.filter(pk=movie.pk).update(
+            progressed_at=re_watched_at,
+            end_date=re_watched_at,
+        )
         movie.refresh_from_db()
-        self.assertEqual(movie.history.count(), 2)
-        current_progressed_at = movie.progressed_at
-        self.assertNotEqual(current_progressed_at, original_watched_at)
 
         out = StringIO()
         call_command("repair_progressed_at", "--apply", stdout=out)
 
         movie.refresh_from_db()
-        self.assertEqual(movie.progressed_at, current_progressed_at)
+        self.assertEqual(movie.progressed_at, re_watched_at)
         self.assertNotIn("REPAIRED", out.getvalue())
 
     def test_apply_covers_multiple_media_types(self):
@@ -143,6 +205,7 @@ class RepairProgressedAtTests(TestCase):
             user=self.user,
             status=Status.COMPLETED.value,
             progress=100,
+            end_date=game_watched_at,
         )
         game._history_date = game_watched_at
         bulk_create_with_history([game], Game, default_user=self.user)
@@ -150,7 +213,7 @@ class RepairProgressedAtTests(TestCase):
 
         anime_watched_at = datetime(2021, 7, 15, 20, 0, tzinfo=UTC)
         anime_item = Item.objects.create(
-            media_id="7",
+            media_id="10",
             source=Sources.MAL.value,
             media_type=MediaTypes.ANIME.value,
             title="Bug-Affected Anime",
@@ -161,6 +224,7 @@ class RepairProgressedAtTests(TestCase):
             user=self.user,
             status=Status.COMPLETED.value,
             progress=12,
+            end_date=anime_watched_at,
         )
         anime._history_date = anime_watched_at
         bulk_create_with_history([anime], Anime, default_user=self.user)
@@ -176,8 +240,8 @@ class RepairProgressedAtTests(TestCase):
         self.assertEqual(game.progressed_at, game_watched_at)
         self.assertEqual(anime.progressed_at, anime_watched_at)
 
-    def test_row_with_no_history_is_skipped_without_error(self):
-        """Test a row with no historical record at all doesn't crash the run."""
+    def test_row_with_no_end_date_and_no_history_is_skipped_without_error(self):
+        """Test a row with no reliable date at all doesn't crash the run."""
         item = Item.objects.create(
             media_id="6",
             source=Sources.TMDB.value,
@@ -196,4 +260,4 @@ class RepairProgressedAtTests(TestCase):
         out = StringIO()
         call_command("repair_progressed_at", "--apply", stdout=out)
 
-        self.assertIn("no historical record", out.getvalue())
+        self.assertIn("no reliable date found", out.getvalue())
