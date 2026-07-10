@@ -13,13 +13,21 @@ REPAIRABLE_MODELS = [
     for media_type in MEDIA_TYPES_WITH_STORED_PROGRESSED_AT
 ]
 
-# A normal, non-bug-affected row's progressed_at and its most recent history
-# record's history_date are each set via their own now() call a few hundred
-# microseconds apart in the same save() - never bit-for-bit equal. Only flag
-# a row once the two dates diverge by more than this, which comfortably
-# clears that natural drift while still catching the real bug (an import-time
-# stamp that's hours/days/years off from the real watched date).
-MISMATCH_TOLERANCE = timedelta(seconds=5)
+# A normal, non-bug-affected row's progressed_at and its comparison date
+# (end_date, or a history record's history_date as fallback) are never
+# bit-for-bit equal even when both are "correct":
+# - progressed_at vs history_date: each is stamped via its own now() call a
+#   few hundred microseconds apart within the same save().
+# - progressed_at vs end_date: Media.process_progress() (models.py) sets
+#   end_date via `timezone.now().replace(second=0, microsecond=0)` when a
+#   live "increase progress" action auto-completes an item - truncated to
+#   the minute - while progressed_at keeps full precision from its own,
+#   separate now() call in the same save(). A real, correctly-completed row
+#   can legitimately have up to ~60 seconds between the two.
+# Only flag a row once the two dates diverge by more than this, comfortably
+# clearing both kinds of natural drift while still catching the real bug
+# (an import-time stamp that's hours/days/years off from the real date).
+MISMATCH_TOLERANCE = timedelta(minutes=2)
 
 
 class Command(BaseCommand):

@@ -158,6 +158,44 @@ class RepairProgressedAtTests(TestCase):
         self.assertNotIn("REPAIRED", out.getvalue())
         self.assertNotIn("WOULD REPAIR", out.getvalue())
 
+    def test_apply_leaves_a_minute_truncated_end_date_alone(self):
+        """Media.process_progress() sets end_date via
+        `timezone.now().replace(second=0, microsecond=0)` when a live
+        "increase progress" action auto-completes an item - truncated to
+        the minute - while progressed_at keeps full precision from its own
+        now() call in the same save(). A real, correctly-completed row can
+        legitimately have up to ~60 seconds between the two; the command
+        must not flag it as mismatched.
+        """
+        item = Item.objects.create(
+            media_id="11",
+            source=Sources.TMDB.value,
+            media_type=MediaTypes.MOVIE.value,
+            title="Just Completed Movie",
+            image="http://example.com/movie.jpg",
+        )
+        movie = Movie.objects.create(
+            item=item,
+            user=self.user,
+            status=Status.COMPLETED.value,
+            progress=1,
+        )
+        # Simulate exactly what process_progress() produces: progressed_at
+        # at full precision, end_date truncated to the same minute but up
+        # to 59 seconds earlier.
+        precise_now = movie.progressed_at
+        truncated_end_date = precise_now.replace(second=0, microsecond=0)
+        Movie.objects.filter(pk=movie.pk).update(end_date=truncated_end_date)
+        movie.refresh_from_db()
+        self.assertNotEqual(movie.progressed_at, movie.end_date)
+
+        out = StringIO()
+        call_command("repair_progressed_at", "--apply", stdout=out)
+
+        movie.refresh_from_db()
+        self.assertEqual(movie.progressed_at, precise_now)
+        self.assertNotIn("REPAIRED", out.getvalue())
+
     def test_apply_leaves_a_re_watched_row_alone(self):
         """A row genuinely re-watched after the buggy import has a new,
         correct end_date and a matching progressed_at (set by whatever real
