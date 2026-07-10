@@ -1,4 +1,4 @@
-from datetime import UTC, datetime
+from datetime import UTC, datetime, timedelta
 from io import StringIO
 
 from django.contrib.auth import get_user_model
@@ -6,6 +6,7 @@ from django.core.management import call_command
 from django.test import TestCase
 from simple_history.utils import bulk_create_with_history
 
+from app.management.commands.repair_progressed_at import MISMATCH_TOLERANCE
 from app.models import Anime, Game, Item, MediaTypes, Movie, Sources, Status
 
 
@@ -158,34 +159,44 @@ class RepairProgressedAtTests(TestCase):
         self.assertNotIn("REPAIRED", out.getvalue())
         self.assertNotIn("WOULD REPAIR", out.getvalue())
 
-    def test_apply_leaves_a_minute_truncated_end_date_alone(self):
-        """Media.process_progress() sets end_date via
-        `timezone.now().replace(second=0, microsecond=0)` when a live
-        "increase progress" action auto-completes an item - truncated to
-        the minute - while progressed_at keeps full precision from its own
-        now() call in the same save(). A real, correctly-completed row can
-        legitimately have up to ~60 seconds between the two; the command
-        must not flag it as mismatched.
-        """
+    def _create_movie(self, media_id):
+        """Build a plain Completed Movie with no end_date set."""
         item = Item.objects.create(
-            media_id="11",
+            media_id=str(media_id),
             source=Sources.TMDB.value,
             media_type=MediaTypes.MOVIE.value,
-            title="Just Completed Movie",
+            title=f"Movie {media_id}",
             image="http://example.com/movie.jpg",
         )
-        movie = Movie.objects.create(
+        return Movie.objects.create(
             item=item,
             user=self.user,
             status=Status.COMPLETED.value,
             progress=1,
         )
-        # Simulate exactly what process_progress() produces: progressed_at
-        # at full precision, end_date truncated to the same minute but up
-        # to 59 seconds earlier.
-        precise_now = movie.progressed_at
-        truncated_end_date = precise_now.replace(second=0, microsecond=0)
-        Movie.objects.filter(pk=movie.pk).update(end_date=truncated_end_date)
+
+    def test_apply_leaves_a_worst_case_minute_truncated_end_date_alone(self):
+        """Media.process_progress() sets end_date via
+        `timezone.now().replace(second=0, microsecond=0)` when a live
+        "increase progress" action auto-completes an item - truncated to
+        the minute - while progressed_at keeps full precision from its own
+        now() call in the same save(). A real, correctly-completed row can
+        legitimately have just under 60 seconds between the two; the
+        command must not flag it as mismatched.
+
+        Deterministic worst case: progressed_at pinned at :59.999999 of a
+        minute, end_date truncated to the *start* of that same minute - the
+        largest gap the real truncation can ever produce. (A naive test
+        using whatever second the test happens to run at would only
+        exercise a small, time-of-day-dependent gap and could pass even
+        under a too-tight tolerance.)
+        """
+        movie = self._create_movie(11)
+        precise_now = movie.progressed_at.replace(second=59, microsecond=999999)
+        Movie.objects.filter(pk=movie.pk).update(
+            progressed_at=precise_now,
+            end_date=precise_now.replace(second=0, microsecond=0),
+        )
         movie.refresh_from_db()
         self.assertNotEqual(movie.progressed_at, movie.end_date)
 
@@ -195,6 +206,24 @@ class RepairProgressedAtTests(TestCase):
         movie.refresh_from_db()
         self.assertEqual(movie.progressed_at, precise_now)
         self.assertNotIn("REPAIRED", out.getvalue())
+
+    def test_apply_repairs_a_gap_just_over_the_tolerance(self):
+        """Pins the other side of the boundary: a gap just past
+        MISMATCH_TOLERANCE must still be caught and repaired, proving the
+        widened tolerance didn't mask the real bug it exists to catch.
+        """
+        movie = self._create_movie(12)
+        precise_now = movie.progressed_at
+        stale_end_date = precise_now - MISMATCH_TOLERANCE - timedelta(seconds=1)
+        Movie.objects.filter(pk=movie.pk).update(end_date=stale_end_date)
+        movie.refresh_from_db()
+
+        out = StringIO()
+        call_command("repair_progressed_at", "--apply", stdout=out)
+
+        movie.refresh_from_db()
+        self.assertEqual(movie.progressed_at, stale_end_date)
+        self.assertIn("REPAIRED", out.getvalue())
 
     def test_apply_leaves_a_re_watched_row_alone(self):
         """A row genuinely re-watched after the buggy import has a new,

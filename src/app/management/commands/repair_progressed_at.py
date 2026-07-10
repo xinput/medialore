@@ -66,6 +66,19 @@ class Command(BaseCommand):
 
     Dry-run by default - writes nothing unless --apply is passed. Rows with
     neither an end_date nor a historical record are skipped.
+
+    Caveat - read the dry-run output before applying: end_date is treated
+    as authoritative for every row, but it isn't *guaranteed* identical to
+    what progressed_at should be on rows the original bug never touched.
+    The Yamtrack CSV format carries end_date and progressed_at as two
+    separate columns that can legitimately differ, and a manually
+    backdated entry (real end_date, edited today) has a correct
+    progressed_at of "now" that end_date was never meant to match. Such
+    rows will still be normalized to end_date under --apply, since nothing
+    in the stored data can distinguish "genuinely divergent" from "bug
+    divergent" after the fact. This is why dry-run is the default and why
+    the WOULD REPAIR list is worth skimming before passing --apply, not
+    just trusting the tool blind.
     """
 
     help = (
