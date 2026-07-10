@@ -1,10 +1,17 @@
 from datetime import timedelta
 
+from django.apps import apps
 from django.core.management.base import BaseCommand
 
-from app.models import BoardGame, Book, Comic, Game, Manga, Movie
+from integrations.imports.helpers import MEDIA_TYPES_WITH_STORED_PROGRESSED_AT
 
-REPAIRABLE_MODELS = [Movie, Game, Book, Comic, BoardGame, Manga]
+# Derived from the same frozenset the import fix uses, so the two can never
+# drift apart again (a media type present in one but not the other silently
+# skips real fixing/repair for that type).
+REPAIRABLE_MODELS = [
+    apps.get_model(app_label="app", model_name=media_type)
+    for media_type in MEDIA_TYPES_WITH_STORED_PROGRESSED_AT
+]
 
 # A normal, non-bug-affected row's progressed_at and its earliest history
 # record's history_date are each set via their own now() call a few hundred
@@ -30,10 +37,16 @@ class Command(BaseCommand):
     displaying the wrong value even though the same gap existed underneath.
 
     This is a one-time backfill for rows already imported before that fix:
-    for each row whose stored progressed_at doesn't match its own earliest
-    historical record's history_date (which *was* honoring the real date
-    all along, since `_history_date` was never dropped, only never copied
-    to the live field), progressed_at is set to that earliest history_date.
+    for each row whose stored progressed_at doesn't match its own most
+    recent historical record's history_date (which *was* honoring the real
+    date all along, since `_history_date` was never dropped, only never
+    copied to the live field), progressed_at is set to that history_date.
+    Using the most recent record (not the earliest) matters for a row
+    that's been genuinely touched again since the buggy import - a later
+    real save() already set progressed_at correctly and created a second,
+    more recent history record to match; comparing against the earliest
+    record instead would see a mismatch and wrongly revert a correct row
+    back to its original import date.
 
     Dry-run by default - writes nothing unless --apply is passed. Rows with
     no historical records (nothing to recover a date from) are skipped.
@@ -69,16 +82,18 @@ class Command(BaseCommand):
     def _process_instance(self, instance, apply_changes):
         """Check one row and, if mismatched, repair it (or report it would).
 
-        Returns (label, outcome) for reporting, or None if the row has no
-        historical record to recover a date from.
+        Returns (label, outcome) for reporting.
         """
         label = f"{type(instance).__name__} #{instance.pk} ({instance.item})"
 
-        earliest = instance.history.order_by("history_date").first()
-        if earliest is None:
+        # HistoricalRecords' default ordering is (-history_date, -history_id),
+        # so .first() is the most recent record - see the class docstring for
+        # why that (not the earliest) is the correct date to compare against.
+        most_recent = instance.history.first()
+        if most_recent is None:
             return label, "SKIPPED: no historical record"
 
-        correct_date = earliest.history_date
+        correct_date = most_recent.history_date
         if abs(instance.progressed_at - correct_date) <= MISMATCH_TOLERANCE:
             return label, "already correct"
 
