@@ -13,7 +13,7 @@ REPAIRABLE_MODELS = [
     for media_type in MEDIA_TYPES_WITH_STORED_PROGRESSED_AT
 ]
 
-# A normal, non-bug-affected row's progressed_at and its earliest history
+# A normal, non-bug-affected row's progressed_at and its most recent history
 # record's history_date are each set via their own now() call a few hundred
 # microseconds apart in the same save() - never bit-for-bit equal. Only flag
 # a row once the two dates diverge by more than this, which comfortably
