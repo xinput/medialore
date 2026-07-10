@@ -28,6 +28,39 @@ class MediaImportUnexpectedError(Exception):
     """Custom exception for unexpected import errors."""
 
 
+# Media types whose progressed_at is a plain stored MonitorField rather than
+# a computed property. TV/Season/AnimeSeries/AnimeSeason compute
+# progressed_at from their episodes' real end_date and must never have it
+# assigned directly. Episode/AnimeEpisode have no progressed_at field at all.
+MEDIA_TYPES_WITH_STORED_PROGRESSED_AT = frozenset(
+    {
+        MediaTypes.MOVIE.value,
+        MediaTypes.ANIME.value,
+        MediaTypes.MANGA.value,
+        MediaTypes.GAME.value,
+        MediaTypes.BOOK.value,
+        MediaTypes.COMIC.value,
+        MediaTypes.BOARDGAME.value,
+    },
+)
+
+
+def backdate_media_instance(instance, media_type, history_date):
+    """Backdate a freshly-built import instance to a real historical date.
+
+    Always backdates the historical audit-trail snapshot (`_history_date`,
+    read by django-simple-history to timestamp the record it creates).
+
+    For media types whose `progressed_at` is a plain stored field, also
+    backdates `progressed_at` itself - otherwise it silently falls back to
+    `MonitorField`'s own default, which is the import's run time, not the
+    media's real watched date.
+    """
+    instance._history_date = history_date
+    if media_type in MEDIA_TYPES_WITH_STORED_PROGRESSED_AT:
+        instance.progressed_at = history_date
+
+
 def get_existing_media(user):
     """Get all existing media for the user to check against during import."""
     excluded_types = [

@@ -58,6 +58,11 @@ class ImportTrakt(TestCase):
         movie_obj = trakt_importer.bulk_media[MediaTypes.MOVIE.value][0]
         self.assertEqual(movie_obj.progress, 1)
 
+        # progressed_at (the live field "Last watched" reads) must match the
+        # real watched_at date, not fall back to MonitorField's own default
+        # of "now" at construction time.
+        self.assertEqual(movie_obj.progressed_at, parse_datetime("2023-01-02T00:00:00.000Z"))
+
         # Re-processing the exact same entry (same watched_at) is the same watch
         # event re-imported, not a new repeat - it must not be added again.
         trakt_importer.process_watched_movie(movie_entry)

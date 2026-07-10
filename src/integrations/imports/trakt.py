@@ -580,7 +580,7 @@ class TraktImporter:
             media_type, tmdb_id, metadata, season_number, source=source,
         )
         media_obj = model_class(item=item, user=self.user, **defaults)
-        media_obj._history_date = history_date
+        helpers.backdate_media_instance(media_obj, media_type, history_date)
         self.bulk_media[media_type].append(media_obj)
         self.media_instances[media_type][key] = [media_obj]
         return media_obj
@@ -643,7 +643,7 @@ class TraktImporter:
             status=Status.COMPLETED.value,
             progress=1,
         )
-        movie_obj._history_date = watched_at_dt
+        helpers.backdate_media_instance(movie_obj, MediaTypes.MOVIE.value, watched_at_dt)
 
         self.media_instances[MediaTypes.MOVIE.value][key].append(movie_obj)
         self.bulk_media[MediaTypes.MOVIE.value].append(movie_obj)
@@ -1232,7 +1232,7 @@ class TraktImporter:
             user=self.user,
             **defaults,
         )
-        media_obj._history_date = updated_at
+        helpers.backdate_media_instance(media_obj, media_type, updated_at)
         self.bulk_media[media_type].append(media_obj)
         self.media_instances[media_type][key] = [media_obj]
 

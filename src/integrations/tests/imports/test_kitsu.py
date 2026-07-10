@@ -66,8 +66,16 @@ class ImportKitsu(TestCase):
 
         self.assertEqual(Anime.objects.count(), 6)
         self.assertEqual(Manga.objects.count(), 6)
+        test_anime_2 = Anime.objects.get(item__title="Test Anime 2")
         self.assertEqual(
-            Anime.objects.get(item__title="Test Anime 2").history.first().history_date,
+            test_anime_2.history.first().history_date,
+            datetime(2024, 4, 8, 16, 16, 59, 18000, tzinfo=UTC),
+        )
+        # progressed_at (the live field "Last watched" reads) must match the
+        # real updatedAt date, not fall back to MonitorField's own default
+        # of "now" at construction time.
+        self.assertEqual(
+            test_anime_2.progressed_at,
             datetime(2024, 4, 8, 16, 16, 59, 18000, tzinfo=UTC),
         )
 

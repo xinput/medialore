@@ -39,6 +39,10 @@ class ImportGoodreads(TestCase):
         """Test historical records creation during import."""
         book = Book.objects.filter(user=self.user).first()
         self.assertEqual(book.history.count(), 1)
+        # progressed_at (the live field "Last watched" reads) must match the
+        # real historical date, not fall back to MonitorField's own default
+        # of "now" at construction time.
+        self.assertEqual(book.progressed_at, book.history.first().history_date)
 
     def test_stored_progress(self):
         """Test progress of imported books."""

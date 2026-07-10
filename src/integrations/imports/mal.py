@@ -192,7 +192,7 @@ class MyAnimeListImporter:
                     notes=list_status["comments"],
                 )
 
-                instance._history_date = updated_at
+                helpers.backdate_media_instance(instance, media_type, updated_at)
                 self.bulk_media[media_type].append(instance)
 
         # Add current status entry
@@ -206,7 +206,7 @@ class MyAnimeListImporter:
             end_date=self._parse_mal_date(list_status.get("finish_date")),
             notes=list_status["comments"],
         )
-        instance._history_date = updated_at
+        helpers.backdate_media_instance(instance, media_type, updated_at)
         self.bulk_media[media_type].append(instance)
 
     def _parse_mal_date(self, date_str):

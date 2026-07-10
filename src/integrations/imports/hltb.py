@@ -275,5 +275,5 @@ class HowLongToBeatImporter:
             end_date=self._parse_hltb_date(row["Completion Date"]),
             notes=self._format_notes(row),
         )
-        instance._history_date = updated_at
+        helpers.backdate_media_instance(instance, MediaTypes.GAME.value, updated_at)
         return instance

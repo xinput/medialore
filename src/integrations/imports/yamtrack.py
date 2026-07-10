@@ -154,7 +154,11 @@ class YamtrackImporter:
         if form.is_valid():
             progressed_at = row.get("progressed_at")
             if progressed_at:
-                form.instance._history_date = parse_datetime(progressed_at)
+                helpers.backdate_media_instance(
+                    form.instance,
+                    media_type,
+                    parse_datetime(progressed_at),
+                )
             self.bulk_media[media_type].append(form.instance)
         else:
             error_msg = f"{row['title']} ({media_type}): {form.errors.as_json()}"

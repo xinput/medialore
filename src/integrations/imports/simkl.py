@@ -393,7 +393,11 @@ class SimklImporter:
                     end_date=self._get_date(movie.get("last_watched_at")),
                     notes=movie["memo"]["text"] if movie["memo"] != {} else "",
                 )
-                movie_instance._history_date = self._get_history_date(movie)
+                helpers.backdate_media_instance(
+                    movie_instance,
+                    MediaTypes.MOVIE.value,
+                    self._get_history_date(movie),
+                )
                 self.bulk_media[MediaTypes.MOVIE.value].append(movie_instance)
                 existing_movie_ids.add(tmdb_id)
 
@@ -472,7 +476,11 @@ class SimklImporter:
                     ),
                     notes=anime["memo"]["text"] if anime["memo"] != {} else "",
                 )
-                anime_instance._history_date = self._get_history_date(anime)
+                helpers.backdate_media_instance(
+                    anime_instance,
+                    MediaTypes.ANIME.value,
+                    self._get_history_date(anime),
+                )
 
                 self.bulk_media[MediaTypes.ANIME.value].append(anime_instance)
                 existing_anime_ids.add(mal_id)

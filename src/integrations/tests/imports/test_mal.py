@@ -67,14 +67,19 @@ class ImportMAL(TestCase):
             7,
         )
 
+        chainsaw_man = Anime.objects.filter(
+            user=self.user,
+            item__title="Chainsaw Man",
+        ).first()
         self.assertEqual(
-            Anime.objects.filter(
-                user=self.user,
-                item__title="Chainsaw Man",
-            )
-            .first()
-            .history.first()
-            .history_date,
+            chainsaw_man.history.first().history_date,
+            datetime(2022, 12, 28, 19, 20, 54, tzinfo=UTC),
+        )
+        # progressed_at (the live field "Last watched" reads) must match the
+        # real updated_at date, not fall back to MonitorField's own default
+        # of "now" at construction time.
+        self.assertEqual(
+            chainsaw_man.progressed_at,
             datetime(2022, 12, 28, 19, 20, 54, tzinfo=UTC),
         )
 

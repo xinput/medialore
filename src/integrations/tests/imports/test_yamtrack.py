@@ -60,6 +60,12 @@ class ImportYamtrack(TestCase):
             movie.history.first().history_date,
             datetime(2024, 2, 9, 15, 30, 0, tzinfo=UTC),
         )
+        # progressed_at (the live field "Last watched" reads) must match the
+        # CSV's real historical date, not the import's own run time.
+        self.assertEqual(
+            movie.progressed_at,
+            datetime(2024, 2, 9, 15, 30, 0, tzinfo=UTC),
+        )
 
         tv = TV.objects.filter(user=self.user).first()
         self.assertEqual(tv.history.count(), 1)

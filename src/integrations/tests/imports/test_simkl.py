@@ -106,6 +106,13 @@ class ImportSimkl(TestCase):
         self.assertEqual(movie_obj.status, Status.COMPLETED.value)
         self.assertEqual(movie_obj.score, 9)
         self.assertEqual(movie_obj.progress, 1)
+        # progressed_at (the live field "Last watched" reads) must match the
+        # real last_watched_at date, not fall back to MonitorField's own
+        # default of "now" at construction time.
+        self.assertEqual(
+            movie_obj.progressed_at,
+            datetime(2023, 2, 1, 0, 0, 0, tzinfo=UTC),
+        )
 
         anime_item = Item.objects.get(media_type=MediaTypes.ANIME.value)
         self.assertEqual(anime_item.title, "Cowboy Bebop")

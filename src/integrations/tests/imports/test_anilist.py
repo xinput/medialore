@@ -51,10 +51,16 @@ class ImportAniList(TestCase):
             .score,
             9,
         )
+        flcl = Anime.objects.get(user=self.user, item__title="FLCL")
         self.assertEqual(
-            Anime.objects.get(user=self.user, item__title="FLCL")
-            .history.first()
-            .history_date,
+            flcl.history.first().history_date,
+            datetime(2025, 6, 4, 10, 11, 17, tzinfo=UTC),
+        )
+        # progressed_at (the live field "Last watched" reads) must match the
+        # real updatedAt date, not fall back to MonitorField's own default
+        # of "now" at construction time.
+        self.assertEqual(
+            flcl.progressed_at,
             datetime(2025, 6, 4, 10, 11, 17, tzinfo=UTC),
         )
 
@@ -84,10 +90,16 @@ class ImportAniList(TestCase):
             .score,
             9,
         )
+        flcl = Anime.objects.get(user=self.user, item__title="FLCL")
         self.assertEqual(
-            Anime.objects.get(user=self.user, item__title="FLCL")
-            .history.first()
-            .history_date,
+            flcl.history.first().history_date,
+            datetime(2025, 6, 4, 10, 11, 17, tzinfo=UTC),
+        )
+        # progressed_at (the live field "Last watched" reads) must match the
+        # real updatedAt date, not fall back to MonitorField's own default
+        # of "now" at construction time.
+        self.assertEqual(
+            flcl.progressed_at,
             datetime(2025, 6, 4, 10, 11, 17, tzinfo=UTC),
         )
 

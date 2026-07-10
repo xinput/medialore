@@ -223,7 +223,7 @@ class KitsuImporter:
                     end_date=self._get_date(attributes["finishedAt"]),
                     notes=attributes["notes"] or "",
                 )
-                instance._history_date = updated_at
+                helpers.backdate_media_instance(instance, media_type, updated_at)
                 self.bulk_media[media_type].append(instance)
 
         instance = model(
@@ -240,7 +240,7 @@ class KitsuImporter:
         if attributes["reconsuming"]:
             instance.status = Status.IN_PROGRESS.value
 
-        instance._history_date = updated_at
+        helpers.backdate_media_instance(instance, media_type, updated_at)
         self.bulk_media[media_type].append(instance)
 
     def _fetch_media_from_related_url(self, relationship, media_type):

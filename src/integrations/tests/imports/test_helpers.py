@@ -1,3 +1,4 @@
+from datetime import datetime, timezone as dt_timezone
 from pathlib import Path
 from unittest.mock import Mock, patch
 
@@ -13,6 +14,7 @@ from app.models import (
     Episode,
     Item,
     MediaTypes,
+    Movie,
     Season,
     Sources,
     Status,
@@ -446,3 +448,71 @@ class HelpersTest(TestCase):
         self.assertNotIn(MediaTypes.ANIME_EPISODE.value, existing)
         self.assertNotIn(MediaTypes.SEASON.value, existing)
         self.assertNotIn(MediaTypes.EPISODE.value, existing)
+
+    def test_backdate_media_instance_sets_progressed_at_for_flat_media_type(self):
+        """A media type with no episode-level breakdown (e.g. movie) must have
+        its live progressed_at backdated, or it silently falls back to
+        MonitorField's own default of "now" at construction time."""
+        history_date = datetime(2019, 5, 4, 11, 27, tzinfo=dt_timezone.utc)
+        item = Item.objects.create(
+            media_id="1",
+            source=Sources.TMDB.value,
+            media_type=MediaTypes.MOVIE.value,
+            title="Test Movie",
+        )
+        movie = Movie(item=item, user=self.user, progress=1)
+
+        helpers.backdate_media_instance(movie, MediaTypes.MOVIE.value, history_date)
+
+        self.assertEqual(movie._history_date, history_date)
+        self.assertEqual(movie.progressed_at, history_date)
+
+    def test_backdate_media_instance_skips_progressed_at_for_computed_media_type(self):
+        """Season (and TV/AnimeSeries/AnimeSeason) compute progressed_at from
+        their episodes' real end_date, as a read-only property that shadows
+        the underlying stored field - it must never be assigned directly."""
+        history_date = datetime(2019, 5, 4, 11, 27, tzinfo=dt_timezone.utc)
+        item = Item.objects.create(
+            media_id="1",
+            source=Sources.TMDB.value,
+            media_type=MediaTypes.SEASON.value,
+            season_number=1,
+            title="Test Season",
+        )
+        season = Season(item=item, user=self.user)
+
+        helpers.backdate_media_instance(season, MediaTypes.SEASON.value, history_date)
+
+        self.assertEqual(season._history_date, history_date)
+
+    def test_backdate_media_instance_skips_progressed_at_for_episode(self):
+        """Episode has no progressed_at field at all - only the historical
+        audit-trail date should be set."""
+        history_date = datetime(2019, 5, 4, 11, 27, tzinfo=dt_timezone.utc)
+        season_item = Item.objects.create(
+            media_id="2",
+            source=Sources.TMDB.value,
+            media_type=MediaTypes.SEASON.value,
+            season_number=1,
+            title="Test Season",
+        )
+        # status=Planning avoids the completion-tracking save() path, which
+        # fetches season metadata - matches test_update_episode_references above.
+        season = Season.objects.create(
+            item=season_item,
+            user=self.user,
+            status=Status.PLANNING.value,
+        )
+        episode_item = Item.objects.create(
+            media_id="2",
+            source=Sources.TMDB.value,
+            media_type=MediaTypes.EPISODE.value,
+            season_number=1,
+            episode_number=1,
+            title="Test Episode",
+        )
+        episode = Episode(item=episode_item, related_season=season)
+
+        helpers.backdate_media_instance(episode, MediaTypes.EPISODE.value, history_date)
+
+        self.assertEqual(episode._history_date, history_date)

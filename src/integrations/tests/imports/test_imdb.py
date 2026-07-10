@@ -52,6 +52,13 @@ class ImportIMDB(TestCase):
             movie_1.end_date,
             datetime(2025, 2, 3, tzinfo=timezone.get_current_timezone()),
         )
+        # progressed_at (the live field "Last watched" reads) must match the
+        # real most-recent CSV date, not fall back to MonitorField's own
+        # default of "now" at construction time.
+        self.assertEqual(
+            movie_1.progressed_at,
+            datetime(2025, 2, 3, tzinfo=timezone.get_current_timezone()),
+        )
 
         game_of_thrones = TV.objects.get(item__title="Game of Thrones")
         self.assertEqual(game_of_thrones.status, Status.PLANNING.value)

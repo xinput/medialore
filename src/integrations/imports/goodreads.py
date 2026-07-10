@@ -229,6 +229,10 @@ class GoodReadsImporter:
             end_date=date_rated,
             notes=row["Private Notes"],
         )
-        instance._history_date = most_recent_date or timezone.now()
+        helpers.backdate_media_instance(
+            instance,
+            MediaTypes.BOOK.value,
+            most_recent_date or timezone.now(),
+        )
 
         return instance

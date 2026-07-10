@@ -317,7 +317,7 @@ class AniListImporter:
                     end_date=None,
                     notes=content["notes"] or "",
                 )
-                instance._history_date = updated_at
+                helpers.backdate_media_instance(instance, media_type, updated_at)
                 self.bulk_media[media_type].append(instance)
 
         instance = model(
@@ -330,7 +330,7 @@ class AniListImporter:
             end_date=self._get_date(content["completedAt"]),
             notes=content["notes"] or "",
         )
-        instance._history_date = updated_at
+        helpers.backdate_media_instance(instance, media_type, updated_at)
 
         self.bulk_media[media_type].append(instance)
 
