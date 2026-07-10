@@ -305,6 +305,97 @@ class MediaManagerTests(TestCase):
 
         self.assertEqual(len(media_list), 0)
 
+    def test_get_media_list_picks_the_repeat_with_the_latest_end_date(self):
+        """When an item has multiple rows (repeat watches), the one shown
+        must be whichever has the most recent end_date - not whichever
+        happens to have the highest created_at.
+
+        These normally agree for live usage (each repeat is created one at
+        a time, as the user actually rewatches). They can diverge for
+        bulk-imported data: a CSV/API import can insert a batch of repeat
+        rows for the same item in one go, in an order unrelated to their
+        real end_date chronology - reproducing a real user-reported bug
+        where an old row (created last in the import batch) shadowed a
+        genuinely more recent rewatch.
+        """
+        manager = MediaManager()
+        item = Item.objects.create(
+            media_id="repeat-item",
+            source=Sources.TMDB.value,
+            media_type=MediaTypes.MOVIE.value,
+            title="Repeatedly Watched Movie",
+            image="http://example.com/image.jpg",
+        )
+
+        # Created first (earlier created_at), but the MORE RECENT watch.
+        recent_watch = Movie.objects.create(
+            item=item,
+            user=self.user,
+            status=Status.COMPLETED.value,
+            end_date=datetime(2026, 7, 2, 14, 22, tzinfo=UTC),
+        )
+        # Created second (same-or-later created_at - "wins" or ties under
+        # the old created_at-based ordering), but the OLDER watch.
+        old_watch = Movie.objects.create(
+            item=item,
+            user=self.user,
+            status=Status.COMPLETED.value,
+            end_date=datetime(2020, 10, 17, 18, 37, tzinfo=UTC),
+        )
+        self.assertGreaterEqual(old_watch.created_at, recent_watch.created_at)
+
+        media_list = manager.get_media_list(
+            user=self.user,
+            media_type=MediaTypes.MOVIE.value,
+            status_filter=MediaStatusChoices.ALL,
+            sort_filter=None,
+        )
+
+        matching = [media for media in media_list if media.item_id == item.id]
+        self.assertEqual(len(matching), 1)
+        self.assertEqual(matching[0].pk, recent_watch.pk)
+        self.assertEqual(matching[0].repeats, 2)
+
+    def test_get_media_list_prefers_an_in_progress_repeat_over_a_completed_one(self):
+        """An in-progress rewatch (no end_date yet) is more "current" than
+        an older completed watch, even though it has no date to sort by -
+        it must still be the row shown, not silently outranked by NULL
+        sorting last.
+        """
+        manager = MediaManager()
+        item = Item.objects.create(
+            media_id="in-progress-repeat-item",
+            source=Sources.TMDB.value,
+            media_type=MediaTypes.MOVIE.value,
+            title="Currently Rewatching Movie",
+            image="http://example.com/image.jpg",
+        )
+
+        completed_watch = Movie.objects.create(
+            item=item,
+            user=self.user,
+            status=Status.COMPLETED.value,
+            end_date=datetime(2020, 10, 17, 18, 37, tzinfo=UTC),
+        )
+        in_progress_watch = Movie.objects.create(
+            item=item,
+            user=self.user,
+            status=Status.IN_PROGRESS.value,
+        )
+        self.assertIsNone(in_progress_watch.end_date)
+        self.assertGreaterEqual(in_progress_watch.created_at, completed_watch.created_at)
+
+        media_list = manager.get_media_list(
+            user=self.user,
+            media_type=MediaTypes.MOVIE.value,
+            status_filter=MediaStatusChoices.ALL,
+            sort_filter=None,
+        )
+
+        matching = [media for media in media_list if media.item_id == item.id]
+        self.assertEqual(len(matching), 1)
+        self.assertEqual(matching[0].pk, in_progress_watch.pk)
+
     def test_get_media_list_season_hides_specials_when_enabled(self):
         """Season 0 (specials) are excluded from the Season list when enabled."""
         specials_item = Item.objects.create(

@@ -430,8 +430,9 @@ class HomeViewTests(TestCase):
         self.assertTemplateUsed(response, "app/components/home_grid.html")
         self.assertEqual(response.context["home_status"], "recently_watched")
         self.assertIn("media_list", response.context)
-        # 15 new completed movies + 1 planning movie from setUp = 16 total.
-        self.assertEqual(response.context["media_list"]["total"], 16)
+        # 15 new completed movies; the 1 planning (never-watched) movie from
+        # setUp is correctly excluded from Recently Watched.
+        self.assertEqual(response.context["media_list"]["total"], 15)
 
     def test_home_view_renders_all_three_section_labels(self):
         """Test all three section headers render, including the new one."""
@@ -519,3 +520,46 @@ class HomeViewTests(TestCase):
         )
 
         self.assertNotIn("Unwatched Season", titles)
+
+    def test_home_view_recently_watched_excludes_never_watched_flat_media(self):
+        """A Movie (or any media type with no episode-level progressed_at
+        override) that's only ever been added to a watchlist - progress=0,
+        never actually watched - must not appear in Recently Watched.
+
+        Unlike Season/TV/AnimeSeries/AnimeSeason, Movie's progressed_at is
+        the raw MonitorField, which is never None (it defaults to "now" at
+        creation time) - so "progressed_at is not None" can't be used to
+        detect "never watched" for this media type. A newly-imported batch
+        of watchlist movies would otherwise all cluster at the top of
+        Recently Watched, sorted by their shared import timestamp, despite
+        none of them ever having been watched.
+        """
+        movie_item = Item.objects.create(
+            media_id="9998",
+            source=Sources.TMDB.value,
+            media_type=MediaTypes.MOVIE.value,
+            title="Unwatched Watchlist Movie",
+            image="http://example.com/image.jpg",
+        )
+        Movie.objects.create(
+            item=movie_item,
+            user=self.user,
+            status=Status.PLANNING.value,
+            progress=0,
+        )
+
+        response = self.client.get(reverse("home"))
+
+        sections_by_key = {
+            section["key"]: section for section in response.context["home_sections"]
+        }
+        recently_watched_movies = sections_by_key["recently_watched"][
+            "media_types"
+        ].get(MediaTypes.MOVIE.value)
+        titles = (
+            [media.item.title for media in recently_watched_movies["items"]]
+            if recently_watched_movies
+            else []
+        )
+
+        self.assertNotIn("Unwatched Watchlist Movie", titles)

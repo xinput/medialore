@@ -68,6 +68,20 @@ class MediaTypes(models.TextChoices):
     BOARDGAME = "boardgame", "Boardgame"
 
 
+# TV/Season/AnimeSeries/AnimeSeason compute end_date/progressed_at as
+# read-only @property methods (aggregated from their episodes' real
+# end_date), not stored DB columns - an F("end_date") queryset annotation
+# would fail on these with "Cannot resolve keyword 'end_date' into field".
+MEDIA_TYPES_WITH_COMPUTED_DATES = frozenset(
+    {
+        MediaTypes.TV.value,
+        MediaTypes.SEASON.value,
+        MediaTypes.ANIME_SERIES.value,
+        MediaTypes.ANIME_SEASON.value,
+    },
+)
+
+
 class Item(CalendarTriggerMixin, models.Model):
     """Model to store basic information about media items."""
 
@@ -285,6 +299,27 @@ class MediaManager(models.Manager):
         if search:
             queryset = queryset.filter(item__title__icontains=search)
 
+        # end_date (not created_at) is what "most current repeat" actually
+        # means. These agree for live usage - repeats are created one at a
+        # time, in the order they're watched - but can diverge for
+        # bulk-imported data, where a whole batch of repeat rows for one
+        # item lands with near-identical created_at values in an order
+        # unrelated to their real end_date chronology. NULLs (still in
+        # progress, no end_date yet) sort first - an active rewatch is more
+        # "current" than any past completed one. created_at is a secondary
+        # tiebreaker for rows that share the same end_date.
+        #
+        # TV/Season/AnimeSeries/AnimeSeason have no real end_date column
+        # (see MEDIA_TYPES_WITH_COMPUTED_DATES) - keep the created_at-only
+        # ordering for those.
+        if media_type in MEDIA_TYPES_WITH_COMPUTED_DATES:
+            row_number_order_by = [F("created_at").desc()]
+        else:
+            row_number_order_by = [
+                F("end_date").desc(nulls_first=True),
+                F("created_at").desc(),
+            ]
+
         queryset = queryset.annotate(
             repeats=Window(
                 expression=Count("id"),
@@ -293,7 +328,7 @@ class MediaManager(models.Manager):
             row_number=Window(
                 expression=RowNumber(),
                 partition_by=[F("item")],
-                order_by=F("created_at").desc(),
+                order_by=row_number_order_by,
             ),
         ).filter(row_number=1)
 
@@ -551,9 +586,14 @@ class MediaManager(models.Manager):
             )
 
             if exclude_unwatched:
-                media_list = [
-                    media for media in media_list if media.progressed_at is not None
-                ]
+                # progressed_at can't be used here: on media types with no
+                # episode-level override (Movie, Anime, Manga, Game, Book,
+                # Comic, BoardGame) it's a MonitorField that defaults to
+                # "now" at creation and is never None, even for an item
+                # that's only ever sat on a watchlist untouched. progress
+                # is the reliable "was this ever actually engaged with"
+                # signal across every media type this method handles.
+                media_list = [media for media in media_list if media.progress > 0]
 
             if not media_list:
                 continue
