@@ -486,6 +486,74 @@ class HomeViewTests(TestCase):
         self.assertEqual(response.status_code, 200)
         self.assertNotContains(response, "Last watched: None")
 
+    @staticmethod
+    def _mock_single_episode_season(media_type, *_args, **_kwargs):
+        """Metadata fixture for a season whose only known episode is #3 -
+        watching it completes the season, keeping it out of the In Progress
+        section so a Recently Watched card can be checked in isolation."""
+        if media_type in ("tv_with_seasons", MediaTypes.TV.value):
+            return {
+                "title": "Watched Season",
+                "image": "http://example.com/image.jpg",
+                "details": {"seasons": 1},
+                "season/1": {"episodes": [{"episode_number": 3}]},
+                "related": {"seasons": [{"season_number": 1}]},
+            }
+        return {"max_progress": None}
+
+    def _create_completed_season_with_last_episode_3(self, media_id):
+        self.mock_get_media_metadata.side_effect = self._mock_single_episode_season
+
+        season_item = Item.objects.create(
+            media_id=media_id,
+            source=Sources.TMDB.value,
+            media_type=MediaTypes.SEASON.value,
+            title="Watched Season",
+            image="http://example.com/image.jpg",
+            season_number=1,
+        )
+        season = Season.objects.create(
+            item=season_item,
+            user=self.user,
+            status=Status.PLANNING.value,
+        )
+        episode_item = Item.objects.create(
+            media_id=media_id,
+            source=Sources.TMDB.value,
+            media_type=MediaTypes.EPISODE.value,
+            title="Watched Season",
+            image="http://example.com/image.jpg",
+            season_number=1,
+            episode_number=3,
+        )
+        Episode.objects.create(
+            item=episode_item,
+            related_season=season,
+            end_date=timezone.now(),
+        )
+        season.refresh_from_db()
+        self.assertEqual(season.status, Status.COMPLETED.value)
+        return season
+
+    def test_home_view_recently_watched_shows_last_watched_episode_number(self):
+        """Test the 'Last watched' caption includes which episode was last
+        watched, not just the date, for a Recently Watched season card."""
+        self._create_completed_season_with_last_episode_3(media_id="9998")
+
+        response = self.client.get(reverse("home"))
+
+        self.assertContains(response, "Last watched:")
+        self.assertContains(response, "E3")
+
+    def test_home_view_recently_watched_cards_have_no_progress_buttons(self):
+        """Test Recently Watched cards are informational only - no +/-
+        progress-edit controls, unlike the same card in other sections."""
+        season = self._create_completed_season_with_last_episode_3(media_id="9997")
+
+        response = self.client.get(reverse("home"))
+
+        self.assertNotContains(response, reverse("progress_edit", args=["season", season.id]))
+
     def test_home_view_recently_watched_excludes_never_watched_items(self):
         """Test a Season with zero watched episodes (progressed_at is None,
         e.g. a newly added, unwatched TV season) never appears in the
