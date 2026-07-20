@@ -350,8 +350,11 @@ class HomeViewTests(TestCase):
         self.assertEqual(response.context["media_list"]["total"], 16)
 
     def test_home_view_recently_watched_section(self):
-        """Test Recently Watched includes any-status items, sorted by recency
-        regardless of the sort query param."""
+        """Test Recently Watched sorts by recency, ignoring the sort param.
+
+        Includes any-status items, sorted by recency regardless of the
+        sort query param.
+        """
         old_movie_item = Item.objects.create(
             media_id="900",
             source=Sources.TMDB.value,
@@ -443,16 +446,22 @@ class HomeViewTests(TestCase):
         self.assertContains(response, "Recently Watched")
 
     def test_home_view_last_watched_caption_only_on_recently_watched_cards(self):
-        """Test the 'Last watched' caption appears once per Recently Watched
-        item that has watch data, and nowhere else on the page."""
+        """Test the 'Last watched' caption appears exactly once per item.
+
+        Appears once per Recently Watched item that has watch data, and
+        nowhere else on the page.
+        """
         response = self.client.get(reverse("home"))
 
         sections_by_key = {
             section["key"]: section for section in response.context["home_sections"]
         }
+        recently_watched_media_types = sections_by_key["recently_watched"][
+            "media_types"
+        ]
         recently_watched_items_count = sum(
             1
-            for media_list in sections_by_key["recently_watched"]["media_types"].values()
+            for media_list in recently_watched_media_types.values()
             for media in media_list["items"]
             if media.progressed_at
         )
@@ -464,8 +473,10 @@ class HomeViewTests(TestCase):
         )
 
     def test_home_view_no_last_watched_caption_when_progressed_at_is_none(self):
-        """Test the 'Last watched' caption is hidden (not rendered as
-        'Last watched: None') for a Recently Watched item with no watch data."""
+        """Test the caption doesn't render as 'Last watched: None'.
+
+        Hidden entirely for a Recently Watched item with no watch data.
+        """
         season_item = Item.objects.create(
             media_id="9999",
             source=Sources.TMDB.value,
@@ -488,9 +499,12 @@ class HomeViewTests(TestCase):
 
     @staticmethod
     def _mock_single_episode_season(media_type, *_args, **_kwargs):
-        """Metadata fixture for a season whose only known episode is #3 -
-        watching it completes the season, keeping it out of the In Progress
-        section so a Recently Watched card can be checked in isolation."""
+        """Metadata fixture for a season whose only known episode is #3.
+
+        Watching it completes the season, keeping it out of the In
+        Progress section so a Recently Watched card can be checked in
+        isolation.
+        """
         if media_type in ("tv_with_seasons", MediaTypes.TV.value):
             return {
                 "title": "Watched Season",
@@ -536,8 +550,10 @@ class HomeViewTests(TestCase):
         return season
 
     def test_home_view_recently_watched_shows_last_watched_episode_number(self):
-        """Test the 'Last watched' caption includes which episode was last
-        watched, not just the date, for a Recently Watched season card."""
+        """Test the caption includes the episode, not just the date.
+
+        Applies to a Recently Watched season card.
+        """
         self._create_completed_season_with_last_episode_3(media_id="9998")
 
         response = self.client.get(reverse("home"))
@@ -546,20 +562,27 @@ class HomeViewTests(TestCase):
         self.assertContains(response, "E3")
 
     def test_home_view_recently_watched_cards_have_no_progress_buttons(self):
-        """Test Recently Watched cards are informational only - no +/-
-        progress-edit controls, unlike the same card in other sections."""
+        """Test Recently Watched cards are informational only.
+
+        No +/- progress-edit controls, unlike the same card in other
+        sections.
+        """
         season = self._create_completed_season_with_last_episode_3(media_id="9997")
 
         response = self.client.get(reverse("home"))
 
-        self.assertNotContains(response, reverse("progress_edit", args=["season", season.id]))
+        progress_edit_url = reverse("progress_edit", args=["season", season.id])
+        self.assertNotContains(response, progress_edit_url)
 
     def test_home_view_recently_watched_shows_rewatched_episode_not_finale(self):
-        """Test that rewatching an earlier episode of an already-completed
-        season updates the 'Last watched' caption to that episode, instead
-        of always showing the finale (media.progress caps at the highest
+        """Test the caption follows a rewatch, not the season's finale.
+
+        Rewatching an earlier episode of an already-completed season
+        updates the 'Last watched' caption to that episode, instead of
+        always showing the finale (media.progress caps at the highest
         known episode number once a season is Completed, which isn't the
-        same thing as which episode was watched most recently)."""
+        same thing as which episode was watched most recently).
+        """
 
         def mock_three_episode_season(media_type, *_args, **_kwargs):
             if media_type in ("tv_with_seasons", MediaTypes.TV.value):
@@ -632,10 +655,13 @@ class HomeViewTests(TestCase):
         self.assertContains(response, "E1")
 
     def test_home_view_recently_watched_excludes_never_watched_items(self):
-        """Test a Season with zero watched episodes (progressed_at is None,
-        e.g. a newly added, unwatched TV season) never appears in the
-        Recently Watched section, even though HomeSortChoices.RECENT falls
-        back to created_at for items with no progressed_at."""
+        """Test a never-watched Season never appears in Recently Watched.
+
+        A Season with zero watched episodes (progressed_at is None, e.g. a
+        newly added, unwatched TV season) never appears in the Recently
+        Watched section, even though HomeSortChoices.RECENT falls back to
+        created_at for items with no progressed_at.
+        """
         season_item = Item.objects.create(
             media_id="9999",
             source=Sources.TMDB.value,
@@ -667,7 +693,9 @@ class HomeViewTests(TestCase):
         self.assertNotIn("Unwatched Season", titles)
 
     def test_home_view_recently_watched_excludes_never_watched_flat_media(self):
-        """A Movie (or any media type with no episode-level progressed_at
+        """Test a never-watched flat-media item is excluded too.
+
+        A Movie (or any media type with no episode-level progressed_at
         override) that's only ever been added to a watchlist - progress=0,
         never actually watched - must not appear in Recently Watched.
 

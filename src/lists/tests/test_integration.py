@@ -74,7 +74,9 @@ class IntegrationTest(StaticLiveServerTestCase):
             "button",
         ).first.click()
         self.page.locator(".absolute > .relative > button:nth-child(2)").first.click()
-        expect(self.page.locator("#lists-animeseries-265225")).to_contain_text("Lists test Add")
+        expect(self.page.locator("#lists-animeseries-265225")).to_contain_text(
+            "Lists test Add",
+        )
         self.page.get_by_role("button", name="Add", exact=True).click()
         expect(self.page.locator("#lists-animeseries-265225")).to_contain_text("Remove")
         self.page.locator("#lists-animeseries-265225").get_by_role("button").first.click()

@@ -26,11 +26,12 @@ class RepairProgressedAtTests(TestCase):
         real_watched_at,
         history_date=None,
     ):
-        """Build a Movie exactly as the pre-fix import bug left it: the live
-        progressed_at defaults to "now" (construction time) while end_date
-        - a plain field every import path sets directly from the real
-        source data - correctly carries the real watched date, since only
-        progressed_at was ever affected.
+        """Build a Movie exactly as the pre-fix import bug left it.
+
+        The live progressed_at defaults to "now" (construction time) while
+        end_date - a plain field every import path sets directly from the
+        real source data - correctly carries the real watched date, since
+        only progressed_at was ever affected.
 
         `history_date` lets a test give the row's historical snapshot a
         date that DIFFERS from end_date, to prove end_date (not history
@@ -84,10 +85,12 @@ class RepairProgressedAtTests(TestCase):
         self.assertIn("from end_date", out.getvalue())
 
     def test_apply_prefers_end_date_over_a_misleading_history_record(self):
-        """The real bug this reproduces: a row can carry a historical record
-        from an event unrelated to "when did I actually watch this" (e.g. a
-        later score edit, or a second import attempt) - its date must never
-        be preferred over end_date, which is always the real watched date.
+        """Test the real bug this reproduces.
+
+        A row can carry a historical record from an event unrelated to
+        "when did I actually watch this" (e.g. a later score edit, or a
+        second import attempt) - its date must never be preferred over
+        end_date, which is always the real watched date.
         """
         real_watched_at = datetime(2019, 5, 4, 11, 27, tzinfo=UTC)
         misleading_history_date = datetime(2024, 6, 17, 15, 51, tzinfo=UTC)
@@ -105,7 +108,9 @@ class RepairProgressedAtTests(TestCase):
         self.assertNotEqual(movie.progressed_at, misleading_history_date)
 
     def test_apply_falls_back_to_history_when_end_date_is_absent(self):
-        """A still-in-progress row has no end_date yet - the only date to
+        """Test the history-record fallback path.
+
+        A still-in-progress row has no end_date yet - the only date to
         recover progressed_at from is its historical record.
         """
         item = Item.objects.create(
@@ -176,7 +181,9 @@ class RepairProgressedAtTests(TestCase):
         )
 
     def test_apply_leaves_a_worst_case_minute_truncated_end_date_alone(self):
-        """Media.process_progress() sets end_date via
+        """Test the widened tolerance against a legitimate truncation gap.
+
+        Media.process_progress() sets end_date via
         `timezone.now().replace(second=0, microsecond=0)` when a live
         "increase progress" action auto-completes an item - truncated to
         the minute - while progressed_at keeps full precision from its own
@@ -208,9 +215,11 @@ class RepairProgressedAtTests(TestCase):
         self.assertNotIn("REPAIRED", out.getvalue())
 
     def test_apply_repairs_a_gap_just_over_the_tolerance(self):
-        """Pins the other side of the boundary: a gap just past
-        MISMATCH_TOLERANCE must still be caught and repaired, proving the
-        widened tolerance didn't mask the real bug it exists to catch.
+        """Test the other side of the boundary.
+
+        A gap just past MISMATCH_TOLERANCE must still be caught and
+        repaired, proving the widened tolerance didn't mask the real bug
+        it exists to catch.
         """
         movie = self._create_movie(12)
         precise_now = movie.progressed_at
@@ -226,7 +235,9 @@ class RepairProgressedAtTests(TestCase):
         self.assertIn("REPAIRED", out.getvalue())
 
     def test_apply_leaves_a_re_watched_row_alone(self):
-        """A row genuinely re-watched after the buggy import has a new,
+        """Test a genuine rewatch is left alone.
+
+        A row genuinely re-watched after the buggy import has a new,
         correct end_date and a matching progressed_at (set by whatever real
         save() recorded the re-watch) - it must not be touched, even though
         its historical record still carries the original, now-superseded

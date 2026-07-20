@@ -1,9 +1,9 @@
 import io
 
-import app.forms  # noqa: F401 - force app.forms importable before yamtrack needs it
 from django.contrib.auth import get_user_model
 from django.test import TestCase
 
+import app.forms  # noqa: F401 - force app.forms importable before yamtrack needs it
 from app.models import Movie
 from integrations.imports import yamtrack
 
@@ -14,7 +14,9 @@ CSV_HEADER = (
 
 
 class MovieProgressOnImport(TestCase):
-    """MovieForm has no "progress" field (watching a movie is binary,
+    """Test movie progress ends up correct after a CSV import.
+
+    MovieForm has no "progress" field (watching a movie is binary,
     nothing to expose in the UI), so form validation never touches it, and
     the bulk_create used for CSV imports skips Media.save()'s own
     status-driven progress side effect too. Without an explicit set, a
@@ -23,9 +25,14 @@ class MovieProgressOnImport(TestCase):
     """
 
     def setUp(self):
-        self.user = get_user_model().objects.create_user(username="test", password="12345")
+        """Create a user to import movies for."""
+        self.user = get_user_model().objects.create_user(
+            username="test",
+            password="12345",  # noqa: S106
+        )
 
     def test_completed_movie_gets_progress_one(self):
+        """Test a Completed movie imports with progress=1."""
         row = (
             "10494,tmdb,movie,Perfect Blue,http://example.com/image.jpg,,,"
             "9.0,1,Completed,,2024-02-09,,2024-02-09T15:30:00Z\n"
@@ -39,6 +46,7 @@ class MovieProgressOnImport(TestCase):
         self.assertEqual(movie.progress, 1)
 
     def test_in_progress_movie_stays_at_progress_zero(self):
+        """Test an In progress movie imports with progress=0."""
         row = (
             "603,tmdb,movie,The Matrix,http://example.com/image.jpg,,,"
             ",0,In progress,2024-02-09,,,\n"

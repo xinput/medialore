@@ -84,10 +84,13 @@ class ImportTraktAnime(TestCase):
         mock_get_metadata,
         mock_is_anime,
     ):
-        """An anime season completes when its finale isn't the last entry
-        processed in the import run - Trakt history isn't guaranteed to be
-        in broadcast order, so completion must depend on total coverage,
-        not on which entry happens to carry the finale's episode_number."""
+        """Test an anime season completes even when history isn't broadcast order.
+
+        Completes when its finale isn't the last entry processed in the
+        import run - Trakt history isn't guaranteed to be in broadcast
+        order, so completion must depend on total coverage, not on which
+        entry happens to carry the finale's episode_number.
+        """
         mock_is_anime.return_value = True
         mock_get_metadata.side_effect = anime_metadata_side_effect
 

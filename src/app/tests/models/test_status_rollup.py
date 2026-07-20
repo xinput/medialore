@@ -6,14 +6,15 @@ from django.test import TestCase
 from django.utils import timezone
 
 from app.models import (
+    TV,
     AnimeSeason,
     AnimeSeries,
+    Episode,
     Item,
     MediaTypes,
     Season,
     Sources,
     Status,
-    TV,
     _compute_rollup_status,
     _is_season_unreleased,
     recompute_anime_series_status,
@@ -43,7 +44,7 @@ class ComputeRollupStatusTests(TestCase):
         """Create a user and TV shell (status irrelevant - not under test)."""
         self.user = get_user_model().objects.create_user(
             username="test",
-            password="12345",
+            password="12345",  # noqa: S106
         )
         tv_item = Item.objects.create(
             media_id="1",
@@ -101,7 +102,10 @@ class ComputeRollupStatusTests(TestCase):
         self.assertEqual(_compute_rollup_status(seasons), Status.COMPLETED.value)
 
     def test_unreleased_planning_season_does_not_block_completed(self):
-        """An announced-but-unaired season must not block Completed (Mushoku Tensei case)."""
+        """An announced-but-unaired season must not block Completed.
+
+        (Mushoku Tensei case.)
+        """
         seasons = [
             make_season(self.user, self.tv, 1, Status.COMPLETED.value),
             make_season(self.user, self.tv, 2, Status.COMPLETED.value),
@@ -139,8 +143,6 @@ class ComputeRollupStatusTests(TestCase):
             season_number=2,
             episode_number=1,
         )
-        from app.models import Episode
-
         Episode.objects.bulk_create(
             [Episode(item=episode_item, related_season=season2, end_date=None)],
         )
@@ -165,7 +167,7 @@ class IsSeasonUnreleasedTests(TestCase):
         """Create a user, TV, and one Planning season with no events yet."""
         self.user = get_user_model().objects.create_user(
             username="test",
-            password="12345",
+            password="12345",  # noqa: S106
         )
         tv_item = Item.objects.create(
             media_id="1",
@@ -212,7 +214,7 @@ class RecomputeTvStatusTests(TestCase):
         """Create a user and a Completed TV with one Completed season."""
         self.user = get_user_model().objects.create_user(
             username="test",
-            password="12345",
+            password="12345",  # noqa: S106
         )
         tv_item = Item.objects.create(
             media_id="1",
@@ -264,7 +266,7 @@ class RecomputeAnimeSeriesStatusTests(TestCase):
         """Create a user and a Completed AnimeSeries with one Completed season."""
         self.user = get_user_model().objects.create_user(
             username="test",
-            password="12345",
+            password="12345",  # noqa: S106
         )
         series_item = Item.objects.create(
             media_id="1",

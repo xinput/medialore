@@ -17,6 +17,7 @@ class ThemeSwitcherTest(StaticLiveServerTestCase):
 
     @classmethod
     def setUpClass(cls):
+        """Start Playwright and launch a shared browser for the class."""
         os.environ["DJANGO_ALLOW_ASYNC_UNSAFE"] = "true"
         super().setUpClass()
         cls.playwright = sync_playwright().start()
@@ -24,11 +25,13 @@ class ThemeSwitcherTest(StaticLiveServerTestCase):
 
     @classmethod
     def tearDownClass(cls):
+        """Close the shared browser and stop Playwright."""
         super().tearDownClass()
         cls.browser.close()
         cls.playwright.stop()
 
     def setUp(self):
+        """Log in and open Preferences settings for each test."""
         self.credentials = {"username": "test", "password": "12345"}
         get_user_model().objects.create_user(**self.credentials)
         self.page = self.browser.new_page()
@@ -45,12 +48,16 @@ class ThemeSwitcherTest(StaticLiveServerTestCase):
         self.page.get_by_role("link", name="Preferences").click()
 
     def test_default_theme_has_no_data_theme_attribute(self):
-        """With nothing in localStorage, the app defers to the OS
-        preference via CSS media query rather than forcing a theme."""
+        """Test the OS preference is deferred to, not forced.
+
+        With nothing in localStorage, the app defers to the OS preference
+        via CSS media query rather than forcing a theme.
+        """
         expect(self.page.locator("html")).not_to_have_attribute("data-theme", "light")
         expect(self.page.locator("html")).not_to_have_attribute("data-theme", "dark")
 
     def test_clicking_dark_sets_data_theme_and_persists_after_reload(self):
+        """Test picking Dark sets data-theme and survives a reload."""
         self.page.get_by_role("button", name="Dark", exact=True).click()
         expect(self.page.locator("html")).to_have_attribute("data-theme", "dark")
 
@@ -58,6 +65,7 @@ class ThemeSwitcherTest(StaticLiveServerTestCase):
         expect(self.page.locator("html")).to_have_attribute("data-theme", "dark")
 
     def test_clicking_light_sets_data_theme_and_persists_after_reload(self):
+        """Test picking Light sets data-theme and survives a reload."""
         self.page.get_by_role("button", name="Light", exact=True).click()
         expect(self.page.locator("html")).to_have_attribute("data-theme", "light")
 
@@ -65,6 +73,7 @@ class ThemeSwitcherTest(StaticLiveServerTestCase):
         expect(self.page.locator("html")).to_have_attribute("data-theme", "light")
 
     def test_clicking_system_after_dark_removes_data_theme(self):
+        """Test switching back to System removes the forced data-theme."""
         self.page.get_by_role("button", name="Dark", exact=True).click()
         expect(self.page.locator("html")).to_have_attribute("data-theme", "dark")
 
@@ -72,9 +81,12 @@ class ThemeSwitcherTest(StaticLiveServerTestCase):
         expect(self.page.locator("html")).not_to_have_attribute("data-theme", "dark")
 
     def test_system_preference_change_updates_meta_theme_color_live(self):
-        """While pref is 'system', an OS-level theme flip (emulated here
+        """Test the live matchMedia listener updates theme-color.
+
+        While pref is 'system', an OS-level theme flip (emulated here
         via Playwright) must update <meta name="theme-color"> without a
-        page reload — this is the live matchMedia listener."""
+        page reload - this is the live matchMedia listener.
+        """
         self.page.get_by_role("button", name="System", exact=True).click()
 
         self.page.emulate_media(color_scheme="light")
@@ -89,4 +101,4 @@ class ThemeSwitcherTest(StaticLiveServerTestCase):
             "content",
         )
 
-        assert light_color != dark_color
+        assert light_color != dark_color  # noqa: S101

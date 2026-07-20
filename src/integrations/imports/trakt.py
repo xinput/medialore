@@ -643,7 +643,11 @@ class TraktImporter:
             status=Status.COMPLETED.value,
             progress=1,
         )
-        helpers.backdate_media_instance(movie_obj, MediaTypes.MOVIE.value, watched_at_dt)
+        helpers.backdate_media_instance(
+            movie_obj,
+            MediaTypes.MOVIE.value,
+            watched_at_dt,
+        )
 
         self.media_instances[MediaTypes.MOVIE.value][key].append(movie_obj)
         self.bulk_media[MediaTypes.MOVIE.value].append(movie_obj)

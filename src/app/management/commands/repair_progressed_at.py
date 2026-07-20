@@ -31,9 +31,10 @@ MISMATCH_TOLERANCE = timedelta(minutes=2)
 
 
 class Command(BaseCommand):
-    """Backfill progressed_at rows stamped with an import's run time instead of the real watched date.
+    """Backfill progressed_at rows stamped with the wrong date.
 
-    Media.progressed_at is a MonitorField that defaults to "now" at
+    Rows were stamped with an import's run time instead of the real
+    watched date. Media.progressed_at is a MonitorField that defaults to "now" at
     construction time unless explicitly assigned. Every import integration
     (Yamtrack, Trakt, Simkl, MAL, Kitsu, IMDB, HLTB, Goodreads, AniList)
     parsed the source data's real historical date into `_history_date`

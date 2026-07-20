@@ -32,6 +32,7 @@ class RepairMovieProgressTests(TestCase):
         return movie
 
     def test_dry_run_leaves_progress_untouched(self):
+        """Test dry-run reports the stuck movie without writing anything."""
         stuck = self._create_movie("1", Status.COMPLETED.value, 0)
 
         out = StringIO()
@@ -43,6 +44,7 @@ class RepairMovieProgressTests(TestCase):
         self.assertIn("Found 1", out.getvalue())
 
     def test_apply_fixes_stuck_completed_movies(self):
+        """Test --apply sets progress=1 on a Completed movie stuck at 0."""
         stuck = self._create_movie("1", Status.COMPLETED.value, 0)
 
         out = StringIO()
@@ -53,6 +55,7 @@ class RepairMovieProgressTests(TestCase):
         self.assertIn("Fixed 1 movies", out.getvalue())
 
     def test_apply_leaves_non_completed_movies_alone(self):
+        """Test --apply doesn't touch a movie that isn't Completed."""
         in_progress = self._create_movie("2", Status.IN_PROGRESS.value, 0)
 
         call_command("repair_movie_progress", "--apply", stdout=StringIO())
@@ -61,6 +64,7 @@ class RepairMovieProgressTests(TestCase):
         self.assertEqual(in_progress.progress, 0)
 
     def test_apply_leaves_already_correct_movies_alone(self):
+        """Test --apply doesn't touch a movie that's already progress=1."""
         fine = self._create_movie("3", Status.COMPLETED.value, 1)
 
         call_command("repair_movie_progress", "--apply", stdout=StringIO())
@@ -69,6 +73,7 @@ class RepairMovieProgressTests(TestCase):
         self.assertEqual(fine.progress, 1)
 
     def test_no_stuck_movies_reports_nothing_to_do(self):
+        """Test the command reports cleanly when there's nothing to fix."""
         out = StringIO()
         call_command("repair_movie_progress", "--apply", stdout=out)
 

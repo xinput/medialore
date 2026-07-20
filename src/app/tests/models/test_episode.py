@@ -213,10 +213,13 @@ class EpisodeStatusTests(TestCase):
 
     @patch("app.models.providers.services.get_media_metadata")
     def test_filling_last_gap_out_of_order_completes_season(self, mock_get_metadata):
-        """Watching every episode except the finale, then watching an
+        """Test filling the last gap out of order still completes the season.
+
+        Watching every episode except the finale, then watching an
         earlier gap last (not the finale itself), must still complete the
         season - completion depends on full coverage, not on which episode
-        happened to trigger the save."""
+        happened to trigger the save.
+        """
         mock_metadata = {
             "season/1": {
                 "episodes": [
@@ -477,8 +480,11 @@ class EpisodeStatusTests(TestCase):
         self,
         mock_get_metadata,
     ):
-        """Rewatching an earlier episode of an already-fully-watched season
-        must not flip it back to In Progress."""
+        """Test rewatching a non-finale episode leaves Completed alone.
+
+        Rewatching an earlier episode of an already-fully-watched season
+        must not flip it back to In Progress.
+        """
         mock_get_metadata.return_value = {
             "season/1": {
                 "episodes": [{"episode_number": 1}, {"episode_number": 2}],
@@ -531,10 +537,13 @@ class EpisodeStatusTests(TestCase):
         self,
         mock_get_metadata,
     ):
-        """progress caps at the highest known episode once Completed, so a
+        """Test last_watched_episode_number follows a rewatch, not the finale.
+
+        progress caps at the highest known episode once Completed, so a
         rewatch of an earlier episode must be read off
         last_watched_episode_number instead - it must follow the most
-        recently watched episode, not stay pinned to the finale."""
+        recently watched episode, not stay pinned to the finale.
+        """
         mock_get_metadata.return_value = {
             "season/1": {
                 "episodes": [{"episode_number": 1}, {"episode_number": 2}],

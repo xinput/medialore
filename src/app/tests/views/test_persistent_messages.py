@@ -19,8 +19,12 @@ class PersistentMessageDoubleRender(TestCase):
     """
 
     def setUp(self):
-        self.user = get_user_model().objects.create_user(username="test", password="12345")
-        self.client.login(username="test", password="12345")
+        """Create a logged-in user with one unshown persistent message."""
+        self.user = get_user_model().objects.create_user(
+            username="test",
+            password="12345",  # noqa: S106
+        )
+        self.client.login(username="test", password="12345")  # noqa: S106
         UserMessage.objects.create(
             user=self.user,
             message="Made in Abyss S1 was marked as completed automatically.",
@@ -28,6 +32,7 @@ class PersistentMessageDoubleRender(TestCase):
         )
 
     def test_toast_does_not_reappear_on_next_page_load_without_dismissal(self):
+        """Test a toast renders once and doesn't reappear on the next load."""
         first_response = self.client.get(reverse("home"))
         self.assertContains(
             first_response,

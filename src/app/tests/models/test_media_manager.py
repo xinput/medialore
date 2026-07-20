@@ -306,7 +306,9 @@ class MediaManagerTests(TestCase):
         self.assertEqual(len(media_list), 0)
 
     def test_get_media_list_picks_the_repeat_with_the_latest_end_date(self):
-        """When an item has multiple rows (repeat watches), the one shown
+        """Test the shown repeat is picked by end_date, not created_at.
+
+        When an item has multiple rows (repeat watches), the one shown
         must be whichever has the most recent end_date - not whichever
         happens to have the highest created_at.
 
@@ -357,10 +359,11 @@ class MediaManagerTests(TestCase):
         self.assertEqual(matching[0].repeats, 2)
 
     def test_get_media_list_prefers_an_in_progress_repeat_over_a_completed_one(self):
-        """An in-progress rewatch (no end_date yet) is more "current" than
-        an older completed watch, even though it has no date to sort by -
-        it must still be the row shown, not silently outranked by NULL
-        sorting last.
+        """Test an in-progress rewatch outranks an older completed one.
+
+        It's more "current" than an older completed watch, even though it
+        has no date to sort by - it must still be the row shown, not
+        silently outranked by NULL sorting last.
         """
         manager = MediaManager()
         item = Item.objects.create(
@@ -383,7 +386,10 @@ class MediaManagerTests(TestCase):
             status=Status.IN_PROGRESS.value,
         )
         self.assertIsNone(in_progress_watch.end_date)
-        self.assertGreaterEqual(in_progress_watch.created_at, completed_watch.created_at)
+        self.assertGreaterEqual(
+            in_progress_watch.created_at,
+            completed_watch.created_at,
+        )
 
         media_list = manager.get_media_list(
             user=self.user,

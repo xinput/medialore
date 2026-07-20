@@ -570,6 +570,7 @@ class MediaManager(models.Manager):
         sort_by,
         items_limit,
         specific_media_type=None,
+        *,
         exclude_unwatched=False,
     ):
         """Get a home media list for a specific status grouped by media type."""
@@ -953,7 +954,7 @@ class Status(models.TextChoices):
 
 
 def _is_season_unreleased(season):
-    """A Planning season with no aired episode yet doesn't block a Completed rollup.
+    """Return True if a Planning season shouldn't block a Completed rollup.
 
     Keys off the locally-cached Event calendar (air dates), not episode count -
     a season can already have Episode/AnimeEpisode rows from an early watch
@@ -1005,7 +1006,7 @@ def recompute_tv_status(tv):
 
 
 def recompute_anime_series_status(series):
-    """Recompute series.status from its seasons; persist + return new value if changed."""
+    """Recompute series.status from its seasons; return the new value."""
     target_status = _compute_rollup_status(series.anime_seasons.select_related("item"))
     if series.status == target_status:
         return None
@@ -1789,7 +1790,11 @@ class Season(Media):
         ]
         if not watched_episodes:
             return None
-        return max(watched_episodes, key=lambda episode: episode.end_date).item.episode_number
+        latest_episode = max(
+            watched_episodes,
+            key=lambda episode: episode.end_date,
+        )
+        return latest_episode.item.episode_number
 
     @property
     def start_date(self):
@@ -2714,7 +2719,11 @@ class AnimeSeason(Media):
         ]
         if not watched_episodes:
             return None
-        return max(watched_episodes, key=lambda episode: episode.end_date).item.episode_number
+        latest_episode = max(
+            watched_episodes,
+            key=lambda episode: episode.end_date,
+        )
+        return latest_episode.item.episode_number
 
     @property
     def start_date(self):
