@@ -141,7 +141,19 @@ class YamtrackImporter:
         )
 
         model = apps.get_model(app_label="app", model_name=media_type)
-        instance = model(item=item)
+        instance_kwargs = {"item": item}
+        if media_type == MediaTypes.MOVIE.value:
+            # MovieForm has no "progress" field (watching a movie is binary,
+            # nothing to expose), so it must be set here, at construction -
+            # MonitorField snapshots "progress" via a post_init signal to
+            # diff against later at bulk_create time; mutating it afterward
+            # (e.g. after form.is_valid()) makes that diff look like a real
+            # change and stomps the backdated progressed_at below back to
+            # "now", since bulk_create still runs each field's pre_save().
+            instance_kwargs["progress"] = (
+                1 if row["status"] == Status.COMPLETED.value else 0
+            )
+        instance = model(**instance_kwargs)
         if media_type != MediaTypes.EPISODE.value:  # episode has no user field
             instance.user = self.user
 
@@ -152,16 +164,6 @@ class YamtrackImporter:
         )
 
         if form.is_valid():
-            # MovieForm has no "progress" field (watching a movie is binary,
-            # nothing to expose) so validation never touches it, and bulk
-            # creation below skips Media.save()'s own status-driven default.
-            # Without this, a Completed movie imports with progress stuck at
-            # 0, which hides it from the progress > 0 Recently Watched gate.
-            if media_type == MediaTypes.MOVIE.value:
-                form.instance.progress = (
-                    1 if form.instance.status == Status.COMPLETED.value else 0
-                )
-
             progressed_at = row.get("progressed_at")
             if progressed_at:
                 helpers.backdate_media_instance(

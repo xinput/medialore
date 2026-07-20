@@ -1,4 +1,5 @@
 import io
+from datetime import UTC, datetime
 
 from django.contrib.auth import get_user_model
 from django.test import TestCase
@@ -44,6 +45,12 @@ class MovieProgressOnImport(TestCase):
         movie = Movie.objects.get(user=self.user)
         self.assertEqual(movie.status, "Completed")
         self.assertEqual(movie.progress, 1)
+        # Regression guard: setting progress must not disturb the CSV's
+        # real historical progressed_at via MonitorField's pre_save diff.
+        self.assertEqual(
+            movie.progressed_at,
+            datetime(2024, 2, 9, 15, 30, tzinfo=UTC),
+        )
 
     def test_in_progress_movie_stays_at_progress_zero(self):
         """Test an In progress movie imports with progress=0."""
