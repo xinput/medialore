@@ -70,15 +70,13 @@ class AnimeEpisodeWebhookMixin:
                 season_metadata["title"],
                 season_number,
             )
-        elif related_season.status != Status.IN_PROGRESS.value:
-            related_season.status = Status.IN_PROGRESS.value
-            related_season.save()
-            logger.info(
-                "Updated anime season instance status to %s: %s S%02d",
-                Status.IN_PROGRESS.value,
-                season_metadata["title"],
-                season_number,
-            )
+        # Status is deliberately left alone otherwise - forcing it to
+        # In Progress here used to run ahead of AnimeEpisode.save()'s own
+        # completion check, so rewatching an episode of an already-Completed
+        # season manufactured a fake Completed -> In Progress -> Completed
+        # cycle and fired a spurious "marked as completed automatically"
+        # toast on every single rewatch. AnimeEpisode.save() already
+        # handles every real transition correctly on its own.
 
         episode_item = related_season.get_episode_item(episode_number, season_metadata)
 

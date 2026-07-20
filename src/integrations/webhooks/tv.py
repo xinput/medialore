@@ -204,14 +204,13 @@ class TVWebhookMixin:
 
         if tv_created:
             logger.info("Created new TV instance: %s", tv_metadata["title"])
-        elif tv_instance.status != Status.IN_PROGRESS.value:
-            tv_instance.status = Status.IN_PROGRESS.value
-            tv_instance.save()
-            logger.info(
-                "Updated TV instance status to %s: %s",
-                Status.IN_PROGRESS.value,
-                tv_metadata["title"],
-            )
+        # Status is deliberately left alone otherwise - forcing it to
+        # In Progress here used to run ahead of Episode.save()'s own
+        # completion check, so rewatching an episode of an already-Completed
+        # show manufactured a fake Completed -> In Progress -> Completed
+        # cycle and fired a spurious "marked as completed automatically"
+        # toast on every single rewatch. Episode.save() already handles
+        # every real transition correctly on its own.
 
         season_item, _ = app.models.Item.objects.get_or_create(
             media_id=media_id,
@@ -237,15 +236,7 @@ class TVWebhookMixin:
                 tv_metadata["title"],
                 season_number,
             )
-        elif season_instance.status != Status.IN_PROGRESS.value:
-            season_instance.status = Status.IN_PROGRESS.value
-            season_instance.save()
-            logger.info(
-                "Updated season instance status to %s: %s S%02d",
-                Status.IN_PROGRESS.value,
-                tv_metadata["title"],
-                season_number,
-            )
+        # See the tv_instance comment above - same reasoning applies here.
 
         episode_item = season_instance.get_episode_item(episode_number, season_metadata)
 

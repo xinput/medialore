@@ -11,6 +11,7 @@ from app.models import (
     Anime,
     AnimeEpisode,
     AnimeSeason,
+    AnimeSeries,
     Episode,
     Item,
     MediaTypes,
@@ -18,6 +19,7 @@ from app.models import (
     Season,
     Sources,
     Status,
+    UserMessage,
 )
 from integrations.webhooks.jellyfin import JellyfinWebhookProcessor
 
@@ -465,6 +467,212 @@ class JellyfinWebhookTests(TestCase):
         tv.refresh_from_db()
         self.assertEqual(season.status, Status.IN_PROGRESS.value)
         self.assertEqual(tv.status, Status.IN_PROGRESS.value)
+
+    @patch("app.providers.tmdb.tv_with_seasons")
+    @patch("app.models.providers.services.get_media_metadata")
+    def test_rewatch_via_webhook_does_not_refire_completion_toast(
+        self,
+        mock_get_metadata,
+        mock_tv_with_seasons,
+    ):
+        """Test a rewatch through the webhook doesn't refire the toast.
+
+        Rewatching an episode of an already-Completed show through the
+        webhook must not manufacture a fake Completed -> In Progress ->
+        Completed cycle and refire the completion toast - the webhook
+        handler must not force status to In Progress ahead of
+        Episode.save()'s own (already-correct) completion check.
+        """
+        mock_tv_with_seasons.return_value = {
+            "title": "Test Show",
+            "image": "http://example.com/image.jpg",
+            "season/1": {
+                "image": "http://example.com/image.jpg",
+                "episodes": [{"episode_number": 1}],
+            },
+        }
+
+        # status=Planning on a fresh TV with no seasons triggers
+        # _start_planning_season(), which calls get_media_metadata - return
+        # no seasons for this call so it doesn't pre-create the season below.
+        mock_get_metadata.return_value = {"related": {"seasons": []}}
+        tv_item = Item.objects.create(
+            media_id="124",
+            source=Sources.TMDB.value,
+            media_type=MediaTypes.TV.value,
+            title="Test Show",
+            image="http://example.com/image.jpg",
+        )
+        tv = TV.objects.create(
+            item=tv_item,
+            user=self.user,
+            status=Status.PLANNING.value,
+        )
+        mock_get_metadata.return_value = {
+            "season/1": {"episodes": [{"episode_number": 1}]},
+            "related": {"seasons": [{"season_number": 1}]},
+        }
+        season_item = Item.objects.create(
+            media_id="124",
+            source=Sources.TMDB.value,
+            media_type=MediaTypes.SEASON.value,
+            title="Test Show",
+            image="http://example.com/image.jpg",
+            season_number=1,
+        )
+        season = Season.objects.create(
+            item=season_item,
+            user=self.user,
+            related_tv=tv,
+            status=Status.PLANNING.value,
+        )
+        episode_item = Item.objects.create(
+            media_id="124",
+            source=Sources.TMDB.value,
+            media_type=MediaTypes.EPISODE.value,
+            title="Test Episode",
+            image="http://example.com/image.jpg",
+            season_number=1,
+            episode_number=1,
+        )
+        Episode.objects.create(
+            item=episode_item,
+            related_season=season,
+            end_date=timezone.now(),
+        )
+        season.refresh_from_db()
+        tv.refresh_from_db()
+        self.assertEqual(season.status, Status.COMPLETED.value)
+        self.assertEqual(tv.status, Status.COMPLETED.value)
+
+        UserMessage.objects.all().delete()
+
+        payload = {
+            "Event": "Stop",
+            "Item": {"UserData": {"Played": True}},
+        }
+        JellyfinWebhookProcessor()._handle_tv_episode(
+            "124",
+            1,
+            1,
+            payload,
+            self.user,
+        )
+
+        season.refresh_from_db()
+        tv.refresh_from_db()
+        self.assertEqual(season.status, Status.COMPLETED.value)
+        self.assertEqual(tv.status, Status.COMPLETED.value)
+        self.assertFalse(
+            UserMessage.objects.filter(
+                message__icontains="marked as completed automatically",
+            ).exists(),
+        )
+
+    @patch("app.providers.services.get_media_metadata")
+    def test_rewatch_via_anime_webhook_does_not_refire_completion_toast(
+        self,
+        mock_get_metadata,
+    ):
+        """Test the anime rewatch case doesn't refire the toast either.
+
+        Same regression as the TV webhook, mirrored onto AnimeSeason:
+        rewatching an anime episode of an already-Completed season must
+        not manufacture a fake Completed -> In Progress -> Completed
+        cycle and refire the completion toast.
+        """
+        # status=Planning on a fresh AnimeSeries with no seasons triggers
+        # _start_planning_season(), which calls get_media_metadata - return
+        # no seasons for this call so it doesn't pre-create the season below.
+        mock_get_metadata.return_value = {"related": {"seasons": []}}
+        series_item = Item.objects.create(
+            media_id="125",
+            source=Sources.TVDB.value,
+            media_type=MediaTypes.ANIME_SERIES.value,
+            title="Test Anime",
+            image="http://example.com/image.jpg",
+        )
+        series = AnimeSeries.objects.create(
+            item=series_item,
+            user=self.user,
+            status=Status.PLANNING.value,
+        )
+        season_metadata = {
+            "title": "Test Anime",
+            "image": "http://example.com/image.jpg",
+            "episodes": [{"episode_number": 1}],
+        }
+
+        def fake_get_metadata(media_type, *_args, **_kwargs):
+            # AnimeSeason.watch() (called by the webhook below) fetches
+            # episode metadata a second time via ANIME_SEASON.value,
+            # without reusing the season_metadata already fetched above.
+            if media_type == MediaTypes.ANIME_SEASON.value:
+                return season_metadata
+            return {
+                "title": "Test Anime",
+                "image": "http://example.com/image.jpg",
+                "season/1": season_metadata,
+                "related": {"seasons": [{"season_number": 1}]},
+            }
+
+        mock_get_metadata.side_effect = fake_get_metadata
+        season_item = Item.objects.create(
+            media_id="125",
+            source=Sources.TVDB.value,
+            media_type=MediaTypes.ANIME_SEASON.value,
+            title="Test Anime",
+            image="http://example.com/image.jpg",
+            season_number=1,
+        )
+        season = AnimeSeason.objects.create(
+            item=season_item,
+            user=self.user,
+            related_series=series,
+            status=Status.PLANNING.value,
+        )
+        episode_item = Item.objects.create(
+            media_id="125",
+            source=Sources.TVDB.value,
+            media_type=MediaTypes.ANIME_EPISODE.value,
+            title="Test Episode",
+            image="http://example.com/image.jpg",
+            season_number=1,
+            episode_number=1,
+        )
+        AnimeEpisode.objects.create(
+            item=episode_item,
+            related_season=season,
+            end_date=timezone.now(),
+        )
+        season.refresh_from_db()
+        series.refresh_from_db()
+        self.assertEqual(season.status, Status.COMPLETED.value)
+        self.assertEqual(series.status, Status.COMPLETED.value)
+
+        UserMessage.objects.all().delete()
+
+        payload = {
+            "Event": "Stop",
+            "Item": {"UserData": {"Played": True}},
+        }
+        JellyfinWebhookProcessor()._handle_anime_episode(
+            "125",
+            1,
+            1,
+            payload,
+            self.user,
+        )
+
+        season.refresh_from_db()
+        series.refresh_from_db()
+        self.assertEqual(season.status, Status.COMPLETED.value)
+        self.assertEqual(series.status, Status.COMPLETED.value)
+        self.assertFalse(
+            UserMessage.objects.filter(
+                message__icontains="marked as completed automatically",
+            ).exists(),
+        )
 
     def test_mark_unplayed_untracked_movie_does_not_create_item(self):
         """Test Jellyfin MarkUnplayed does not create metadata for missing media."""
