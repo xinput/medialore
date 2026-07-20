@@ -1777,6 +1777,21 @@ class Season(Media):
         return max(dates) if dates else None
 
     @property
+    def last_watched_episode_number(self):
+        """Return the episode number of the most recently watched episode.
+
+        Distinct from `progress`, which - once the season is Completed -
+        reports the highest known episode number rather than which one was
+        actually watched last, so it stays put through a partial rewatch.
+        """
+        watched_episodes = [
+            episode for episode in self.episodes.all() if episode.end_date is not None
+        ]
+        if not watched_episodes:
+            return None
+        return max(watched_episodes, key=lambda episode: episode.end_date).item.episode_number
+
+    @property
     def start_date(self):
         """Return the date of the first episode watched."""
         dates = [
@@ -2685,6 +2700,21 @@ class AnimeSeason(Media):
             if episode.end_date is not None
         ]
         return max(dates) if dates else None
+
+    @property
+    def last_watched_episode_number(self):
+        """Return the episode number of the most recently watched episode.
+
+        Distinct from `progress`, which - once the season is Completed -
+        reports the highest known episode number rather than which one was
+        actually watched last, so it stays put through a partial rewatch.
+        """
+        watched_episodes = [
+            episode for episode in self.episodes.all() if episode.end_date is not None
+        ]
+        if not watched_episodes:
+            return None
+        return max(watched_episodes, key=lambda episode: episode.end_date).item.episode_number
 
     @property
     def start_date(self):

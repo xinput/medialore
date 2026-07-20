@@ -525,3 +525,58 @@ class EpisodeStatusTests(TestCase):
         self.tv.refresh_from_db()
         self.assertEqual(self.season.status, Status.COMPLETED.value)
         self.assertEqual(self.tv.status, Status.COMPLETED.value)
+
+    @patch("app.models.providers.services.get_media_metadata")
+    def test_last_watched_episode_number_reflects_rewatch_not_highest_episode(
+        self,
+        mock_get_metadata,
+    ):
+        """progress caps at the highest known episode once Completed, so a
+        rewatch of an earlier episode must be read off
+        last_watched_episode_number instead - it must follow the most
+        recently watched episode, not stay pinned to the finale."""
+        mock_get_metadata.return_value = {
+            "season/1": {
+                "episodes": [{"episode_number": 1}, {"episode_number": 2}],
+            },
+            "related": {
+                "seasons": [{"season_number": 1}],
+            },
+        }
+
+        Episode.objects.create(
+            item=self.episode_item,
+            related_season=self.season,
+            end_date=timezone.now(),
+        )
+        ep_item2 = Item.objects.create(
+            media_id="123",
+            source=Sources.TMDB.value,
+            media_type=MediaTypes.EPISODE.value,
+            title="Test Episode 2",
+            image="http://example.com/image.jpg",
+            season_number=1,
+            episode_number=2,
+        )
+        Episode.objects.create(
+            item=ep_item2,
+            related_season=self.season,
+            end_date=timezone.now(),
+        )
+
+        self.season.refresh_from_db()
+        self.assertEqual(self.season.status, Status.COMPLETED.value)
+        self.assertEqual(self.season.progress, 2)
+        self.assertEqual(self.season.last_watched_episode_number, 2)
+
+        # Rewatch episode 1 - progress still reports 2 (the finale), but
+        # last_watched_episode_number must now follow the rewatch.
+        Episode.objects.create(
+            item=self.episode_item,
+            related_season=self.season,
+            end_date=timezone.now() + timedelta(days=1),
+        )
+
+        self.season.refresh_from_db()
+        self.assertEqual(self.season.progress, 2)
+        self.assertEqual(self.season.last_watched_episode_number, 1)

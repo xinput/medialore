@@ -67,7 +67,12 @@
     {% if home_status == "recently_watched" and media.progressed_at %}
       <p class="px-3 pb-2 text-center text-xs text-muted">
         Last watched:
-        {% if media.item.media_type != MediaTypes.GAME.value and media.item.media_type != MediaTypes.MOVIE.value %}
+        {% if media.item.media_type == MediaTypes.SEASON.value or media.item.media_type == MediaTypes.ANIME_SEASON.value %}
+          {# progress caps at the highest known episode once Completed - use
+             the episode actually watched last, so rewatching an earlier
+             episode reflects correctly instead of always showing the finale. #}
+          {{ media.item.media_type|short_unit }}{{ media.last_watched_episode_number }} •
+        {% elif media.item.media_type != MediaTypes.GAME.value and media.item.media_type != MediaTypes.MOVIE.value %}
           {{ media.item.media_type|short_unit }}{{ media.progress }} •
         {% endif %}
         {{ media.progressed_at|natural_day:user }}

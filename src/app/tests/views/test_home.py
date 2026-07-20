@@ -554,6 +554,83 @@ class HomeViewTests(TestCase):
 
         self.assertNotContains(response, reverse("progress_edit", args=["season", season.id]))
 
+    def test_home_view_recently_watched_shows_rewatched_episode_not_finale(self):
+        """Test that rewatching an earlier episode of an already-completed
+        season updates the 'Last watched' caption to that episode, instead
+        of always showing the finale (media.progress caps at the highest
+        known episode number once a season is Completed, which isn't the
+        same thing as which episode was watched most recently)."""
+
+        def mock_three_episode_season(media_type, *_args, **_kwargs):
+            if media_type in ("tv_with_seasons", MediaTypes.TV.value):
+                return {
+                    "title": "Watched Season",
+                    "image": "http://example.com/image.jpg",
+                    "details": {"seasons": 1},
+                    "season/1": {
+                        "episodes": [
+                            {"episode_number": 1},
+                            {"episode_number": 2},
+                            {"episode_number": 3},
+                        ],
+                    },
+                    "related": {"seasons": [{"season_number": 1}]},
+                }
+            return {"max_progress": None}
+
+        self.mock_get_media_metadata.side_effect = mock_three_episode_season
+
+        season_item = Item.objects.create(
+            media_id="9996",
+            source=Sources.TMDB.value,
+            media_type=MediaTypes.SEASON.value,
+            title="Watched Season",
+            image="http://example.com/image.jpg",
+            season_number=1,
+        )
+        season = Season.objects.create(
+            item=season_item,
+            user=self.user,
+            status=Status.PLANNING.value,
+        )
+
+        base_time = timezone.now() - timezone.timedelta(days=2)
+        episode_1_item = None
+        for episode_number in (1, 2, 3):
+            episode_item = Item.objects.create(
+                media_id="9996",
+                source=Sources.TMDB.value,
+                media_type=MediaTypes.EPISODE.value,
+                title="Watched Season",
+                image="http://example.com/image.jpg",
+                season_number=1,
+                episode_number=episode_number,
+            )
+            if episode_number == 1:
+                episode_1_item = episode_item
+            Episode.objects.create(
+                item=episode_item,
+                related_season=season,
+                end_date=base_time + timezone.timedelta(minutes=episode_number),
+            )
+
+        season.refresh_from_db()
+        self.assertEqual(season.status, Status.COMPLETED.value)
+
+        # Rewatch episode 1 (same Item, a new watch record) - it's now the
+        # most recently watched episode, even though episode 3 is still the
+        # highest known episode number.
+        Episode.objects.create(
+            item=episode_1_item,
+            related_season=season,
+            end_date=timezone.now(),
+        )
+
+        response = self.client.get(reverse("home"))
+
+        self.assertContains(response, "Last watched:")
+        self.assertContains(response, "E1")
+
     def test_home_view_recently_watched_excludes_never_watched_items(self):
         """Test a Season with zero watched episodes (progressed_at is None,
         e.g. a newly added, unwatched TV season) never appears in the
