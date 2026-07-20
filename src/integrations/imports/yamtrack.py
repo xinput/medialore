@@ -8,7 +8,7 @@ from django.utils.dateparse import parse_datetime
 
 import app
 from app import config
-from app.models import MediaTypes, Sources
+from app.models import MediaTypes, Sources, Status
 from app.providers import services
 from app.templatetags import app_tags
 from integrations.imports import helpers
@@ -152,6 +152,16 @@ class YamtrackImporter:
         )
 
         if form.is_valid():
+            # MovieForm has no "progress" field (watching a movie is binary,
+            # nothing to expose) so validation never touches it, and bulk
+            # creation below skips Media.save()'s own status-driven default.
+            # Without this, a Completed movie imports with progress stuck at
+            # 0, which hides it from the progress > 0 Recently Watched gate.
+            if media_type == MediaTypes.MOVIE.value:
+                form.instance.progress = (
+                    1 if form.instance.status == Status.COMPLETED.value else 0
+                )
+
             progressed_at = row.get("progressed_at")
             if progressed_at:
                 helpers.backdate_media_instance(
