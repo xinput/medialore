@@ -1,6 +1,6 @@
 {% extends "users/base.html" %}
 
-{% load static widget_tweaks %}
+{% load static widget_tweaks app_tags %}
 
 {% block title %}
   Notifications - Almanac
@@ -205,7 +205,7 @@
       </div>
     </div>
   </div>
-    <script src="{% static 'js/pushSubscribe.js' %}"></script>
+    <script src="{% static 'js/pushSubscribe.js' %}{% get_static_file_mtime 'js/pushSubscribe.js' %}"></script>
     <script>
       document.getElementById('subscribe-push-btn').addEventListener('click', () => {
         subscribeToPush(document.getElementById('subscribe-push-btn').dataset.vapidKey)
