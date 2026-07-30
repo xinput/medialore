@@ -10,6 +10,12 @@ ENV UV_LINK_MODE=copy
 
 WORKDIR /almanac
 
+# git is required even though the docs group (mike, a git dependency) is
+# excluded from the default sync group - `uv sync --locked` still validates
+# the whole lockfile, and mike is pinned to a floating HEAD ref that uv must
+# fetch to check.
+RUN apk add --no-cache git
+
 COPY ./pyproject.toml ./pyproject.toml
 COPY ./uv.lock ./uv.lock
 
