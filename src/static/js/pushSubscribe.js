@@ -38,13 +38,17 @@ function serviceWorkerReadyOrTimeout(timeoutMs = 8000) {
   ]);
 }
 
-async function subscribeToPush(vapidPublicKey) {
+async function subscribeToPush(vapidPublicKey, onStatus = console.log) {
+  onStatus('Waiting for service worker…');
   const registration = await serviceWorkerReadyOrTimeout();
+
+  onStatus('Requesting notification permission…');
   const permission = await Notification.requestPermission();
   if (permission !== 'granted') {
-    throw new Error('Notification permission denied');
+    throw new Error('Notification permission denied (current state: ' + permission + ')');
   }
 
+  onStatus('Permission granted, subscribing…');
   const desiredKey = urlBase64ToUint8Array(vapidPublicKey);
   const existingSubscription = await registration.pushManager.getSubscription();
   if (
@@ -54,6 +58,7 @@ async function subscribeToPush(vapidPublicKey) {
     // The server's VAPID key changed since this browser last subscribed.
     // The browser refuses to subscribe with a new key while an old
     // subscription is active, so drop it first.
+    onStatus('Dropping stale subscription (VAPID key changed)…');
     await existingSubscription.unsubscribe();
   }
 
@@ -62,6 +67,7 @@ async function subscribeToPush(vapidPublicKey) {
     applicationServerKey: desiredKey,
   });
 
+  onStatus('Registering subscription with server…');
   const response = await fetch('/push/subscribe', {
     method: 'POST',
     headers: {
@@ -73,18 +79,24 @@ async function subscribeToPush(vapidPublicKey) {
   if (!response.ok) {
     throw new Error('Server error: ' + response.status);
   }
+  onStatus('Subscribed successfully.');
 }
 
-async function unsubscribeFromPush() {
+async function unsubscribeFromPush(onStatus = console.log) {
+  onStatus('Waiting for service worker…');
   const registration = await serviceWorkerReadyOrTimeout();
+
+  onStatus('Checking for existing subscription…');
   const subscription = await registration.pushManager.getSubscription();
   if (!subscription) {
+    onStatus('No active subscription on this browser.');
     return;
   }
 
   const endpoint = subscription.endpoint;
   await subscription.unsubscribe();
 
+  onStatus('Removing subscription from server…');
   const response = await fetch('/push/unsubscribe', {
     method: 'POST',
     headers: {
@@ -96,4 +108,5 @@ async function unsubscribeFromPush() {
   if (!response.ok) {
     throw new Error('Server error: ' + response.status);
   }
+  onStatus('Unsubscribed successfully.');
 }

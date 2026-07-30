@@ -203,16 +203,36 @@
           Test Push
         </a>
       </div>
+      <p id="push-status" class="text-muted mt-3 text-sm"></p>
     </div>
   </div>
     <script src="{% static 'js/pushSubscribe.js' %}{% get_static_file_mtime 'js/pushSubscribe.js' %}"></script>
     <script>
-      document.getElementById('subscribe-push-btn').addEventListener('click', () => {
-        subscribeToPush(document.getElementById('subscribe-push-btn').dataset.vapidKey)
-          .catch((err) => alert('Failed to subscribe: ' + err.message));
-      });
-      document.getElementById('unsubscribe-push-btn').addEventListener('click', () => {
-        unsubscribeFromPush().catch((err) => alert('Failed to unsubscribe: ' + err.message));
-      });
+      (() => {
+        const statusEl = document.getElementById('push-status');
+        const setStatus = (msg, isError = false) => {
+          console.log('[push]', msg);
+          if (statusEl) {
+            statusEl.textContent = msg;
+            statusEl.classList.toggle('text-red-500', isError);
+            statusEl.classList.toggle('text-muted', !isError);
+          }
+        };
+
+        try {
+          document.getElementById('subscribe-push-btn').addEventListener('click', () => {
+            setStatus('Starting subscribe…');
+            subscribeToPush(document.getElementById('subscribe-push-btn').dataset.vapidKey, setStatus).catch(
+              (err) => setStatus('Failed to subscribe: ' + err.message, true)
+            );
+          });
+          document.getElementById('unsubscribe-push-btn').addEventListener('click', () => {
+            setStatus('Starting unsubscribe…');
+            unsubscribeFromPush(setStatus).catch((err) => setStatus('Failed to unsubscribe: ' + err.message, true));
+          });
+        } catch (err) {
+          setStatus('Setup error: ' + err.message, true);
+        }
+      })();
     </script>
 {% endblock settings_content %}
