@@ -6,13 +6,16 @@ const urlsToCache = [
   '/static/fonts/roboto-flex.woff2'
 ];
 
-// Install event
+// Install event. Precaching is best-effort — a single asset failing to
+// fetch (network blip, timeout, etc.) must never block activation, since
+// that leaves navigator.serviceWorker.ready hanging forever for every
+// page on the site (push subscribe/unsubscribe included) until the
+// browser happens to retry.
 self.addEventListener('install', (event) => {
   event.waitUntil(
     caches.open(CACHE_NAME)
-      .then((cache) => {
-        return cache.addAll(urlsToCache);
-      })
+      .then((cache) => cache.addAll(urlsToCache))
+      .catch((err) => console.error('Service worker precache failed (non-fatal):', err))
   );
 });
 

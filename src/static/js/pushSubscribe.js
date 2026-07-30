@@ -26,8 +26,20 @@ function arrayBuffersEqual(a, b) {
   return viewA.every((byte, i) => byte === viewB[i]);
 }
 
+function serviceWorkerReadyOrTimeout(timeoutMs = 8000) {
+  return Promise.race([
+    navigator.serviceWorker.ready,
+    new Promise((_, reject) =>
+      setTimeout(
+        () => reject(new Error('Service worker did not activate in time — try reloading the page')),
+        timeoutMs
+      )
+    ),
+  ]);
+}
+
 async function subscribeToPush(vapidPublicKey) {
-  const registration = await navigator.serviceWorker.ready;
+  const registration = await serviceWorkerReadyOrTimeout();
   const permission = await Notification.requestPermission();
   if (permission !== 'granted') {
     throw new Error('Notification permission denied');
@@ -64,7 +76,7 @@ async function subscribeToPush(vapidPublicKey) {
 }
 
 async function unsubscribeFromPush() {
-  const registration = await navigator.serviceWorker.ready;
+  const registration = await serviceWorkerReadyOrTimeout();
   const subscription = await registration.pushManager.getSubscription();
   if (!subscription) {
     return;
