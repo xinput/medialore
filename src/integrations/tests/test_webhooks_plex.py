@@ -15,6 +15,7 @@ from app.models import (
     MediaTypes,
     Movie,
     Season,
+    Sources,
     Status,
 )
 from events.models import NowPlaying
@@ -179,9 +180,10 @@ class PlexWebhookTests(TestCase):
 
         self.assertEqual(response.status_code, 200)
 
-        # Verify movie was created and marked as completed
+        # Verify movie was created (TMDB-sourced) and marked as completed
         movie = Anime.objects.get(
-            item__media_id="437",
+            item__media_id="10494",
+            item__source=Sources.TMDB.value,
             user=self.user,
         )
         self.assertEqual(movie.status, Status.COMPLETED.value)

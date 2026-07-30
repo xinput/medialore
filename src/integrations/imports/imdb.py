@@ -9,6 +9,7 @@ from django.utils.dateparse import parse_datetime
 import app
 import app.providers
 from app.models import MediaTypes, Sources, Status
+from app.providers import anime_mappings
 from app.providers.services import ProviderAPIError
 from integrations.imports import helpers
 from integrations.imports.helpers import MediaImportError, MediaImportUnexpectedError
@@ -67,6 +68,9 @@ class IMDBImporter:
 
         # Track bulk creation lists for each media type
         self.bulk_media = defaultdict(list)
+
+        # Lazily fetched AniBridge TMDB/IMDB<->MAL mapping data, once per run
+        self._mapping_data = None
 
         logger.info(
             "Initialized IMDB importer for user %s with mode %s",
@@ -176,6 +180,12 @@ class IMDBImporter:
 
         media_type = IMDB_TYPE_MAPPING[title_type]
 
+        if media_type == MediaTypes.MOVIE.value and self._is_anime_movie(
+            imdb_id,
+            media_id,
+        ):
+            media_type = MediaTypes.ANIME.value
+
         # Check if we should process this entry based on mode
         if not helpers.should_process_media(
             self.existing_media,
@@ -221,6 +231,31 @@ class IMDBImporter:
     def _is_supported_type(self, title_type):
         """Check if the title type is supported."""
         return title_type in IMDB_TYPE_MAPPING
+
+    @property
+    def mapping_data(self):
+        """Lazily fetch AniBridge's TVDB<->MAL mapping data, once per run."""
+        if self._mapping_data is None:
+            self._mapping_data = anime_mappings.fetch_mapping_data()
+        return self._mapping_data
+
+    def _is_anime_movie(self, imdb_id, tmdb_id):
+        """Return whether a movie is anime, per the MAL/AniBridge mapping.
+
+        Detection only - metadata still comes from TMDB, matching how the
+        Plex/Jellyfin/Emby webhooks and Trakt importer classify anime movies.
+        """
+        if not self.user.anime_enabled:
+            return False
+
+        mal_id, _ = anime_mappings.get_mal_id_from_tmdb_movie(
+            self.mapping_data,
+            tmdb_id,
+        )
+        if not mal_id:
+            mal_id, _ = anime_mappings.get_mal_id_from_imdb(self.mapping_data, imdb_id)
+
+        return bool(mal_id)
 
     def _lookup_in_tmdb(self, imdb_id, title_type):
         """Look up media in TMDB using IMDB ID."""
@@ -290,9 +325,12 @@ class IMDBImporter:
         dates = [date_created, date_modified, date_rated]
         most_recent_date = max(date for date in dates if date)
 
-        # Movies can have progress and end_date set directly.
-        # TV shows manage their own progress and dates through episodes.
-        if media_type == MediaTypes.MOVIE.value and status == Status.COMPLETED.value:
+        # Movies (including anime movies) can have progress and end_date set
+        # directly. TV shows manage their own progress and dates through episodes.
+        if (
+            media_type in (MediaTypes.MOVIE.value, MediaTypes.ANIME.value)
+            and status == Status.COMPLETED.value
+        ):
             params["progress"] = 1
             params["end_date"] = most_recent_date
 

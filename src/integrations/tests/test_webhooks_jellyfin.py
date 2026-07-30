@@ -714,13 +714,13 @@ class JellyfinWebhookTests(TestCase):
             },
         }
 
-        JellyfinWebhookProcessor()._handle_anime("437", 1, payload, self.user)
+        JellyfinWebhookProcessor()._handle_anime_movie("10494", payload, self.user)
 
         self.assertEqual(Anime.objects.count(), 0)
         self.assertFalse(
             Item.objects.filter(
-                media_id="437",
-                source=Sources.MAL.value,
+                media_id="10494",
+                source=Sources.TMDB.value,
                 media_type=MediaTypes.ANIME.value,
             ).exists(),
         )
@@ -775,9 +775,10 @@ class JellyfinWebhookTests(TestCase):
 
         self.assertEqual(response.status_code, 200)
 
-        # Verify movie was created and marked as completed
+        # Verify movie was created (TMDB-sourced) and marked as completed
         movie = Anime.objects.get(
-            item__media_id="437",
+            item__media_id="10494",
+            item__source=Sources.TMDB.value,
             user=self.user,
         )
         self.assertEqual(movie.status, Status.COMPLETED.value)

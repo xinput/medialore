@@ -1,3 +1,4 @@
+import io
 from datetime import UTC, datetime
 from pathlib import Path
 from unittest.mock import patch
@@ -8,8 +9,10 @@ from django.utils import timezone
 
 from app.models import (
     TV,
+    Anime,
     MediaTypes,
     Movie,
+    Sources,
     Status,
 )
 from integrations.imports import (
@@ -134,6 +137,42 @@ class ImportIMDB(TestCase):
         result = importer_instance._lookup_in_tmdb("tt9999999", "movie")
 
         self.assertIsNone(result)
+
+    @patch("integrations.imports.imdb.anime_mappings.get_mal_id_from_tmdb_movie")
+    @patch("app.providers.tmdb.find")
+    def test_import_routes_anime_movie_to_anime_model(
+        self,
+        mock_tmdb_find,
+        mock_get_mal_id,
+    ):
+        """An IMDB movie mapped to a MAL id should import as Anime, not Movie.
+
+        Detection is MAL-based, but metadata still comes from TMDB - the
+        importer must fetch metadata as a plain movie, not via MAL/Jikan.
+        """
+        mock_tmdb_find.return_value = {
+            "movie_results": [
+                {"id": 10494, "title": "Perfect Blue", "poster_path": "/poster.jpg"},
+            ],
+        }
+        mock_get_mal_id.return_value = (437, None)
+
+        csv_content = (
+            "Const,Title,Title Type,Your Rating,Created,Modified,Date Rated\n"
+            "tt0156887,Perfect Blue,Movie,9,2023-01-01,2023-01-01,2023-01-01\n"
+        )
+        file = io.BytesIO(csv_content.encode("utf-8"))
+
+        imported_counts, _ = imdb.importer(file, self.user, "new")
+
+        self.assertEqual(imported_counts.get(MediaTypes.ANIME.value, 0), 1)
+        self.assertEqual(imported_counts.get(MediaTypes.MOVIE.value, 0), 0)
+
+        anime = Anime.objects.get(item__title="Perfect Blue")
+        self.assertEqual(anime.item.source, Sources.TMDB.value)
+        self.assertEqual(anime.item.media_id, "10494")
+        self.assertEqual(anime.status, Status.COMPLETED.value)
+        self.assertEqual(anime.progress, 1)
 
     def test_duplicate_handling(self):
         """Test handling of duplicate IMDB entries that map to same TMDB ID."""

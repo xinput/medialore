@@ -171,7 +171,7 @@ class AnimeMappingsWebhookPayloadTests(TestCase):
         )
 
     @patch("integrations.webhooks.base.BaseWebhookProcessor._handle_anime_episode")
-    @patch("integrations.webhooks.base.BaseWebhookProcessor._handle_anime")
+    @patch("integrations.webhooks.base.BaseWebhookProcessor._handle_anime_movie")
     @patch("app.providers.anime_mappings.fetch_mapping_data")
     def test_anidb_ambiguous_classification_falls_through_without_writing(
         self,

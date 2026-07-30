@@ -34,8 +34,9 @@ class ImportTrakt(TestCase):
         credentials = {"username": "test", "password": "12345"}
         self.user = get_user_model().objects.create_user(**credentials)
 
+    @patch("integrations.imports.trakt.TraktImporter._is_anime_movie")
     @patch("integrations.imports.trakt.TraktImporter._get_metadata")
-    def test_process_watched_movie(self, mock_get_metadata):
+    def test_process_watched_movie(self, mock_get_metadata, mock_is_anime_movie):
         """Test processing a movie entry."""
         movie_entry = {
             "type": "movie",
@@ -47,6 +48,7 @@ class ImportTrakt(TestCase):
             "title": "Test Movie",
             "image": "movie_image.jpg",
         }
+        mock_is_anime_movie.return_value = False
 
         trakt_importer = TraktImporter("test", self.user, "new")
         trakt_importer.process_watched_movie(movie_entry)
@@ -75,7 +77,10 @@ class ImportTrakt(TestCase):
         """Test a movie watched at a different time is added as a new repeat."""
         with patch(
             "integrations.imports.trakt.TraktImporter._get_metadata",
-        ) as mock_get_metadata:
+        ) as mock_get_metadata, patch(
+            "integrations.imports.trakt.TraktImporter._is_anime_movie",
+            return_value=False,
+        ):
             mock_get_metadata.return_value = {
                 "title": "Test Movie",
                 "image": "movie_image.jpg",
@@ -121,7 +126,10 @@ class ImportTrakt(TestCase):
             "watched_at": "2023-01-02T00:00:00.000Z",
         }
 
-        with patch("integrations.imports.trakt.TraktImporter._get_metadata"):
+        with patch("integrations.imports.trakt.TraktImporter._get_metadata"), patch(
+            "integrations.imports.trakt.TraktImporter._is_anime_movie",
+            return_value=False,
+        ):
             trakt_importer = TraktImporter("test", self.user, "new")
             trakt_importer.process_watched_movie(movie_entry)
 
@@ -556,6 +564,7 @@ class ImportTrakt(TestCase):
         movie_obj = trakt_importer.bulk_media[MediaTypes.MOVIE.value][0]
         self.assertEqual(movie_obj.notes, "Great movie!")
 
+    @patch("integrations.imports.trakt.TraktImporter._is_anime_movie")
     @patch("integrations.imports.trakt.TraktImporter._get_paginated_data")
     @patch("integrations.imports.trakt.TraktImporter._make_api_request")
     @patch("integrations.imports.trakt.TraktImporter._get_metadata")
@@ -564,6 +573,7 @@ class ImportTrakt(TestCase):
         mock_get_metadata,
         mock_make_request,
         mock_get_paginated,
+        mock_is_anime_movie,
     ):
         """Test full import flow with public username (no OAuth)."""
         mock_get_paginated.side_effect = [
@@ -583,12 +593,14 @@ class ImportTrakt(TestCase):
             "title": "Public Movie",
             "image": "movie.jpg",
         }
+        mock_is_anime_movie.return_value = False
 
         imported_counts, _ = importer(None, self.user, "new", "public_user")
 
         self.assertEqual(imported_counts[MediaTypes.MOVIE.value], 1)
         self.assertEqual(Movie.objects.filter(user=self.user).count(), 1)
 
+    @patch("integrations.imports.trakt.TraktImporter._is_anime_movie")
     @patch("integrations.imports.trakt.TraktImporter._get_paginated_data")
     @patch("integrations.imports.trakt.TraktImporter._make_api_request")
     @patch("integrations.imports.trakt.TraktImporter._get_metadata")
@@ -597,6 +609,7 @@ class ImportTrakt(TestCase):
         mock_get_metadata,
         mock_make_request,
         mock_get_paginated,
+        mock_is_anime_movie,
     ):
         """Test full import flow with OAuth token."""
         mock_get_paginated.side_effect = [
@@ -616,6 +629,7 @@ class ImportTrakt(TestCase):
             "title": "OAuth Movie",
             "image": "movie.jpg",
         }
+        mock_is_anime_movie.return_value = False
 
         encrypted_token = helpers.encrypt("test_refresh_token")
         imported_counts, _ = importer(

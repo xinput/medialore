@@ -257,3 +257,77 @@ class ImportTraktAnime(TestCase):
 
         self.assertEqual(len(trakt_importer.bulk_media[MediaTypes.TV.value]), 1)
         self.assertNotIn(MediaTypes.ANIME_SERIES.value, trakt_importer.bulk_media)
+
+    @patch("integrations.imports.trakt.anime_mappings.get_mal_id_from_tmdb_movie")
+    @patch("integrations.imports.trakt.TraktImporter._get_metadata")
+    def test_process_watched_movie_routes_anime_to_anime_model(
+        self,
+        mock_get_metadata,
+        mock_get_mal_id,
+    ):
+        """A watched movie mapped to a MAL id should create an Anime row.
+
+        Detection is MAL-based, but metadata still comes from TMDB - the
+        importer must fetch metadata as a plain movie, not via MAL/Jikan.
+        """
+        mock_get_mal_id.return_value = (437, None)
+        mock_get_metadata.return_value = {
+            "title": "Perfect Blue",
+            "image": "perfect_blue.jpg",
+        }
+
+        trakt_importer = TraktImporter("test", self.user, "new")
+        entry = {
+            "type": "movie",
+            "movie": {"title": "Perfect Blue", "ids": {"tmdb": 10494}},
+            "watched_at": "2023-01-01T00:00:00.000Z",
+        }
+
+        trakt_importer.process_watched_movie(entry)
+
+        mock_get_metadata.assert_called_once_with(
+            MediaTypes.MOVIE.value, "10494", "Perfect Blue",
+        )
+
+        bulk_media = trakt_importer.bulk_media
+        self.assertEqual(len(bulk_media[MediaTypes.ANIME.value]), 1)
+        self.assertNotIn(MediaTypes.MOVIE.value, bulk_media)
+
+        anime_obj = bulk_media[MediaTypes.ANIME.value][0]
+        self.assertEqual(anime_obj.item.source, Sources.TMDB.value)
+        self.assertEqual(anime_obj.item.media_id, "10494")
+        self.assertEqual(anime_obj.item.title, "Perfect Blue")
+        self.assertEqual(anime_obj.progress, 1)
+        self.assertEqual(anime_obj.status, Status.COMPLETED.value)
+
+    @patch("integrations.imports.trakt.anime_mappings.get_mal_id_from_imdb")
+    @patch("integrations.imports.trakt.anime_mappings.get_mal_id_from_tmdb_movie")
+    @patch("integrations.imports.trakt.TraktImporter._get_metadata")
+    def test_process_watched_movie_falls_back_to_movie_when_not_mapped(
+        self,
+        mock_get_metadata,
+        mock_get_mal_id_tmdb,
+        mock_get_mal_id_imdb,
+    ):
+        """A movie with no MAL mapping should still go to the plain Movie model."""
+        mock_get_mal_id_tmdb.return_value = (None, None)
+        mock_get_mal_id_imdb.return_value = (None, None)
+        mock_get_metadata.return_value = {
+            "title": "Test Movie",
+            "image": "movie.jpg",
+        }
+
+        trakt_importer = TraktImporter("test", self.user, "new")
+        entry = {
+            "type": "movie",
+            "movie": {
+                "title": "Test Movie",
+                "ids": {"tmdb": 67890, "imdb": "tt0000000"},
+            },
+            "watched_at": "2023-01-01T00:00:00.000Z",
+        }
+
+        trakt_importer.process_watched_movie(entry)
+
+        self.assertEqual(len(trakt_importer.bulk_media[MediaTypes.MOVIE.value]), 1)
+        self.assertNotIn(MediaTypes.ANIME.value, trakt_importer.bulk_media)

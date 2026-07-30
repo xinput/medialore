@@ -16,17 +16,26 @@ class MovieWebhookMixin:
         tmdb_id = ids["tmdb_id"]
         imdb_id = ids["imdb_id"]
 
+        if not tmdb_id and imdb_id:
+            logger.debug("No TMDB ID found, looking up via IMDB ID: %s", imdb_id)
+            response = app.providers.tmdb.find(imdb_id, "imdb_id")
+            if response.get("movie_results"):
+                tmdb_id = response["movie_results"][0]["id"]
+                logger.info("Found matching TMDB ID: %s", tmdb_id)
+
+        if not tmdb_id:
+            if imdb_id:
+                logger.warning("No matching TMDB ID found for IMDB ID: %s", imdb_id)
+            else:
+                logger.warning(
+                    "No TMDB or IMDB ID found for movie, skipping processing",
+                )
+            return
+
         if user.anime_enabled:
             mapping_data = anime_mappings.fetch_mapping_data()
-            mal_id = None
-            source = None
-
-            if tmdb_id:
-                mal_id, _ = anime_mappings.get_mal_id_from_tmdb_movie(
-                    mapping_data,
-                    tmdb_id,
-                )
-                source = "TMDB"
+            mal_id, _ = anime_mappings.get_mal_id_from_tmdb_movie(mapping_data, tmdb_id)
+            source = "TMDB"
 
             if not mal_id and imdb_id:
                 mal_id, _ = anime_mappings.get_mal_id_from_imdb(mapping_data, imdb_id)
@@ -38,27 +47,11 @@ class MovieWebhookMixin:
                     mal_id,
                     source,
                 )
-                self._handle_anime(mal_id, 1, payload, user)
+                self._handle_anime_movie(tmdb_id, payload, user)
                 return
 
-        if tmdb_id:
-            logger.info("Detected movie via TMDB ID: %s", tmdb_id)
-            self._handle_movie(tmdb_id, payload, user)
-        elif imdb_id:
-            logger.debug("No TMDB ID found, looking up via IMDB ID: %s", imdb_id)
-            response = app.providers.tmdb.find(imdb_id, "imdb_id")
-
-            if response.get("movie_results"):
-                media_id = response["movie_results"][0]["id"]
-                logger.info("Found matching TMDB ID: %s", media_id)
-                self._handle_movie(media_id, payload, user)
-            else:
-                logger.warning(
-                    "No matching TMDB ID found for IMDB ID: %s",
-                    imdb_id,
-                )
-        else:
-            logger.warning("No TMDB or IMDB ID found for movie, skipping processing")
+        logger.info("Detected movie via TMDB ID: %s", tmdb_id)
+        self._handle_movie(tmdb_id, payload, user)
 
     def _handle_movie(self, media_id, payload, user):
         """Handle movie playback event."""

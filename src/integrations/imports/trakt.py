@@ -261,6 +261,12 @@ class TraktImporter:
                 "item",
             )
         }
+        self.existing_animemovie_instances = {
+            (anime.item.media_id, anime.item.source, anime.end_date)
+            for anime in app.models.Anime.objects.filter(user=self.user).select_related(
+                "item",
+            )
+        }
         self.existing_animeepisode_instances = {
             (
                 episode.item.media_id,
@@ -410,6 +416,16 @@ class TraktImporter:
         )
         return None
 
+    def _get_imdb_id(self, entry_data):
+        """Extract IMDB ID from entry data, if any."""
+        if (
+            "ids" in entry_data
+            and "imdb" in entry_data["ids"]
+            and entry_data["ids"]["imdb"]
+        ):
+            return str(entry_data["ids"]["imdb"])
+        return None
+
     def _get_tvdb_id(self, entry_data):
         """Extract TVDB ID from entry data, if any."""
         if (
@@ -456,6 +472,25 @@ class TraktImporter:
             )
             for season in series_data["related"]["seasons"]
         )
+
+    def _is_anime_movie(self, tmdb_id, imdb_id):
+        """Return whether a Trakt movie is anime, per the MAL/AniBridge mapping.
+
+        Detection only - metadata still comes from TMDB, matching how
+        _is_tvdb_anime is used purely to route TV shows/seasons while their
+        metadata stays TVDB-sourced.
+        """
+        if not self.user.anime_enabled:
+            return False
+
+        mal_id, _ = anime_mappings.get_mal_id_from_tmdb_movie(
+            self.mapping_data,
+            tmdb_id,
+        )
+        if not mal_id and imdb_id:
+            mal_id, _ = anime_mappings.get_mal_id_from_imdb(self.mapping_data, imdb_id)
+
+        return bool(mal_id)
 
     def _get_metadata(
         self,
@@ -610,6 +645,10 @@ class TraktImporter:
         if not tmdb_id:
             return
 
+        if self._is_anime_movie(tmdb_id, self._get_imdb_id(movie)):
+            self._process_watched_anime_movie(entry, tmdb_id)
+            return
+
         watched_at = entry["watched_at"]
         watched_at_dt = parse_datetime(watched_at)
 
@@ -651,6 +690,57 @@ class TraktImporter:
 
         self.media_instances[MediaTypes.MOVIE.value][key].append(movie_obj)
         self.bulk_media[MediaTypes.MOVIE.value].append(movie_obj)
+
+    def _process_watched_anime_movie(self, entry, tmdb_id):
+        """Process a single anime movie watch event.
+
+        Detection (routing here at all) is MAL/AniBridge-based - see
+        _is_anime_movie - but metadata is fetched as a plain TMDB movie, then
+        stored under the Anime media type. This matches how TVDB-native anime
+        series/seasons source their metadata from TVDB rather than MAL.
+        """
+        movie = entry["movie"]
+        watched_at = entry["watched_at"]
+        watched_at_dt = parse_datetime(watched_at)
+
+        if self.mode == "overwrite":
+            helpers.should_process_media(
+                self.existing_media,
+                self.to_delete,
+                MediaTypes.ANIME.value,
+                Sources.TMDB.value,
+                tmdb_id,
+                self.mode,
+            )
+        else:
+            dedup_key = (tmdb_id, Sources.TMDB.value, watched_at_dt)
+            if dedup_key in self.existing_animemovie_instances:
+                return
+            self.existing_animemovie_instances.add(dedup_key)
+
+        metadata = self._get_metadata(MediaTypes.MOVIE.value, tmdb_id, movie["title"])
+        if not metadata:
+            return
+
+        item = self._get_or_create_item(MediaTypes.ANIME.value, tmdb_id, metadata)
+
+        key = f"{tmdb_id}"
+
+        anime_obj = app.models.Anime(
+            item=item,
+            user=self.user,
+            end_date=watched_at,
+            status=Status.COMPLETED.value,
+            progress=1,
+        )
+        helpers.backdate_media_instance(
+            anime_obj,
+            MediaTypes.ANIME.value,
+            watched_at_dt,
+        )
+
+        self.media_instances[MediaTypes.ANIME.value][key].append(anime_obj)
+        self.bulk_media[MediaTypes.ANIME.value].append(anime_obj)
 
     def _get_episode_image(self, episode_number, season_metadata):
         """Extract episode image URL from season metadata."""
