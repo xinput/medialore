@@ -257,23 +257,25 @@ class MediaListViewTests(TestCase):
         self.assertEqual(response.status_code, 200)
         self.assertEqual(response.context["media_type"], MediaTypes.ANIME.value)
 
-    def test_merged_anime_page_shows_only_animeseries_section(self):
-        """Test the merged Anime page never builds the legacy anime_section."""
+    def test_merged_anime_page_shows_both_sections(self):
+        """Test the merged Anime page builds both the movie and series sections."""
         response = self.client.get(
             reverse("medialist", args=[self.user.username, MediaTypes.ANIME.value])
         )
 
         self.assertEqual(response.status_code, 200)
         self.assertTemplateUsed(response, "app/media_list_merged.html")
-        self.assertNotIn("anime_section", response.context)
+        self.assertIn("anime_section", response.context)
         self.assertIn("animeseries_section", response.context)
+        self.assertEqual(
+            response.context["anime_section"]["media_list"].paginator.count, 1,
+        )
         self.assertEqual(
             response.context["animeseries_section"]["media_list"].paginator.count, 1,
         )
-        self.assertNotContains(response, "Anime Series")
 
     def test_merged_anime_page_omits_animeseries_section_when_disabled(self):
-        """Test the merged Anime page shows neither section when animeseries is off."""
+        """Test the merged Anime page drops only the series section when it's off."""
         self.user.animeseries_enabled = False
         self.user.save(update_fields=["animeseries_enabled"])
 
@@ -282,8 +284,21 @@ class MediaListViewTests(TestCase):
         )
 
         self.assertEqual(response.status_code, 200)
-        self.assertNotIn("anime_section", response.context)
+        self.assertIn("anime_section", response.context)
         self.assertNotIn("animeseries_section", response.context)
+
+    def test_merged_anime_page_omits_anime_section_when_disabled(self):
+        """Test the merged Anime page drops only the movie section when it's off."""
+        self.user.anime_enabled = False
+        self.user.save(update_fields=["anime_enabled"])
+
+        response = self.client.get(
+            reverse("medialist", args=[self.user.username, MediaTypes.ANIME.value])
+        )
+
+        self.assertEqual(response.status_code, 200)
+        self.assertNotIn("anime_section", response.context)
+        self.assertIn("animeseries_section", response.context)
 
     def test_anime_htmx_request_uses_single_section_path(self):
         """Test HTMX request for anime uses the single-type partial, not merged page."""

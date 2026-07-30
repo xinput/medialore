@@ -317,6 +317,10 @@ def media_list(request, username, media_type):  # noqa: C901, PLR0912 redirect +
             "media_type": MediaTypes.ANIME.value,
             "target_user": target_user,
         }
+        if target_user.anime_enabled:
+            merged_context["anime_section"] = _build_media_list_section(
+                request, target_user, MediaTypes.ANIME.value,
+            )
         if target_user.animeseries_enabled:
             merged_context["animeseries_section"] = _build_media_list_section(
                 request, target_user, MediaTypes.ANIME_SERIES.value,
