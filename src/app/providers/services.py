@@ -225,7 +225,11 @@ def get_media_metadata(
         return manual.metadata(media_id, media_type)
 
     metadata_retrievers = {
-        MediaTypes.ANIME.value: lambda: mal.anime(media_id),
+        MediaTypes.ANIME.value: lambda: (
+            tmdb.movie(media_id)
+            if source == Sources.TMDB.value
+            else mal.anime(media_id)
+        ),
         MediaTypes.ANIME_SERIES.value: lambda: anime_metadata.series(media_id),
         "anime_series_with_seasons": lambda: anime_metadata.series_with_seasons(
             media_id,

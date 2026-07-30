@@ -175,6 +175,21 @@ class ServicesTests(TestCase):
 
         mock_anime.assert_called_once_with("1")
 
+    @patch("app.providers.tmdb.movie")
+    def test_get_media_metadata_anime_tmdb(self, mock_movie):
+        """Test get_media_metadata routes TMDB-sourced anime (movies) to TMDB."""
+        mock_movie.return_value = {"title": "Perfect Blue"}
+
+        result = services.get_media_metadata(
+            MediaTypes.ANIME.value,
+            "10494",
+            Sources.TMDB.value,
+        )
+
+        self.assertEqual(result, {"title": "Perfect Blue"})
+
+        mock_movie.assert_called_once_with("10494")
+
     @patch("app.providers.mangaupdates.manga")
     def test_get_media_metadata_manga_mangaupdates(self, mock_manga):
         """Test the get_media_metadata function for manga from MangaUpdates."""

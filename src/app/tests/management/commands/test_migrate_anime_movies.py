@@ -145,4 +145,10 @@ class MigrateAnimeMoviesTests(TestCase):
         # Neither row's transaction commits, but both are independently
         # attempted and reported - one bad row must not abort the whole run.
         self.assertEqual(Movie.objects.count(), 2)
-        self.assertEqual(out.getvalue().count("SKIPPED: error"), 2)
+        detail_lines = [
+            line
+            for line in out.getvalue().splitlines()
+            if line.strip().startswith("- ") and "SKIPPED: error" in line
+        ]
+        self.assertEqual(len(detail_lines), 2)
+        self.assertIn("SKIPPED: error (boom): 2", out.getvalue())
