@@ -222,12 +222,13 @@ class SimklImporter:
                         continue
                     raise
 
-                tv_item, _ = app.models.Item.objects.get_or_create(
+                tv_item, _ = app.models.Item.objects.update_or_create(
                     media_id=tmdb_id,
                     source=Sources.TMDB.value,
                     media_type=MediaTypes.TV.value,
                     defaults={
                         "title": metadata["title"],
+                        "title_en": metadata.get("title_en", ""),
                         "image": metadata["image"],
                     },
                 )
@@ -265,13 +266,14 @@ class SimklImporter:
             episodes = season["episodes"]
             season_metadata = metadata[f"season/{season_number}"]
 
-            season_item, _ = app.models.Item.objects.get_or_create(
+            season_item, _ = app.models.Item.objects.update_or_create(
                 media_id=tmdb_id,
                 source=Sources.TMDB.value,
                 media_type=MediaTypes.SEASON.value,
                 season_number=season_number,
                 defaults={
                     "title": metadata["title"],
+                    "title_en": metadata.get("title_en", ""),
                     "image": season_metadata["image"],
                 },
             )
@@ -293,7 +295,7 @@ class SimklImporter:
             # Process episodes
             for episode in episodes:
                 ep_img = self._get_episode_image(episode, season_number, metadata)
-                episode_item, _ = app.models.Item.objects.get_or_create(
+                episode_item, _ = app.models.Item.objects.update_or_create(
                     media_id=tmdb_id,
                     source=Sources.TMDB.value,
                     media_type=MediaTypes.EPISODE.value,
@@ -301,6 +303,7 @@ class SimklImporter:
                     episode_number=episode["number"],
                     defaults={
                         "title": metadata["title"],
+                        "title_en": metadata.get("title_en", ""),
                         "image": ep_img,
                     },
                 )
@@ -373,12 +376,13 @@ class SimklImporter:
                         continue
                     raise
 
-                movie_item, _ = app.models.Item.objects.get_or_create(
+                movie_item, _ = app.models.Item.objects.update_or_create(
                     media_id=tmdb_id,
                     source=Sources.TMDB.value,
                     media_type=MediaTypes.MOVIE.value,
                     defaults={
                         "title": metadata["title"],
+                        "title_en": metadata.get("title_en", ""),
                         "image": metadata["image"],
                     },
                 )

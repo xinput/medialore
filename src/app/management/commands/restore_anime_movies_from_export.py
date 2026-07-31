@@ -127,6 +127,7 @@ class Command(BaseCommand):
             media_type=MediaTypes.ANIME.value,
             defaults={
                 "title": row["title"],
+                "title_en": row.get("title_en", ""),
                 "image": row["image"],
             },
         )

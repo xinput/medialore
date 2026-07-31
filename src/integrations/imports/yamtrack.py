@@ -136,6 +136,7 @@ class YamtrackImporter:
             episode_number=episode_number,
             defaults={
                 "title": row["title"],
+                "title_en": row.get("title_en", ""),
                 "image": row["image"],
             },
         )
@@ -192,6 +193,7 @@ class YamtrackImporter:
                 episode_number,
             )
             row["title"] = metadata["title"]
+            row["title_en"] = metadata.get("title_en", "")
             row["image"] = metadata["image"]
             return
 

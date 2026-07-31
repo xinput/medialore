@@ -119,6 +119,13 @@ class WeekStartDayChoices(models.TextChoices):
     SUNDAY = "sunday", "Sunday"
 
 
+class TitleLanguageChoices(models.TextChoices):
+    """Choices for TMDB-sourced title display language."""
+
+    DEFAULT = "default", "Instance default"
+    EN = "en", "English"
+
+
 class User(AbstractUser):
     """Custom user model."""
 
@@ -359,6 +366,13 @@ class User(AbstractUser):
         help_text="First day of the week",
     )
 
+    title_language = models.CharField(
+        max_length=10,
+        default=TitleLanguageChoices.DEFAULT,
+        choices=TitleLanguageChoices,
+        help_text="Preferred language for movie/TV/anime-movie titles",
+    )
+
     # Progress bar
     progress_bar = models.BooleanField(
         default=True,
@@ -530,6 +544,10 @@ class User(AbstractUser):
             models.CheckConstraint(
                 name="calendar_layout_valid",
                 condition=models.Q(calendar_layout__in=CalendarLayoutChoices.values),
+            ),
+            models.CheckConstraint(
+                name="title_language_valid",
+                condition=models.Q(title_language__in=TitleLanguageChoices.values),
             ),
             models.CheckConstraint(
                 name="lists_sort_valid",

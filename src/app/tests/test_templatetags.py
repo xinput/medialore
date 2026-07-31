@@ -604,3 +604,68 @@ class SidebarSearchMediaTypesTests(TestCase):
         result = app_tags.normalize_anime_search_type(MediaTypes.MOVIE.value, self.user)
 
         self.assertEqual(result, MediaTypes.MOVIE.value)
+
+
+class DisplayTitleTests(TestCase):
+    """Test the display_title filter's title_language preference handling."""
+
+    def setUp(self):
+        """Create a user and a TMDB-sourced movie item with both titles set."""
+        self.user = get_user_model().objects.create_user(
+            username="test",
+            password="12345",  # noqa: S106
+        )
+        self.item = Item(
+            media_id="10494",
+            source=Sources.TMDB.value,
+            media_type=MediaTypes.MOVIE.value,
+            title="Ein Deutscher Titel",
+            title_en="An English Title",
+        )
+
+    def test_default_preference_shows_default_title(self):
+        """Test the "default" preference (unchanged behavior) shows item.title."""
+        self.user.title_language = "default"
+
+        self.assertEqual(
+            app_tags.display_title(self.item, self.user), "Ein Deutscher Titel",
+        )
+
+    def test_en_preference_shows_title_en_when_set(self):
+        """Test the "en" preference shows title_en when it's populated."""
+        self.user.title_language = "en"
+
+        self.assertEqual(
+            app_tags.display_title(self.item, self.user), "An English Title",
+        )
+
+    def test_en_preference_falls_back_when_title_en_empty(self):
+        """Test the "en" preference falls back to item.title when title_en is empty.
+
+        Covers manual entries and TMDB content with no English translation -
+        both leave title_en at its default "".
+        """
+        self.user.title_language = "en"
+        self.item.title_en = ""
+
+        self.assertEqual(
+            app_tags.display_title(self.item, self.user), "Ein Deutscher Titel",
+        )
+
+    def test_season_suffix_applied_to_swapped_title(self):
+        """Test a season/episode suffix is appended to the swapped title too."""
+        self.user.title_language = "en"
+        self.item.media_type = MediaTypes.SEASON.value
+        self.item.season_number = 1
+
+        self.assertEqual(
+            app_tags.display_title(self.item, self.user), "An English Title S1",
+        )
+
+    def test_accepts_media_instance_via_item_attribute(self):
+        """Test a Media-like object (with a .item attribute) resolves correctly."""
+        self.user.title_language = "en"
+        media = MagicMock()
+        media.item = self.item
+
+        self.assertEqual(app_tags.display_title(media, self.user), "An English Title")

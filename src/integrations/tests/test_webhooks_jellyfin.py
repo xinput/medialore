@@ -725,6 +725,50 @@ class JellyfinWebhookTests(TestCase):
             ).exists(),
         )
 
+    @patch("app.providers.tmdb.movie")
+    def test_anime_movie_title_refreshes_on_second_touch(self, mock_movie):
+        """Test a second webhook call updates title/title_en, doesn't freeze it.
+
+        An earlier version of this write path used get_or_create, whose
+        defaults only apply on first creation - a title fetched under an
+        older TMDB_LANG (or an older translations state) would stay frozen
+        forever. It must now refresh on every touch.
+        """
+        payload = {
+            "Event": "Stop",
+            "Item": {"UserData": {"Played": True}},
+        }
+        # A single _handle_anime_movie() call triggers more than one
+        # tmdb.movie() call internally (the explicit fetch, plus another via
+        # Media.save()'s process_status() -> get_media_metadata() for the
+        # newly-created COMPLETED instance) - return_value (not side_effect)
+        # keeps every call within one invocation consistent.
+        mock_movie.return_value = {
+            "title": "Ein Deutscher Titel",
+            "title_en": "An English Title",
+            "image": "image1.jpg",
+            "max_progress": 1,
+        }
+        JellyfinWebhookProcessor()._handle_anime_movie("10494", payload, self.user)
+        item = Item.objects.get(
+            media_id="10494",
+            source=Sources.TMDB.value,
+            media_type=MediaTypes.ANIME.value,
+        )
+        self.assertEqual(item.title, "Ein Deutscher Titel")
+        self.assertEqual(item.title_en, "An English Title")
+
+        mock_movie.return_value = {
+            "title": "Ein Aktualisierter Titel",
+            "title_en": "An Updated Title",
+            "image": "image2.jpg",
+            "max_progress": 1,
+        }
+        JellyfinWebhookProcessor()._handle_anime_movie("10494", payload, self.user)
+        item.refresh_from_db()
+        self.assertEqual(item.title, "Ein Aktualisierter Titel")
+        self.assertEqual(item.title_en, "An Updated Title")
+
     def test_movie_mark_played(self):
         """Test webhook handles movie mark played event."""
         payload = {

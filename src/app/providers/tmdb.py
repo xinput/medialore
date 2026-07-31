@@ -158,7 +158,13 @@ def movie(media_id):
 
     if data is None:
         url = f"{base_url}/movie/{media_id}"
-        appends = ["recommendations", "external_ids", "credits", "watch/providers"]
+        appends = [
+            "recommendations",
+            "external_ids",
+            "credits",
+            "watch/providers",
+            "translations",
+        ]
         params = {
             **base_params,
             "append_to_response": ",".join(appends),
@@ -215,6 +221,7 @@ def movie(media_id):
             "source_url": f"https://www.themoviedb.org/movie/{media_id}",
             "media_type": MediaTypes.MOVIE.value,
             "title": response["title"],
+            "title_en": get_title_en(response.get("translations", {})),
             "max_progress": 1,
             "image": get_image_url(response["poster_path"]),
             "synopsis": get_synopsis(response["overview"]),
@@ -275,6 +282,7 @@ def enrich_season_with_tv_data(season_data, tv_data, media_id, season_number):
         f"https://www.themoviedb.org/tv/{media_id}/season/{season_number}"
     )
     season_data["title"] = tv_data["title"]
+    season_data["title_en"] = tv_data.get("title_en", "")
     season_data["tvdb_id"] = tv_data["tvdb_id"]
     season_data["external_links"] = tv_data["external_links"]
     season_data["genres"] = tv_data["genres"]
@@ -286,8 +294,12 @@ def enrich_season_with_tv_data(season_data, tv_data, media_id, season_number):
 def fetch_and_cache_seasons(media_id, season_numbers, tv_data):
     """Fetch uncached seasons from API and cache them."""
     url = f"{base_url}/tv/{media_id}"
-    base_append = "recommendations,external_ids,watch/providers"
-    max_seasons_per_request = 8
+    base_append = "recommendations,external_ids,watch/providers,translations"
+    # TMDB caps append_to_response at 20 objects total. base_append uses 4;
+    # each season now uses 3 (season/{n}, .../watch/providers,
+    # .../translations), so 5 seasons per request is the most that fits
+    # (4 + 5*3 = 19) - was 8 before the translations append was added.
+    max_seasons_per_request = 5
     fetched_tv_data = tv_data
     result_data = {}
 
@@ -295,7 +307,8 @@ def fetch_and_cache_seasons(media_id, season_numbers, tv_data):
         season_subset = season_numbers[i : i + max_seasons_per_request]
         append_text = ",".join(
             [
-                f"season/{season},season/{season}/watch/providers"
+                f"season/{season},season/{season}/watch/providers,"
+                f"season/{season}/translations"
                 for season in season_subset
             ]
         )
@@ -335,7 +348,9 @@ def fetch_and_cache_seasons(media_id, season_numbers, tv_data):
                 raise services.ProviderAPIError(msg, error=not_found_error, details=msg)
 
             season_data = process_season(
-                response[season_key], response[f"{season_key}/watch/providers"]
+                response[season_key],
+                response[f"{season_key}/watch/providers"],
+                response.get(f"{season_key}/translations", {}),
             )
             season_data = enrich_season_with_tv_data(
                 season_data,
@@ -390,7 +405,9 @@ def tv(media_id):
         url = f"{base_url}/tv/{media_id}"
         params = {
             **base_params,
-            "append_to_response": "recommendations,external_ids,watch/providers",
+            "append_to_response": (
+                "recommendations,external_ids,watch/providers,translations"
+            ),
         }
 
         try:
@@ -420,6 +437,7 @@ def process_tv(response):
         "source_url": f"https://www.themoviedb.org/tv/{response['id']}",
         "media_type": MediaTypes.TV.value,
         "title": response["name"],
+        "title_en": get_title_en(response.get("translations", {})),
         "max_progress": num_episodes,
         "image": get_image_url(response["poster_path"]),
         "synopsis": get_synopsis(response["overview"]),
@@ -457,7 +475,7 @@ def process_tv(response):
     }
 
 
-def process_season(response, providers_response):
+def process_season(response, providers_response, translations_response=None):
     """Process the metadata for the selected season from The Movie Database."""
     episodes = response["episodes"]
     num_episodes = len(episodes)
@@ -481,6 +499,7 @@ def process_season(response, providers_response):
         "source": Sources.TMDB.value,
         "media_type": MediaTypes.SEASON.value,
         "season_title": response["name"],
+        "season_title_en": get_title_en(translations_response or {}),
         "max_progress": episodes[-1]["episode_number"] if episodes else 0,
         "image": get_image_url(response["poster_path"]),
         "season_number": response["season_number"],
@@ -522,6 +541,23 @@ def get_title(response):
         return response["title"]
     except KeyError:
         return response["name"]
+
+
+def get_title_en(translations_response):
+    """Return the English title from a TMDB "translations" sub-resource.
+
+    Takes the translations sub-resource itself (e.g. response["translations"]
+    for a top-level movie/tv append, or response["season/{n}/translations"]
+    for a season append - TMDB nests season-path appends as sibling keys,
+    not inside the season dict). Empty string when the sub-resource is
+    missing, has no "en" entry, or the entry's title/name is itself blank
+    (TMDB sometimes translates only the overview, not the title).
+    """
+    for entry in translations_response.get("translations", []):
+        if entry.get("iso_639_1") == "en":
+            entry_data = entry.get("data", {})
+            return entry_data.get("title") or entry_data.get("name") or ""
+    return ""
 
 
 def get_start_date(date):

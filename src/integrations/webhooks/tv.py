@@ -186,12 +186,13 @@ class TVWebhookMixin:
         tv_metadata = app.providers.tmdb.tv_with_seasons(media_id, [season_number])
         season_metadata = tv_metadata[f"season/{season_number}"]
 
-        tv_item, _ = app.models.Item.objects.get_or_create(
+        tv_item, _ = app.models.Item.objects.update_or_create(
             media_id=media_id,
             source=Sources.TMDB.value,
             media_type=MediaTypes.TV.value,
             defaults={
                 "title": tv_metadata["title"],
+                "title_en": tv_metadata["title_en"],
                 "image": tv_metadata["image"],
             },
         )
@@ -212,13 +213,14 @@ class TVWebhookMixin:
         # toast on every single rewatch. Episode.save() already handles
         # every real transition correctly on its own.
 
-        season_item, _ = app.models.Item.objects.get_or_create(
+        season_item, _ = app.models.Item.objects.update_or_create(
             media_id=media_id,
             source=Sources.TMDB.value,
             media_type=MediaTypes.SEASON.value,
             season_number=season_number,
             defaults={
                 "title": tv_metadata["title"],
+                "title_en": tv_metadata["title_en"],
                 "image": season_metadata["image"],
             },
         )

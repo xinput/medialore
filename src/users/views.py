@@ -24,6 +24,7 @@ from users.models import (
     DateFormatChoices,
     QuickWatchDateChoices,
     TimeFormatChoices,
+    TitleLanguageChoices,
     WeekStartDayChoices,
 )
 
@@ -303,6 +304,7 @@ def preferences(request):
                 "date_format_choices": DateFormatChoices.choices,
                 "time_format_choices": TimeFormatChoices.choices,
                 "week_start_day_choices": WeekStartDayChoices.choices,
+                "title_language_choices": TitleLanguageChoices.choices,
                 "watch_provider_choices": watch_provider_regions,
             },
         )
@@ -336,6 +338,9 @@ def preferences(request):
     week_start_day = request.POST.get("week_start_day")
     if week_start_day in WeekStartDayChoices.values:
         request.user.week_start_day = week_start_day
+    title_language = request.POST.get("title_language")
+    if title_language in TitleLanguageChoices.values:
+        request.user.title_language = title_language
     media_types_checked = request.POST.getlist("media_types_checkboxes")
 
     provider_region = request.POST.get("watch_provider_region", "")

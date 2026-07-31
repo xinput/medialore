@@ -88,6 +88,7 @@ class Command(BaseCommand):
             media_type=MediaTypes.ANIME.value,
             defaults={
                 "title": movie.item.title,
+                "title_en": movie.item.title_en,
                 "image": movie.item.image,
             },
         )

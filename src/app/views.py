@@ -386,10 +386,30 @@ def media_search(request):
     return render(request, "app/search.html", context)
 
 
+def _apply_title_language_preference(metadata, user):
+    """Swap a metadata dict's title fields to their English variants, in place.
+
+    media_details/season_details render straight from a live provider
+    metadata dict (not from an Item), so the display_title template filter
+    doesn't apply there - this does the equivalent swap once, in the view,
+    before the dict reaches the template. No-op when the user doesn't
+    prefer English, or when no English variant was fetched (non-TMDB
+    sources, or TMDB content with no English translation entry).
+    """
+    if user.title_language != "en":
+        return metadata
+    if metadata.get("title_en"):
+        metadata["title"] = metadata["title_en"]
+    if metadata.get("season_title_en"):
+        metadata["season_title"] = metadata["season_title_en"]
+    return metadata
+
+
 @require_GET
 def media_details(request, source, media_type, media_id, title):  # noqa: ARG001 title for URL
     """Return the details page for a media item."""
     media_metadata = services.get_media_metadata(media_type, media_id, source)
+    _apply_title_language_preference(media_metadata, request.user)
 
     user_medias = BasicMedia.objects.filter_media_prefetch(
         request.user,
@@ -453,6 +473,8 @@ def season_details(request, source, media_type, media_id, title, season_number):
         [season_number],
     )
     season_metadata = series_metadata[f"season/{season_number}"]
+    _apply_title_language_preference(series_metadata, request.user)
+    _apply_title_language_preference(season_metadata, request.user)
 
     if "related" in series_metadata:
         series_metadata["related"]["seasons"] = helpers.filter_hidden_specials(
@@ -584,6 +606,7 @@ def sync_metadata(request, source, media_type, media_id, season_number=None):
             season_number=season_number,
             defaults={
                 "title": metadata["title"],
+                "title_en": metadata.get("title_en", ""),
                 "image": metadata["image"],
             },
         )
@@ -745,13 +768,14 @@ def media_save(request):
             source,
             [season_number],
         )
-        item, _ = Item.objects.get_or_create(
+        item, _ = Item.objects.update_or_create(
             media_id=media_id,
             source=source,
             media_type=media_type,
             season_number=season_number,
             defaults={
                 "title": metadata["title"],
+                "title_en": metadata.get("title_en", ""),
                 "image": metadata["image"],
             },
         )
@@ -845,8 +869,9 @@ def episode_save(request):
         )
         season_metadata = series_metadata[f"season/{season_number}"]
         show_title = season_metadata["title"] if is_anime else series_metadata["title"]
+        show_title_en = "" if is_anime else series_metadata.get("title_en", "")
 
-        item, _ = Item.objects.get_or_create(
+        item, _ = Item.objects.update_or_create(
             media_id=media_id,
             source=Sources.TVDB.value if is_anime else Sources.TMDB.value,
             media_type=(
@@ -855,6 +880,7 @@ def episode_save(request):
             season_number=season_number,
             defaults={
                 "title": show_title,
+                "title_en": show_title_en,
                 "image": season_metadata["image"],
             },
         )

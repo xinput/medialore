@@ -30,12 +30,13 @@ class AnimeWebhookMixin:
             return
 
         anime_metadata = app.providers.tmdb.movie(tmdb_id)
-        anime_item, _ = app.models.Item.objects.get_or_create(
+        anime_item, _ = app.models.Item.objects.update_or_create(
             media_id=tmdb_id,
             source=Sources.TMDB.value,
             media_type=MediaTypes.ANIME.value,
             defaults={
                 "title": anime_metadata["title"],
+                "title_en": anime_metadata["title_en"],
                 "image": anime_metadata["image"],
             },
         )

@@ -97,6 +97,12 @@ class Item(CalendarTriggerMixin, models.Model):
         default=MediaTypes.MOVIE.value,
     )
     title = models.TextField()
+    title_en = models.TextField(
+        blank=True,
+        default="",
+        help_text="English title, from TMDB's translations data. Empty when "
+        "unavailable (non-TMDB sources, or no English translation entry).",
+    )
     image = models.URLField()  # if add default, custom media entry will show the value
     season_number = models.PositiveIntegerField(null=True, blank=True)
     episode_number = models.PositiveIntegerField(null=True, blank=True)
@@ -205,7 +211,15 @@ class Item(CalendarTriggerMixin, models.Model):
 
     def __str__(self):
         """Return the name of the item."""
-        name = self.title
+        return self.name_with_suffix(self.title)
+
+    def name_with_suffix(self, title):
+        """Append the season/episode suffix (if any) to an arbitrary title string.
+
+        Shared by __str__ and display_title so a language-swapped title gets
+        the same " S{n}E{n}" suffix as the default title.
+        """
+        name = title
         if self.season_number is not None:
             name += f" S{self.season_number}"
             if self.episode_number is not None:
@@ -251,6 +265,7 @@ class Item(CalendarTriggerMixin, models.Model):
                     source=self.source,
                     media_type=parent_media_type,
                     title=parent_metadata["title"],
+                    title_en=parent_metadata.get("title_en", ""),
                     image=parent_metadata["image"],
                 )
                 logger.info(
@@ -1341,13 +1356,14 @@ class TV(Media):
         for season_number in season_numbers:
             season_metadata = tv_with_seasons_metadata[f"season/{season_number}"]
 
-            item, _ = Item.objects.get_or_create(
+            item, _ = Item.objects.update_or_create(
                 media_id=self.item.media_id,
                 source=self.item.source,
                 media_type=MediaTypes.SEASON.value,
                 season_number=season_number,
                 defaults={
                     "title": self.item.title,
+                    "title_en": self.item.title_en,
                     "image": season_metadata["image"],
                 },
             )
@@ -1432,13 +1448,14 @@ class TV(Media):
 
         season_data = min(related_seasons, key=lambda season: season["season_number"])
 
-        item, _ = Item.objects.get_or_create(
+        item, _ = Item.objects.update_or_create(
             media_id=self.item.media_id,
             source=self.item.source,
             media_type=MediaTypes.SEASON.value,
             season_number=season_data["season_number"],
             defaults={
                 "title": self.item.title,
+                "title_en": self.item.title_en,
                 "image": season_data.get("image", ""),
             },
         )
@@ -1506,13 +1523,14 @@ class TV(Media):
                 current_date,
             ):
                 if next_unwatched_season is None:
-                    item, _ = Item.objects.get_or_create(
+                    item, _ = Item.objects.update_or_create(
                         media_id=self.item.media_id,
                         source=self.item.source,
                         media_type=MediaTypes.SEASON.value,
                         season_number=season_number,
                         defaults={
                             "title": self.item.title,
+                            "title_en": self.item.title_en,
                             "image": season_data.get("image", ""),
                         },
                     )
@@ -1526,13 +1544,14 @@ class TV(Media):
                 break
 
             if next_unwatched_season is None:
-                item, _ = Item.objects.get_or_create(
+                item, _ = Item.objects.update_or_create(
                     media_id=self.item.media_id,
                     source=self.item.source,
                     media_type=MediaTypes.SEASON.value,
                     season_number=season_number,
                     defaults={
                         "title": self.item.title,
+                        "title_en": self.item.title_en,
                         "image": season_data["image"],
                     },
                 )
@@ -1916,12 +1935,13 @@ class Season(Media):
             else:
                 status = self.status
 
-            item, _ = Item.objects.get_or_create(
+            item, _ = Item.objects.update_or_create(
                 media_id=self.item.media_id,
                 source=Sources.TMDB.value,
                 media_type=MediaTypes.TV.value,
                 defaults={
                     "title": tv_metadata["title"],
+                    "title_en": tv_metadata.get("title_en", ""),
                     "image": tv_metadata["image"],
                 },
             )
@@ -2002,7 +2022,7 @@ class Season(Media):
                     image = settings.IMG_NONE
                 break
 
-        item, _ = Item.objects.get_or_create(
+        item, _ = Item.objects.update_or_create(
             media_id=self.item.media_id,
             source=self.item.source,
             media_type=MediaTypes.EPISODE.value,
@@ -2010,6 +2030,7 @@ class Season(Media):
             episode_number=episode_number,
             defaults={
                 "title": self.item.title,
+                "title_en": self.item.title_en,
                 "image": image,
             },
         )

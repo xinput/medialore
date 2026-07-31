@@ -301,7 +301,7 @@
       {% if top_rated %}
         <div class="media-grid">
           {% for media in top_rated %}
-            {% include "app/components/media_card.html" with media=media item=media.item title=media.item from_grid=True secondary_color=True %}
+            {% include "app/components/media_card.html" with media=media item=media.item title=media.item|display_title:request.user from_grid=True secondary_color=True %}
           {% endfor %}
         </div>
       {% else %}
@@ -355,7 +355,7 @@
                       <div class="flex items-start gap-4">
                         <div class="shrink-0 order-0">
                           <a href="{{ media.item|media_url }}">
-                            <img alt="{{ media.item }}"
+                            <img alt="{{ media.item|display_title:request.user }}"
                                  class="lazyload w-16 h-24 rounded-md bg-surface-input {% if media.item.image != IMG_NONE %}object-cover{% endif %} hover:opacity-80 transition-opacity"
                                  src="{{ IMG_NONE }}"
                                  data-src="{{ media.item.image }}">
@@ -364,7 +364,7 @@
                         <div class="flex-1 min-w-0">
                           <h4 class="font-medium">
                             <a href="{{ media.item|media_url }}"
-                               class="hover:text-accent transition-colors line-clamp-2">{{ media.item }}</a>
+                               class="hover:text-accent transition-colors line-clamp-2">{{ media.item|display_title:request.user }}</a>
                           </h4>
                           <div class="text-sm text-muted mt-1">
                             <p>

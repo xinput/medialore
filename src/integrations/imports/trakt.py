@@ -550,10 +550,11 @@ class TraktImporter:
 
         defaults = {
             "title": metadata["title"],
+            "title_en": metadata.get("title_en", ""),
             "image": metadata["image"],
         }
 
-        item, _ = app.models.Item.objects.get_or_create(
+        item, _ = app.models.Item.objects.update_or_create(
             **item_kwargs,
             defaults=defaults,
         )

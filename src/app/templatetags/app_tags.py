@@ -77,6 +77,24 @@ def date_format(datetime, user):
 
 
 @register.filter
+def display_title(item_or_media, user):
+    """Return an item's title, honoring the user's title_language preference.
+
+    Args:
+        item_or_media: an Item instance, or any Media instance (uses its .item)
+        user: User object to get the title_language preference from
+
+    Falls back to the default title when English is preferred but the item
+    has no title_en (manual entries, non-TMDB sources, or TMDB content with
+    no English translation entry).
+    """
+    item = getattr(item_or_media, "item", item_or_media)
+    if user.title_language == "en" and item.title_en:
+        return item.name_with_suffix(item.title_en)
+    return str(item)
+
+
+@register.filter
 def iso_date_format(value, user):
     """Format an ISO date string (YYYY-MM-DD) using user's preferred date format.
 

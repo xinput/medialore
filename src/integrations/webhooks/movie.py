@@ -67,12 +67,13 @@ class MovieWebhookMixin:
             return
 
         movie_metadata = app.providers.tmdb.movie(media_id)
-        movie_item, _ = app.models.Item.objects.get_or_create(
+        movie_item, _ = app.models.Item.objects.update_or_create(
             media_id=media_id,
             source=Sources.TMDB.value,
             media_type=MediaTypes.MOVIE.value,
             defaults={
                 "title": movie_metadata["title"],
+                "title_en": movie_metadata["title_en"],
                 "image": movie_metadata["image"],
             },
         )
