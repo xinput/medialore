@@ -11,6 +11,7 @@ from django.db.models import Q
 from django.http import JsonResponse
 from django.shortcuts import get_object_or_404, redirect, render
 from django.template.defaultfilters import pluralize
+from django.utils.translation import get_language_info
 from django.views.decorators.http import require_GET, require_http_methods, require_POST
 from django_celery_beat.models import PeriodicTask
 
@@ -279,6 +280,18 @@ def test_push(request):
     return redirect("notifications")
 
 
+def get_instance_title_language_name():
+    """Return the human-readable name of the instance's TMDB_LANG setting.
+
+    Falls back to the raw code if Django's locale registry doesn't
+    recognize it (e.g. a region-qualified code like "de-DE").
+    """
+    try:
+        return get_language_info(settings.TMDB_LANG)["name"]
+    except KeyError:
+        return settings.TMDB_LANG
+
+
 @require_http_methods(["GET", "POST"])
 def preferences(request):
     """Render the preferences settings page."""
@@ -305,6 +318,7 @@ def preferences(request):
                 "time_format_choices": TimeFormatChoices.choices,
                 "week_start_day_choices": WeekStartDayChoices.choices,
                 "title_language_choices": TitleLanguageChoices.choices,
+                "instance_title_language_name": get_instance_title_language_name(),
                 "watch_provider_choices": watch_provider_regions,
             },
         )

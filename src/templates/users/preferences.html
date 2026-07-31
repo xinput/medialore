@@ -271,7 +271,7 @@
                   class="ml-4 p-2 bg-surface-input rounded-md text-primary text-sm border border-border focus:outline-none focus:ring-2 focus:ring-indigo-400">
             {% for choice in title_language_choices %}
               <option value="{{ choice.0 }}"
-                      {% if user.title_language == choice.0 %}selected{% endif %}>{{ choice.1 }}</option>
+                      {% if user.title_language == choice.0 %}selected{% endif %}>{% if choice.0 == "default" %}{{ choice.1 }} ({{ instance_title_language_name }}){% else %}{{ choice.1 }}{% endif %}</option>
             {% endfor %}
           </select>
         </div>
