@@ -70,12 +70,17 @@ class Command(BaseCommand):
 
     @staticmethod
     def _migrate_row(movie):
-        """Move a Movie row's data onto an Anime row, then delete the Movie row.
+        """Move a Movie row's data onto a new Anime row, then delete the Movie row.
 
-        Runs inside the caller's transaction. If the user already has an
-        Anime row for this exact item (e.g. a repeat watch was already
-        imported correctly after detection was added), the duplicate Movie
-        row is simply dropped rather than creating a second Anime row.
+        Runs inside the caller's transaction. Always creates one Anime row
+        per Movie row, even if the user already has another Anime row for
+        this exact item - neither Movie nor Anime enforces uniqueness on
+        (user, item), since multiple rows there represent separate watch/
+        rewatch instances (e.g. Trakt imports one Movie row per distinct
+        watched_at). Silently dropping a Movie row instead of migrating it
+        would delete that watch's score/date/notes with no way to recover
+        them - HistoricalRecords is configured with cascade_delete_history,
+        so deleting a row deletes its audit trail too.
         """
         item, _ = Item.objects.get_or_create(
             media_id=movie.item.media_id,
@@ -86,10 +91,6 @@ class Command(BaseCommand):
                 "image": movie.item.image,
             },
         )
-
-        if Anime.objects.filter(user=movie.user, item=item).exists():
-            movie.delete()
-            return "MERGED (duplicate Movie row deleted)"
 
         anime = Anime(
             item=item,

@@ -20,13 +20,20 @@ class MigrateAnimeMoviesTests(TestCase):
         )
 
     def _create_movie(self, tmdb_id, title, **kwargs):
-        """Create a Movie row backed by a TMDB-sourced Item."""
-        item = Item.objects.create(
+        """Create a Movie row backed by a TMDB-sourced Item.
+
+        Reuses an existing Item for repeat calls with the same tmdb_id,
+        matching real usage - Item is shared/deduped across watch instances,
+        only the Movie row itself is separate per watch.
+        """
+        item, _ = Item.objects.get_or_create(
             media_id=str(tmdb_id),
             source=Sources.TMDB.value,
             media_type=MediaTypes.MOVIE.value,
-            title=title,
-            image="http://example.com/poster.jpg",
+            defaults={
+                "title": title,
+                "image": "http://example.com/poster.jpg",
+            },
         )
         defaults = {
             "status": Status.COMPLETED.value,
@@ -97,50 +104,48 @@ class MigrateAnimeMoviesTests(TestCase):
         self.assertIn("found no anime", out.getvalue())
 
     @patch("app.providers.anime_mappings.fetch_mapping_data")
-    def test_apply_merges_duplicate_when_anime_already_exists(self, mock_fetch):
-        """A stray Movie row for an item the user already has as Anime is dropped."""
-        mock_fetch.return_value = {"tmdb_movie:10494": {"mal:437": {}}}
-        movie = self._create_movie(10494, "Perfect Blue")
+    def test_apply_preserves_repeat_watches_as_separate_anime_rows(self, mock_fetch):
+        """Two Movie rows for the same item (rewatch) both become Anime rows.
 
-        anime_item = Item.objects.create(
-            media_id="10494",
-            source=Sources.TMDB.value,
-            media_type=MediaTypes.ANIME.value,
-            title="Perfect Blue",
-            image="http://example.com/poster.jpg",
-        )
-        with patch(
-            "app.models.providers.services.get_media_metadata",
-        ) as mock_get_metadata:
-            mock_get_metadata.return_value = {"max_progress": 1}
-            Anime.objects.create(
-                item=anime_item,
-                user=self.user,
-                status=Status.COMPLETED.value,
-                progress=1,
-            )
+        Neither Movie nor Anime enforces uniqueness on (user, item) - multiple
+        rows represent separate watch instances. An earlier version of this
+        command deleted the second row instead of migrating it, silently
+        losing that watch's score/date/notes with no way to recover them.
+        """
+        mock_fetch.return_value = {"tmdb_movie:10494": {"mal:437": {}}}
+        first_watch = datetime(2023, 1, 1, tzinfo=UTC)
+        second_watch = datetime(2024, 6, 1, tzinfo=UTC)
+        self._create_movie(10494, "Perfect Blue", score=7, end_date=first_watch)
+        self._create_movie(10494, "Perfect Blue", score=9, end_date=second_watch)
 
         out = StringIO()
         call_command("migrate_anime_movies", "--apply", stdout=out)
 
-        self.assertFalse(Movie.objects.filter(pk=movie.pk).exists())
-        self.assertEqual(Anime.objects.filter(item=anime_item).count(), 1)
-        self.assertIn("MERGED", out.getvalue())
+        self.assertEqual(Movie.objects.count(), 0)
+        anime_rows = Anime.objects.filter(item__media_id="10494")
+        self.assertEqual(anime_rows.count(), 2)
+        self.assertEqual(
+            sorted(anime_rows.values_list("score", "end_date")),
+            sorted([(7, first_watch), (9, second_watch)]),
+        )
+        self.assertEqual(out.getvalue().count("MIGRATED"), 3)
 
-    @patch("app.management.commands.migrate_anime_movies.Item.objects.get_or_create")
     @patch("app.providers.anime_mappings.fetch_mapping_data")
-    def test_error_in_one_row_does_not_abort_run(self, mock_fetch, mock_get_or_create):
+    def test_error_in_one_row_does_not_abort_run(self, mock_fetch):
         """Test a row raising an error is reported but doesn't stop the others."""
         mock_fetch.return_value = {
             "tmdb_movie:10494": {"mal:437": {}},
             "tmdb_movie:111": {"mal:222": {}},
         }
-        mock_get_or_create.side_effect = RuntimeError("boom")
         self._create_movie(10494, "Perfect Blue")
         self._create_movie(111, "Another Anime Movie")
 
         out = StringIO()
-        call_command("migrate_anime_movies", "--apply", stdout=out)
+        with patch(
+            "app.management.commands.migrate_anime_movies.Item.objects.get_or_create",
+            side_effect=RuntimeError("boom"),
+        ):
+            call_command("migrate_anime_movies", "--apply", stdout=out)
 
         # Neither row's transaction commits, but both are independently
         # attempted and reported - one bad row must not abort the whole run.
