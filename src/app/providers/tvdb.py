@@ -17,6 +17,45 @@ ACCESS_TOKEN_TIMEOUT = 60 * 60 * 24 * 29  # tokens are valid for 1 month
 TMDB_REMOTE_ID_TYPE = 12
 TMDB_REMOTE_ID_SOURCE_NAME = "TheMovieDB.com"
 DEFAULT_TRANSLATION_LANG = "eng"
+# TVDB's translation endpoints take 3-letter ISO 639-2 codes, but TMDB_LANG
+# is configured as a 2-letter ISO 639-1 code (TMDB's own convention) - e.g.
+# TMDB_LANG="de" sent as-is 404s against TVDB (no such 2-letter language
+# code there), silently falling through to the English default every time
+# regardless of TMDB_LANG. Only the common cases are mapped; anything
+# unmapped is passed through as-is (same as before this map existed).
+ISO_639_1_TO_TVDB_LANG = {
+    "de": "deu",
+    "fr": "fra",
+    "es": "spa",
+    "it": "ita",
+    "pt": "por",
+    "nl": "nld",
+    "ru": "rus",
+    "ja": "jpn",
+    "ko": "kor",
+    "zh": "zho",
+    "ar": "ara",
+    "tr": "tur",
+    "pl": "pol",
+    "sv": "swe",
+    "da": "dan",
+    "fi": "fin",
+    "no": "nor",
+    "cs": "ces",
+    "el": "ell",
+    "hu": "hun",
+    "he": "heb",
+    "hi": "hin",
+    "th": "tha",
+    "vi": "vie",
+    "uk": "ukr",
+    "ro": "ron",
+}
+
+
+def to_tvdb_lang(iso_639_1_code):
+    """Convert a 2-letter TMDB_LANG code to TVDB's 3-letter translation code."""
+    return ISO_639_1_TO_TVDB_LANG.get(iso_639_1_code, iso_639_1_code)
 
 
 def handle_error(error):
@@ -261,7 +300,7 @@ def search(query, page):
                 return helpers.format_search_response(page, 1, 0, [])
 
         results = response.get("data") or []
-        lang = settings.TMDB_LANG
+        lang = to_tvdb_lang(settings.TMDB_LANG)
         formatted = [
             {
                 "media_id": result["tvdb_id"],
@@ -429,7 +468,7 @@ def process_series(response, media_id):
 
     Shapes the response into Almanac's anime metadata contract.
     """
-    translation = get_translation("series", media_id, settings.TMDB_LANG)
+    translation = get_translation("series", media_id, to_tvdb_lang(settings.TMDB_LANG))
     title = translation["name"] or response["name"]
     episodes = get_series_episodes(media_id)
 
@@ -540,7 +579,7 @@ def series_with_seasons(media_id, season_numbers):
     if not season_numbers:
         return {}
 
-    lang = settings.TMDB_LANG
+    lang = to_tvdb_lang(settings.TMDB_LANG)
     episodes = get_series_episodes(media_id)
     series_data = series(media_id)
     title = series_data["title"] if series_data else None

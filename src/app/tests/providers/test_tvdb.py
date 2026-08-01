@@ -939,3 +939,25 @@ class TVDBProviderTests(TestCase):
         # Every other key is passed through unchanged
         self.assertEqual(result[0]["title"], "Origin")
         self.assertEqual(result[0]["media_type"], tvdb.MediaTypes.ANIME_EPISODE.value)
+
+
+class ToTvdbLangTests(TestCase):
+    """Test to_tvdb_lang's ISO 639-1 -> TVDB 3-letter code conversion."""
+
+    def test_maps_german(self):
+        """Test the user-reported case: German must map to TVDB's "deu"."""
+        self.assertEqual(tvdb.to_tvdb_lang("de"), "deu")
+
+    def test_maps_common_languages(self):
+        """Test a spread of other common languages resolve correctly."""
+        self.assertEqual(tvdb.to_tvdb_lang("fr"), "fra")
+        self.assertEqual(tvdb.to_tvdb_lang("ja"), "jpn")
+        self.assertEqual(tvdb.to_tvdb_lang("es"), "spa")
+
+    def test_unmapped_code_passes_through(self):
+        """Test an unmapped code is returned as-is, not dropped/errored."""
+        self.assertEqual(tvdb.to_tvdb_lang("xx"), "xx")
+
+    def test_already_three_letter_code_passes_through(self):
+        """Test an already-3-letter code (e.g. DEFAULT_TRANSLATION_LANG) is a no-op."""
+        self.assertEqual(tvdb.to_tvdb_lang("eng"), "eng")
