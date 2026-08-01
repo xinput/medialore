@@ -43,7 +43,7 @@ class AnimeEpisodeWebhookMixin:
         )
         season_metadata = series_with_seasons_metadata[f"season/{season_number}"]
 
-        season_item, _ = app.models.Item.objects.get_or_create(
+        season_item, _ = app.models.Item.objects.update_or_create(
             media_id=tvdb_id,
             source=Sources.TVDB.value,
             media_type=MediaTypes.ANIME_SEASON.value,

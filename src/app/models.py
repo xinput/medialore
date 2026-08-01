@@ -2289,7 +2289,7 @@ class AnimeSeries(Media):
         for season_number in season_numbers:
             season_metadata = series_with_seasons_metadata[f"season/{season_number}"]
 
-            item, _ = Item.objects.get_or_create(
+            item, _ = Item.objects.update_or_create(
                 media_id=self.item.media_id,
                 source=self.item.source,
                 media_type=MediaTypes.ANIME_SEASON.value,
@@ -2380,7 +2380,7 @@ class AnimeSeries(Media):
 
         season_data = min(related_seasons, key=lambda season: season["season_number"])
 
-        item, _ = Item.objects.get_or_create(
+        item, _ = Item.objects.update_or_create(
             media_id=self.item.media_id,
             source=self.item.source,
             media_type=MediaTypes.ANIME_SEASON.value,
@@ -2454,7 +2454,7 @@ class AnimeSeries(Media):
                 current_date,
             ):
                 if next_unwatched_season is None:
-                    item, _ = Item.objects.get_or_create(
+                    item, _ = Item.objects.update_or_create(
                         media_id=self.item.media_id,
                         source=self.item.source,
                         media_type=MediaTypes.ANIME_SEASON.value,
@@ -2474,7 +2474,7 @@ class AnimeSeries(Media):
                 break
 
             if next_unwatched_season is None:
-                item, _ = Item.objects.get_or_create(
+                item, _ = Item.objects.update_or_create(
                     media_id=self.item.media_id,
                     source=self.item.source,
                     media_type=MediaTypes.ANIME_SEASON.value,
@@ -2866,7 +2866,7 @@ class AnimeSeason(Media):
             else:
                 status = self.status
 
-            item, _ = Item.objects.get_or_create(
+            item, _ = Item.objects.update_or_create(
                 media_id=self.item.media_id,
                 source=Sources.TVDB.value,
                 media_type=MediaTypes.ANIME_SERIES.value,
@@ -2944,7 +2944,7 @@ class AnimeSeason(Media):
                 image = episode.get("image") or settings.IMG_NONE
                 break
 
-        item, _ = Item.objects.get_or_create(
+        item, _ = Item.objects.update_or_create(
             media_id=self.item.media_id,
             source=self.item.source,
             media_type=MediaTypes.ANIME_EPISODE.value,
