@@ -941,23 +941,47 @@ class TVDBProviderTests(TestCase):
         self.assertEqual(result[0]["media_type"], tvdb.MediaTypes.ANIME_EPISODE.value)
 
 
-class ToTvdbLangTests(TestCase):
-    """Test to_tvdb_lang's ISO 639-1 -> TVDB 3-letter code conversion."""
+class ToTvdbLangCandidatesTests(TestCase):
+    """Test to_tvdb_lang_candidates's ISO 639-1 -> TVDB 3-letter candidates."""
 
-    def test_maps_german(self):
-        """Test the user-reported case: German must map to TVDB's "deu"."""
-        self.assertEqual(tvdb.to_tvdb_lang("de"), "deu")
+    def test_german_yields_both_iso_639_2_forms(self):
+        """Test the user-reported case: German yields both "deu" and "ger"."""
+        self.assertEqual(tvdb.to_tvdb_lang_candidates("de"), ("deu", "ger"))
 
-    def test_maps_common_languages(self):
-        """Test a spread of other common languages resolve correctly."""
-        self.assertEqual(tvdb.to_tvdb_lang("fr"), "fra")
-        self.assertEqual(tvdb.to_tvdb_lang("ja"), "jpn")
-        self.assertEqual(tvdb.to_tvdb_lang("es"), "spa")
+    def test_single_candidate_languages(self):
+        """Test languages with only one ISO 639-2 form yield a single-item tuple."""
+        self.assertEqual(tvdb.to_tvdb_lang_candidates("ja"), ("jpn",))
+        self.assertEqual(tvdb.to_tvdb_lang_candidates("es"), ("spa",))
 
     def test_unmapped_code_passes_through(self):
         """Test an unmapped code is returned as-is, not dropped/errored."""
-        self.assertEqual(tvdb.to_tvdb_lang("xx"), "xx")
+        self.assertEqual(tvdb.to_tvdb_lang_candidates("xx"), ("xx",))
 
     def test_already_three_letter_code_passes_through(self):
         """Test an already-3-letter code (e.g. DEFAULT_TRANSLATION_LANG) is a no-op."""
-        self.assertEqual(tvdb.to_tvdb_lang("eng"), "eng")
+        self.assertEqual(tvdb.to_tvdb_lang_candidates("eng"), ("eng",))
+
+
+class GetSearchResultTitleTests(TestCase):
+    """Test get_search_result_title's multi-candidate translation lookup."""
+
+    def test_falls_back_across_iso_639_2_forms(self):
+        """Test a translation keyed under the B-form ("ger") is still found."""
+        result = {
+            "name": "English Fallback Name",
+            "translations": {"ger": "Deutscher Titel"},
+        }
+        self.assertEqual(tvdb.get_search_result_title(result, "de"), "Deutscher Titel")
+
+    def test_falls_back_to_default_lang_then_name(self):
+        """Test falling through to eng, then to the raw name, when unmatched."""
+        result = {
+            "name": "Raw Name",
+            "translations": {"eng": "English Title"},
+        }
+        self.assertEqual(tvdb.get_search_result_title(result, "de"), "English Title")
+
+        no_translations_result = {"name": "Raw Name", "translations": {}}
+        self.assertEqual(
+            tvdb.get_search_result_title(no_translations_result, "de"), "Raw Name",
+        )

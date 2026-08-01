@@ -21,41 +21,49 @@ DEFAULT_TRANSLATION_LANG = "eng"
 # is configured as a 2-letter ISO 639-1 code (TMDB's own convention) - e.g.
 # TMDB_LANG="de" sent as-is 404s against TVDB (no such 2-letter language
 # code there), silently falling through to the English default every time
-# regardless of TMDB_LANG. Only the common cases are mapped; anything
-# unmapped is passed through as-is (same as before this map existed).
-ISO_639_1_TO_TVDB_LANG = {
-    "de": "deu",
-    "fr": "fra",
-    "es": "spa",
-    "it": "ita",
-    "pt": "por",
-    "nl": "nld",
-    "ru": "rus",
-    "ja": "jpn",
-    "ko": "kor",
-    "zh": "zho",
-    "ar": "ara",
-    "tr": "tur",
-    "pl": "pol",
-    "sv": "swe",
-    "da": "dan",
-    "fi": "fin",
-    "no": "nor",
-    "cs": "ces",
-    "el": "ell",
-    "hu": "hun",
-    "he": "heb",
-    "hi": "hin",
-    "th": "tha",
-    "vi": "vie",
-    "uk": "ukr",
-    "ro": "ron",
+# regardless of TMDB_LANG. ISO 639-2 has two forms for several languages
+# (bibliographic "ger"/terminology "deu" for German, etc.) and TVDB's own
+# docs don't say which one it expects, so every known candidate is tried,
+# not just one guess - only the common cases are mapped; anything unmapped
+# is passed through as-is (same as before this map existed).
+ISO_639_1_TO_TVDB_LANG_CANDIDATES = {
+    "de": ("deu", "ger"),
+    "fr": ("fra", "fre"),
+    "es": ("spa",),
+    "it": ("ita",),
+    "pt": ("por",),
+    "nl": ("nld", "dut"),
+    "ru": ("rus",),
+    "ja": ("jpn",),
+    "ko": ("kor",),
+    "zh": ("zho", "chi"),
+    "ar": ("ara",),
+    "tr": ("tur",),
+    "pl": ("pol",),
+    "sv": ("swe",),
+    "da": ("dan",),
+    "fi": ("fin",),
+    "no": ("nor",),
+    "cs": ("ces", "cze"),
+    "el": ("ell", "gre"),
+    "hu": ("hun",),
+    "he": ("heb",),
+    "hi": ("hin",),
+    "th": ("tha",),
+    "vi": ("vie",),
+    "uk": ("ukr",),
+    "ro": ("ron", "rum"),
 }
 
 
-def to_tvdb_lang(iso_639_1_code):
-    """Convert a 2-letter TMDB_LANG code to TVDB's 3-letter translation code."""
-    return ISO_639_1_TO_TVDB_LANG.get(iso_639_1_code, iso_639_1_code)
+def to_tvdb_lang_candidates(iso_639_1_code):
+    """Return the TVDB 3-letter code(s) to try for a 2-letter TMDB_LANG code.
+
+    A tuple, since ISO 639-2 has two forms (bibliographic/terminology) for
+    several languages and it isn't documented which one TVDB expects.
+    Falls back to the input unchanged when unmapped (e.g. already 3-letter).
+    """
+    return ISO_639_1_TO_TVDB_LANG_CANDIDATES.get(iso_639_1_code, (iso_639_1_code,))
 
 
 def handle_error(error):
@@ -133,14 +141,20 @@ def _fetch_translation(resource, resource_id, lang):
 
 
 def get_translation(resource, resource_id, lang):
-    """Return {"name", "overview"} for a TVDB resource, falling back to English."""
+    """Return {"name", "overview"} for a TVDB resource, falling back to English.
+
+    lang is TMDB_LANG's 2-letter ISO 639-1 code (or already a 3-letter one) -
+    expanded to every TVDB 3-letter candidate worth trying, since TVDB uses
+    3-letter codes and ISO 639-2 has two forms for several languages.
+    """
     cache_key = f"tvdb_translation_{resource}_{resource_id}_{lang}"
     cached = cache.get(cache_key)
     if cached is not None:
         return cached
 
+    candidates = [*to_tvdb_lang_candidates(lang), DEFAULT_TRANSLATION_LANG]
     data = None
-    for candidate_lang in dict.fromkeys([lang, DEFAULT_TRANSLATION_LANG]):
+    for candidate_lang in dict.fromkeys(candidates):
         data = _fetch_translation(resource, resource_id, candidate_lang)
         if data:
             break
@@ -262,13 +276,18 @@ def series_tmdb_id(series_id):
 
 
 def get_search_result_title(result, lang):
-    """Return the best-matching title from a TVDB search result."""
+    """Return the best-matching title from a TVDB search result.
+
+    lang is TMDB_LANG's 2-letter code - expanded to every TVDB 3-letter
+    candidate worth trying, same reasoning as get_translation().
+    """
     translations = result.get("translations") or {}
-    return (
-        translations.get(lang)
-        or translations.get(DEFAULT_TRANSLATION_LANG)
-        or result.get("name")
-    )
+    for candidate_lang in dict.fromkeys(
+        [*to_tvdb_lang_candidates(lang), DEFAULT_TRANSLATION_LANG],
+    ):
+        if translations.get(candidate_lang):
+            return translations[candidate_lang]
+    return result.get("name")
 
 
 def search(query, page):
@@ -300,7 +319,7 @@ def search(query, page):
                 return helpers.format_search_response(page, 1, 0, [])
 
         results = response.get("data") or []
-        lang = to_tvdb_lang(settings.TMDB_LANG)
+        lang = settings.TMDB_LANG
         formatted = [
             {
                 "media_id": result["tvdb_id"],
@@ -468,7 +487,7 @@ def process_series(response, media_id):
 
     Shapes the response into Almanac's anime metadata contract.
     """
-    translation = get_translation("series", media_id, to_tvdb_lang(settings.TMDB_LANG))
+    translation = get_translation("series", media_id, settings.TMDB_LANG)
     title = translation["name"] or response["name"]
     episodes = get_series_episodes(media_id)
 
@@ -579,7 +598,7 @@ def series_with_seasons(media_id, season_numbers):
     if not season_numbers:
         return {}
 
-    lang = to_tvdb_lang(settings.TMDB_LANG)
+    lang = settings.TMDB_LANG
     episodes = get_series_episodes(media_id)
     series_data = series(media_id)
     title = series_data["title"] if series_data else None
