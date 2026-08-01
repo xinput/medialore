@@ -125,7 +125,13 @@ def _fetch_translation(resource, resource_id, lang):
         response = services.api_request(PROVIDER, "GET", url, headers=headers)
     except requests.exceptions.HTTPError as error:
         if error.response.status_code == requests.codes.not_found:
+            logger.info("TVDB translation not found: %s", url)
             return None
+        logger.warning(
+            "TVDB translation request failed (%s): %s",
+            error.response.status_code,
+            url,
+        )
         error_resp = handle_error(error)
         if not (error_resp and error_resp.get("retry")):
             return None
@@ -134,9 +140,11 @@ def _fetch_translation(resource, resource_id, lang):
             response = services.api_request(PROVIDER, "GET", url, headers=headers)
         except requests.exceptions.HTTPError as retry_error:
             if retry_error.response.status_code == requests.codes.not_found:
+                logger.info("TVDB translation not found on retry: %s", url)
                 return None
             raise
 
+    logger.info("TVDB translation found: %s -> %r", url, response.get("data"))
     return response.get("data")
 
 
