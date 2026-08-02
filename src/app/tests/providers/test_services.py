@@ -177,8 +177,17 @@ class ServicesTests(TestCase):
 
     @patch("app.providers.tmdb.movie")
     def test_get_media_metadata_anime_tmdb(self, mock_movie):
-        """Test get_media_metadata routes TMDB-sourced anime (movies) to TMDB."""
-        mock_movie.return_value = {"title": "Perfect Blue"}
+        """Test get_media_metadata routes TMDB-sourced anime (movies) to TMDB.
+
+        tmdb.movie() always stamps media_type=MOVIE on its result (it's shared
+        with the plain-Movie retriever) - the anime retriever must override
+        that back to ANIME, or every URL/lookup built from this dict downstream
+        (e.g. the track modal) resolves against the wrong model.
+        """
+        mock_movie.return_value = {
+            "title": "Perfect Blue",
+            "media_type": MediaTypes.MOVIE.value,
+        }
 
         result = services.get_media_metadata(
             MediaTypes.ANIME.value,
@@ -186,7 +195,10 @@ class ServicesTests(TestCase):
             Sources.TMDB.value,
         )
 
-        self.assertEqual(result, {"title": "Perfect Blue"})
+        self.assertEqual(
+            result,
+            {"title": "Perfect Blue", "media_type": MediaTypes.ANIME.value},
+        )
 
         mock_movie.assert_called_once_with("10494")
 

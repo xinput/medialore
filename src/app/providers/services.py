@@ -226,7 +226,7 @@ def get_media_metadata(
 
     metadata_retrievers = {
         MediaTypes.ANIME.value: lambda: (
-            tmdb.movie(media_id)
+            {**tmdb.movie(media_id), "media_type": MediaTypes.ANIME.value}
             if source == Sources.TMDB.value
             else mal.anime(media_id)
         ),
