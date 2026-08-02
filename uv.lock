@@ -111,7 +111,7 @@ wheels = [
 
 [[package]]
 name = "almanac"
-version = "0.25.26"
+version = "0.25.27"
 source = { virtual = "." }
 dependencies = [
     { name = "aiohttp" },
