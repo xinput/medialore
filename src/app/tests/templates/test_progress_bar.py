@@ -26,12 +26,14 @@ class ProgressBarTemplateTests(SimpleTestCase):
         )
 
     def test_movie_in_progress_renders_full_bar_not_zero_width(self):
+        """A movie (max_progress=1) at progress=0 should render a full bar."""
         html = self._render(progress=0, max_progress=1)
 
         self.assertNotIn("width: 0%", html)
         self.assertIn("w-full", html)
 
     def test_multi_episode_progress_still_renders_proportional_width(self):
+        """Multi-episode media should still render a proportional-width bar."""
         html = self._render(progress=3, max_progress=12)
 
         self.assertIn("width: 25%", html)

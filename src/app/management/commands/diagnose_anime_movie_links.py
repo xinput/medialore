@@ -13,9 +13,13 @@ class Command(BaseCommand):
     track_modal resolve to the wrong model instance). Writes nothing.
     """
 
-    help = "Read-only report on Anime rows with bad Item.media_type or colliding pks with Movie rows."
+    help = (
+        "Read-only report on Anime rows with bad Item.media_type or "
+        "colliding pks with Movie rows."
+    )
 
     def handle(self, *args, **options):  # noqa: ARG002
+        """Print diagnostics for Anime rows with bad media_type or pk collisions."""
         anime_rows = Anime.objects.select_related("item", "user")
         movie_by_pk_and_user = {
             (movie.id, movie.user_id): movie
@@ -34,7 +38,9 @@ class Command(BaseCommand):
             problems = []
 
             if item.media_type != "anime":
-                problems.append(f"item.media_type={item.media_type!r} (expected 'anime')")
+                problems.append(
+                    f"item.media_type={item.media_type!r} (expected 'anime')",
+                )
                 bad_media_type_count += 1
 
             colliding_movie = movie_by_pk_and_user.get((anime.id, anime.user_id))
