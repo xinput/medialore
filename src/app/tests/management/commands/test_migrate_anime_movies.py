@@ -110,7 +110,11 @@ class MigrateAnimeMoviesTests(TestCase):
         Neither Movie nor Anime enforces uniqueness on (user, item) - multiple
         rows represent separate watch instances. An earlier version of this
         command deleted the second row instead of migrating it, silently
-        losing that watch's score/date/notes with no way to recover them.
+        losing that watch's date/notes with no way to recover them. Score is
+        shared across repeats (a rating of the movie, not of one watch-through
+        - see Media.sync_score_to_repeats), so both rows end up with the score
+        from whichever repeat was saved last; end_date stays independent per
+        row.
         """
         mock_fetch.return_value = {"tmdb_movie:10494": {"mal:437": {}}}
         first_watch = datetime(2023, 1, 1, tzinfo=UTC)
@@ -126,7 +130,7 @@ class MigrateAnimeMoviesTests(TestCase):
         self.assertEqual(anime_rows.count(), 2)
         self.assertEqual(
             sorted(anime_rows.values_list("score", "end_date")),
-            sorted([(7, first_watch), (9, second_watch)]),
+            sorted([(9, first_watch), (9, second_watch)]),
         )
         self.assertEqual(out.getvalue().count("MIGRATED"), 3)
 

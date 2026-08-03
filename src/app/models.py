@@ -1152,7 +1152,21 @@ class Media(models.Model):
         if self.tracker.has_changed("status"):
             self.process_status()
 
+        if self.tracker.has_changed("score"):
+            self.sync_score_to_repeats()
+
         super().save(*args, **kwargs)
+
+    def sync_score_to_repeats(self):
+        """Propagate a score change to every repeat row of this user+item.
+
+        Score is a rating of the movie/show itself, not of one specific
+        watch-through - repeats are separate rows (one per rewatch) but must
+        always agree on score, so editing it from any repeat updates them all.
+        """
+        self.__class__.objects.filter(user=self.user, item=self.item).update(
+            score=self.score,
+        )
 
     def create_user_message(self, message, level):
         """Create a persistent user notification."""
@@ -1256,6 +1270,9 @@ class TV(Media):
     @tracker  # postpone field reset until after the save
     def save(self, *args, **kwargs):
         """Save the media instance."""
+        if self.tracker.has_changed("score"):
+            self.sync_score_to_repeats()
+
         super(Media, self).save(*args, **kwargs)
 
         if self.tracker.has_changed("status"):
@@ -1670,6 +1687,9 @@ class Season(Media):
         # if related_tv is not set
         if self.related_tv_id is None:
             self.related_tv = self.get_tv()
+
+        if self.tracker.has_changed("score"):
+            self.sync_score_to_repeats()
 
         super(Media, self).save(*args, **kwargs)
 
@@ -2184,6 +2204,9 @@ class AnimeSeries(Media):
     @tracker  # postpone field reset until after the save
     def save(self, *args, **kwargs):
         """Save the media instance."""
+        if self.tracker.has_changed("score"):
+            self.sync_score_to_repeats()
+
         super(Media, self).save(*args, **kwargs)
 
         if self.tracker.has_changed("status"):
@@ -2599,6 +2622,9 @@ class AnimeSeason(Media):
         # if related_series is not set
         if self.related_series_id is None:
             self.related_series = self.get_series()
+
+        if self.tracker.has_changed("score"):
+            self.sync_score_to_repeats()
 
         super(Media, self).save(*args, **kwargs)
 

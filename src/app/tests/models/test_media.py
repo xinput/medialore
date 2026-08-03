@@ -71,3 +71,40 @@ class MediaModel(TestCase):
             Anime.objects.get(item__media_id="1", user=self.user).progress,
             26,
         )
+
+    def test_score_syncs_to_repeats(self):
+        """Rating one repeat should update the score on every other repeat.
+
+        Score represents the user's rating of the movie/show as a whole, not
+        of one specific watch-through.
+        """
+        repeat = Anime.objects.create(
+            item=self.anime.item,
+            user=self.user,
+            status=Status.COMPLETED.value,
+        )
+
+        self.anime.score = 8
+        self.anime.save()
+
+        self.assertEqual(
+            Anime.objects.get(id=repeat.id).score,
+            8,
+        )
+
+    def test_score_sync_overwrites_other_repeats_score(self):
+        """Re-rating from any repeat should overwrite every repeat's score."""
+        repeat = Anime.objects.create(
+            item=self.anime.item,
+            user=self.user,
+            status=Status.COMPLETED.value,
+            score=5,
+        )
+
+        repeat.score = 9
+        repeat.save()
+
+        self.assertEqual(
+            Anime.objects.get(id=self.anime.id).score,
+            9,
+        )
