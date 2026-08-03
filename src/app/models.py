@@ -904,7 +904,22 @@ class MediaManager(models.Manager):
             episode_number,
         )
 
-        return model.objects.filter(**params)
+        queryset = model.objects.filter(**params)
+
+        # Match get_media_list's "most current repeat" ordering so the detail
+        # page (which picks user_medias[0]/.first() from this queryset) shows
+        # the same repeat row as the grid, instead of falling back to the
+        # model's default `-created_at` ordering. These agree for live usage
+        # but diverge for bulk-imported history, where repeat rows can land
+        # in an order unrelated to their real end_date chronology - see the
+        # identical comment in get_media_list.
+        if media_type not in MEDIA_TYPES_WITH_COMPUTED_DATES:
+            queryset = queryset.order_by(
+                F("end_date").desc(nulls_first=True),
+                F("created_at").desc(),
+            )
+
+        return queryset
 
     def filter_media_prefetch(
         self,
