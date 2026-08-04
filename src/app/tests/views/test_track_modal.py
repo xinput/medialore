@@ -57,9 +57,17 @@ class TrackModalViewTests(TestCase):
         self.assertIn("media", response.context)
         self.assertEqual(response.context["media"], self.movie)
         self.assertEqual(response.context["return_url"], "/home")
+        self.assertIsNone(response.context["release_date"])
 
+    @patch("app.providers.anime_mappings.get_mal_id_from_tmdb_movie")
+    @patch("app.providers.anime_mappings.fetch_mapping_data")
     @patch("app.providers.services.get_media_metadata")
-    def test_track_modal_view_new_media(self, mock_get_metadata):
+    def test_track_modal_view_new_media(
+        self,
+        mock_get_metadata,
+        mock_fetch_mapping,
+        mock_get_mal_id,
+    ):
         """Test the track modal view for new media."""
         mock_get_metadata.return_value = {
             "media_id": "278",
@@ -68,7 +76,10 @@ class TrackModalViewTests(TestCase):
             "source": Sources.TMDB.value,
             "image": "http://example.com/image.jpg",
             "max_progress": 1,
+            "details": {"release_date": "2024-01-01"},
         }
+        mock_fetch_mapping.return_value = {}
+        mock_get_mal_id.return_value = (None, None)
 
         response = self.client.get(
             reverse(
@@ -91,3 +102,81 @@ class TrackModalViewTests(TestCase):
             response.context["form"].initial["media_type"],
             MediaTypes.MOVIE.value,
         )
+        self.assertEqual(response.context["release_date"], "2024-01-01")
+
+    @patch("app.providers.anime_mappings.get_mal_id_from_tmdb_movie")
+    @patch("app.providers.anime_mappings.fetch_mapping_data")
+    @patch("app.providers.services.get_media_metadata")
+    def test_track_modal_new_movie_with_mal_mapping_renders_as_anime(
+        self,
+        mock_get_metadata,
+        mock_fetch_mapping,
+        mock_get_mal_id,
+    ):
+        """A fresh TMDB movie track with a MAL mapping should render as Anime.
+
+        Manually tracking a search result never went through the anime check
+        webhooks/imports already do at write time, so it could get stuck as
+        a plain Movie - the modal should detect it up front instead.
+        """
+        mock_fetch_mapping.return_value = {}
+        mock_get_mal_id.return_value = (437, "437")
+        mock_get_metadata.return_value = {
+            "media_id": "10494",
+            "title": "Perfect Blue",
+            "media_type": MediaTypes.ANIME.value,
+            "source": Sources.TMDB.value,
+            "image": "http://example.com/image.jpg",
+            "max_progress": 1,
+        }
+
+        response = self.client.get(
+            reverse(
+                "track_modal",
+                kwargs={
+                    "source": Sources.TMDB.value,
+                    "media_type": MediaTypes.MOVIE.value,
+                    "media_id": "10494",
+                },
+            )
+            + "?return_url=/home",
+        )
+
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(
+            response.context["form"].initial["media_type"],
+            MediaTypes.ANIME.value,
+        )
+        mock_get_mal_id.assert_called_once_with({}, "10494")
+
+    @patch("app.providers.anime_mappings.get_mal_id_from_tmdb_movie")
+    @patch("app.providers.anime_mappings.fetch_mapping_data")
+    def test_track_modal_existing_movie_not_reclassified(
+        self,
+        mock_fetch_mapping,
+        mock_get_mal_id,
+    ):
+        """An already-tracked Movie row is left alone even with a MAL mapping.
+
+        Reclassifying it here would orphan the existing row instead of
+        editing it - that's what migrate_anime_movies is for.
+        """
+        response = self.client.get(
+            reverse(
+                "track_modal",
+                kwargs={
+                    "source": Sources.TMDB.value,
+                    "media_type": MediaTypes.MOVIE.value,
+                    "media_id": "238",
+                },
+            )
+            + "?return_url=/home",
+        )
+
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(
+            response.context["form"].initial["media_type"],
+            MediaTypes.MOVIE.value,
+        )
+        mock_fetch_mapping.assert_not_called()
+        mock_get_mal_id.assert_not_called()

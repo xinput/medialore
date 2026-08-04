@@ -32,7 +32,7 @@ from app.models import (
     Status,
     UserMessage,
 )
-from app.providers import manual, services, tmdb, tvdb
+from app.providers import anime_mappings, manual, services, tmdb, tvdb
 from app.templatetags import app_tags
 from events.models import NowPlaying
 from users.models import (
@@ -683,6 +683,29 @@ def sync_metadata(request, source, media_type, media_id, season_number=None):
     return helpers.redirect_back(request)
 
 
+def _reclassify_anime_movie(media_type, media_id, source, user):
+    """Detect a fresh TMDB Movie track that's actually anime.
+
+    Manually tracking a TMDB search result never went through the
+    anime-mapping check webhooks/imports already do at write time (see
+    MovieWebhookMixin._process_movie), so a movie without a MAL mapping yet
+    at add-time stayed miscategorized as Movie until the next manual
+    `migrate_anime_movies --apply` run. Only called for a fresh track (an
+    existing Movie row is left alone - that's what the migrate command is
+    for).
+    """
+    if (
+        media_type != MediaTypes.MOVIE.value
+        or source != Sources.TMDB.value
+        or not user.anime_enabled
+    ):
+        return media_type
+
+    mapping_data = anime_mappings.fetch_mapping_data()
+    mal_id, _ = anime_mappings.get_mal_id_from_tmdb_movie(mapping_data, media_id)
+    return MediaTypes.ANIME.value if mal_id else media_type
+
+
 @require_GET
 def track_modal(
     request,
@@ -714,6 +737,9 @@ def track_modal(
         if media:
             instance_id = media.id
 
+    if media is None:
+        media_type = _reclassify_anime_movie(media_type, media_id, source, request.user)
+
     initial_data = {
         "media_id": media_id,
         "source": source,
@@ -722,19 +748,28 @@ def track_modal(
         "instance_id": instance_id,
     }
 
+    release_date = None
     if media:
         title = media.item
         if media_type == MediaTypes.GAME.value:
             initial_data["progress"] = helpers.minutes_to_hhmm(media.progress)
     else:
-        title = services.get_media_metadata(
+        metadata = services.get_media_metadata(
             media_type,
             media_id,
             source,
             [season_number],
-        )["title"]
+        )
+        title = metadata["title"]
         if media_type == MediaTypes.SEASON.value:
             title += f" S{season_number}"
+
+        # Movie/Anime are the only types with a single user-facing end_date
+        # field (TV/Season and their anime equivalents compute dates from
+        # episodes), so they're the only ones that can offer a "use release
+        # date" shortcut.
+        if media_type in {MediaTypes.MOVIE.value, MediaTypes.ANIME.value}:
+            release_date = metadata.get("details", {}).get("release_date")
 
     form = get_form_class(media_type)(instance=media, initial=initial_data)
 
@@ -744,6 +779,7 @@ def track_modal(
         {
             "title": title,
             "form": form,
+            "release_date": release_date,
             "media": media,
             "return_url": request.GET["return_url"],
         },

@@ -16,6 +16,31 @@ document.addEventListener("alpine:init", () => {
       const endDateField = this.$el.querySelector('[name="end_date"]');
       const startDateField = this.$el.querySelector('[name="start_date"]');
       const instanceIdField = this.$el.querySelector('[name="instance_id"]');
+      const releaseDateToggle = this.$el.querySelector(
+        "[data-release-date-toggle]",
+      );
+      const releaseDate = this.$el.dataset.releaseDate || "";
+
+      if (releaseDateToggle && endDateField) {
+        releaseDateToggle.addEventListener("change", (e) => {
+          if (e.target.checked) {
+            this.autoFilled.end_date = false;
+            this.setDateFieldValue(
+              endDateField,
+              this.formatReleaseDate(endDateField, releaseDate),
+            );
+          } else {
+            this.setDateFieldValue(endDateField, "");
+            if (statusField && statusField.value === "Completed") {
+              this.setDateFieldValue(
+                endDateField,
+                this.getCurrentDateTime(endDateField),
+              );
+              this.autoFilled.end_date = true;
+            }
+          }
+        });
+      }
 
       // Check if this is a new form (no instance_id) vs editing existing record
       const isNewForm = !instanceIdField || !instanceIdField.value;
@@ -137,6 +162,18 @@ document.addEventListener("alpine:init", () => {
       const value = field.value;
       field.defaultValue = "";
       field.value = value;
+    },
+
+    formatReleaseDate(field, releaseDate) {
+      if (!releaseDate) {
+        return "";
+      }
+
+      if (field.type === "datetime-local") {
+        return `${releaseDate}T00:00`;
+      }
+
+      return releaseDate;
     },
 
     getCurrentDateTime(field) {
