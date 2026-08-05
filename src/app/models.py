@@ -585,8 +585,6 @@ class MediaManager(models.Manager):
         sort_by,
         items_limit,
         specific_media_type=None,
-        *,
-        exclude_unwatched=False,
     ):
         """Get a home media list for a specific status grouped by media type."""
         list_by_type = {}
@@ -600,16 +598,6 @@ class MediaManager(models.Manager):
                 status_filter=status,
                 sort_filter=None,
             )
-
-            if exclude_unwatched:
-                # progressed_at can't be used here: on media types with no
-                # episode-level override (Movie, Anime, Manga, Game, Book,
-                # Comic, BoardGame) it's a MonitorField that defaults to
-                # "now" at creation and is never None, even for an item
-                # that's only ever sat on a watchlist untouched. progress
-                # is the reliable "was this ever actually engaged with"
-                # signal across every media type this method handles.
-                media_list = [media for media in media_list if media.progress > 0]
 
             if not media_list:
                 continue
@@ -634,6 +622,60 @@ class MediaManager(models.Manager):
             }
 
         return list_by_type
+
+    def get_recently_watched(self, user, items_limit, *, load_more=False):
+        """Get a single flat, cross-media-type "recently watched" list.
+
+        Unlike get_home_status, this doesn't group by media type - the home
+        page's Recently Watched section is one combined list sorted by
+        end_date descending (falling back to progressed_at/created_at for
+        rows with no end_date yet, e.g. a partially-watched in-progress
+        item), so users don't have to scan a separate sub-list per type to
+        see what they watched most recently.
+        """
+        media_types = self._get_media_types_to_process(user, specific_media_type=None)
+        combined = []
+
+        for media_type in media_types:
+            media_list = self.get_media_list(
+                user=user,
+                media_type=media_type,
+                status_filter=users.models.MediaStatusChoices.ALL,
+                sort_filter=None,
+            )
+            # progressed_at can't be used here: on media types with no
+            # episode-level override (Movie, Anime, Manga, Game, Book, Comic,
+            # BoardGame) it's a MonitorField that defaults to "now" at
+            # creation and is never None, even for an item that's only ever
+            # sat on a watchlist untouched. progress is the reliable "was
+            # this ever actually engaged with" signal across every media
+            # type this method handles.
+            media_list = [media for media in media_list if media.progress > 0]
+            if not media_list:
+                continue
+
+            self.annotate_max_progress(media_list, media_type)
+            combined.extend(media_list)
+
+        self._annotate_next_event(combined)
+        combined.sort(
+            key=lambda media: (
+                -timezone.datetime.timestamp(
+                    media.end_date
+                    or media.progressed_at
+                    or media.created_at,
+                ),
+                media.item.title.lower(),
+            ),
+        )
+
+        total_count = len(combined)
+        paginated_list = combined[items_limit:] if load_more else combined[:items_limit]
+
+        return {
+            "items": paginated_list,
+            "total": total_count,
+        }
 
     def _get_media_types_to_process(self, user, specific_media_type):
         """Determine which media types to process based on user settings."""

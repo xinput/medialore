@@ -400,12 +400,65 @@ class HomeViewTests(TestCase):
         recently_watched = sections_by_key["recently_watched"]
         self.assertEqual(recently_watched["display"]["label"], "Recently Watched")
 
-        movies = recently_watched["media_types"][MediaTypes.MOVIE.value]["items"]
+        movies = recently_watched["media_list"]["items"]
         titles_in_order = [movie.item.title for movie in movies]
 
         self.assertLess(
             titles_in_order.index("Z New Movie"),
             titles_in_order.index("A Old Movie"),
+        )
+
+    def test_home_view_recently_watched_sorts_by_end_date_not_progressed_at(self):
+        """Test end_date, not progressed_at, is the primary recency signal.
+
+        A row with an older end_date but a newer progressed_at (e.g. edited
+        after the fact) must still sort as the older watch.
+        """
+        older_item = Item.objects.create(
+            media_id="902",
+            source=Sources.TMDB.value,
+            media_type=MediaTypes.MOVIE.value,
+            title="Older By End Date",
+            image="http://example.com/image.jpg",
+        )
+        older = Movie.objects.create(
+            item=older_item,
+            user=self.user,
+            status=Status.COMPLETED.value,
+            end_date=timezone.now() - timezone.timedelta(days=10),
+        )
+        Movie.objects.filter(pk=older.pk).update(progressed_at=timezone.now())
+
+        newer_item = Item.objects.create(
+            media_id="903",
+            source=Sources.TMDB.value,
+            media_type=MediaTypes.MOVIE.value,
+            title="Newer By End Date",
+            image="http://example.com/image.jpg",
+        )
+        newer = Movie.objects.create(
+            item=newer_item,
+            user=self.user,
+            status=Status.COMPLETED.value,
+            end_date=timezone.now(),
+        )
+        Movie.objects.filter(pk=newer.pk).update(
+            progressed_at=timezone.now() - timezone.timedelta(days=10),
+        )
+
+        response = self.client.get(reverse("home"))
+
+        sections_by_key = {
+            section["key"]: section for section in response.context["home_sections"]
+        }
+        titles_in_order = [
+            media.item.title
+            for media in sections_by_key["recently_watched"]["media_list"]["items"]
+        ]
+
+        self.assertLess(
+            titles_in_order.index("Newer By End Date"),
+            titles_in_order.index("Older By End Date"),
         )
 
     def test_home_view_htmx_load_more_for_recently_watched(self):
@@ -425,7 +478,7 @@ class HomeViewTests(TestCase):
             )
 
         response = self.client.get(
-            reverse("home") + "?load_status=recently_watched&load_media_type=movie",
+            reverse("home") + "?load_status=recently_watched",
             headers={"hx-request": "true"},
         )
 
@@ -433,9 +486,10 @@ class HomeViewTests(TestCase):
         self.assertTemplateUsed(response, "app/components/home_grid.html")
         self.assertEqual(response.context["home_status"], "recently_watched")
         self.assertIn("media_list", response.context)
-        # 15 new completed movies; the 1 planning (never-watched) movie from
-        # setUp is correctly excluded from Recently Watched.
-        self.assertEqual(response.context["media_list"]["total"], 15)
+        # 15 new completed movies + setUp's in-progress Season (5 episodes
+        # watched) and Anime (progress=10); the 1 planning (never-watched)
+        # movie from setUp is correctly excluded from Recently Watched.
+        self.assertEqual(response.context["media_list"]["total"], 17)
 
     def test_home_view_renders_all_three_section_labels(self):
         """Test all three section headers render, including the new one."""
@@ -456,13 +510,9 @@ class HomeViewTests(TestCase):
         sections_by_key = {
             section["key"]: section for section in response.context["home_sections"]
         }
-        recently_watched_media_types = sections_by_key["recently_watched"][
-            "media_types"
-        ]
         recently_watched_items_count = sum(
             1
-            for media_list in recently_watched_media_types.values()
-            for media in media_list["items"]
+            for media in sections_by_key["recently_watched"]["media_list"]["items"]
             if media.progressed_at
         )
 
@@ -681,14 +731,10 @@ class HomeViewTests(TestCase):
         sections_by_key = {
             section["key"]: section for section in response.context["home_sections"]
         }
-        recently_watched_seasons = sections_by_key["recently_watched"][
-            "media_types"
-        ].get(MediaTypes.SEASON.value)
-        titles = (
-            [media.item.title for media in recently_watched_seasons["items"]]
-            if recently_watched_seasons
-            else []
-        )
+        titles = [
+            media.item.title
+            for media in sections_by_key["recently_watched"]["media_list"]["items"]
+        ]
 
         self.assertNotIn("Unwatched Season", titles)
 
@@ -726,13 +772,9 @@ class HomeViewTests(TestCase):
         sections_by_key = {
             section["key"]: section for section in response.context["home_sections"]
         }
-        recently_watched_movies = sections_by_key["recently_watched"][
-            "media_types"
-        ].get(MediaTypes.MOVIE.value)
-        titles = (
-            [media.item.title for media in recently_watched_movies["items"]]
-            if recently_watched_movies
-            else []
-        )
+        titles = [
+            media.item.title
+            for media in sections_by_key["recently_watched"]["media_list"]["items"]
+        ]
 
         self.assertNotIn("Unwatched Watchlist Movie", titles)

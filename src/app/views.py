@@ -81,13 +81,6 @@ SECTION_DISPLAY = {
 }
 
 
-def _section_status_filter_and_sort(key, user_sort_by):
-    """Return the (status_filter, sort_by) actually used to query a home section."""
-    if key == RECENTLY_WATCHED_KEY:
-        return MediaStatusChoices.ALL, HomeSortChoices.RECENT
-    return key, user_sort_by
-
-
 def now_playing(request):
     """Return the live now-playing banner partial for the current user, if any."""
     try:
@@ -112,19 +105,29 @@ def home(request):
     status_to_load = request.GET.get("load_status", Status.IN_PROGRESS.value)
     items_limit = 14
 
+    # Recently Watched is one flat cross-media-type list (no media_type
+    # sub-grouping), so its "load more" HTMX request never carries a
+    # media_type - check it before the per-media-type branch below.
+    if request.headers.get("HX-Request") and status_to_load == RECENTLY_WATCHED_KEY:
+        media_list = BasicMedia.objects.get_recently_watched(
+            user=request.user,
+            items_limit=items_limit,
+            load_more=True,
+        )
+        context = {
+            "media_list": media_list,
+            "home_status": status_to_load,
+        }
+        return render(request, "app/components/home_grid.html", context)
+
     # If this is an HTMX request to load more items for a specific media type
     if request.headers.get("HX-Request") and media_type_to_load:
-        status_filter, effective_sort_by = _section_status_filter_and_sort(
-            status_to_load,
-            sort_by,
-        )
         list_by_type = BasicMedia.objects.get_home_status(
             user=request.user,
-            status=status_filter,
-            sort_by=effective_sort_by,
+            status=status_to_load,
+            sort_by=sort_by,
             items_limit=items_limit,
             specific_media_type=media_type_to_load,
-            exclude_unwatched=(status_to_load == RECENTLY_WATCHED_KEY),
         )
         context = {
             "media_list": list_by_type.get(media_type_to_load, []),
@@ -133,17 +136,12 @@ def home(request):
         return render(request, "app/components/home_grid.html", context)
 
     home_sections = []
-    for key in (Status.IN_PROGRESS.value, Status.PLANNING.value, RECENTLY_WATCHED_KEY):
-        status_filter, effective_sort_by = _section_status_filter_and_sort(
-            key,
-            sort_by,
-        )
+    for key in (Status.IN_PROGRESS.value, Status.PLANNING.value):
         media_types = BasicMedia.objects.get_home_status(
             user=request.user,
-            status=status_filter,
-            sort_by=effective_sort_by,
+            status=key,
+            sort_by=sort_by,
             items_limit=items_limit,
-            exclude_unwatched=(key == RECENTLY_WATCHED_KEY),
         )
         home_sections.append(
             {
@@ -156,6 +154,20 @@ def home(request):
                 ),
             },
         )
+
+    recently_watched = BasicMedia.objects.get_recently_watched(
+        user=request.user,
+        items_limit=items_limit,
+    )
+    home_sections.append(
+        {
+            "key": RECENTLY_WATCHED_KEY,
+            "id": slugify(RECENTLY_WATCHED_KEY),
+            "display": SECTION_DISPLAY[RECENTLY_WATCHED_KEY],
+            "media_list": recently_watched,
+            "count": recently_watched["total"],
+        },
+    )
 
     try:
         playing = request.user.now_playing
