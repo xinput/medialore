@@ -6,11 +6,12 @@ from app.providers import anime_mappings, services
 
 logger = logging.getLogger(__name__)
 
-# Seerr inherits Overseerr's NotificationType enum - these are the only two
-# that mean "this request is approved and should be fulfilled" (manual
-# approval and auto-approval); everything else (pending, declined, available,
-# issues, ...) is irrelevant here.
-APPROVED_NOTIFICATION_TYPES = frozenset({"MEDIA_APPROVED", "MEDIA_AUTOAPPROVED"})
+# These are the only two notification_type values that mean "this request is
+# approved and should be fulfilled" (manual approval and auto-approval, per
+# Seerr's actual logs - confirm against your own instance if this ever
+# silently stops firing again, since exact spelling isn't documented);
+# everything else (pending, declined, available, issues, ...) is irrelevant.
+APPROVED_NOTIFICATION_TYPES = frozenset({"MEDIA_APPROVED", "MEDIA_AUTO_APPROVED"})
 
 
 class SeerrWebhookProcessor:

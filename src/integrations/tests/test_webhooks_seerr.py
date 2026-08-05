@@ -96,7 +96,7 @@ class SeerrWebhookTests(TestCase):
 
         response = self._post(
             {
-                "notification_type": "MEDIA_AUTOAPPROVED",
+                "notification_type": "MEDIA_AUTO_APPROVED",
                 "media_type": "tv",
                 "tmdb_id": "1396",
             },
