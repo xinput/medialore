@@ -108,48 +108,40 @@ def now_playing(request):
 def home(request):
     """Home page with media items in progress and planning."""
     sort_by = request.user.update_preference("home_sort", request.GET.get("sort"))
-    media_type_to_load = request.GET.get("load_media_type")
     status_to_load = request.GET.get("load_status", Status.IN_PROGRESS.value)
     items_limit = 14
 
-    # Recently Watched is one flat cross-media-type list (no media_type
-    # sub-grouping), so its "load more" HTMX request never carries a
-    # media_type - check it before the per-media-type branch below.
-    if request.headers.get("HX-Request") and status_to_load == RECENTLY_WATCHED_KEY:
-        media_list = BasicMedia.objects.get_recently_watched(
-            user=request.user,
-            items_limit=items_limit,
-            load_more=True,
-        )
+    # Every section is one flat cross-media-type list, so a "load more" HTMX
+    # request only ever needs a status, never a media_type.
+    if request.headers.get("HX-Request"):
+        if status_to_load == RECENTLY_WATCHED_KEY:
+            media_list = BasicMedia.objects.get_recently_watched(
+                user=request.user,
+                items_limit=items_limit,
+                load_more=True,
+            )
+        else:
+            media_list = BasicMedia.objects.get_home_status_flat(
+                user=request.user,
+                status=status_to_load,
+                sort_by=sort_by,
+                items_limit=items_limit,
+                load_more=True,
+                allowed_media_types=(
+                    IN_PROGRESS_MEDIA_TYPES
+                    if status_to_load == Status.IN_PROGRESS.value
+                    else None
+                ),
+            )
         context = {
             "media_list": media_list,
             "home_status": status_to_load,
         }
         return render(request, "app/components/home_grid.html", context)
 
-    # If this is an HTMX request to load more items for a specific media type
-    if request.headers.get("HX-Request") and media_type_to_load:
-        list_by_type = BasicMedia.objects.get_home_status(
-            user=request.user,
-            status=status_to_load,
-            sort_by=sort_by,
-            items_limit=items_limit,
-            specific_media_type=media_type_to_load,
-            allowed_media_types=(
-                IN_PROGRESS_MEDIA_TYPES
-                if status_to_load == Status.IN_PROGRESS.value
-                else None
-            ),
-        )
-        context = {
-            "media_list": list_by_type.get(media_type_to_load, []),
-            "home_status": status_to_load,
-        }
-        return render(request, "app/components/home_grid.html", context)
-
     home_sections = []
     for key in (Status.IN_PROGRESS.value, Status.PLANNING.value):
-        media_types = BasicMedia.objects.get_home_status(
+        media_list = BasicMedia.objects.get_home_status_flat(
             user=request.user,
             status=key,
             sort_by=sort_by,
@@ -163,10 +155,8 @@ def home(request):
                 "key": key,
                 "id": slugify(key),
                 "display": SECTION_DISPLAY[key],
-                "media_types": media_types,
-                "count": sum(
-                    media_list["total"] for media_list in media_types.values()
-                ),
+                "media_list": media_list,
+                "count": media_list["total"],
             },
         )
 

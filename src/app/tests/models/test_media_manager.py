@@ -1010,8 +1010,8 @@ class MediaManagerTests(TestCase):
         self.assertNotIn(MediaTypes.MANGA.value, media_types)
         self.assertIn(MediaTypes.MOVIE.value, media_types)
 
-    def test_get_home_status_groups_media_and_annotates_home_fields(self):
-        """Test get_home_status groups media and annotates max_progress/events."""
+    def test_get_home_status_flat_combines_types_and_annotates_home_fields(self):
+        """Test get_home_status_flat combines every type and annotates fields."""
         manager = MediaManager()
 
         movie_item = Item.objects.create(
@@ -1034,16 +1034,17 @@ class MediaManagerTests(TestCase):
             notification_sent=True,
         )
 
-        home_status = manager.get_home_status(
+        home_status = manager.get_home_status_flat(
             user=self.user,
             status=Status.IN_PROGRESS.value,
             sort_by=HomeSortChoices.UPCOMING,
             items_limit=14,
         )
 
-        self.assertNotIn(MediaTypes.TV.value, home_status)
+        media_types = {media.item.media_type for media in home_status["items"]}
+        self.assertNotIn(MediaTypes.TV.value, media_types)
         self.assertCountEqual(
-            home_status.keys(),
+            media_types,
             [
                 MediaTypes.SEASON.value,
                 MediaTypes.MOVIE.value,
@@ -1053,18 +1054,25 @@ class MediaManagerTests(TestCase):
             ],
         )
 
-        self.assertEqual(home_status[MediaTypes.ANIME.value]["total"], 1)
-        anime = home_status[MediaTypes.ANIME.value]["items"][0]
+        anime = next(
+            media
+            for media in home_status["items"]
+            if media.item.media_type == MediaTypes.ANIME.value
+        )
         self.assertEqual(anime.max_progress, 14)
         self.assertIsNotNone(anime.next_event)
         self.assertEqual(anime.next_event.content_number, 17)
 
-        movie = home_status[MediaTypes.MOVIE.value]["items"][0]
+        movie = next(
+            media
+            for media in home_status["items"]
+            if media.item.media_type == MediaTypes.MOVIE.value
+        )
         self.assertEqual(movie.max_progress, 1)
         self.assertIsNone(movie.next_event)
 
-    def test_get_home_status_specific_media_type_returns_remaining_items(self):
-        """Test get_home_status returns the remaining items for load-more."""
+    def test_get_home_status_flat_load_more_returns_remaining_items(self):
+        """Test get_home_status_flat returns the remaining items for load-more."""
         manager = MediaManager()
 
         for media_id, title in (
@@ -1085,35 +1093,30 @@ class MediaManagerTests(TestCase):
                 status=Status.PLANNING.value,
             )
 
-        initial_page = manager.get_home_status(
+        # self.book ("1984") is the only other Planning item in setUp, so
+        # this is a clean 4-book flat list to page through.
+        initial_page = manager.get_home_status_flat(
             user=self.user,
             status=Status.PLANNING.value,
             sort_by=HomeSortChoices.TITLE,
             items_limit=2,
         )
-        load_more_page = manager.get_home_status(
+        load_more_page = manager.get_home_status_flat(
             user=self.user,
             status=Status.PLANNING.value,
             sort_by=HomeSortChoices.TITLE,
             items_limit=2,
-            specific_media_type=MediaTypes.BOOK.value,
+            load_more=True,
         )
 
-        self.assertEqual(initial_page[MediaTypes.BOOK.value]["total"], 4)
+        self.assertEqual(initial_page["total"], 4)
         self.assertEqual(
-            [
-                media.item.title
-                for media in initial_page[MediaTypes.BOOK.value]["items"]
-            ],
+            [media.item.title for media in initial_page["items"]],
             ["1984", "Dune"],
         )
-        self.assertEqual(list(load_more_page), [MediaTypes.BOOK.value])
-        self.assertEqual(load_more_page[MediaTypes.BOOK.value]["total"], 4)
+        self.assertEqual(load_more_page["total"], 4)
         self.assertEqual(
-            [
-                media.item.title
-                for media in load_more_page[MediaTypes.BOOK.value]["items"]
-            ],
+            [media.item.title for media in load_more_page["items"]],
             ["Foundation", "Hyperion"],
         )
 

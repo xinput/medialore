@@ -578,18 +578,25 @@ class MediaManager(models.Manager):
             models.functions.Lower("item__title"),
         )
 
-    def get_home_status(
+    def get_home_status_flat(
         self,
         user,
         status,
         sort_by,
         items_limit,
-        specific_media_type=None,
+        *,
+        load_more=False,
         allowed_media_types=None,
     ):
-        """Get a home media list for a specific status grouped by media type."""
-        list_by_type = {}
-        media_types = self._get_media_types_to_process(user, specific_media_type)
+        """Get a single flat, cross-media-type list for a home status.
+
+        Used for In Progress and Planning - one combined list instead of a
+        sub-section per media type, same flattening as get_recently_watched
+        (which stays separate since it needs a different status filter,
+        progress>0 filtering, and a fixed end_date-based sort instead of
+        the user's chosen sort_by).
+        """
+        media_types = self._get_media_types_to_process(user, specific_media_type=None)
         if allowed_media_types is not None:
             media_types = [
                 media_type
@@ -597,48 +604,41 @@ class MediaManager(models.Manager):
                 if media_type in allowed_media_types
             ]
 
+        combined = []
         for media_type in media_types:
-            # Get base media list for the requested status
             media_list = self.get_media_list(
                 user=user,
                 media_type=media_type,
                 status_filter=status,
                 sort_filter=None,
             )
-
             if not media_list:
                 continue
 
-            # Annotate with max_progress and next_event
             self.annotate_max_progress(media_list, media_type)
-            self._annotate_next_event(media_list)
+            combined.extend(media_list)
 
-            # Sort the media list
-            sorted_list = self._sort_home_media(media_list, sort_by)
+        self._annotate_next_event(combined)
+        sorted_list = self._sort_home_media(combined, sort_by)
 
-            # Apply pagination
-            total_count = len(sorted_list)
-            if specific_media_type:
-                paginated_list = sorted_list[items_limit:]
-            else:
-                paginated_list = sorted_list[:items_limit]
+        total_count = len(sorted_list)
+        paginated_list = (
+            sorted_list[items_limit:] if load_more else sorted_list[:items_limit]
+        )
 
-            list_by_type[media_type] = {
-                "items": paginated_list,
-                "total": total_count,
-            }
-
-        return list_by_type
+        return {
+            "items": paginated_list,
+            "total": total_count,
+        }
 
     def get_recently_watched(self, user, items_limit, *, load_more=False):
         """Get a single flat, cross-media-type "recently watched" list.
 
-        Unlike get_home_status, this doesn't group by media type - the home
-        page's Recently Watched section is one combined list sorted by
+        Unlike get_home_status_flat, this ignores status entirely (any
+        status qualifies, filtered by progress>0 instead) and sorts by
         end_date descending (falling back to progressed_at/created_at for
         rows with no end_date yet, e.g. a partially-watched in-progress
-        item), so users don't have to scan a separate sub-list per type to
-        see what they watched most recently.
+        item) rather than the user's chosen sort_by.
         """
         media_types = self._get_media_types_to_process(user, specific_media_type=None)
         combined = []

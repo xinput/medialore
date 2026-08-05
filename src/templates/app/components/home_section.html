@@ -30,67 +30,30 @@
     </div>
   </div>
 
-  {% if section.media_types or section.media_list.items %}
-    <div class="space-y-8">
-      {% if section.key == "recently_watched" %}
-        <div class="space-y-4">
-          <div id="media-grid-{{ section.id }}" class="media-grid">
-            {% include "app/components/home_grid.html" with media_list=section.media_list home_status=section.key %}
-          </div>
+  {% if section.media_list.items %}
+    <div class="space-y-4">
+      <div id="media-grid-{{ section.id }}" class="media-grid">
+        {% include "app/components/home_grid.html" with media_list=section.media_list home_status=section.key %}
+      </div>
 
-          {% if section.media_list.total > items_limit %}
-            <div class="mt-5 flex justify-center">
-              <button hx-get="{% url 'home' %}?sort={{ current_sort }}&load_status={{ section.key }}"
-                      hx-target="#media-grid-{{ section.id }}"
-                      hx-swap="beforeend"
-                      hx-indicator="#loading-indicator-{{ section.id }}"
-                      hx-trigger="click"
-                      type="button"
-                      class="rounded-md border border-border bg-surface-raised px-4 py-2 text-sm font-medium text-primary transition-colors hover:bg-surface-raised cursor-pointer"
-                      hx-on:click="this.remove()">Load all ({{ section.media_list.total }})</button>
-              <div id="loading-indicator-{{ section.id }}"
-                   class="htmx-indicator hidden text-center">
-                <div class="inline-flex items-center justify-center">
-                  <div class="h-8 w-8 animate-spin rounded-full border-b-2 border-violet-400"></div>
-                </div>
+      {% if section.media_list.total > items_limit %}
+        <div class="mt-5 flex justify-center">
+          <button hx-get="{% url 'home' %}?sort={{ current_sort }}&load_status={{ section.key }}"
+                  hx-target="#media-grid-{{ section.id }}"
+                  hx-swap="beforeend"
+                  hx-indicator="#loading-indicator-{{ section.id }}"
+                  hx-trigger="click"
+                  type="button"
+                  class="rounded-md border border-border bg-surface-raised px-4 py-2 text-sm font-medium text-primary transition-colors hover:bg-surface-raised cursor-pointer"
+                  hx-on:click="this.remove()">Load all ({{ section.media_list.total }})</button>
+          <div id="loading-indicator-{{ section.id }}"
+               class="htmx-indicator hidden text-center">
+            <div class="inline-flex items-center justify-center">
+              <div class="h-8 w-8 animate-spin rounded-full border-b-2 {% if section.key == Status.IN_PROGRESS.value %}border-indigo-400{% elif section.key == Status.PLANNING.value %}border-sky-400{% else %}border-violet-400{% endif %}">
               </div>
             </div>
-          {% endif %}
+          </div>
         </div>
-      {% else %}
-        {% for media_type, media_list in section.media_types.items %}
-          <div class="space-y-4">
-            <div class="mb-4 flex items-center justify-between gap-4">
-              <div>
-                <h3 class="text-lg font-semibold text-primary">{{ media_type|media_type_readable_plural }}</h3>
-              </div>
-            </div>
-
-            <div id="media-grid-{{ section.id }}-{{ media_type }}" class="media-grid">
-              {% include "app/components/home_grid.html" with media_list=media_list home_status=section.key %}
-            </div>
-
-            {% if media_list.total > items_limit %}
-              <div class="mt-5 flex justify-center">
-                <button hx-get="{% url 'home' %}?sort={{ current_sort }}&load_status={{ section.key }}&load_media_type={{ media_type }}"
-                        hx-target="#media-grid-{{ section.id }}-{{ media_type }}"
-                        hx-swap="beforeend"
-                        hx-indicator="#loading-indicator-{{ section.id }}-{{ media_type }}"
-                        hx-trigger="click"
-                        type="button"
-                        class="rounded-md border border-border bg-surface-raised px-4 py-2 text-sm font-medium text-primary transition-colors hover:bg-surface-raised cursor-pointer"
-                        hx-on:click="this.remove()">Load all ({{ media_list.total }})</button>
-                <div id="loading-indicator-{{ section.id }}-{{ media_type }}"
-                     class="htmx-indicator hidden text-center">
-                  <div class="inline-flex items-center justify-center">
-                    <div class="h-8 w-8 animate-spin rounded-full border-b-2 {% if section.key == Status.IN_PROGRESS.value %}border-indigo-400{% elif section.key == Status.PLANNING.value %}border-sky-400{% else %}border-violet-400{% endif %}">
-                    </div>
-                  </div>
-                </div>
-              </div>
-            {% endif %}
-          </div>
-        {% endfor %}
       {% endif %}
     </div>
   {% else %}

@@ -177,24 +177,30 @@ class HomeViewTests(TestCase):
         in_progress_section = sections_by_key[Status.IN_PROGRESS.value]
         planning_section = sections_by_key[Status.PLANNING.value]
 
-        self.assertIn(MediaTypes.SEASON.value, in_progress_section["media_types"])
+        in_progress_types = {
+            media.item.media_type
+            for media in in_progress_section["media_list"]["items"]
+        }
         # In Progress only ever shows Season/AnimeSeason - Anime (a movie)
         # is IN_PROGRESS in setUp too but must not appear here.
-        self.assertNotIn(MediaTypes.ANIME.value, in_progress_section["media_types"])
-        self.assertIn(MediaTypes.MOVIE.value, planning_section["media_types"])
+        self.assertIn(MediaTypes.SEASON.value, in_progress_types)
+        self.assertNotIn(MediaTypes.ANIME.value, in_progress_types)
+
+        planning_types = {
+            media.item.media_type for media in planning_section["media_list"]["items"]
+        }
+        self.assertIn(MediaTypes.MOVIE.value, planning_types)
 
         self.assertIn("sort_choices", response.context)
         self.assertEqual(response.context["sort_choices"], HomeSortChoices.choices)
         self.assertEqual(in_progress_section["count"], 1)
         self.assertEqual(planning_section["count"], 1)
 
-        season = in_progress_section["media_types"][MediaTypes.SEASON.value]
-        self.assertEqual(len(season["items"]), 1)
-        self.assertEqual(season["items"][0].progress, 5)
+        season = in_progress_section["media_list"]["items"][0]
+        self.assertEqual(season.progress, 5)
 
-        planning_movies = planning_section["media_types"][MediaTypes.MOVIE.value]
-        self.assertEqual(len(planning_movies["items"]), 1)
-        self.assertEqual(planning_movies["items"][0].status, Status.PLANNING.value)
+        planning_movie = planning_section["media_list"]["items"][0]
+        self.assertEqual(planning_movie.status, Status.PLANNING.value)
 
     def test_home_view_with_sort(self):
         """Test the home view with sorting parameter."""
@@ -254,7 +260,8 @@ class HomeViewTests(TestCase):
 
         # Now test the load more functionality
         response = self.client.get(
-            reverse("home") + "?load_media_type=season", headers={"hx-request": "true"}
+            reverse("home"),
+            headers={"hx-request": "true"},
         )
 
         self.assertEqual(response.status_code, 200)
@@ -311,13 +318,13 @@ class HomeViewTests(TestCase):
         }
         planning_section = sections_by_key[Status.PLANNING.value]
 
-        self.assertIn(
-            MediaTypes.ANIME_SEASON.value,
-            planning_section["media_types"],
-        )
-        animeseasons = planning_section["media_types"][MediaTypes.ANIME_SEASON.value]
-        self.assertEqual(len(animeseasons["items"]), 1)
-        self.assertEqual(animeseasons["items"][0].status, Status.PLANNING.value)
+        animeseasons = [
+            media
+            for media in planning_section["media_list"]["items"]
+            if media.item.media_type == MediaTypes.ANIME_SEASON.value
+        ]
+        self.assertEqual(len(animeseasons), 1)
+        self.assertEqual(animeseasons[0].status, Status.PLANNING.value)
 
     def test_home_view_htmx_load_more_for_planning(self):
         """Test the HTMX load more functionality for planning media."""
@@ -336,11 +343,7 @@ class HomeViewTests(TestCase):
             )
 
         response = self.client.get(
-            reverse("home")
-            + (
-                f"?load_status={Status.PLANNING.value}"
-                f"&load_media_type={MediaTypes.MOVIE.value}"
-            ),
+            reverse("home") + f"?load_status={Status.PLANNING.value}",
             headers={"hx-request": "true"},
         )
 
