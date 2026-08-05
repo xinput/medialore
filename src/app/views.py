@@ -50,6 +50,13 @@ NOW_PLAYING_STALE_HOURS = 4
 
 RECENTLY_WATCHED_KEY = "recently_watched"
 
+# In Progress is episode-tracking territory - flat single-watch types
+# (Movie, Anime, Game, Book, ...) don't meaningfully sit "in progress" the
+# way a season with unwatched episodes does, so only these two show there.
+IN_PROGRESS_MEDIA_TYPES = frozenset(
+    {MediaTypes.SEASON.value, MediaTypes.ANIME_SEASON.value},
+)
+
 SECTION_DISPLAY = {
     Status.IN_PROGRESS.value: {
         "label": "In Progress",
@@ -128,6 +135,11 @@ def home(request):
             sort_by=sort_by,
             items_limit=items_limit,
             specific_media_type=media_type_to_load,
+            allowed_media_types=(
+                IN_PROGRESS_MEDIA_TYPES
+                if status_to_load == Status.IN_PROGRESS.value
+                else None
+            ),
         )
         context = {
             "media_list": list_by_type.get(media_type_to_load, []),
@@ -142,6 +154,9 @@ def home(request):
             status=key,
             sort_by=sort_by,
             items_limit=items_limit,
+            allowed_media_types=(
+                IN_PROGRESS_MEDIA_TYPES if key == Status.IN_PROGRESS.value else None
+            ),
         )
         home_sections.append(
             {

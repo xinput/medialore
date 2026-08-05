@@ -178,12 +178,14 @@ class HomeViewTests(TestCase):
         planning_section = sections_by_key[Status.PLANNING.value]
 
         self.assertIn(MediaTypes.SEASON.value, in_progress_section["media_types"])
-        self.assertIn(MediaTypes.ANIME.value, in_progress_section["media_types"])
+        # In Progress only ever shows Season/AnimeSeason - Anime (a movie)
+        # is IN_PROGRESS in setUp too but must not appear here.
+        self.assertNotIn(MediaTypes.ANIME.value, in_progress_section["media_types"])
         self.assertIn(MediaTypes.MOVIE.value, planning_section["media_types"])
 
         self.assertIn("sort_choices", response.context)
         self.assertEqual(response.context["sort_choices"], HomeSortChoices.choices)
-        self.assertEqual(in_progress_section["count"], 2)
+        self.assertEqual(in_progress_section["count"], 1)
         self.assertEqual(planning_section["count"], 1)
 
         season = in_progress_section["media_types"][MediaTypes.SEASON.value]

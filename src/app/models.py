@@ -585,10 +585,17 @@ class MediaManager(models.Manager):
         sort_by,
         items_limit,
         specific_media_type=None,
+        allowed_media_types=None,
     ):
         """Get a home media list for a specific status grouped by media type."""
         list_by_type = {}
         media_types = self._get_media_types_to_process(user, specific_media_type)
+        if allowed_media_types is not None:
+            media_types = [
+                media_type
+                for media_type in media_types
+                if media_type in allowed_media_types
+            ]
 
         for media_type in media_types:
             # Get base media list for the requested status
