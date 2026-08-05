@@ -1,5 +1,6 @@
 """Contains views for importing and exporting media data from various sources."""
 
+import hmac
 import json
 import logging
 import secrets
@@ -20,7 +21,7 @@ import users
 from app import helpers as app_helpers
 from integrations import exports, tasks
 from integrations.imports import anilist, helpers, simkl, trakt
-from integrations.webhooks import emby, jellyfin, plex
+from integrations.webhooks import emby, jellyfin, plex, seerr
 
 logger = logging.getLogger(__name__)
 
@@ -563,5 +564,52 @@ def emby_webhook(request, token):
 
     payload = json.loads(data)
     processor = emby.EmbyWebhookProcessor()
+    processor.process_payload(payload, user)
+    return HttpResponse(status=200)
+
+
+@login_not_required
+@csrf_exempt
+@require_POST
+def seerr_webhook(request):
+    """Handle Seerr webhook notifications, adding approved requests as Planning.
+
+    Unlike Plex/Jellyfin/Emby, Seerr only supports one global webhook config
+    for the whole instance - there's no per-user URL to authenticate with, so
+    this checks a shared secret sent via the Authorization header instead,
+    and every approved request lands on the one configured target account.
+    """
+    if not settings.SEERR_WEBHOOK_SECRET:
+        logger.warning("Seerr webhook received but SEERR_WEBHOOK_SECRET is not set")
+        return HttpResponse(status=401)
+
+    provided_secret = request.headers.get("Authorization", "")
+    if not hmac.compare_digest(provided_secret, settings.SEERR_WEBHOOK_SECRET):
+        logger.warning("Could not process Seerr webhook: invalid Authorization header")
+        return HttpResponse(status=401)
+
+    if not settings.SEERR_TARGET_USERNAME:
+        logger.error("Seerr webhook received but SEERR_TARGET_USERNAME is not set")
+        return HttpResponse(status=500)
+
+    try:
+        user = users.models.User.objects.get(username=settings.SEERR_TARGET_USERNAME)
+    except ObjectDoesNotExist:
+        logger.exception(
+            "Could not process Seerr webhook: SEERR_TARGET_USERNAME %s not found",
+            settings.SEERR_TARGET_USERNAME,
+        )
+        return HttpResponse(status=500)
+
+    # Attach User instance so history_user_id is populated
+    request.user = user
+
+    data = request.body
+    if not data:
+        logger.warning("Missing payload in Seerr webhook request")
+        return HttpResponse("Missing payload", status=400)
+
+    payload = json.loads(data)
+    processor = seerr.SeerrWebhookProcessor()
     processor.process_payload(payload, user)
     return HttpResponse(status=200)

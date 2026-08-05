@@ -50,4 +50,9 @@ urlpatterns = [
         views.emby_webhook,
         name="emby_webhook",
     ),
+    path(
+        "webhook/seerr",
+        views.seerr_webhook,
+        name="seerr_webhook",
+    ),
 ]

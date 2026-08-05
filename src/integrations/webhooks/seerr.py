@@ -1,0 +1,92 @@
+import logging
+
+import app
+from app.models import MediaTypes, Sources, Status
+from app.providers import anime_mappings, services
+
+logger = logging.getLogger(__name__)
+
+# Seerr inherits Overseerr's NotificationType enum - these are the only two
+# that mean "this request is approved and should be fulfilled" (manual
+# approval and auto-approval); everything else (pending, declined, available,
+# issues, ...) is irrelevant here.
+APPROVED_NOTIFICATION_TYPES = frozenset({"MEDIA_APPROVED", "MEDIA_AUTOAPPROVED"})
+
+
+class SeerrWebhookProcessor:
+    """Add an approved Seerr request to almanac as Planning.
+
+    Unlike the Plex/Jellyfin/Emby processors, this doesn't fit the play/
+    pause/scrobble state machine BaseWebhookProcessor is built around - a
+    Seerr request is a one-shot "someone wants this" event, not a stream of
+    playback updates - so it's a small, self-contained processor instead.
+    """
+
+    def process_payload(self, payload, user):
+        """Process a Seerr webhook payload, adding an approved request as Planning."""
+        notification_type = payload.get("notification_type")
+        if notification_type not in APPROVED_NOTIFICATION_TYPES:
+            logger.debug("Ignoring Seerr notification type: %s", notification_type)
+            return
+
+        media_type = payload.get("media_type")
+        tmdb_id = payload.get("tmdb_id")
+
+        if not tmdb_id:
+            logger.warning("Seerr webhook missing tmdb_id, skipping")
+            return
+
+        if media_type == MediaTypes.MOVIE.value:
+            self._handle_movie(str(tmdb_id), user)
+        elif media_type == MediaTypes.TV.value:
+            self._handle_tv(str(tmdb_id), user)
+        else:
+            logger.warning("Unsupported Seerr media_type: %s", media_type)
+
+    def _handle_movie(self, tmdb_id, user):
+        """Handle an approved movie request, detecting anime like _process_movie."""
+        media_type = MediaTypes.MOVIE.value
+        model = app.models.Movie
+
+        if user.anime_enabled:
+            mapping_data = anime_mappings.fetch_mapping_data()
+            mal_id, _ = anime_mappings.get_mal_id_from_tmdb_movie(mapping_data, tmdb_id)
+            if mal_id:
+                media_type = MediaTypes.ANIME.value
+                model = app.models.Anime
+
+        self._add_as_planning(model, media_type, tmdb_id, user)
+
+    def _handle_tv(self, tmdb_id, user):
+        """Handle an approved TV request."""
+        self._add_as_planning(app.models.TV, MediaTypes.TV.value, tmdb_id, user)
+
+    def _add_as_planning(self, model, media_type, tmdb_id, user):
+        """Create (or leave alone, if already tracked) a Planning row for this item."""
+        metadata = services.get_media_metadata(
+            media_type,
+            tmdb_id,
+            Sources.TMDB.value,
+            [None],
+        )
+        item, _ = app.models.Item.objects.update_or_create(
+            media_id=tmdb_id,
+            source=Sources.TMDB.value,
+            media_type=media_type,
+            defaults={
+                "title": metadata["title"],
+                "title_en": metadata.get("title_en", ""),
+                "image": metadata["image"],
+            },
+        )
+
+        if model.objects.filter(item=item, user=user).exists():
+            logger.info(
+                "%s already tracked for %s, skipping Seerr request",
+                item,
+                user,
+            )
+            return
+
+        model.objects.create(item=item, user=user, status=Status.PLANNING.value)
+        logger.info("Added %s as Planning from Seerr request", item)
