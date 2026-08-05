@@ -1,3 +1,4 @@
+from datetime import UTC, datetime
 from pathlib import Path
 
 from django.contrib.auth import get_user_model
@@ -7,6 +8,7 @@ from app.models import (
     Anime,
     Item,
     MediaTypes,
+    Movie,
     Sources,
     Status,
 )
@@ -108,3 +110,48 @@ class MediaModel(TestCase):
             Anime.objects.get(id=self.anime.id).score,
             9,
         )
+
+    def test_fresh_completed_track_backdates_progressed_at_to_end_date(self):
+        """A fresh Completed track with an explicit end_date backdates progressed_at.
+
+        Mirrors exactly how media_save constructs a fresh instance (model(item=,
+        user=) with no progress/status kwargs, then a form assigns status/end_date
+        before the first-ever save) - not Anime.objects.create() with kwargs, which
+        would set status at construction and never trigger this path at all.
+        """
+        item = Item.objects.create(
+            media_id="603",
+            source=Sources.TMDB.value,
+            media_type=MediaTypes.MOVIE.value,
+            title="The Matrix",
+            image="http://example.com/image.jpg",
+        )
+        movie = Movie(item=item, user=self.user)
+        movie.status = Status.COMPLETED.value
+        movie.end_date = datetime(2003, 5, 21, tzinfo=UTC)
+        movie.save()
+
+        saved = Movie.objects.get(id=movie.id)
+        self.assertEqual(saved.progress, 1)
+        self.assertEqual(saved.progressed_at, datetime(2003, 5, 21, tzinfo=UTC))
+
+    def test_fresh_in_progress_track_keeps_live_progressed_at(self):
+        """A fresh non-Completed track (no end_date) keeps progressed_at as now.
+
+        Guards against the backdate hook firing when there's nothing to
+        backdate to.
+        """
+        item = Item.objects.create(
+            media_id="604",
+            source=Sources.TMDB.value,
+            media_type=MediaTypes.MOVIE.value,
+            title="The Matrix Reloaded",
+            image="http://example.com/image.jpg",
+        )
+        movie = Movie(item=item, user=self.user)
+        movie.status = Status.IN_PROGRESS.value
+        movie.save()
+
+        saved = Movie.objects.get(id=movie.id)
+        self.assertIsNone(saved.end_date)
+        self.assertIsNotNone(saved.progressed_at)

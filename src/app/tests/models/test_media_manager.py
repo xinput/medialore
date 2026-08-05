@@ -1218,8 +1218,14 @@ class MediaManagerTests(TestCase):
             user=self.user,
             status=Status.IN_PROGRESS.value,
             score=9,
-            progress=30,
+            # Below the mocked ANIME max_progress (24, see setUp) so this
+            # doesn't coincidentally auto-complete inside process_progress()
+            # (self.progress == max_progress -> status flips to Completed,
+            # end_date gets set) - progress/max_progress are overridden
+            # in-memory below anyway, purely for the sort-function assertions.
+            progress=1,
         )
+        anime3.progress = 30
         anime3.max_progress = 50
         anime3.next_event = Event.objects.create(
             item=anime_item3,

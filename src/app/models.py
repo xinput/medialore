@@ -1146,6 +1146,9 @@ class Media(models.Model):
 
     def save(self, *args, **kwargs):
         """Save the media instance."""
+        is_new = self.pk is None
+        progress_before_hooks = self.progress
+
         if self.tracker.has_changed("progress"):
             self.process_progress()
 
@@ -1155,7 +1158,44 @@ class Media(models.Model):
         if self.tracker.has_changed("score"):
             self.sync_score_to_repeats()
 
+        progress_changed_internally = self.progress != progress_before_hooks
+
         super().save(*args, **kwargs)
+
+        if is_new and progress_changed_internally and self.end_date is not None:
+            self._backdate_progressed_at()
+
+    def _backdate_progressed_at(self):
+        """Pin a freshly-created row's progressed_at to its end_date.
+
+        progressed_at is a MonitorField that unconditionally overwrites
+        itself to now() whenever `progress` changes between construction and
+        save() (see model_utils.fields.MonitorField.pre_save) - which just
+        happened above, since process_status()/process_progress() moved
+        progress from its constructor value to max_progress. That's correct
+        for a live "just watched now" completion, but wrong for a fresh
+        Completed track with an explicit historical end_date (e.g. picked
+        via the "use release date" checkbox) - MonitorField has no way to
+        know the difference, so it always stamps "now".
+
+        Import paths don't hit this: they construct the instance with its
+        final progress value already in the constructor kwargs (or bulk_create
+        entirely, bypassing save()), so MonitorField never sees a change to
+        override in the first place - see
+        integrations.imports.helpers.backdate_media_instance for the same
+        end_date-is-ground-truth rule applied there, and only step in this
+        way when this save() is the one causing the change (the
+        progress_changed_internally guard above) so an import/webhook path
+        that deliberately picked a different progressed_at than end_date is
+        never second-guessed.
+
+        A plain queryset update() bypasses per-instance save()/MonitorField
+        entirely, same approach sync_score_to_repeats already uses.
+        """
+        self.__class__.objects.filter(pk=self.pk).update(
+            progressed_at=self.end_date,
+        )
+        self.progressed_at = self.end_date
 
     def sync_score_to_repeats(self):
         """Propagate a score change to every repeat row of this user+item.
