@@ -502,9 +502,9 @@ SIMKL_SECRET = config(
 
 # Seerr's webhook config is a single global endpoint for the whole instance
 # (unlike Plex/Jellyfin/Emby, which support one webhook URL per person), so
-# it can't carry a per-user token in the URL - authenticated instead via the
-# Authorization header Seerr sends, and every approved request lands on one
-# configured almanac account.
+# every approved request lands on one configured almanac account instead of
+# a per-request one. The secret still lives in the URL path, matching the
+# other three webhooks' /webhook/<service>/<token> shape.
 SEERR_WEBHOOK_SECRET = config(
     "SEERR_WEBHOOK_SECRET",
     default=secret("SEERR_WEBHOOK_SECRET_FILE", ""),

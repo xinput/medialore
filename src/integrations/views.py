@@ -571,21 +571,24 @@ def emby_webhook(request, token):
 @login_not_required
 @csrf_exempt
 @require_POST
-def seerr_webhook(request):
+def seerr_webhook(request, secret):
     """Handle Seerr webhook notifications, adding approved requests as Planning.
 
     Unlike Plex/Jellyfin/Emby, Seerr only supports one global webhook config
-    for the whole instance - there's no per-user URL to authenticate with, so
-    this checks a shared secret sent via the Authorization header instead,
-    and every approved request lands on the one configured target account.
+    for the whole instance - there's no per-user account to key the URL on,
+    so every approved request lands on the one configured target account
+    instead. The secret still lives in the URL path (not an Authorization
+    header) so this matches the same /webhook/<service>/<token> shape as the
+    other three - reverse proxies that already allow-list that path pattern
+    (e.g. a regex keyed on a 3-segment /webhook/ path) pass this straight
+    through with no extra config needed.
     """
     if not settings.SEERR_WEBHOOK_SECRET:
         logger.warning("Seerr webhook received but SEERR_WEBHOOK_SECRET is not set")
         return HttpResponse(status=401)
 
-    provided_secret = request.headers.get("Authorization", "")
-    if not hmac.compare_digest(provided_secret, settings.SEERR_WEBHOOK_SECRET):
-        logger.warning("Could not process Seerr webhook: invalid Authorization header")
+    if not hmac.compare_digest(secret, settings.SEERR_WEBHOOK_SECRET):
+        logger.warning("Could not process Seerr webhook: invalid secret")
         return HttpResponse(status=401)
 
     if not settings.SEERR_TARGET_USERNAME:

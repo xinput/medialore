@@ -21,27 +21,21 @@ class SeerrWebhookTests(TestCase):
             username="testuser",
             password="12345",  # noqa: S106
         )
-        self.url = reverse("seerr_webhook")
 
     def _post(self, payload, secret="test-secret"):  # noqa: S107
+        url = reverse("seerr_webhook", kwargs={"secret": secret})
         return self.client.post(
-            self.url,
+            url,
             data=json.dumps(payload),
             content_type="application/json",
-            headers={"Authorization": secret} if secret is not None else {},
         )
 
     def test_invalid_secret(self):
-        """Test an incorrect Authorization header returns 401."""
+        """Test an incorrect secret in the URL returns 401."""
         response = self._post(
             {"notification_type": "MEDIA_APPROVED"},
             secret="wrong-secret",  # noqa: S106
         )
-        self.assertEqual(response.status_code, 401)
-
-    def test_missing_secret(self):
-        """Test a missing Authorization header returns 401."""
-        response = self._post({"notification_type": "MEDIA_APPROVED"}, secret=None)
         self.assertEqual(response.status_code, 401)
 
     @override_settings(SEERR_TARGET_USERNAME="does-not-exist")
