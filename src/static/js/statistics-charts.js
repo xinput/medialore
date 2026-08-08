@@ -1,6 +1,18 @@
 document.addEventListener("DOMContentLoaded", function () {
   Chart.register(ChartDataLabels);
 
+  // Chart.js draws to canvas, so it can't pick up CSS custom properties on
+  // its own - read the current theme's colors once at init time instead of
+  // hardcoding values tuned only for the dark theme (e.g. axis text was
+  // #D1D5DB and grid lines were white/10%, both nearly invisible on the
+  // light theme's near-white canvas).
+  const rootStyles = getComputedStyle(document.documentElement);
+  const chartTextColor = rootStyles.getPropertyValue("--color-secondary").trim();
+  const chartGridColor = rootStyles.getPropertyValue("--color-border").trim();
+  const chartSurfaceColor = rootStyles
+    .getPropertyValue("--color-surface")
+    .trim();
+
   // Custom external tooltip for bar charts
   function customBarTooltip(context) {
     // External custom tooltip
@@ -155,7 +167,7 @@ document.addEventListener("DOMContentLoaded", function () {
     maintainAspectRatio: false,
     plugins: {
       datalabels: {
-        color: "#D1D5DB",
+        color: chartTextColor,
         font: { size: 12 },
         formatter: (value, ctx) => {
           const total = ctx.dataset.data.reduce((acc, data) => acc + data, 0);
@@ -173,7 +185,7 @@ document.addEventListener("DOMContentLoaded", function () {
       legend: {
         position: "bottom",
         labels: {
-          color: "#D1D5DB",
+          color: chartTextColor,
           padding: 20,
           usePointStyle: true,
           pointStyle: "rectRounded",
@@ -199,7 +211,7 @@ document.addEventListener("DOMContentLoaded", function () {
     elements: {
       arc: {
         borderWidth: 1,
-        borderColor: "#d3d3d3",
+        borderColor: chartSurfaceColor,
       },
     },
   };
@@ -211,21 +223,21 @@ document.addEventListener("DOMContentLoaded", function () {
     scales: {
       x: {
         stacked: true,
-        grid: { color: "rgba(255, 255, 255, 0.1)" },
-        ticks: { color: "#D1D5DB" },
+        grid: { color: chartGridColor },
+        ticks: { color: chartTextColor },
       },
       y: {
         stacked: true,
         beginAtZero: true,
-        grid: { color: "rgba(255, 255, 255, 0.1)" },
-        ticks: { color: "#D1D5DB", precision: 0 },
+        grid: { color: chartGridColor },
+        ticks: { color: chartTextColor, precision: 0 },
       },
     },
     plugins: {
       legend: {
         position: "bottom",
         labels: {
-          color: "#D1D5DB",
+          color: chartTextColor,
           padding: 20,
           boxWidth: 12,
           boxHeight: 12,
@@ -263,7 +275,7 @@ document.addEventListener("DOMContentLoaded", function () {
           label: dataset.label,
           data: dataset.data,
           backgroundColor: dataset.background_color,
-          borderColor: "rgba(255, 255, 255, 0.1)",
+          borderColor: chartGridColor,
           borderRadius: 6,
           borderWidth: 1,
         }))
@@ -337,14 +349,14 @@ document.addEventListener("DOMContentLoaded", function () {
     scoreChartOptions.scales.x.title = {
       display: true,
       text: "Score",
-      color: "#D1D5DB",
+      color: chartTextColor,
       padding: { top: 10, bottom: 0 },
     };
 
     scoreChartOptions.scales.y.title = {
       display: true,
       text: "Number of Items",
-      color: "#D1D5DB",
+      color: chartTextColor,
       padding: { top: 0, left: 10 },
     };
 
@@ -353,7 +365,7 @@ document.addEventListener("DOMContentLoaded", function () {
       text: `Average Score: ${scoreData.average_score} (${
         scoreData.total_scored
       } ${scoreData.total_scored === 1 ? "item" : "items"})`,
-      color: "#D1D5DB",
+      color: chartTextColor,
       padding: { bottom: 10 },
       font: { size: 14 },
     };

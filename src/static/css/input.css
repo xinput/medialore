@@ -14,6 +14,8 @@
   --color-muted: #9ca3af;
   --color-faint: #6b7280;
   --color-accent: #818cf8;
+  /* yellow-400 - pops on the dark canvas */
+  --color-star: #facc15;
 }
 
 :root[data-theme="light"] {
@@ -28,6 +30,9 @@
   --color-muted: #6b7280;
   --color-faint: #9aa0ab;
   --color-accent: #4f46e5;
+  /* amber-700 - yellow-400 has ~1.9:1 contrast on this theme's near-white
+     surfaces, well under the 3:1 UI-component minimum */
+  --color-star: #b45309;
 }
 
 @media (prefers-color-scheme: light) {
@@ -43,6 +48,7 @@
     --color-muted: #6b7280;
     --color-faint: #9aa0ab;
     --color-accent: #4f46e5;
+    --color-star: #b45309;
   }
 }
 
@@ -135,6 +141,26 @@
 @custom-variant hover-tap (&:hover);
 @custom-variant parent-hover-tap (.hover-tap:hover &);
 
+/* Shared button styles - a starting point to replace the repeated inline
+   utility soup (bg-indigo-600 text-white rounded-md hover:bg-indigo-700...)
+   scattered across templates with hardcoded, non-theme-aware colors.
+   Migrate templates onto these incrementally. */
+.btn {
+  @apply inline-flex items-center justify-center gap-2 px-4 py-2 rounded-md text-sm font-medium transition-colors cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed;
+}
+
+.btn-primary {
+  @apply btn bg-accent text-white hover:brightness-110;
+}
+
+.btn-secondary {
+  @apply btn bg-surface-input text-primary border border-border hover:bg-surface-hover;
+}
+
+.btn-danger {
+  @apply btn bg-red-600 text-white hover:bg-red-700;
+}
+
 .toast-error {
   @apply bg-red-700/95 border-red-600;
 }
@@ -218,14 +244,15 @@
 #chartjs-tooltip {
   opacity: 0;
   position: absolute;
-  background: rgba(0, 0, 0, 0.85);
-  color: white;
+  background-color: var(--color-surface-raised);
+  color: var(--color-primary);
+  border: 1px solid var(--color-border);
   border-radius: 8px;
   padding: 12px 16px;
   font-size: 14px;
   pointer-events: none;
   z-index: 100;
-  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+  box-shadow: 0 4px 10px rgb(0 0 0 / 0.15);
   transition: opacity 0.2s ease;
   min-width: 180px;
 }
@@ -240,7 +267,7 @@
 #chartjs-tooltip table th {
   text-align: center;
   padding-bottom: 8px;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.3);
+  border-bottom: 1px solid var(--color-border);
   font-size: 16px;
   font-weight: bold;
 }
@@ -251,7 +278,7 @@
 }
 
 #chartjs-tooltip table tr.total-row {
-  border-top: 1px solid rgba(255, 255, 255, 0.3);
+  border-top: 1px solid var(--color-border);
   font-weight: bold;
   margin-top: 6px;
 }
@@ -263,14 +290,15 @@
 #chartjs-pie-tooltip {
   opacity: 0;
   position: absolute;
-  background: rgba(0, 0, 0, 0.85);
-  color: white;
+  background-color: var(--color-surface-raised);
+  color: var(--color-primary);
+  border: 1px solid var(--color-border);
   border-radius: 6px;
   padding: 8px 12px;
   font-size: 12px;
   pointer-events: none;
   z-index: 100;
-  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+  box-shadow: 0 2px 6px rgb(0 0 0 / 0.15);
   transition: opacity 0.2s ease;
   min-width: 140px;
   text-align: center;
@@ -281,7 +309,7 @@
   font-weight: bold;
   margin-bottom: 4px;
   padding-bottom: 4px;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.3);
+  border-bottom: 1px solid var(--color-border);
 }
 
 #chartjs-pie-tooltip .pie-value {
