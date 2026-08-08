@@ -13,6 +13,8 @@
   {% absolute_app_url plex_webhook_path as plex_webhook_url %}
   {% url 'emby_webhook' request.user.token as emby_webhook_path %}
   {% absolute_app_url emby_webhook_path as emby_webhook_url %}
+  {% url 'seerr_webhook' request.user.token as seerr_webhook_path %}
+  {% absolute_app_url seerr_webhook_path as seerr_webhook_url %}
   <div class="space-y-6">
     <div class="bg-surface-raised rounded-lg p-6">
       <div class="flex items-center mb-4">
@@ -352,6 +354,59 @@
               </div>
             </div>
           </div>
+        </div>
+      </div>
+    </div>
+    <div class="bg-surface-raised rounded-lg p-6">
+      <div class="flex items-center mb-4">
+        {% include "app/icons/link.svg" with classes="w-6 h-6 text-accent mr-3" %}
+        <h2 class="text-xl font-semibold">Seerr</h2>
+      </div>
+      <p class="text-muted mb-5 text-sm">
+        When a request is approved (or auto-approved) in Seerr, add it here as Planning.
+      </p>
+      <div class="bg-surface-input p-5 rounded-lg">
+        <div class="bg-canvas p-4 rounded-md mb-4">
+          <h4 class="text-sm font-medium mb-3">Webhook URL</h4>
+          <div class="inline-flex items-center gap-2 w-full">
+            <input readonly
+                   id="seerr-webhook-url"
+                   class="w-full bg-canvas rounded-md text-muted text-sm border-0 focus:ring-0 outline-none font-mono"
+                   type="text"
+                   value="{{ seerr_webhook_url }}">
+            <span class="flex items-center cursor-pointer group"
+                  title="Copy"
+                  data-copy-target="#seerr-webhook-url">
+              {% include "app/icons/copy.svg" with classes="w-5 h-5 text-muted group-hover:text-accent transition-colors" %}
+            </span>
+          </div>
+        </div>
+        <div class="bg-canvas p-4 rounded-md mb-4">
+          <h4 class="text-sm font-medium mb-3">JSON Payload</h4>
+          <div class="inline-flex items-start gap-2 w-full">
+            <textarea readonly
+                      id="seerr-webhook-payload"
+                      rows="5"
+                      class="w-full bg-canvas rounded-md text-muted text-sm border-0 focus:ring-0 outline-none font-mono resize-none">{
+  "notification_type": "{% templatetag openvariable %}notification_type{% templatetag closevariable %}",
+  "media_type": "{% templatetag openvariable %}media_type{% templatetag closevariable %}",
+  "tmdb_id": "{% templatetag openvariable %}media_tmdbid{% templatetag closevariable %}"
+}</textarea>
+            <span class="flex items-center cursor-pointer group pt-1"
+                  title="Copy"
+                  data-copy-target="#seerr-webhook-payload">
+              {% include "app/icons/copy.svg" with classes="w-5 h-5 text-muted group-hover:text-accent transition-colors" %}
+            </span>
+          </div>
+        </div>
+        <div class="bg-canvas p-4 rounded-md">
+          <h4 class="text-sm font-medium mb-3">Setup Instructions</h4>
+          <ol class="list-decimal list-inside space-y-2 text-sm text-secondary">
+            <li>In Seerr, go to Settings &gt; Notifications &gt; Webhook</li>
+            <li>Paste the Webhook URL above (leave Authorization Header empty)</li>
+            <li>Replace the default JSON Payload with the one above</li>
+            <li>Enable it for "Request Approved" and "Request Automatically Approved" only</li>
+          </ol>
         </div>
       </div>
     </div>

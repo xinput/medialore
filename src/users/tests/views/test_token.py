@@ -66,3 +66,7 @@ class RegenerateTokenTests(TestCase):
             response,
             "https://almanac.example.com:8924/webhook/emby/initial_token",
         )
+        self.assertContains(
+            response,
+            "https://almanac.example.com:8924/webhook/seerr/initial_token",
+        )

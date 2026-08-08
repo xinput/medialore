@@ -1,6 +1,5 @@
 """Contains views for importing and exporting media data from various sources."""
 
-import hmac
 import json
 import logging
 import secrets
@@ -571,38 +570,21 @@ def emby_webhook(request, token):
 @login_not_required
 @csrf_exempt
 @require_POST
-def seerr_webhook(request, secret):
+def seerr_webhook(request, token):
     """Handle Seerr webhook notifications, adding approved requests as Planning.
 
-    Unlike Plex/Jellyfin/Emby, Seerr only supports one global webhook config
-    for the whole instance - there's no per-user account to key the URL on,
-    so every approved request lands on the one configured target account
-    instead. The secret still lives in the URL path (not an Authorization
-    header) so this matches the same /webhook/<service>/<token> shape as the
-    other three - reverse proxies that already allow-list that path pattern
-    (e.g. a regex keyed on a 3-segment /webhook/ path) pass this straight
-    through with no extra config needed.
+    Seerr only supports one global webhook config for the whole instance
+    (unlike Plex/Jellyfin/Emby, which can be configured per person from
+    within each of those apps), so whichever almanac user pastes their own
+    token into Seerr's webhook URL is the one every approved request lands
+    on - same token, same regenerate flow, same URL shape as the other
+    three webhooks.
     """
-    if not settings.SEERR_WEBHOOK_SECRET:
-        logger.warning("Seerr webhook received but SEERR_WEBHOOK_SECRET is not set")
-        return HttpResponse(status=401)
-
-    if not hmac.compare_digest(secret, settings.SEERR_WEBHOOK_SECRET):
-        logger.warning("Could not process Seerr webhook: invalid secret")
-        return HttpResponse(status=401)
-
-    if not settings.SEERR_TARGET_USERNAME:
-        logger.error("Seerr webhook received but SEERR_TARGET_USERNAME is not set")
-        return HttpResponse(status=500)
-
     try:
-        user = users.models.User.objects.get(username=settings.SEERR_TARGET_USERNAME)
+        user = users.models.User.objects.get(token=token)
     except ObjectDoesNotExist:
-        logger.exception(
-            "Could not process Seerr webhook: SEERR_TARGET_USERNAME %s not found",
-            settings.SEERR_TARGET_USERNAME,
-        )
-        return HttpResponse(status=500)
+        logger.warning("Could not process Seerr webhook: Invalid token: %s", token)
+        return HttpResponse(status=401)
 
     # Attach User instance so history_user_id is populated
     request.user = user

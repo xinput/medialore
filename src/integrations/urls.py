@@ -51,7 +51,7 @@ urlpatterns = [
         name="emby_webhook",
     ),
     path(
-        "webhook/seerr/<str:secret>",
+        "webhook/seerr/<str:token>",
         views.seerr_webhook,
         name="seerr_webhook",
     ),

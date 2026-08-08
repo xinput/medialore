@@ -2,16 +2,12 @@ import json
 from unittest.mock import patch
 
 from django.contrib.auth import get_user_model
-from django.test import TestCase, override_settings
+from django.test import TestCase
 from django.urls import reverse
 
 from app.models import TV, Anime, Item, Movie, Sources, Status
 
 
-@override_settings(
-    SEERR_WEBHOOK_SECRET="test-secret",  # noqa: S106
-    SEERR_TARGET_USERNAME="testuser",
-)
 class SeerrWebhookTests(TestCase):
     """Tests for the Seerr webhook."""
 
@@ -21,28 +17,24 @@ class SeerrWebhookTests(TestCase):
             username="testuser",
             password="12345",  # noqa: S106
         )
+        self.url = reverse("seerr_webhook", kwargs={"token": self.user.token})
 
-    def _post(self, payload, secret="test-secret"):  # noqa: S107
-        url = reverse("seerr_webhook", kwargs={"secret": secret})
+    def _post(self, payload):
         return self.client.post(
-            url,
+            self.url,
             data=json.dumps(payload),
             content_type="application/json",
         )
 
-    def test_invalid_secret(self):
-        """Test an incorrect secret in the URL returns 401."""
-        response = self._post(
-            {"notification_type": "MEDIA_APPROVED"},
-            secret="wrong-secret",  # noqa: S106
+    def test_invalid_token(self):
+        """Test an unknown token returns 401."""
+        url = reverse("seerr_webhook", kwargs={"token": "invalid-token"})
+        response = self.client.post(
+            url,
+            data=json.dumps({"notification_type": "MEDIA_APPROVED"}),
+            content_type="application/json",
         )
         self.assertEqual(response.status_code, 401)
-
-    @override_settings(SEERR_TARGET_USERNAME="does-not-exist")
-    def test_unknown_target_username(self):
-        """Test a misconfigured SEERR_TARGET_USERNAME returns 500."""
-        response = self._post({"notification_type": "MEDIA_APPROVED"})
-        self.assertEqual(response.status_code, 500)
 
     def test_ignores_non_approved_notification(self):
         """Test a pending (not yet approved) request is ignored."""
