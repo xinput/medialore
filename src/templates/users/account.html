@@ -62,7 +62,7 @@
 
         <div class="pt-2">
           <button type="submit"
-                  class="flex items-center px-4 py-2 bg-indigo-600 text-white rounded-md hover:bg-indigo-700 transition-colors text-sm cursor-pointer">
+                  class="btn-primary">
             {% include "app/icons/save.svg" with classes="w-4 h-4 mr-2" %}
             Save Changes
           </button>
@@ -160,7 +160,7 @@
 
         <div class="pt-2">
           <button type="submit"
-                  class="flex items-center px-4 py-2 bg-indigo-600 text-white rounded-md hover:bg-indigo-700 transition-colors text-sm cursor-pointer">
+                  class="btn-primary">
             {% include "app/icons/save.svg" with classes="w-4 h-4 mr-2" %}
             Update Password
           </button>
@@ -177,7 +177,7 @@
         </div>
         <p class="text-muted mb-5 text-sm">Manage your connected third-party accounts for easier sign-in.</p>
         <a href="{% url 'socialaccount_connections' %}"
-           class="inline-flex items-center px-4 py-2 bg-indigo-600 text-white rounded-md hover:bg-indigo-700 transition-colors text-sm">
+           class="btn-primary">
           {% include "app/icons/link.svg" with classes="w-4 h-4 mr-2" %}
           Manage Account Connections
         </a>

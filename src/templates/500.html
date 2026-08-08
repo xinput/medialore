@@ -25,7 +25,7 @@
       </div>
       <div class="flex flex-col sm:flex-row gap-4 justify-center">
         <a href="{{ request.path }}{% if request.GET %}?{{ request.GET.urlencode }}{% endif %}"
-           class="flex items-center justify-center gap-2 px-6 py-3 bg-indigo-600 text-white rounded-md hover:bg-indigo-700 transition-colors">
+           class="btn-primary">
           {% include "app/icons/circle-spinning-counter-clockwise.svg" with classes="w-5 h-5" %}
           <span>Try Again</span>
         </a>
