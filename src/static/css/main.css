@@ -13,7 +13,6 @@
     --color-red-500: oklch(63.7% 0.237 25.331);
     --color-red-600: oklch(57.7% 0.245 27.325);
     --color-red-700: oklch(50.5% 0.213 27.518);
-    --color-red-800: oklch(44.4% 0.177 26.899);
     --color-red-900: oklch(39.6% 0.141 25.723);
     --color-orange-400: oklch(75% 0.183 55.934);
     --color-orange-500: oklch(70.5% 0.213 47.604);
@@ -84,6 +83,7 @@
     --font-weight-medium: 500;
     --font-weight-semibold: 600;
     --font-weight-bold: 700;
+    --tracking-tight: -0.025em;
     --tracking-wide: 0.025em;
     --leading-relaxed: 1.625;
     --radius-sm: 0.25rem;
@@ -98,17 +98,20 @@
     --default-transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
     --default-font-family: var(--font-sans);
     --default-mono-font-family: var(--font-mono);
-    --color-canvas: #212529;
-    --color-surface: #1a1d20;
-    --color-surface-raised: #2a2f35;
-    --color-surface-input: #39404b;
-    --color-surface-hover: #454d5a;
-    --color-border: #2c3136;
-    --color-primary: #f3f4f6;
-    --color-secondary: #d1d5db;
-    --color-muted: #9ca3af;
-    --color-faint: #6b7280;
-    --color-accent: #818cf8;
+    --font-display: "Fraunces", ui-serif, Georgia, serif;
+    --color-canvas: #1a1712;
+    --color-surface: #241f18;
+    --color-surface-raised: #2f291f;
+    --color-surface-input: #3c3426;
+    --color-surface-hover: #493f2e;
+    --color-border: #3a3226;
+    --color-primary: #f3ecdc;
+    --color-secondary: #d8cbae;
+    --color-muted: #a89980;
+    --color-faint: #766b56;
+    --color-accent: #c9a24b;
+    --color-signal: #a8342a;
+    --color-star: #e0bb63;
   }
 }
 @layer base {
@@ -459,6 +462,9 @@
   }
   .mt-1 {
     margin-top: calc(var(--spacing) * 1);
+  }
+  .mt-1\.5 {
+    margin-top: calc(var(--spacing) * 1.5);
   }
   .mt-2 {
     margin-top: calc(var(--spacing) * 2);
@@ -1408,9 +1414,6 @@
       background-color: color-mix(in oklab, var(--color-red-600) 50%, transparent);
     }
   }
-  .bg-red-700 {
-    background-color: var(--color-red-700);
-  }
   .bg-red-900\/50 {
     background-color: color-mix(in srgb, oklch(39.6% 0.141 25.723) 50%, transparent);
     @supports (color: color-mix(in lab, red, red)) {
@@ -1532,8 +1535,8 @@
   .fill-gray-400 {
     fill: var(--color-gray-400);
   }
-  .fill-yellow-400 {
-    fill: var(--color-yellow-400);
+  .fill-star {
+    fill: var(--color-star);
   }
   .object-cover {
     object-fit: cover;
@@ -1685,6 +1688,9 @@
   .text-right {
     text-align: right;
   }
+  .font-display {
+    font-family: var(--font-display);
+  }
   .font-mono {
     font-family: var(--font-mono);
   }
@@ -1735,6 +1741,10 @@
   .font-semibold {
     --tw-font-weight: var(--font-weight-semibold);
     font-weight: var(--font-weight-semibold);
+  }
+  .tracking-tight {
+    --tw-tracking: var(--tracking-tight);
+    letter-spacing: var(--tracking-tight);
   }
   .tracking-wide {
     --tw-tracking: var(--tracking-wide);
@@ -1826,6 +1836,9 @@
   }
   .text-slate-200 {
     color: var(--color-slate-200);
+  }
+  .text-star {
+    color: var(--color-star);
   }
   .text-violet-300 {
     color: var(--color-violet-300);
@@ -2261,13 +2274,6 @@
     &:hover {
       @media (hover: hover) {
         background-color: var(--color-red-700);
-      }
-    }
-  }
-  .hover\:bg-red-800 {
-    &:hover {
-      @media (hover: hover) {
-        background-color: var(--color-red-800);
       }
     }
   }
@@ -2930,32 +2936,40 @@
   }
 }
 :root[data-theme="light"] {
-  --color-canvas: #f7f7f9;
-  --color-surface: #ffffff;
-  --color-surface-raised: #f1f2f5;
-  --color-surface-input: #e6e8ed;
-  --color-surface-hover: #e2e4e9;
-  --color-border: #e2e4e9;
-  --color-primary: #16181d;
-  --color-secondary: #4b4f58;
-  --color-muted: #6b7280;
-  --color-faint: #9aa0ab;
-  --color-accent: #4f46e5;
+  --color-canvas: #f4efe4;
+  --color-surface: #fffdf8;
+  --color-surface-raised: #ece4d2;
+  --color-surface-input: #e3dac4;
+  --color-surface-hover: #d9cdb1;
+  --color-border: #ddd1b4;
+  --color-primary: #2a2116;
+  --color-secondary: #4f4330;
+  --color-muted: #766b56;
+  --color-faint: #9c8f74;
+  --color-accent: #8a6a1f;
+  --color-signal: #8a281f;
+  --color-star: #8a6a1f;
 }
 @media (prefers-color-scheme: light) {
   :root:not([data-theme]) {
-    --color-canvas: #f7f7f9;
-    --color-surface: #ffffff;
-    --color-surface-raised: #f1f2f5;
-    --color-surface-input: #e6e8ed;
-    --color-surface-hover: #e2e4e9;
-    --color-border: #e2e4e9;
-    --color-primary: #16181d;
-    --color-secondary: #4b4f58;
-    --color-muted: #6b7280;
-    --color-faint: #9aa0ab;
-    --color-accent: #4f46e5;
+    --color-canvas: #f4efe4;
+    --color-surface: #fffdf8;
+    --color-surface-raised: #ece4d2;
+    --color-surface-input: #e3dac4;
+    --color-surface-hover: #d9cdb1;
+    --color-border: #ddd1b4;
+    --color-primary: #2a2116;
+    --color-secondary: #4f4330;
+    --color-muted: #766b56;
+    --color-faint: #9c8f74;
+    --color-accent: #8a6a1f;
+    --color-signal: #8a281f;
+    --color-star: #8a6a1f;
   }
+}
+h1, h2 {
+  font-family: var(--font-display);
+  letter-spacing: -0.01em;
 }
 [x-cloak] {
   display: none !important;
@@ -2979,6 +2993,16 @@
   @media (width >= 30rem) {
     grid-template-columns: repeat(auto-fill,minmax(180px,1fr));
   }
+}
+.media-card-fold::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 16px;
+  height: 16px;
+  background: linear-gradient(135deg, transparent 50%, var(--color-signal) 50%);
+  pointer-events: none;
 }
 .touch-target-lg {
   padding: 0.875rem;
@@ -3025,6 +3049,100 @@
 @keyframes pull-refresh-spin {
   to {
     transform: rotate(360deg);
+  }
+}
+.btn-primary {
+  display: inline-flex;
+  cursor: pointer;
+  align-items: center;
+  justify-content: center;
+  gap: calc(var(--spacing) * 2);
+  border-radius: var(--radius-md);
+  padding-inline: calc(var(--spacing) * 4);
+  padding-block: calc(var(--spacing) * 2);
+  font-size: var(--text-sm);
+  line-height: var(--tw-leading, var(--text-sm--line-height));
+  --tw-font-weight: var(--font-weight-medium);
+  font-weight: var(--font-weight-medium);
+  transition-property: color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to;
+  transition-timing-function: var(--tw-ease, var(--default-transition-timing-function));
+  transition-duration: var(--tw-duration, var(--default-transition-duration));
+  &:disabled {
+    cursor: not-allowed;
+  }
+  &:disabled {
+    opacity: 50%;
+  }
+  background-color: var(--color-accent);
+  color: var(--color-white);
+  &:hover {
+    @media (hover: hover) {
+      --tw-brightness: brightness(110%);
+      filter: var(--tw-blur,) var(--tw-brightness,) var(--tw-contrast,) var(--tw-grayscale,) var(--tw-hue-rotate,) var(--tw-invert,) var(--tw-saturate,) var(--tw-sepia,) var(--tw-drop-shadow,);
+    }
+  }
+}
+.btn-secondary {
+  display: inline-flex;
+  cursor: pointer;
+  align-items: center;
+  justify-content: center;
+  gap: calc(var(--spacing) * 2);
+  border-radius: var(--radius-md);
+  padding-inline: calc(var(--spacing) * 4);
+  padding-block: calc(var(--spacing) * 2);
+  font-size: var(--text-sm);
+  line-height: var(--tw-leading, var(--text-sm--line-height));
+  --tw-font-weight: var(--font-weight-medium);
+  font-weight: var(--font-weight-medium);
+  transition-property: color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to;
+  transition-timing-function: var(--tw-ease, var(--default-transition-timing-function));
+  transition-duration: var(--tw-duration, var(--default-transition-duration));
+  &:disabled {
+    cursor: not-allowed;
+  }
+  &:disabled {
+    opacity: 50%;
+  }
+  border-style: var(--tw-border-style);
+  border-width: 1px;
+  border-color: var(--color-border);
+  background-color: var(--color-surface-input);
+  color: var(--color-primary);
+  &:hover {
+    @media (hover: hover) {
+      background-color: var(--color-surface-hover);
+    }
+  }
+}
+.btn-danger {
+  display: inline-flex;
+  cursor: pointer;
+  align-items: center;
+  justify-content: center;
+  gap: calc(var(--spacing) * 2);
+  border-radius: var(--radius-md);
+  padding-inline: calc(var(--spacing) * 4);
+  padding-block: calc(var(--spacing) * 2);
+  font-size: var(--text-sm);
+  line-height: var(--tw-leading, var(--text-sm--line-height));
+  --tw-font-weight: var(--font-weight-medium);
+  font-weight: var(--font-weight-medium);
+  transition-property: color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to;
+  transition-timing-function: var(--tw-ease, var(--default-transition-timing-function));
+  transition-duration: var(--tw-duration, var(--default-transition-duration));
+  &:disabled {
+    cursor: not-allowed;
+  }
+  &:disabled {
+    opacity: 50%;
+  }
+  background-color: var(--color-red-600);
+  color: var(--color-white);
+  &:hover {
+    @media (hover: hover) {
+      background-color: var(--color-red-700);
+    }
   }
 }
 .toast-error {
@@ -3208,14 +3326,15 @@
 #chartjs-tooltip {
   opacity: 0;
   position: absolute;
-  background: rgba(0, 0, 0, 0.85);
-  color: white;
+  background-color: var(--color-surface-raised);
+  color: var(--color-primary);
+  border: 1px solid var(--color-border);
   border-radius: 8px;
   padding: 12px 16px;
   font-size: 14px;
   pointer-events: none;
   z-index: 100;
-  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+  box-shadow: 0 4px 10px rgb(0 0 0 / 0.15);
   transition: opacity 0.2s ease;
   min-width: 180px;
 }
@@ -3228,7 +3347,7 @@
 #chartjs-tooltip table th {
   text-align: center;
   padding-bottom: 8px;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.3);
+  border-bottom: 1px solid var(--color-border);
   font-size: 16px;
   font-weight: bold;
 }
@@ -3237,7 +3356,7 @@
   white-space: nowrap;
 }
 #chartjs-tooltip table tr.total-row {
-  border-top: 1px solid rgba(255, 255, 255, 0.3);
+  border-top: 1px solid var(--color-border);
   font-weight: bold;
   margin-top: 6px;
 }
@@ -3247,14 +3366,15 @@
 #chartjs-pie-tooltip {
   opacity: 0;
   position: absolute;
-  background: rgba(0, 0, 0, 0.85);
-  color: white;
+  background-color: var(--color-surface-raised);
+  color: var(--color-primary);
+  border: 1px solid var(--color-border);
   border-radius: 6px;
   padding: 8px 12px;
   font-size: 12px;
   pointer-events: none;
   z-index: 100;
-  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+  box-shadow: 0 2px 6px rgb(0 0 0 / 0.15);
   transition: opacity 0.2s ease;
   min-width: 140px;
   text-align: center;
@@ -3264,7 +3384,7 @@
   font-weight: bold;
   margin-bottom: 4px;
   padding-bottom: 4px;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.3);
+  border-bottom: 1px solid var(--color-border);
 }
 #chartjs-pie-tooltip .pie-value {
   font-size: 13px;

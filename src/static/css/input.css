@@ -3,53 +3,67 @@
 @theme {
   --breakpoint-xs: 30rem;
 
-  --color-canvas: #212529;
-  --color-surface: #1a1d20;
-  --color-surface-raised: #2a2f35;
-  --color-surface-input: #39404b;
-  --color-surface-hover: #454d5a;
-  --color-border: #2c3136;
-  --color-primary: #f3f4f6;
-  --color-secondary: #d1d5db;
-  --color-muted: #9ca3af;
-  --color-faint: #6b7280;
-  --color-accent: #818cf8;
-  /* yellow-400 - pops on the dark canvas */
-  --color-star: #facc15;
+  --font-display: "Fraunces", ui-serif, Georgia, serif;
+
+  /* warm ink canvas, aged brass accent, wax-seal red as rare signal */
+  --color-canvas: #1a1712;
+  --color-surface: #241f18;
+  --color-surface-raised: #2f291f;
+  --color-surface-input: #3c3426;
+  --color-surface-hover: #493f2e;
+  --color-border: #3a3226;
+  --color-primary: #f3ecdc;
+  --color-secondary: #d8cbae;
+  --color-muted: #a89980;
+  --color-faint: #766b56;
+  --color-accent: #c9a24b;
+  --color-signal: #a8342a;
+  /* lighter gilt than accent - keeps contrast against dark ink */
+  --color-star: #e0bb63;
 }
 
 :root[data-theme="light"] {
-  --color-canvas: #f7f7f9;
-  --color-surface: #ffffff;
-  --color-surface-raised: #f1f2f5;
-  --color-surface-input: #e6e8ed;
-  --color-surface-hover: #e2e4e9;
-  --color-border: #e2e4e9;
-  --color-primary: #16181d;
-  --color-secondary: #4b4f58;
-  --color-muted: #6b7280;
-  --color-faint: #9aa0ab;
-  --color-accent: #4f46e5;
-  /* amber-700 - yellow-400 has ~1.9:1 contrast on this theme's near-white
-     surfaces, well under the 3:1 UI-component minimum */
-  --color-star: #b45309;
+  --color-canvas: #f4efe4;
+  --color-surface: #fffdf8;
+  --color-surface-raised: #ece4d2;
+  --color-surface-input: #e3dac4;
+  --color-surface-hover: #d9cdb1;
+  --color-border: #ddd1b4;
+  --color-primary: #2a2116;
+  --color-secondary: #4f4330;
+  --color-muted: #766b56;
+  --color-faint: #9c8f74;
+  --color-accent: #8a6a1f;
+  --color-signal: #8a281f;
+  /* darker gilt - #e0bb63 has ~1.6:1 contrast on parchment surfaces,
+     well under the 3:1 UI-component minimum */
+  --color-star: #8a6a1f;
 }
 
 @media (prefers-color-scheme: light) {
   :root:not([data-theme]) {
-    --color-canvas: #f7f7f9;
-    --color-surface: #ffffff;
-    --color-surface-raised: #f1f2f5;
-    --color-surface-input: #e6e8ed;
-    --color-surface-hover: #e2e4e9;
-    --color-border: #e2e4e9;
-    --color-primary: #16181d;
-    --color-secondary: #4b4f58;
-    --color-muted: #6b7280;
-    --color-faint: #9aa0ab;
-    --color-accent: #4f46e5;
-    --color-star: #b45309;
+    --color-canvas: #f4efe4;
+    --color-surface: #fffdf8;
+    --color-surface-raised: #ece4d2;
+    --color-surface-input: #e3dac4;
+    --color-surface-hover: #d9cdb1;
+    --color-border: #ddd1b4;
+    --color-primary: #2a2116;
+    --color-secondary: #4f4330;
+    --color-muted: #766b56;
+    --color-faint: #9c8f74;
+    --color-accent: #8a6a1f;
+    --color-signal: #8a281f;
+    --color-star: #8a6a1f;
   }
+}
+
+/* Page titles read as almanac headings site-wide; data-dense body text
+   (cards, tables, forms) stays on the system sans stack for legibility. */
+h1,
+h2 {
+  font-family: var(--font-display);
+  letter-spacing: -0.01em;
 }
 
 [x-cloak] {
@@ -76,6 +90,19 @@
 
 .media-grid {
   @apply grid grid-cols-2 xs:grid-cols-[repeat(auto-fill,minmax(180px,1fr))] gap-4;
+}
+
+/* Signature flourish: a folded page-corner, like the turned corner of an
+   almanac page. One mark per card, everything else stays quiet. */
+.media-card-fold::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 16px;
+  height: 16px;
+  background: linear-gradient(135deg, transparent 50%, var(--color-signal) 50%);
+  pointer-events: none;
 }
 
 /* Larger tap area for media card action buttons (44px, the iOS minimum) */
@@ -145,7 +172,7 @@
    utility soup (bg-indigo-600 text-white rounded-md hover:bg-indigo-700...)
    scattered across templates with hardcoded, non-theme-aware colors.
    Migrate templates onto these incrementally. */
-.btn {
+@utility btn {
   @apply inline-flex items-center justify-center gap-2 px-4 py-2 rounded-md text-sm font-medium transition-colors cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed;
 }
 
