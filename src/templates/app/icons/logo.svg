@@ -1,4 +1,11 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" class="{{ classes }}">
-  <path fill="#4a9eff" fill-rule="evenodd"
-        d="M24 10 H76 V90 L50 68 L24 90 Z M50 68 L36 55 L36 81 Z" />
+  <path fill="#1f8478" fill-rule="evenodd"
+        d="M24 12 H76 A10 10 0 0 1 86 22 V52 A10 10 0 0 1 76 62 H24 A10 10 0 0 1 14 52 V22 A10 10 0 0 1 24 12 Z
+           M28 20 H72 A6 6 0 0 1 78 26 V48 A6 6 0 0 1 72 54 H28 A6 6 0 0 1 22 48 V26 A6 6 0 0 1 28 20 Z
+           M30 34 H38 V54 H30 Z
+           M44 24 H52 V54 H44 Z
+           M60 38 H68 V54 H60 Z
+           M18 68 H82 V71 H18 Z
+           M18 75 H82 V78 H18 Z
+           M44 78 H56 V94 L50 87 L44 94 Z" />
 </svg>
