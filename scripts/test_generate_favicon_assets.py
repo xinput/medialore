@@ -1,5 +1,6 @@
 """Tests for scripts/generate_favicon_assets.py."""
 
+# ruff: noqa: INP001, D103, S101, RUF046, PLC0415, PLR2004
 import math
 
 from generate_favicon_assets import (
@@ -38,8 +39,9 @@ def test_opaque_mark_has_no_alpha_and_fills_canvas_color():
 
 
 def test_maskable_mark_stays_within_safe_zone():
-    """Every non-canvas-colored pixel must sit within the 80% safe-zone
-    circle, with a small tolerance for polygon-fill edge rounding.
+    """Every non-canvas-colored pixel must sit within the 80% safe-zone circle.
+
+    A small tolerance is allowed for polygon-fill edge rounding.
     """
     size = 512
     img = render_mark(size, safe_zone=True, canvas=CANVAS_COLOR)
@@ -76,8 +78,7 @@ def test_generated_ico_contains_three_sizes(tmp_path):
 
 
 def test_spine_is_drawn_at_interior_point_full():
-    """Verifies the mark is actually drawn with safe_zone=False, not just
-    an empty canvas passing by accident.
+    """Verify the mark is actually drawn with safe_zone=False.
 
     Regression test pattern from the previous mark's test suite (mutation
     testing there showed omitted draw calls still passed every other
@@ -97,10 +98,11 @@ def test_spine_is_drawn_at_interior_point_full():
 
 
 def test_spine_is_drawn_at_interior_point_safe_zone():
-    """Same as above with safe_zone=True: the safe zone is a uniform scale
-    toward CENTER, so an interior point in the full geometry stays
-    interior after scaling. Opaque canvas verifies the mark draws on top
-    of the background, not just leaving it untouched.
+    """Same as above with safe_zone=True.
+
+    The safe zone is a uniform scale toward CENTER, so an interior point in
+    the full geometry stays interior after scaling. Opaque canvas verifies
+    the mark draws on top of the background, not just leaving it untouched.
     """
     size = 180
     img = render_mark(size, safe_zone=True, canvas=CANVAS_COLOR)
