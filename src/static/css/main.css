@@ -98,6 +98,7 @@
     --default-transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
     --default-font-family: var(--font-sans);
     --default-mono-font-family: var(--font-mono);
+    --breakpoint-xs: 30rem;
     --color-canvas: #0d1414;
     --color-surface: #131c1c;
     --color-surface-raised: #1b2626;
@@ -110,6 +111,7 @@
     --color-faint: #4d605e;
     --color-accent: #2ea89a;
     --color-accent-strong: #1f8478;
+    --color-accent-soft: #16302c;
     --color-star: #d9932f;
     --color-on-accent: #0d1414;
   }

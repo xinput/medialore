@@ -1,6 +1,6 @@
 @import "tailwindcss" source("../../");
 
-@theme {
+@theme static {
   --breakpoint-xs: 30rem;
 
   /* cool charcoal neutral scale, teal as the only UI accent, amber reserved for ratings */
