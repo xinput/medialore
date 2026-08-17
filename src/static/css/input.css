@@ -3,67 +3,57 @@
 @theme {
   --breakpoint-xs: 30rem;
 
-  --font-display: "Fraunces", ui-serif, Georgia, serif;
-
-  /* warm ink canvas, aged brass accent, wax-seal red as rare signal */
-  --color-canvas: #1a1712;
-  --color-surface: #241f18;
-  --color-surface-raised: #2f291f;
-  --color-surface-input: #3c3426;
-  --color-surface-hover: #493f2e;
-  --color-border: #3a3226;
-  --color-primary: #f3ecdc;
-  --color-secondary: #d8cbae;
-  --color-muted: #a89980;
-  --color-faint: #766b56;
-  --color-accent: #c9a24b;
-  --color-signal: #a8342a;
-  /* lighter gilt than accent - keeps contrast against dark ink */
-  --color-star: #e0bb63;
+  /* cool charcoal neutral scale, teal as the only UI accent, amber reserved for ratings */
+  --color-canvas: #0d1414;
+  --color-surface: #131c1c;
+  --color-surface-raised: #1b2626;
+  --color-surface-input: #1f2b2a;
+  --color-surface-hover: #243131;
+  --color-border: #324141;
+  --color-primary: #f0f6f5;
+  --color-secondary: #a3b5b4;
+  --color-muted: #6f8482;
+  --color-faint: #4d605e;
+  --color-accent: #2ea89a;
+  --color-accent-strong: #1f8478;
+  --color-star: #d9932f;
+  /* fixed dark text for use on top of --color-accent/--color-accent-strong -
+     accent is the same teal in both themes, so its contrasting text color
+     must be a constant, not a theme-flipping token like --color-canvas
+     (which is near-white in light mode and would fail contrast there too) */
+  --color-on-accent: #0d1414;
 }
 
 :root[data-theme="light"] {
-  --color-canvas: #f4efe4;
-  --color-surface: #fffdf8;
-  --color-surface-raised: #ece4d2;
-  --color-surface-input: #e3dac4;
-  --color-surface-hover: #d9cdb1;
-  --color-border: #ddd1b4;
-  --color-primary: #2a2116;
-  --color-secondary: #4f4330;
-  --color-muted: #766b56;
-  --color-faint: #9c8f74;
-  --color-accent: #8a6a1f;
-  --color-signal: #8a281f;
-  /* darker gilt - #e0bb63 has ~1.6:1 contrast on parchment surfaces,
-     well under the 3:1 UI-component minimum */
-  --color-star: #8a6a1f;
+  --color-canvas: #f5f9f9;
+  --color-surface: #ffffff;
+  --color-surface-raised: #e9f0ef;
+  --color-surface-input: #e2eae8;
+  --color-surface-hover: #dbe6e5;
+  --color-border: #c7d4d3;
+  --color-primary: #101c1b;
+  --color-secondary: #52625f;
+  --color-muted: #7c8d89;
+  --color-faint: #a2b3af;
+  /* raw #d9932f is 2.4:1 on white, below the 3:1 UI-component minimum -
+     darkened for contrast, same fix the outgoing brass gilt token needed */
+  --color-star: #ad7525;
 }
 
 @media (prefers-color-scheme: light) {
   :root:not([data-theme]) {
-    --color-canvas: #f4efe4;
-    --color-surface: #fffdf8;
-    --color-surface-raised: #ece4d2;
-    --color-surface-input: #e3dac4;
-    --color-surface-hover: #d9cdb1;
-    --color-border: #ddd1b4;
-    --color-primary: #2a2116;
-    --color-secondary: #4f4330;
-    --color-muted: #766b56;
-    --color-faint: #9c8f74;
-    --color-accent: #8a6a1f;
-    --color-signal: #8a281f;
-    --color-star: #8a6a1f;
+    --color-canvas: #f5f9f9;
+    --color-surface: #ffffff;
+    --color-surface-raised: #e9f0ef;
+    --color-surface-input: #e2eae8;
+    --color-surface-hover: #dbe6e5;
+    --color-border: #c7d4d3;
+    --color-primary: #101c1b;
+    --color-secondary: #52625f;
+    --color-muted: #7c8d89;
+    --color-faint: #a2b3af;
+    --color-star: #ad7525;
   }
-}
-
-/* Page titles read as almanac headings site-wide; data-dense body text
-   (cards, tables, forms) stays on the system sans stack for legibility. */
-h1,
-h2 {
-  font-family: var(--font-display);
-  letter-spacing: -0.01em;
 }
 
 [x-cloak] {
@@ -101,7 +91,7 @@ h2 {
   bottom: 0;
   width: 16px;
   height: 16px;
-  background: linear-gradient(135deg, transparent 50%, var(--color-signal) 50%);
+  background: linear-gradient(135deg, transparent 50%, var(--color-accent) 50%);
   pointer-events: none;
 }
 
@@ -173,11 +163,11 @@ h2 {
    scattered across templates with hardcoded, non-theme-aware colors.
    Migrate templates onto these incrementally. */
 @utility btn {
-  @apply inline-flex items-center justify-center gap-2 px-4 py-2 rounded-md text-sm font-medium transition-colors cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed;
+  @apply inline-flex items-center justify-center gap-2 px-4 py-2 rounded-full text-sm font-medium transition-colors cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed;
 }
 
 .btn-primary {
-  @apply btn bg-accent text-white hover:brightness-110;
+  @apply btn bg-accent text-on-accent hover:bg-accent-strong;
 }
 
 .btn-secondary {
