@@ -8,8 +8,8 @@
     "display_override": [
         "standalone"
     ],
-    "theme_color": "#14131c",
-    "background_color": "#14131c",
+    "theme_color": "#0d1414",
+    "background_color": "#0d1414",
     "orientation": "portrait-primary",
     "scope": "/",
     "icons": [

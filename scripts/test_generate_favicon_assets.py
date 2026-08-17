@@ -1,5 +1,6 @@
 """Tests for scripts/generate_favicon_assets.py."""
 
+# noqa: D103,S101,D205,RUF046,PLR2004,PLC0415
 import math
 
 from generate_favicon_assets import (
@@ -39,7 +40,8 @@ def test_opaque_mark_has_no_alpha_and_fills_canvas_color():
 
 def test_maskable_mark_stays_within_safe_zone():
     """Every non-canvas-colored pixel must sit within the 80% safe-zone
-    circle, with a small tolerance for polygon-fill edge rounding."""
+    circle, with a small tolerance for polygon-fill edge rounding.
+    """
     size = 512
     img = render_mark(size, safe_zone=True, canvas=CANVAS_COLOR)
     pixels = img.load()
@@ -74,41 +76,38 @@ def test_generated_ico_contains_three_sizes(tmp_path):
     assert img.ico.sizes() == {(16, 16), (32, 32), (48, 48)}
 
 
-def test_mark_polygon_is_drawn_at_interior_point_full():
-    """Verifies that the mark outer polygon is actually drawn with safe_zone=False.
+def test_spine_is_drawn_at_interior_point_full():
+    """Verifies the mark is actually drawn with safe_zone=False, not just
+    an empty canvas passing by accident.
 
-    Regression test: mutation testing showed that commenting out both
-    draw.polygon() calls in render_mark() still passed all existing tests.
-    This test samples a pixel known to be inside the outer ribbon but
-    outside the inner triangle cutout: (60, 30) in the 100-unit viewBox.
+    Regression test pattern from the previous mark's test suite (mutation
+    testing there showed omitted draw calls still passed every other
+    test). Samples (48, 45): the middle of the tallest spine bar
+    (x 44-52, y 24-54 in the 100-unit viewBox), which is drawn last and
+    solidly mark-colored regardless of the frame/hollow-cut ordering.
     """
     size = 32
     img = render_mark(size, safe_zone=False, canvas=None)
 
-    # Scale (60, 30) from viewBox units to pixel coordinates
-    px_x = int(round(60 * size / VIEWBOX))
-    px_y = int(round(30 * size / VIEWBOX))
+    px_x = int(round(48 * size / VIEWBOX))
+    px_y = int(round(45 * size / VIEWBOX))
 
     pixel = img.getpixel((px_x, px_y))
-    # Should be MARK_COLOR with full alpha (not transparent background)
     assert pixel[:3] == MARK_COLOR, f"Expected mark color {MARK_COLOR}, got {pixel[:3]}"
     assert pixel[3] == 255, f"Expected full alpha, got {pixel[3]}"
 
 
-def test_mark_polygon_is_drawn_at_interior_point_safe_zone():
-    """Verifies that the mark outer polygon is actually drawn with safe_zone=True.
-
-    The safe zone is a uniform scale of the full geometry toward CENTER,
-    so an interior point in the full geometry should remain interior when scaled.
-    Tests with an opaque canvas to verify mark is drawn on top of background color.
+def test_spine_is_drawn_at_interior_point_safe_zone():
+    """Same as above with safe_zone=True: the safe zone is a uniform scale
+    toward CENTER, so an interior point in the full geometry stays
+    interior after scaling. Opaque canvas verifies the mark draws on top
+    of the background, not just leaving it untouched.
     """
     size = 180
     img = render_mark(size, safe_zone=True, canvas=CANVAS_COLOR)
 
-    # Scale (60, 30) from viewBox units to pixel coordinates
-    px_x = int(round(60 * size / VIEWBOX))
-    px_y = int(round(30 * size / VIEWBOX))
+    px_x = int(round(48 * size / VIEWBOX))
+    px_y = int(round(45 * size / VIEWBOX))
 
     pixel = img.getpixel((px_x, px_y))
-    # Should be MARK_COLOR, not canvas color
     assert pixel == MARK_COLOR, f"Expected mark color {MARK_COLOR}, got {pixel}"
