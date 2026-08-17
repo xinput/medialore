@@ -1,6 +1,5 @@
 """Tests for scripts/generate_favicon_assets.py."""
 
-# noqa: D103,S101,D205,RUF046,PLR2004,PLC0415
 import math
 
 from generate_favicon_assets import (
