@@ -16,6 +16,7 @@
   --color-faint: #4d605e;
   --color-accent: #2ea89a;
   --color-accent-strong: #1f8478;
+  --color-accent-soft: #16302c;
   --color-star: #d9932f;
   /* fixed dark text for use on top of --color-accent/--color-accent-strong -
      accent is the same teal in both themes, so its contrasting text color
@@ -35,6 +36,7 @@
   --color-secondary: #52625f;
   --color-muted: #7c8d89;
   --color-faint: #a2b3af;
+  --color-accent-soft: #dcf0ec;
   /* raw #d9932f is 2.4:1 on white, below the 3:1 UI-component minimum -
      darkened for contrast, same fix the outgoing brass gilt token needed */
   --color-star: #ad7525;
@@ -52,6 +54,7 @@
     --color-secondary: #52625f;
     --color-muted: #7c8d89;
     --color-faint: #a2b3af;
+    --color-accent-soft: #dcf0ec;
     --color-star: #ad7525;
   }
 }
