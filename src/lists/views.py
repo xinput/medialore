@@ -258,6 +258,7 @@ def delete(request):
 @require_GET
 def lists_modal(
     request,
+    *,
     source,
     media_type,
     media_id,

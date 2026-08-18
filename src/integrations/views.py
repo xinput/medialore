@@ -95,7 +95,7 @@ def import_trakt_private(request):
             mode,
             frequency,
             import_time,
-            "Trakt",
+            source="Trakt",
             token=enc_token,
             task_kwargs={"redirect_uri": redirect_uri},
         )
@@ -186,7 +186,7 @@ def import_simkl_private(request):
             mode,
             frequency,
             import_time,
-            "SIMKL",
+            source="SIMKL",
             token=enc_token,
         )
 
@@ -218,7 +218,7 @@ def import_mal(request):
             mode,
             frequency,
             import_time,
-            "MyAnimeList",
+            source="MyAnimeList",
         )
     return redirect("import_data")
 
@@ -344,7 +344,7 @@ def import_kitsu(request):
             mode,
             frequency,
             import_time,
-            "Kitsu",
+            source="Kitsu",
         )
     return redirect("import_data")
 
@@ -415,7 +415,7 @@ def import_steam(request):
             mode,
             frequency,
             import_time,
-            "Steam",
+            source="Steam",
         )
     return redirect("import_data")
 

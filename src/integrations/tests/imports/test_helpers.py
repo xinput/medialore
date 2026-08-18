@@ -376,7 +376,7 @@ class HelpersTest(TestCase):
             "new",
             "daily",
             "14:30",
-            "TestSource",
+            source="TestSource",
         )
 
         schedule = PeriodicTask.objects.first()
@@ -392,7 +392,7 @@ class HelpersTest(TestCase):
             "new",
             "daily",
             "14:30",
-            "TestSource",
+            source="TestSource",
         )
         mock_messages.assert_called_with(
             request,
@@ -411,7 +411,7 @@ class HelpersTest(TestCase):
             "new",
             "daily",
             "25:00",  # Invalid time
-            "TestSource",
+            source="TestSource",
         )
 
         mock_messages.assert_called_with(request, "Invalid import time.")
@@ -428,7 +428,7 @@ class HelpersTest(TestCase):
             "new",
             "every_2_days",
             "14:30",
-            "TestSource",
+            source="TestSource",
         )
 
         schedule = CrontabSchedule.objects.first()

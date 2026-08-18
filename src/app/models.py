@@ -939,6 +939,7 @@ class MediaManager(models.Manager):
         media_id,
         media_type,
         source,
+        *,
         season_number=None,
         episode_number=None,
     ):
@@ -949,8 +950,8 @@ class MediaManager(models.Manager):
             media_id,
             source,
             user,
-            season_number,
-            episode_number,
+            season_number=season_number,
+            episode_number=episode_number,
         )
 
         queryset = model.objects.filter(**params)
@@ -976,6 +977,7 @@ class MediaManager(models.Manager):
         media_id,
         media_type,
         source,
+        *,
         season_number=None,
         episode_number=None,
     ):
@@ -985,8 +987,8 @@ class MediaManager(models.Manager):
             media_id,
             media_type,
             source,
-            season_number,
-            episode_number,
+            season_number=season_number,
+            episode_number=episode_number,
         ).select_related("item")
         queryset = self._apply_prefetch_related(queryset, media_type)
         self.annotate_max_progress(queryset, media_type)
@@ -999,6 +1001,7 @@ class MediaManager(models.Manager):
         media_id,
         source,
         user,
+        *,
         season_number=None,
         episode_number=None,
     ):

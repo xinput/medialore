@@ -132,7 +132,7 @@ class GoodReadsImporter:
             MediaTypes.BOOK.value,
             default_source.value,
             str(media_id),
-            self.mode,
+            mode=self.mode,
         ):
             return
 

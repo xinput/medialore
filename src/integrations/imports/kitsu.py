@@ -195,7 +195,7 @@ class KitsuImporter:
             media_type,
             item.source,
             item.media_id,
-            self.mode,
+            mode=self.mode,
         ):
             return
 

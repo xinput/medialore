@@ -132,7 +132,7 @@ class HowLongToBeatImporter:
             MediaTypes.GAME.value,
             Sources.IGDB.value,
             str(media_id),
-            self.mode,
+            mode=self.mode,
         ):
             return
 

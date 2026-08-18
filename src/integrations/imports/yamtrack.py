@@ -116,7 +116,7 @@ class YamtrackImporter:
             parent_type,
             row["source"],
             row["media_id"],
-            self.mode,
+            mode=self.mode,
         ):
             return
 

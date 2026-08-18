@@ -200,7 +200,7 @@ class SteamImporter:
                 MediaTypes.GAME.value,
                 Sources.IGDB.value,
                 media_id,
-                self.mode,
+                mode=self.mode,
             ):
                 return
 

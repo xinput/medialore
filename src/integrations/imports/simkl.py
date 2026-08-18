@@ -197,7 +197,7 @@ class SimklImporter:
                     MediaTypes.TV.value,
                     Sources.TMDB.value,
                     str(tmdb_id),
-                    self.mode,
+                    mode=self.mode,
                 ):
                     continue
 
@@ -359,7 +359,7 @@ class SimklImporter:
                     MediaTypes.MOVIE.value,
                     Sources.TMDB.value,
                     str(tmdb_id),
-                    self.mode,
+                    mode=self.mode,
                 ):
                     continue
 
@@ -440,7 +440,7 @@ class SimklImporter:
                     MediaTypes.ANIME.value,
                     Sources.MAL.value,
                     str(mal_id),
-                    self.mode,
+                    mode=self.mode,
                 ):
                     continue
 

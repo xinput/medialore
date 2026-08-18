@@ -93,7 +93,15 @@ def get_existing_media(user):
     return existing
 
 
-def should_process_media(existing_media, to_delete, media_type, source, media_id, mode):
+def should_process_media(
+    existing_media,
+    to_delete,
+    media_type,
+    source,
+    media_id,
+    *,
+    mode,
+):
     """Determine if a media item should be processed based on mode."""
     exists = media_id in existing_media[media_type][source]
 
@@ -365,6 +373,7 @@ def create_import_schedule(
     mode,
     frequency,
     import_time,
+    *,
     source,
     token=None,
     task_kwargs=None,

@@ -272,7 +272,7 @@ class AniListImporter:
             media_type,
             Sources.MAL.value,
             str(content["media"]["idMal"]),
-            self.mode,
+            mode=self.mode,
         ):
             return
 

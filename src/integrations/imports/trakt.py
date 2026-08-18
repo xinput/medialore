@@ -532,6 +532,7 @@ class TraktImporter:
         tmdb_id,
         metadata,
         season_number=None,
+        *,
         episode_number=None,
         source=Sources.TMDB.value,
     ):
@@ -583,6 +584,7 @@ class TraktImporter:
         tmdb_id,
         metadata,
         defaults,
+        *,
         history_date,
         season_number=None,
         source=Sources.TMDB.value,
@@ -660,7 +662,7 @@ class TraktImporter:
                 MediaTypes.MOVIE.value,
                 Sources.TMDB.value,
                 tmdb_id,
-                self.mode,
+                mode=self.mode,
             )
         else:
             dedup_key = (tmdb_id, Sources.TMDB.value, watched_at_dt)
@@ -711,7 +713,7 @@ class TraktImporter:
                 MediaTypes.ANIME.value,
                 Sources.TMDB.value,
                 tmdb_id,
-                self.mode,
+                mode=self.mode,
             )
         else:
             dedup_key = (tmdb_id, Sources.TMDB.value, watched_at_dt)
@@ -779,7 +781,7 @@ class TraktImporter:
                 MediaTypes.TV.value,
                 Sources.TMDB.value,
                 tmdb_id,
-                self.mode,
+                mode=self.mode,
             )
         else:
             dedup_key = (
@@ -833,7 +835,7 @@ class TraktImporter:
             tmdb_id,
             tv_metadata,
             {"status": Status.IN_PROGRESS.value},
-            watched_at_dt,
+            history_date=watched_at_dt,
         )
 
         season_obj = self._get_or_create_head_object(
@@ -842,7 +844,7 @@ class TraktImporter:
             tmdb_id,
             season_metadata,
             {"related_tv": tv_obj, "status": Status.IN_PROGRESS.value},
-            watched_at_dt,
+            history_date=watched_at_dt,
             season_number=season_number,
         )
 
@@ -856,7 +858,7 @@ class TraktImporter:
             tmdb_id,
             episode_metadata,
             season_number,
-            episode_number,
+            episode_number=episode_number,
         )
 
         ep_key = f"{tmdb_id}:{season_number}:{episode_number}"
@@ -876,8 +878,8 @@ class TraktImporter:
             tv_obj,
             tmdb_id,
             season_number,
-            season_metadata,
-            tv_metadata,
+            season_metadata=season_metadata,
+            tv_metadata=tv_metadata,
         )
 
     def _update_completion_status(
@@ -886,6 +888,7 @@ class TraktImporter:
         tv_obj,
         tmdb_id,
         season_number,
+        *,
         season_metadata,
         tv_metadata,
     ):
@@ -921,7 +924,7 @@ class TraktImporter:
                 MediaTypes.ANIME_SERIES.value,
                 Sources.TVDB.value,
                 tvdb_id,
-                self.mode,
+                mode=self.mode,
             )
         else:
             dedup_key = (
@@ -974,7 +977,7 @@ class TraktImporter:
             tvdb_id,
             series_with_season_metadata,
             {"status": Status.IN_PROGRESS.value},
-            watched_at_dt,
+            history_date=watched_at_dt,
             source=Sources.TVDB.value,
         )
 
@@ -984,7 +987,7 @@ class TraktImporter:
             tvdb_id,
             season_metadata,
             {"related_series": series_obj, "status": Status.IN_PROGRESS.value},
-            watched_at_dt,
+            history_date=watched_at_dt,
             season_number=season_number,
             source=Sources.TVDB.value,
         )
@@ -1006,7 +1009,7 @@ class TraktImporter:
             tvdb_id,
             episode_metadata,
             season_number,
-            episode_number,
+            episode_number=episode_number,
             source=Sources.TVDB.value,
         )
 
@@ -1026,8 +1029,8 @@ class TraktImporter:
             series_obj,
             tvdb_id,
             season_number,
-            season_metadata,
-            series_with_season_metadata,
+            season_metadata=season_metadata,
+            series_metadata=series_with_season_metadata,
         )
 
     def _update_anime_completion_status(
@@ -1036,6 +1039,7 @@ class TraktImporter:
         series_obj,
         tvdb_id,
         season_number,
+        *,
         season_metadata,
         series_metadata,
     ):
@@ -1131,7 +1135,7 @@ class TraktImporter:
                 MediaTypes.MOVIE.value,
                 app.models.Movie,
                 attribute_updates,
-                entry_type,
+                entry_type=entry_type,
             )
         elif entry["type"] == "show":
             show = entry["show"]
@@ -1148,7 +1152,7 @@ class TraktImporter:
                     MediaTypes.ANIME_SERIES.value,
                     app.models.AnimeSeries,
                     attribute_updates,
-                    entry_type,
+                    entry_type=entry_type,
                     source=Sources.TVDB.value,
                 )
                 return
@@ -1164,7 +1168,7 @@ class TraktImporter:
                 MediaTypes.TV.value,
                 app.models.TV,
                 attribute_updates,
-                entry_type,
+                entry_type=entry_type,
             )
         elif entry["type"] == "season":
             show = entry["show"]
@@ -1183,8 +1187,8 @@ class TraktImporter:
                     MediaTypes.ANIME_SEASON.value,
                     app.models.AnimeSeason,
                     attribute_updates,
-                    entry_type,
-                    season_number,
+                    entry_type=entry_type,
+                    season_number=season_number,
                     source=Sources.TVDB.value,
                 )
                 return
@@ -1201,8 +1205,8 @@ class TraktImporter:
                 MediaTypes.SEASON.value,
                 app.models.Season,
                 attribute_updates,
-                entry_type,
-                season_number,
+                entry_type=entry_type,
+                season_number=season_number,
             )
 
     def _get_provider_id(self, media_data, source):
@@ -1241,6 +1245,7 @@ class TraktImporter:
         media_type,
         model_class,
         defaults,
+        *,
         entry_type,
         season_number=None,
         source=Sources.TMDB.value,
@@ -1267,7 +1272,7 @@ class TraktImporter:
             parent_type,
             source,
             media_id,
-            self.mode,
+            mode=self.mode,
         ):
             return
 
@@ -1347,7 +1352,7 @@ class TraktImporter:
             tmdb_id,
             tv_metadata,
             {"status": Status.IN_PROGRESS.value},
-            updated_at,
+            history_date=updated_at,
         )
 
     def _get_anime_series_obj(self, tvdb_id, media_data, updated_at):
@@ -1367,7 +1372,7 @@ class TraktImporter:
             tvdb_id,
             series_metadata,
             {"status": Status.IN_PROGRESS.value},
-            updated_at,
+            history_date=updated_at,
             source=Sources.TVDB.value,
         )
 

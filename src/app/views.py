@@ -476,7 +476,7 @@ def media_details(request, source, media_type, media_id, title):  # noqa: ARG001
 
 
 @require_GET
-def season_details(request, source, media_type, media_id, title, season_number):  # noqa: ARG001 For URL
+def season_details(request, *, source, media_type, media_id, title, season_number):  # noqa: ARG001 For URL
     """Return the details page for a season."""
     is_anime = media_type == MediaTypes.ANIME_SERIES.value
     season_media_type = (
@@ -1087,6 +1087,7 @@ def search_parent_season(request):
 @require_GET
 def history_modal(
     request,
+    *,
     source,
     media_type,
     media_id,

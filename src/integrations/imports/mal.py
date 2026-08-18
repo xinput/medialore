@@ -141,7 +141,7 @@ class MyAnimeListImporter:
             media_type,
             Sources.MAL.value,
             str(content["node"]["id"]),
-            self.mode,
+            mode=self.mode,
         ):
             return
 
