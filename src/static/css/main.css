@@ -1128,6 +1128,9 @@
   .gap-y-4 {
     row-gap: calc(var(--spacing) * 4);
   }
+  .self-start {
+    align-self: flex-start;
+  }
   .truncate {
     overflow: hidden;
     text-overflow: ellipsis;
@@ -2929,6 +2932,26 @@
   .\@max-\[210px\]\:flex-col {
     @container (width < 210px) {
       flex-direction: column;
+    }
+  }
+  .\@lg\:w-auto {
+    @container (width >= 32rem) {
+      width: auto;
+    }
+  }
+  .\@lg\:flex-row {
+    @container (width >= 32rem) {
+      flex-direction: row;
+    }
+  }
+  .\@lg\:items-center {
+    @container (width >= 32rem) {
+      align-items: center;
+    }
+  }
+  .\@lg\:justify-between {
+    @container (width >= 32rem) {
+      justify-content: space-between;
     }
   }
   .pointer-coarse\:hidden {
