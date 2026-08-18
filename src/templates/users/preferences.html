@@ -8,12 +8,12 @@
 
 {% block settings_content %}
   <div class="bg-surface-raised rounded-lg p-6 mb-5">
-    <div class="flex items-center justify-between">
+    <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
       <div>
         <p class="font-medium">Theme</p>
         <p class="text-sm text-faint mt-1">Choose how Almanac looks on this device</p>
       </div>
-      <div class="flex rounded-md overflow-hidden border border-border"
+      <div class="flex rounded-md overflow-hidden border border-border self-start shrink-0"
            x-data="{ active: (window.AlmanacTheme ? window.AlmanacTheme.get() : 'system') }">
         <button type="button"
                 @click="active = 'light'; window.AlmanacTheme.set('light')"
