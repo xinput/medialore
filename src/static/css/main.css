@@ -1266,6 +1266,9 @@
   .bg-\[\#4f46e5\] {
     background-color: #4f46e5;
   }
+  .bg-accent {
+    background-color: var(--color-accent);
+  }
   .bg-amber-600 {
     background-color: var(--color-amber-600);
   }
@@ -1803,6 +1806,9 @@
   .text-muted {
     color: var(--color-muted);
   }
+  .text-on-accent {
+    color: var(--color-on-accent);
+  }
   .text-orange-400 {
     color: var(--color-orange-400);
   }
@@ -2152,6 +2158,13 @@
       }
     }
   }
+  .hover\:bg-accent-strong {
+    &:hover {
+      @media (hover: hover) {
+        background-color: var(--color-accent-strong);
+      }
+    }
+  }
   .hover\:bg-amber-500 {
     &:hover {
       @media (hover: hover) {
@@ -2435,6 +2448,11 @@
       }
     }
   }
+  .focus\:border-accent {
+    &:focus {
+      border-color: var(--color-accent);
+    }
+  }
   .focus\:border-indigo-500 {
     &:focus {
       border-color: var(--color-indigo-500);
@@ -2467,6 +2485,16 @@
   .focus\:ring-\[\#4a9eff\] {
     &:focus {
       --tw-ring-color: #4a9eff;
+    }
+  }
+  .focus\:ring-accent {
+    &:focus {
+      --tw-ring-color: var(--color-accent);
+    }
+  }
+  .focus\:ring-accent-soft {
+    &:focus {
+      --tw-ring-color: var(--color-accent-soft);
     }
   }
   .focus\:ring-indigo-200 {
