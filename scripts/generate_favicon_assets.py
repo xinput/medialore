@@ -1,13 +1,13 @@
 """Generate all favicon/PWA icon assets from the Almanac logo mark.
 
-Regenerates every raster file listed in the logo redesign spec
-(docs/superpowers/specs/2026-07-09-logo-redesign-design.md) from the
-bookmark/play-fusion mark geometry — the same two polygons as
+Regenerates every raster file listed in the redesign spec
+(docs/superpowers/specs/2026-08-17-teal-charcoal-redesign-design.md) from
+the bookshelf mark geometry - the same shapes as the evenodd path in
 src/templates/app/icons/logo.svg, hand-drawn at each target resolution
 since no SVG rasterizer is installed.
 
 Run from the repo root:
-    ./.venv/Scripts/python.exe scripts/generate_favicon_assets.py
+    uv run python scripts/generate_favicon_assets.py
 """
 
 from __future__ import annotations
@@ -20,30 +20,65 @@ from PIL import Image, ImageDraw
 REPO_ROOT = Path(__file__).resolve().parent.parent
 FAVICON_DIR = REPO_ROOT / "src" / "static" / "favicon"
 
-MARK_COLOR = (74, 158, 255)  # #4a9eff
-CANVAS_COLOR = (20, 19, 28)  # #14131c, matches site.webmanifest theme_color
+MARK_COLOR = (31, 132, 120)  # #1f8478, --color-accent-strong
+CANVAS_COLOR = (13, 20, 20)  # #0d1414, matches site.webmanifest theme_color
 
 VIEWBOX = 100
 CENTER = (50.0, 50.0)
 
-# Same coordinates as the evenodd path in src/templates/app/icons/logo.svg:
-# M24 10 H76 V90 L50 68 L24 90 Z M50 68 L36 55 L36 81 Z
-OUTER_FULL = [(24.0, 10.0), (76.0, 10.0), (76.0, 90.0), (50.0, 68.0), (24.0, 90.0)]
-INNER_FULL = [(50.0, 68.0), (36.0, 55.0), (36.0, 81.0)]
+# Same coordinates as the evenodd path in src/templates/app/icons/logo.svg.
+# Boxes are (x0, y0, x1, y1); FRAME_*_R are corner radii for those two boxes.
+FRAME_OUTER: tuple[float, float, float, float] = (14.0, 12.0, 86.0, 62.0)
+FRAME_OUTER_R = 10.0
+FRAME_INNER: tuple[float, float, float, float] = (22.0, 20.0, 78.0, 54.0)
+FRAME_INNER_R = 6.0
 
+SPINES: list[tuple[float, float, float, float]] = [
+    (30.0, 34.0, 38.0, 54.0),
+    (44.0, 24.0, 52.0, 54.0),
+    (60.0, 38.0, 68.0, 54.0),
+]
+
+BASELINE_BARS: list[tuple[float, float, float, float]] = [
+    (18.0, 68.0, 82.0, 71.0),
+    (18.0, 75.0, 82.0, 78.0),
+]
+
+RIBBON_TAIL: list[tuple[float, float]] = [
+    (44.0, 78.0),
+    (56.0, 78.0),
+    (56.0, 94.0),
+    (50.0, 87.0),
+    (44.0, 94.0),
+]
+
+# Bounding corners of the whole mark (frame + ribbon tail), used to derive
+# the safe-zone scale factor - same approach as the previous mark.
+_BOUNDS = [(14.0, 12.0), (86.0, 12.0), (86.0, 94.0), (14.0, 94.0)]
 SAFE_RADIUS = 40.0  # 80% of half the 100-unit viewBox
 
+_max_bounds_dist = max(math.hypot(x - CENTER[0], y - CENTER[1]) for x, y in _BOUNDS)
+_SAFE_SCALE = SAFE_RADIUS / _max_bounds_dist
 
-def _scaled(points: list[tuple[float, float]], factor: float) -> list[tuple[float, float]]:
+
+def _scale_box(
+    box: tuple[float, float, float, float], factor: float
+) -> tuple[float, float, float, float]:
+    x0, y0, x1, y1 = box
+    cx, cy = CENTER
+    return (
+        cx + (x0 - cx) * factor,
+        cy + (y0 - cy) * factor,
+        cx + (x1 - cx) * factor,
+        cy + (y1 - cy) * factor,
+    )
+
+
+def _scale_points(
+    points: list[tuple[float, float]], factor: float
+) -> list[tuple[float, float]]:
     cx, cy = CENTER
     return [(cx + (x - cx) * factor, cy + (y - cy) * factor) for x, y in points]
-
-
-_max_outer_dist = max(math.hypot(x - CENTER[0], y - CENTER[1]) for x, y in OUTER_FULL)
-_SAFE_SCALE = SAFE_RADIUS / _max_outer_dist
-
-OUTER_SAFE = _scaled(OUTER_FULL, _SAFE_SCALE)
-INNER_SAFE = _scaled(INNER_FULL, _SAFE_SCALE)
 
 
 def render_mark(
@@ -56,29 +91,47 @@ def render_mark(
 
     `canvas=None` produces a transparent RGBA image. Otherwise the mark is
     composited onto an opaque RGB square of that color (required for
-    apple-touch-icon/android-chrome — iOS renders transparency as black).
-    `safe_zone=True` scales the mark down to fit Android's 80% maskable
-    safe-zone circle.
+    apple-touch-icon/android-chrome - iOS renders transparency as black).
+    `safe_zone=True` scales the whole mark down to fit Android's 80%
+    maskable safe-zone circle.
     """
     mode = "RGB" if canvas is not None else "RGBA"
     bg = canvas if canvas is not None else (0, 0, 0, 0)
     img = Image.new(mode, (size, size), bg)
     draw = ImageDraw.Draw(img)
 
-    outer = OUTER_SAFE if safe_zone else OUTER_FULL
-    inner = INNER_SAFE if safe_zone else INNER_FULL
-    scale = size / VIEWBOX
+    factor = _SAFE_SCALE if safe_zone else 1.0
+    px_scale = size / VIEWBOX
 
-    outer_px = [(x * scale, y * scale) for x, y in outer]
-    inner_px = [(x * scale, y * scale) for x, y in inner]
+    def px_box(
+        box: tuple[float, float, float, float],
+    ) -> tuple[float, float, float, float]:
+        x0, y0, x1, y1 = _scale_box(box, factor)
+        return (x0 * px_scale, y0 * px_scale, x1 * px_scale, y1 * px_scale)
 
-    draw.polygon(outer_px, fill=MARK_COLOR)
-    draw.polygon(inner_px, fill=bg)
+    def px_points(points: list[tuple[float, float]]) -> list[tuple[float, float]]:
+        return [(x * px_scale, y * px_scale) for x, y in _scale_points(points, factor)]
+
+    draw.rounded_rectangle(
+        px_box(FRAME_OUTER), radius=FRAME_OUTER_R * factor * px_scale, fill=MARK_COLOR
+    )
+    draw.rounded_rectangle(
+        px_box(FRAME_INNER), radius=FRAME_INNER_R * factor * px_scale, fill=bg
+    )
+
+    for spine in SPINES:
+        draw.rectangle(px_box(spine), fill=MARK_COLOR)
+
+    for bar in BASELINE_BARS:
+        draw.rectangle(px_box(bar), fill=MARK_COLOR)
+
+    draw.polygon(px_points(RIBBON_TAIL), fill=MARK_COLOR)
 
     return img
 
 
 def generate(output_dir: Path = FAVICON_DIR) -> None:
+    """Generate all favicon and PWA asset files to the output directory."""
     output_dir.mkdir(parents=True, exist_ok=True)
 
     render_mark(16, safe_zone=False, canvas=None).save(output_dir / "favicon-16x16.png")
@@ -109,4 +162,4 @@ def generate(output_dir: Path = FAVICON_DIR) -> None:
 
 if __name__ == "__main__":
     generate()
-    print(f"Wrote favicon assets to {FAVICON_DIR}")
+    print(f"Wrote favicon assets to {FAVICON_DIR}")  # noqa: T201
