@@ -19,6 +19,8 @@ from app.models import (
     Status,
 )
 
+TOTAL_EPISODES = 3
+
 
 def _tv_metadata_side_effect(
     media_type,  # noqa: ARG001
@@ -26,7 +28,6 @@ def _tv_metadata_side_effect(
     source,  # noqa: ARG001
     season_numbers=None,
     episode_number=None,  # noqa: ARG001
-    total_episodes=3,
 ):
     """Fake get_media_metadata covering both call shapes the command's cascade uses.
 
@@ -39,7 +40,7 @@ def _tv_metadata_side_effect(
         "related": {"seasons": [{"season_number": 1}]},
         f"season/{season_number}": {
             "episodes": [
-                {"episode_number": n} for n in range(1, total_episodes + 1)
+                {"episode_number": n} for n in range(1, TOTAL_EPISODES + 1)
             ],
         },
     }
@@ -51,7 +52,6 @@ def _anime_metadata_side_effect(
     source,  # noqa: ARG001
     season_numbers=None,
     episode_number=None,  # noqa: ARG001
-    total_episodes=3,
 ):
     """Fake get_media_metadata covering both call shapes the command's cascade uses.
 
@@ -62,7 +62,7 @@ def _anime_metadata_side_effect(
         "related": {"seasons": [{"season_number": 1}]},
         f"season/{season_number}": {
             "episodes": [
-                {"episode_number": n} for n in range(1, total_episodes + 1)
+                {"episode_number": n} for n in range(1, TOTAL_EPISODES + 1)
             ],
         },
     }
