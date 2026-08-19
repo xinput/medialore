@@ -22,10 +22,10 @@
         {{ section.count }} item{{ section.count|pluralize }}
       </span>
     </div>
-    <div class="relative h-px overflow-hidden rounded-full bg-gray-700/80">
-      <div class="absolute inset-y-0 left-0 w-full bg-linear-to-r {% if section.key == Status.IN_PROGRESS.value %}from-indigo-400 via-indigo-400/45 to-indigo-400/8{% elif section.key == Status.PLANNING.value %}from-sky-400 via-sky-400/45 to-sky-400/8{% else %}from-violet-400 via-violet-400/45 to-violet-400/8{% endif %}">
+    <div class="relative h-px overflow-hidden rounded-full bg-surface-hover">
+      <div class="absolute inset-y-0 left-0 w-full bg-linear-to-r {% if section.key == Status.IN_PROGRESS.value %}from-accent via-accent/45 to-accent/8{% elif section.key == Status.PLANNING.value %}from-sky-400 via-sky-400/45 to-sky-400/8{% else %}from-violet-400 via-violet-400/45 to-violet-400/8{% endif %}">
       </div>
-      <div class="absolute top-1/2 left-0 h-1.5 w-1.5 -translate-y-1/2 rounded-full {% if section.key == Status.IN_PROGRESS.value %}bg-indigo-400{% elif section.key == Status.PLANNING.value %}bg-sky-400{% else %}bg-violet-400{% endif %}">
+      <div class="absolute top-1/2 left-0 h-1.5 w-1.5 -translate-y-1/2 rounded-full {% if section.key == Status.IN_PROGRESS.value %}bg-accent{% elif section.key == Status.PLANNING.value %}bg-sky-400{% else %}bg-violet-400{% endif %}">
       </div>
     </div>
   </div>
@@ -49,7 +49,7 @@
           <div id="loading-indicator-{{ section.id }}"
                class="htmx-indicator hidden text-center">
             <div class="inline-flex items-center justify-center">
-              <div class="h-8 w-8 animate-spin rounded-full border-b-2 {% if section.key == Status.IN_PROGRESS.value %}border-indigo-400{% elif section.key == Status.PLANNING.value %}border-sky-400{% else %}border-violet-400{% endif %}">
+              <div class="h-8 w-8 animate-spin rounded-full border-b-2 {% if section.key == Status.IN_PROGRESS.value %}border-accent{% elif section.key == Status.PLANNING.value %}border-sky-400{% else %}border-violet-400{% endif %}">
               </div>
             </div>
           </div>
@@ -71,7 +71,7 @@
       <p class="mt-2 max-w-md text-sm text-muted">{{ section.display.empty_body }}</p>
       <div class="mt-6">
         <a href="{{ section.display.browse_media_type|sample_search }}"
-           class="inline-flex items-center gap-2 rounded-md {% if section.key == Status.IN_PROGRESS.value %}bg-indigo-600 hover:bg-indigo-700{% elif section.key == Status.PLANNING.value %}bg-sky-600 hover:bg-sky-700{% else %}bg-violet-600 hover:bg-violet-700{% endif %} px-4 py-2 text-sm font-medium text-white transition-colors">
+           class="inline-flex items-center gap-2 rounded-md {% if section.key == Status.IN_PROGRESS.value %}bg-accent hover:bg-accent-strong{% elif section.key == Status.PLANNING.value %}bg-sky-600 hover:bg-sky-700{% else %}bg-violet-600 hover:bg-violet-700{% endif %} px-4 py-2 text-sm font-medium text-on-accent transition-colors">
           {% include "app/icons/magnifying-glass.svg" with classes="h-4 w-4" %}
           Browse media
         </a>

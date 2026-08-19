@@ -23,7 +23,7 @@
             <label class="block text-sm text-muted mb-2">Import Frequency</label>
             <div class="relative">
               <select x-model="importFrequency"
-                      class="w-full py-2 px-3 bg-surface-raised rounded-md text-primary text-sm border border-border focus:border-indigo-500 focus:ring focus:ring-indigo-200 focus:ring-opacity-50 appearance-none">
+                      class="w-full py-2 px-3 bg-surface-raised rounded-md text-primary text-sm border border-border focus:border-accent focus:ring focus:ring-accent-soft focus:ring-opacity-50 appearance-none">
                 <option value="once">One Time Import</option>
                 <option value="daily">Every Day</option>
                 <option value="2days">Every 2 Days</option>
@@ -33,7 +33,7 @@
             <div x-cloak class="mt-4" x-show="importFrequency !== 'once'">
               <label class="block text-sm text-muted mb-2">Import Time</label>
               <input x-model="importTime"
-                     class="w-full py-2 px-3 bg-surface-raised rounded-md text-primary text-sm border border-border focus:border-indigo-500 focus:ring focus:ring-indigo-200 focus:ring-opacity-50"
+                     class="w-full py-2 px-3 bg-surface-raised rounded-md text-primary text-sm border border-border focus:border-accent focus:ring focus:ring-accent-soft focus:ring-opacity-50"
                      type="time">
             </div>
           </div>
@@ -41,7 +41,7 @@
             <label class="block text-sm text-muted mb-2">Import Mode</label>
             <div class="relative">
               <select x-model="importMode"
-                      class="w-full py-2 px-3 bg-surface-raised rounded-md text-primary text-sm border border-border focus:border-indigo-500 focus:ring focus:ring-indigo-200 focus:ring-opacity-50 appearance-none">
+                      class="w-full py-2 px-3 bg-surface-raised rounded-md text-primary text-sm border border-border focus:border-accent focus:ring focus:ring-accent-soft focus:ring-opacity-50 appearance-none">
                 <option value="new">Only Sync New Items</option>
                 <option value="overwrite">Sync New Items and Overwrite Existing</option>
               </select>
@@ -75,7 +75,7 @@
             <label class="flex items-center text-sm text-secondary">
               <input type="checkbox"
                      x-model="usePrivateImport"
-                     class="mr-2 rounded bg-surface-raised border-border text-indigo-600 focus:ring-indigo-500 focus:ring-offset-0">
+                     class="mr-2 rounded bg-surface-raised border-border text-accent focus:ring-accent focus:ring-offset-0">
               Import private profile (requires authentication)
             </label>
           </div>
@@ -92,11 +92,11 @@
             <div class="flex w-full">
               <input placeholder="Public Trakt username"
                      name="user"
-                     class="relative w-full py-2 px-3 bg-surface-raised rounded-l-md text-primary text-sm border border-border focus:border-indigo-500 focus:ring focus:ring-indigo-200 focus:ring-opacity-50"
+                     class="relative w-full py-2 px-3 bg-surface-raised rounded-l-md text-primary text-sm border border-border focus:border-accent focus:ring focus:ring-accent-soft focus:ring-opacity-50"
                      type="text"
                      required>
               <button type="submit"
-                      class="px-3 py-2 bg-indigo-600 text-white rounded-r-md hover:bg-indigo-700 transition-colors text-sm border border-indigo-600 cursor-pointer">
+                      class="px-3 py-2 bg-accent text-on-accent rounded-r-md hover:bg-accent-strong transition-colors text-sm border border-accent cursor-pointer">
                 Import
               </button>
             </div>
@@ -111,10 +111,7 @@
             <input type="hidden" name="time" x-model="importTime">
             <input type="hidden" name="mode" x-model="importMode">
 
-            <button type="submit"
-                    class="btn-primary">
-              Connect with Trakt & Import
-            </button>
+            <button type="submit" class="btn-primary">Connect with Trakt & Import</button>
           </form>
         </div>
 
@@ -127,10 +124,7 @@
             <input type="hidden" name="frequency" x-model="importFrequency">
             <input type="hidden" name="time" x-model="importTime">
             <input type="hidden" name="mode" x-model="importMode">
-            <button type="submit"
-                    class="btn-primary">
-              Connect with Simkl & Import
-            </button>
+            <button type="submit" class="btn-primary">Connect with Simkl & Import</button>
           </form>
         </div>
 
@@ -148,10 +142,10 @@
             <div class="flex w-full">
               <input placeholder="MAL username"
                      name="user"
-                     class="relative w-full py-2 px-3 bg-surface-raised rounded-l-md text-primary text-sm border border-border focus:border-indigo-500 focus:ring focus:ring-indigo-200 focus:ring-opacity-50"
+                     class="relative w-full py-2 px-3 bg-surface-raised rounded-l-md text-primary text-sm border border-border focus:border-accent focus:ring focus:ring-accent-soft focus:ring-opacity-50"
                      type="text">
               <button type="submit"
-                      class="px-3 py-2 bg-indigo-600 text-white rounded-r-md hover:bg-indigo-700 transition-colors text-sm border border-indigo-600 cursor-pointer">
+                      class="px-3 py-2 bg-accent text-on-accent rounded-r-md hover:bg-accent-strong transition-colors text-sm border border-accent cursor-pointer">
                 Import
               </button>
             </div>
@@ -168,7 +162,7 @@
             <label class="flex items-center text-sm text-secondary">
               <input type="checkbox"
                      x-model="usePrivateImport"
-                     class="mr-2 rounded bg-surface-raised border-border text-indigo-600 focus:ring-indigo-500 focus:ring-offset-0">
+                     class="mr-2 rounded bg-surface-raised border-border text-accent focus:ring-accent focus:ring-offset-0">
               Import private profile (requires authentication)
             </label>
           </div>
@@ -185,11 +179,11 @@
             <div class="flex w-full">
               <input placeholder="Public AniList username"
                      name="user"
-                     class="relative w-full py-2 px-3 bg-surface-raised rounded-l-md text-primary text-sm border border-border focus:border-indigo-500 focus:ring focus:ring-indigo-200 focus:ring-opacity-50"
+                     class="relative w-full py-2 px-3 bg-surface-raised rounded-l-md text-primary text-sm border border-border focus:border-accent focus:ring focus:ring-accent-soft focus:ring-opacity-50"
                      type="text"
                      required>
               <button type="submit"
-                      class="px-3 py-2 bg-indigo-600 text-white rounded-r-md hover:bg-indigo-700 transition-colors text-sm border border-indigo-600 cursor-pointer">
+                      class="px-3 py-2 bg-accent text-on-accent rounded-r-md hover:bg-accent-strong transition-colors text-sm border border-accent cursor-pointer">
                 Import
               </button>
             </div>
@@ -204,10 +198,7 @@
             <input type="hidden" name="time" x-model="importTime">
             <input type="hidden" name="mode" x-model="importMode">
 
-            <button type="submit"
-                    class="btn-primary">
-              Connect with AniList & Import
-            </button>
+            <button type="submit" class="btn-primary">Connect with AniList & Import</button>
           </form>
         </div>
 
@@ -225,7 +216,7 @@
             <div class="relative flex-1">
               <input placeholder="Kitsu user ID"
                      name="user"
-                     class="w-full py-2 px-3 bg-surface-raised rounded-l-md text-primary text-sm border border-border focus:border-indigo-500 focus:ring focus:ring-indigo-200 focus:ring-opacity-50"
+                     class="w-full py-2 px-3 bg-surface-raised rounded-l-md text-primary text-sm border border-border focus:border-accent focus:ring focus:ring-accent-soft focus:ring-opacity-50"
                      type="text">
               <div class="group absolute right-2 top-1/2 -translate-y-1/2">
                 {% include "app/icons/info.svg" with classes="w-4 h-4 text-muted" %}
@@ -237,7 +228,7 @@
               </div>
             </div>
             <button type="submit"
-                    class="px-3 py-2 bg-indigo-600 text-white rounded-r-md hover:bg-indigo-700 transition-colors text-sm border border-indigo-600 cursor-pointer">
+                    class="px-3 py-2 bg-accent text-on-accent rounded-r-md hover:bg-accent-strong transition-colors text-sm border border-accent cursor-pointer">
               Import
             </button>
           </form>
@@ -249,7 +240,7 @@
             <div class="flex items-center">{% source_display "yamtrack" %}</div>
             <a href="https://github.com/FuzzyGrim/Yamtrack/wiki/Media-Import-Configuration#yamtrack-csv-format"
                target="_blank"
-               class="text-muted hover:text-accent transition-colors p-1 rounded-md hover:bg-gray-600/50"
+               class="text-muted hover:text-accent transition-colors p-1 rounded-md hover:bg-surface-hover"
                title="View CSV format documentation">{% include "app/icons/info.svg" with classes="w-4 h-4" %}</a>
           </div>
           <p class="text-sm text-muted mb-3"
@@ -263,7 +254,7 @@
             <input type="hidden" name="time" x-model="importTime">
             <input type="hidden" name="mode" x-model="importMode">
             <label class="flex items-center justify-center w-full px-4 py-2 text-sm rounded-md transition-colors"
-                   :class="importFrequency === 'once' ? 'bg-indigo-600 text-white hover:bg-indigo-700 cursor-pointer' : 'bg-gray-600 text-muted cursor-not-allowed'"
+                   :class="importFrequency === 'once' ? 'bg-accent text-on-accent hover:bg-accent-strong cursor-pointer' : 'bg-surface-hover text-muted cursor-not-allowed'"
                    :disabled="importFrequency !== 'once'">
               <input name="yamtrack_csv"
                      accept=".csv"
@@ -290,7 +281,7 @@
             <input type="hidden" name="time" x-model="importTime">
             <input type="hidden" name="mode" x-model="importMode">
             <label class="flex items-center justify-center w-full px-4 py-2 text-sm rounded-md transition-colors"
-                   :class="importFrequency === 'once' ? 'bg-indigo-600 text-white hover:bg-indigo-700 cursor-pointer' : 'bg-gray-600 text-muted cursor-not-allowed'"
+                   :class="importFrequency === 'once' ? 'bg-accent text-on-accent hover:bg-accent-strong cursor-pointer' : 'bg-surface-hover text-muted cursor-not-allowed'"
                    :disabled="importFrequency !== 'once'">
               <input name="hltb_csv"
                      accept=".csv"
@@ -317,7 +308,7 @@
             <div class="relative flex-1">
               <input placeholder="Steam 64-bit ID"
                      name="user"
-                     class="w-full py-2 px-3 bg-surface-raised rounded-l-md text-primary text-sm border border-border focus:border-indigo-500 focus:ring focus:ring-indigo-200 focus:ring-opacity-50"
+                     class="w-full py-2 px-3 bg-surface-raised rounded-l-md text-primary text-sm border border-border focus:border-accent focus:ring focus:ring-accent-soft focus:ring-opacity-50"
                      type="text">
               <div class="group absolute right-2 top-1/2 -translate-y-1/2">
                 {% include "app/icons/info.svg" with classes="w-4 h-4 text-muted" %}
@@ -330,7 +321,7 @@
               </div>
             </div>
             <button type="submit"
-                    class="px-3 py-2 bg-indigo-600 text-white rounded-r-md hover:bg-indigo-700 transition-colors text-sm border border-indigo-600 cursor-pointer">
+                    class="px-3 py-2 bg-accent text-on-accent rounded-r-md hover:bg-accent-strong transition-colors text-sm border border-accent cursor-pointer">
               Import
             </button>
           </form>
@@ -352,7 +343,7 @@
             <input type="hidden" name="time" x-model="importTime">
             <input type="hidden" name="mode" x-model="importMode">
             <label class="flex items-center justify-center w-full px-4 py-2 text-sm rounded-md transition-colors"
-                   :class="importFrequency === 'once' ? 'bg-indigo-600 text-white hover:bg-indigo-700 cursor-pointer' : 'bg-gray-600 text-muted cursor-not-allowed'"
+                   :class="importFrequency === 'once' ? 'bg-accent text-on-accent hover:bg-accent-strong cursor-pointer' : 'bg-surface-hover text-muted cursor-not-allowed'"
                    :disabled="importFrequency !== 'once'">
               <input name="imdb_csv"
                      accept=".csv"
@@ -379,7 +370,7 @@
             <input type="hidden" name="time" x-model="importTime">
             <input type="hidden" name="mode" x-model="importMode">
             <label class="flex items-center justify-center w-full px-4 py-2 text-sm rounded-md transition-colors"
-                   :class="importFrequency === 'once' ? 'bg-indigo-600 text-white hover:bg-indigo-700 cursor-pointer' : 'bg-gray-600 text-muted cursor-not-allowed'"
+                   :class="importFrequency === 'once' ? 'bg-accent text-on-accent hover:bg-accent-strong cursor-pointer' : 'bg-surface-hover text-muted cursor-not-allowed'"
                    :disabled="importFrequency !== 'once'">
               <input name="goodreads_csv"
                      accept=".csv"

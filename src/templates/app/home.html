@@ -29,7 +29,7 @@
              class="absolute right-0 z-10 mt-2 w-52 overflow-hidden rounded-md border border-border bg-surface-input py-1 shadow-lg">
           {% for value, label in sort_choices %}
             <a href="{% url 'home' %}?sort={{ value }}"
-               class="block w-full px-4 py-2 text-left text-sm transition-colors {% if current_sort == value %}bg-indigo-600 text-white font-medium{% else %}text-secondary hover:bg-surface-hover hover:text-primary{% endif %}">
+               class="block w-full px-4 py-2 text-left text-sm transition-colors {% if current_sort == value %}bg-accent text-on-accent font-medium{% else %}text-secondary hover:bg-surface-hover hover:text-primary{% endif %}">
               {{ label }}
             </a>
           {% endfor %}

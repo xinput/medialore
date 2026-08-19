@@ -35,7 +35,7 @@
 
         <div class="relative flex items-center justify-center space-x-2.5">
           {# Track Button #}
-          <button class="touch-target-lg bg-indigo-600 text-white rounded-full hover:bg-indigo-500 hover:scale-110 hover:shadow-[0_0_15px_rgba(99,102,241,0.5)] transition-all duration-200 cursor-pointer"
+          <button class="touch-target-lg bg-accent text-on-accent rounded-full hover:bg-accent-strong hover:scale-110 hover:shadow-[0_0_15px_rgba(46,168,154,0.5)] transition-all duration-200 cursor-pointer"
                   title="Add to tracker"
                   hx-get="{% media_view_url 'track_modal' item %}"
                   hx-vals='{"return_url": "{{ request.get_full_path|urlencode }}", "instance_id": "{{ media.id }}"}'

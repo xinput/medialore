@@ -284,7 +284,7 @@
                                  name="q"
                                  value="{{ request.GET.q }}"
                                  :placeholder="getPlaceholder()"
-                                 class="w-full py-2 pl-10 pr-4 text-sm text-secondary bg-surface-raised rounded-l-md focus:outline-none focus:ring-2 focus:ring-[#4a9eff] focus:ring-inset placeholder-gray-500">
+                                 class="w-full py-2 pl-10 pr-4 text-sm text-secondary bg-surface-raised rounded-l-md focus:outline-none focus:ring-2 focus:ring-accent focus:ring-inset placeholder-muted">
                           <button type="submit"
                                   class="absolute left-2 top-1/2 transform -translate-y-1/2 text-muted hover:text-primary transition-colors duration-200 focus:outline-none cursor-pointer">
                             {% include "app/icons/magnifying-glass.svg" with classes="w-5 h-5" %}
@@ -298,7 +298,7 @@
                         <button type="button"
                                 @click="isOpen = !isOpen"
                                 @click.away="isOpen = false"
-                                class="flex items-center justify-between max-w-[110px] sm:max-w-none sm:w-32 px-2 sm:px-4 py-2 text-sm text-secondary bg-surface-raised rounded-r-md focus:outline-none focus:ring-2 focus:ring-[#4a9eff] focus:ring-inset hover:bg-surface-raised transition-colors duration-200 cursor-pointer">
+                                class="flex items-center justify-between max-w-[110px] sm:max-w-none sm:w-32 px-2 sm:px-4 py-2 text-sm text-secondary bg-surface-raised rounded-r-md focus:outline-none focus:ring-2 focus:ring-accent focus:ring-inset hover:bg-surface-raised transition-colors duration-200 cursor-pointer">
                           <span class="truncate sm:whitespace-normal" x-text="selectedType.display"></span>
                           {% include "app/icons/chevron-down.svg" with classes="w-4 h-4 ml-2" %}
 

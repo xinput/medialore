@@ -27,7 +27,7 @@
     <!-- Search -->
     <div class="relative grow">
       <input placeholder="Search {{ media_type_plural }} in {% if target_user != request.user %}{{ target_user.username }}'s {% else %}your {% endif %}list..."
-             class="w-full py-2 pl-10 pr-4 bg-surface-input rounded-md text-primary focus:outline-none focus:ring-2 focus:ring-[#4a9eff] appearance-none"
+             class="w-full py-2 pl-10 pr-4 bg-surface-input rounded-md text-primary focus:outline-none focus:ring-2 focus:ring-accent appearance-none"
              type="text"
              x-model="search"
              hx-get="{% url 'medialist' target_user.username media_type %}"
@@ -38,7 +38,7 @@
       {% include "app/icons/magnifying-glass.svg" with classes="w-6 h-6 absolute left-3 top-1/2 transform -translate-y-1/2 text-muted" %}
       <div id="search-indicator-{{ media_type }}"
            class="htmx-indicator absolute right-3 top-1/2 transform -translate-y-1/2">
-        <div class="animate-spin rounded-full h-4 w-4 border-b-2 border-indigo-500"></div>
+        <div class="animate-spin rounded-full h-4 w-4 border-b-2 border-accent"></div>
       </div>
     </div>
 
@@ -69,7 +69,7 @@
                     hx-include="#filter-form-{{ media_type }}"
                     hx-indicator="#loading-indicator-{{ media_type }}"
                     class="block w-full px-4 py-2 text-left text-sm transition-colors cursor-pointer"
-                    :class="status === '{{ value }}' ? 'bg-indigo-600 text-white font-medium' : 'text-secondary hover:bg-surface-hover hover:text-primary'"
+                    :class="status === '{{ value }}' ? 'bg-accent text-on-accent font-medium' : 'text-secondary hover:bg-surface-hover hover:text-primary'"
                     @click="status = '{{ value }}'; open = false"
                     type="button">{{ label }}</button>
           {% endfor %}
@@ -102,7 +102,7 @@
                     hx-include="#filter-form-{{ media_type }}"
                     hx-indicator="#loading-indicator-{{ media_type }}"
                     class="block w-full px-4 py-2 text-left text-sm transition-colors cursor-pointer"
-                    :class="sort === '{{ value }}' ? 'bg-indigo-600 text-white font-medium' : 'text-secondary hover:bg-surface-hover hover:text-primary'"
+                    :class="sort === '{{ value }}' ? 'bg-accent text-on-accent font-medium' : 'text-secondary hover:bg-surface-hover hover:text-primary'"
                     @click="sort = '{{ value }}'; open = false"
                     type="button">{{ label }}</button>
           {% endfor %}
@@ -113,12 +113,12 @@
       <div class="flex rounded-md overflow-hidden border border-border">
         <a :href="`{% url 'medialist' target_user.username media_type %}?${search ? 'search=' + search + '&' : ''}${status !== 'all' ? 'status=' + status + '&' : ''}${sort !== 'score' ? 'sort=' + sort + '&' : ''}layout=grid`"
            class="p-2 cursor-pointer"
-           :class="layout === 'grid' ? 'bg-indigo-600 text-white' : 'bg-surface-input hover:bg-surface-hover'"
+           :class="layout === 'grid' ? 'bg-accent text-on-accent' : 'bg-surface-input hover:bg-surface-hover'"
            title="Grid View"
            @click="layout = 'grid'">{% include "app/icons/four-square.svg" with classes="w-5 h-5" %}</a>
         <a :href="`{% url 'medialist' target_user.username media_type %}?${search ? 'search=' + search + '&' : ''}${status !== 'all' ? 'status=' + status + '&' : ''}${sort !== 'score' ? 'sort=' + sort + '&' : ''}layout=table`"
            class="p-2 cursor-pointer"
-           :class="layout === 'table' ? 'bg-indigo-600 text-white' : 'bg-surface-input hover:bg-surface-hover'"
+           :class="layout === 'table' ? 'bg-accent text-on-accent' : 'bg-surface-input hover:bg-surface-hover'"
            title="Table View"
            @click="layout = 'table'">{% include "app/icons/table.svg" with classes="w-5 h-5" %}</a>
       </div>
@@ -137,10 +137,7 @@
           <p class="text-muted mb-6">
             Start tracking your {{ media_type_plural }} to keep a record of what you've {{ media_type|media_past_verb }}.
           </p>
-          <a href="{{ media_type|sample_search }}"
-             class="btn-primary">
-            Browse {{ media_type|media_type_readable_plural }}
-          </a>
+          <a href="{{ media_type|sample_search }}" class="btn-primary">Browse {{ media_type|media_type_readable_plural }}</a>
         {% endif %}
       </div>
     </div>
@@ -171,7 +168,7 @@
   <div id="loading-indicator-{{ media_type }}"
        class="htmx-indicator text-center pt-8">
     <div class="inline-flex justify-center items-center">
-      <div class="animate-spin rounded-full h-8 w-8 border-b-2 border-indigo-500"></div>
+      <div class="animate-spin rounded-full h-8 w-8 border-b-2 border-accent"></div>
     </div>
   </div>
 </div>

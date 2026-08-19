@@ -14,17 +14,17 @@
         {% with source_options=media_type|sources %}
           {% for source_option in source_options %}
             <a href="{% url 'search' %}?q={{ request.GET.q|urlencode }}&media_type={{ media_type }}&source={{ source_option.value }}&layout={{ layout }}"
-               class="px-3 py-1.5 text-sm rounded-md transition-colors duration-200 cursor-pointer flex items-center {% if source == source_option.value %}bg-indigo-600 text-white{% else %}bg-gray-700 text-secondary hover:bg-gray-600{% endif %}">
+               class="px-3 py-1.5 text-sm rounded-md transition-colors duration-200 cursor-pointer flex items-center {% if source == source_option.value %}bg-accent text-on-accent{% else %}bg-surface-input text-secondary hover:bg-surface-hover{% endif %}">
               {{ source_option.label }}
             </a>
           {% endfor %}
         {% endwith %}
         <div class="flex rounded-md overflow-hidden border border-border">
           <a href="?q={{ request.GET.q|urlencode }}&media_type={{ media_type }}{% if source %}&source={{ source }}{% endif %}&layout=grid"
-             {% if layout == 'grid' %} class="p-2 cursor-pointer bg-indigo-600 text-white flex items-center" {% else %} class="p-2 cursor-pointer bg-surface-input hover:bg-surface-hover flex items-center" {% endif %}
+             {% if layout == 'grid' %} class="p-2 cursor-pointer bg-accent text-on-accent flex items-center" {% else %} class="p-2 cursor-pointer bg-surface-input hover:bg-surface-hover flex items-center" {% endif %}
              title="Grid View">{% include "app/icons/four-square.svg" with classes="w-5 h-5" %}</a>
           <a href="?q={{ request.GET.q|urlencode }}&media_type={{ media_type }}{% if source %}&source={{ source }}{% endif %}&layout=list"
-             {% if layout == 'list' %} class="p-2 cursor-pointer bg-indigo-600 text-white flex items-center" {% else %} class="p-2 cursor-pointer bg-surface-input hover:bg-surface-hover flex items-center" {% endif %}
+             {% if layout == 'list' %} class="p-2 cursor-pointer bg-accent text-on-accent flex items-center" {% else %} class="p-2 cursor-pointer bg-surface-input hover:bg-surface-hover flex items-center" {% endif %}
              title="List View">{% include "app/icons/list.svg" with classes="w-5 h-5" %}</a>
         </div>
       </div>
@@ -54,7 +54,7 @@
           {% include "app/icons/chevron-left.svg" with classes="w-5 h-5" %}
         </a>
       {% else %}
-        <button class="p-2 rounded-md bg-gray-700 text-faint cursor-not-allowed"
+        <button class="p-2 rounded-md bg-surface-input text-faint cursor-not-allowed"
                 disabled>{% include "app/icons/chevron-left.svg" with classes="w-5 h-5" %}</button>
       {% endif %}
 
@@ -63,7 +63,7 @@
       {% for page_num in pages %}
         {% if page_num %}
           <a href="?q={{ request.GET.q|urlencode }}&media_type={{ media_type }}{% if source %}&source={{ source }}{% endif %}&page={{ page_num }}&layout={{ layout }}"
-             class="w-10 h-10 rounded-md {% if data.page == page_num %}bg-indigo-600 text-white{% else %}bg-surface-raised hover:bg-surface-input text-primary{% endif %} flex items-center justify-center">
+             class="w-10 h-10 rounded-md {% if data.page == page_num %}bg-accent text-on-accent{% else %}bg-surface-raised hover:bg-surface-input text-primary{% endif %} flex items-center justify-center">
             {{ page_num }}
           </a>
         {% else %}
@@ -81,7 +81,7 @@
           {% include "app/icons/chevron-right.svg" with classes="w-5 h-5" %}
         </a>
       {% else %}
-        <button class="p-2 rounded-md bg-gray-700 text-faint cursor-not-allowed"
+        <button class="p-2 rounded-md bg-surface-input text-faint cursor-not-allowed"
                 disabled>{% include "app/icons/chevron-right.svg" with classes="w-5 h-5" %}</button>
       {% endif %}
     </div>

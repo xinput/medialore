@@ -9,13 +9,17 @@ from dateutil.relativedelta import relativedelta
 from django.apps import apps
 from django.db import models
 from django.db.models import (
+    F,
     Prefetch,
     Q,
+    Window,
 )
+from django.db.models.functions import RowNumber
 from django.utils import timezone
 
 from app import config
 from app.models import (
+    MEDIA_TYPES_WITH_COMPUTED_DATES,
     TV,
     AnimeSeason,
     AnimeSeries,
@@ -201,9 +205,32 @@ def get_user_media(user, start_date, end_date):
     return user_media, media_count
 
 
+# Watching a season means watching the show - TV/Season and
+# AnimeSeries/AnimeSeason are the same real-world thing at different
+# granularity, so the distribution chart consolidates each pair into one
+# slice instead of double-counting the underlying watch.
+_DISTRIBUTION_GROUP = {
+    MediaTypes.SEASON.value: MediaTypes.TV.value,
+    MediaTypes.ANIME_SEASON.value: MediaTypes.ANIME_SERIES.value,
+}
+
+_DISTRIBUTION_LABEL = {
+    MediaTypes.MOVIE.value: "Movies",
+    MediaTypes.TV.value: "Shows",
+    MediaTypes.ANIME.value: "Anime Movies",
+    MediaTypes.ANIME_SERIES.value: "Anime Shows",
+}
+
+
 def get_media_type_distribution(media_count):
     """Get data formatted for Chart.js pie chart."""
-    # Define colors for each media type
+    grouped_counts = defaultdict(int)
+    for media_type, count in media_count.items():
+        if media_type == "total" or count <= 0:
+            continue
+        group_key = _DISTRIBUTION_GROUP.get(media_type, media_type)
+        grouped_counts[group_key] += count
+
     # Format for Chart.js
     chart_data = {
         "labels": [],
@@ -215,16 +242,16 @@ def get_media_type_distribution(media_count):
         ],
     }
 
-    # Only include media types with counts > 0
-    for media_type, count in media_count.items():
-        if media_type != "total" and count > 0:
-            # Format label with first letter capitalized
-            label = app_tags.media_type_readable(media_type)
-            chart_data["labels"].append(label)
-            chart_data["datasets"][0]["data"].append(count)
-            chart_data["datasets"][0]["backgroundColor"].append(
-                config.get_stats_color(media_type),
-            )
+    for media_type, count in grouped_counts.items():
+        label = _DISTRIBUTION_LABEL.get(
+            media_type,
+            app_tags.media_type_readable(media_type),
+        )
+        chart_data["labels"].append(label)
+        chart_data["datasets"][0]["data"].append(count)
+        chart_data["datasets"][0]["backgroundColor"].append(
+            config.get_stats_color(media_type),
+        )
     return chart_data
 
 
@@ -305,7 +332,31 @@ def get_score_distribution(user_media):
 
     for media_type, media_list in user_media.items():
         score_counts = dict.fromkeys(score_range, 0)
-        scored_media = media_list.exclude(score__isnull=True).select_related("item")
+
+        # A rating belongs to the item, not the watch-through - rewatches
+        # are separate rows (same pattern as MediaManager.get_media_list),
+        # so keep only one row per item to avoid counting/ranking the same
+        # rating multiple times.
+        if media_type in MEDIA_TYPES_WITH_COMPUTED_DATES:
+            row_number_order_by = [F("created_at").desc()]
+        else:
+            row_number_order_by = [
+                F("end_date").desc(nulls_first=True),
+                F("created_at").desc(),
+            ]
+
+        scored_media = (
+            media_list.exclude(score__isnull=True)
+            .select_related("item")
+            .annotate(
+                row_number=Window(
+                    expression=RowNumber(),
+                    partition_by=[F("item")],
+                    order_by=row_number_order_by,
+                ),
+            )
+            .filter(row_number=1)
+        )
 
         for media in scored_media:
             if len(top_rated) < top_rated_count:

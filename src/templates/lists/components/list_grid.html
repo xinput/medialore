@@ -24,10 +24,10 @@
         <div class="flex items-center">
           {% include "app/icons/persons.svg" with classes="w-4 h-4 text-muted mr-2" %}
           <div class="flex -space-x-2">
-            <div class="w-6 h-6 rounded-full bg-[#4f46e5] flex items-center justify-center border-2 border-border text-xs font-medium"
+            <div class="w-6 h-6 rounded-full bg-accent text-on-accent flex items-center justify-center border-2 border-border text-xs font-medium"
                  title="{{ custom_list.owner.username }}">{{ custom_list.owner.username.0|upper }}</div>
             {% for collaborator in custom_list.collaborators.all %}
-              <div class="w-6 h-6 rounded-full bg-[#4b5563] flex items-center justify-center border-2 border-border text-xs font-medium"
+              <div class="w-6 h-6 rounded-full bg-surface-hover flex items-center justify-center border-2 border-border text-xs font-medium"
                    title="{{ collaborator.username }}">{{ collaborator.username.0|upper }}</div>
             {% endfor %}
           </div>

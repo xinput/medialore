@@ -17,15 +17,15 @@
            x-data="{ active: (window.AlmanacTheme ? window.AlmanacTheme.get() : 'system') }">
         <button type="button"
                 @click="active = 'light'; window.AlmanacTheme.set('light')"
-                :class="active === 'light' ? 'bg-indigo-600 text-white' : 'bg-surface-raised text-muted hover:bg-surface-hover'"
+                :class="active === 'light' ? 'bg-accent text-on-accent' : 'bg-surface-raised text-muted hover:bg-surface-hover'"
                 class="px-3 py-1.5 text-sm transition-colors cursor-pointer">Light</button>
         <button type="button"
                 @click="active = 'dark'; window.AlmanacTheme.set('dark')"
-                :class="active === 'dark' ? 'bg-indigo-600 text-white' : 'bg-surface-raised text-muted hover:bg-surface-hover'"
+                :class="active === 'dark' ? 'bg-accent text-on-accent' : 'bg-surface-raised text-muted hover:bg-surface-hover'"
                 class="px-3 py-1.5 text-sm transition-colors cursor-pointer border-x border-border">Dark</button>
         <button type="button"
                 @click="active = 'system'; window.AlmanacTheme.set('system')"
-                :class="active === 'system' ? 'bg-indigo-600 text-white' : 'bg-surface-raised text-muted hover:bg-surface-hover'"
+                :class="active === 'system' ? 'bg-accent text-on-accent' : 'bg-surface-raised text-muted hover:bg-surface-hover'"
                 class="px-3 py-1.5 text-sm transition-colors cursor-pointer">System</button>
       </div>
     </div>
@@ -58,7 +58,7 @@
                    type="checkbox"
                    name="clickable_media_cards"
                    {% if user.clickable_media_cards %}checked{% endif %}>
-            <div class="w-9 h-5 bg-gray-600 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-px after:left-0.5 after:bg-white after:border-gray-300 after:border after:rounded-full after:h-4.5 after:w-4.5 after:transition-all peer-checked:bg-indigo-600">
+            <div class="w-9 h-5 bg-surface-hover rounded-full peer peer-focus:ring-2 peer-focus:ring-accent peer-focus:ring-offset-2 peer-focus:ring-offset-surface peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-px after:left-0.5 after:bg-white after:border-border after:border after:rounded-full after:h-4.5 after:w-4.5 after:transition-all peer-checked:bg-accent">
             </div>
           </label>
         </div>
@@ -79,7 +79,7 @@
                    type="checkbox"
                    name="obfuscate_unseen_episodes"
                    {% if user.obfuscate_unseen_episodes %}checked{% endif %}>
-            <div class="w-9 h-5 bg-gray-600 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-px after:left-0.5 after:bg-white after:border-gray-300 after:border after:rounded-full after:h-4.5 after:w-4.5 after:transition-all peer-checked:bg-indigo-600">
+            <div class="w-9 h-5 bg-surface-hover rounded-full peer peer-focus:ring-2 peer-focus:ring-accent peer-focus:ring-offset-2 peer-focus:ring-offset-surface peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-px after:left-0.5 after:bg-white after:border-border after:border after:rounded-full after:h-4.5 after:w-4.5 after:transition-all peer-checked:bg-accent">
             </div>
           </label>
         </div>
@@ -98,7 +98,7 @@
             </p>
           </div>
           <select name="quick_watch_date"
-                  class="w-full @lg:w-auto p-2 bg-surface-input rounded-md text-primary text-sm border border-border focus:outline-none focus:ring-2 focus:ring-indigo-400">
+                  class="w-full @lg:w-auto p-2 bg-surface-input rounded-md text-primary text-sm border border-border focus:outline-none focus:ring-2 focus:ring-accent">
             {% for choice in quick_watch_date_choices %}
               <option value="{{ choice.0 }}"
                       {% if user.quick_watch_date == choice.0 %}selected{% endif %}>{{ choice.1 }}</option>
@@ -124,7 +124,7 @@
                    type="checkbox"
                    name="progress_bar"
                    {% if user.progress_bar %}checked{% endif %}>
-            <div class="w-9 h-5 bg-gray-600 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-px after:left-0.5 after:bg-white after:border-gray-300 after:border after:rounded-full after:h-4.5 after:w-4.5 after:transition-all peer-checked:bg-indigo-600">
+            <div class="w-9 h-5 bg-surface-hover rounded-full peer peer-focus:ring-2 peer-focus:ring-accent peer-focus:ring-offset-2 peer-focus:ring-offset-surface peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-px after:left-0.5 after:bg-white after:border-border after:border after:rounded-full after:h-4.5 after:w-4.5 after:transition-all peer-checked:bg-accent">
             </div>
           </label>
         </div>
@@ -147,7 +147,7 @@
                    type="checkbox"
                    name="hide_completed_recommendations"
                    {% if user.hide_completed_recommendations %}checked{% endif %}>
-            <div class="w-9 h-5 bg-gray-600 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-px after:left-0.5 after:bg-white after:border-gray-300 after:border after:rounded-full after:h-4.5 after:w-4.5 after:transition-all peer-checked:bg-indigo-600">
+            <div class="w-9 h-5 bg-surface-hover rounded-full peer peer-focus:ring-2 peer-focus:ring-accent peer-focus:ring-offset-2 peer-focus:ring-offset-surface peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-px after:left-0.5 after:bg-white after:border-border after:border after:rounded-full after:h-4.5 after:w-4.5 after:transition-all peer-checked:bg-accent">
             </div>
           </label>
         </div>
@@ -168,7 +168,7 @@
                    type="checkbox"
                    name="hide_zero_rating"
                    {% if user.hide_zero_rating %}checked{% endif %}>
-            <div class="w-9 h-5 bg-gray-600 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-px after:left-0.5 after:bg-white after:border-gray-300 after:border after:rounded-full after:h-4.5 after:w-4.5 after:transition-all peer-checked:bg-indigo-600">
+            <div class="w-9 h-5 bg-surface-hover rounded-full peer peer-focus:ring-2 peer-focus:ring-accent peer-focus:ring-offset-2 peer-focus:ring-offset-surface peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-px after:left-0.5 after:bg-white after:border-border after:border after:rounded-full after:h-4.5 after:w-4.5 after:transition-all peer-checked:bg-accent">
             </div>
           </label>
         </div>
@@ -182,16 +182,14 @@
               {% include "app/icons/eye-closed.svg" with classes="w-5 h-5 mr-2" %}
               <span class="text-sm font-medium">Hide specials</span>
             </div>
-            <p class="text-xs text-muted ml-7">
-              Hide season 0 (specials) from your season list and the season switcher.
-            </p>
+            <p class="text-xs text-muted ml-7">Hide season 0 (specials) from your season list and the season switcher.</p>
           </div>
           <label class="relative inline-flex items-center cursor-pointer ml-4">
             <input class="sr-only peer"
                    type="checkbox"
                    name="hide_specials"
                    {% if user.hide_specials %}checked{% endif %}>
-            <div class="w-9 h-5 bg-gray-600 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-px after:left-0.5 after:bg-white after:border-gray-300 after:border after:rounded-full after:h-4.5 after:w-4.5 after:transition-all peer-checked:bg-indigo-600">
+            <div class="w-9 h-5 bg-surface-hover rounded-full peer peer-focus:ring-2 peer-focus:ring-accent peer-focus:ring-offset-2 peer-focus:ring-offset-surface peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-px after:left-0.5 after:bg-white after:border-border after:border after:rounded-full after:h-4.5 after:w-4.5 after:transition-all peer-checked:bg-accent">
             </div>
           </label>
         </div>
@@ -208,7 +206,7 @@
             <p class="text-xs text-muted ml-7">Choose how dates are displayed throughout the application.</p>
           </div>
           <select name="date_format"
-                  class="w-full @lg:w-auto p-2 bg-surface-input rounded-md text-primary text-sm border border-border focus:outline-none focus:ring-2 focus:ring-indigo-400">
+                  class="w-full @lg:w-auto p-2 bg-surface-input rounded-md text-primary text-sm border border-border focus:outline-none focus:ring-2 focus:ring-accent">
             {% for choice in date_format_choices %}
               <option value="{{ choice.0 }}"
                       {% if user.date_format == choice.0 %}selected{% endif %}>{{ choice.1 }}</option>
@@ -228,7 +226,7 @@
             <p class="text-xs text-muted ml-7">Choose between 12-hour or 24-hour clock display.</p>
           </div>
           <select name="time_format"
-                  class="w-full @lg:w-auto p-2 bg-surface-input rounded-md text-primary text-sm border border-border focus:outline-none focus:ring-2 focus:ring-indigo-400">
+                  class="w-full @lg:w-auto p-2 bg-surface-input rounded-md text-primary text-sm border border-border focus:outline-none focus:ring-2 focus:ring-accent">
             {% for choice in time_format_choices %}
               <option value="{{ choice.0 }}"
                       {% if user.time_format == choice.0 %}selected{% endif %}>{{ choice.1 }}</option>
@@ -248,7 +246,7 @@
             <p class="text-xs text-muted ml-7">Choose which day the week starts on for calendars and statistics.</p>
           </div>
           <select name="week_start_day"
-                  class="w-full @lg:w-auto p-2 bg-surface-input rounded-md text-primary text-sm border border-border focus:outline-none focus:ring-2 focus:ring-indigo-400">
+                  class="w-full @lg:w-auto p-2 bg-surface-input rounded-md text-primary text-sm border border-border focus:outline-none focus:ring-2 focus:ring-accent">
             {% for choice in week_start_day_choices %}
               <option value="{{ choice.0 }}"
                       {% if user.week_start_day == choice.0 %}selected{% endif %}>{{ choice.1 }}</option>
@@ -265,13 +263,21 @@
               {% include "app/icons/globe.svg" with classes="w-5 h-5 mr-2" %}
               <span class="text-sm font-medium">Title Language</span>
             </div>
-            <p class="text-xs text-muted ml-7">Choose the display language for movie/TV/anime-movie titles. English falls back to the instance default when no English title is available.</p>
+            <p class="text-xs text-muted ml-7">
+              Choose the display language for movie/TV/anime-movie titles. English falls back to the instance default when no English title is available.
+            </p>
           </div>
           <select name="title_language"
-                  class="w-full @lg:w-auto p-2 bg-surface-input rounded-md text-primary text-sm border border-border focus:outline-none focus:ring-2 focus:ring-indigo-400">
+                  class="w-full @lg:w-auto p-2 bg-surface-input rounded-md text-primary text-sm border border-border focus:outline-none focus:ring-2 focus:ring-accent">
             {% for choice in title_language_choices %}
               <option value="{{ choice.0 }}"
-                      {% if user.title_language == choice.0 %}selected{% endif %}>{% if choice.0 == "default" %}{{ choice.1 }} ({{ instance_title_language_name }}){% else %}{{ choice.1 }}{% endif %}</option>
+                      {% if user.title_language == choice.0 %}selected{% endif %}>
+                {% if choice.0 == "default" %}
+                  {{ choice.1 }} ({{ instance_title_language_name }})
+                {% else %}
+                  {{ choice.1 }}
+                {% endif %}
+              </option>
             {% endfor %}
           </select>
         </div>
@@ -290,7 +296,7 @@
             </p>
           </div>
           <select name="watch_provider_region"
-                  class="w-full @lg:w-auto p-2 bg-surface-input rounded-md text-primary text-sm border border-border focus:outline-none focus:ring-2 focus:ring-indigo-400">
+                  class="w-full @lg:w-auto p-2 bg-surface-input rounded-md text-primary text-sm border border-border focus:outline-none focus:ring-2 focus:ring-accent">
             {% for choice in watch_provider_choices %}
               <option value="{{ choice.0 }}"
                       {% if user.watch_provider_region == choice.0 %}selected{% endif %}>{{ choice.1 }}</option>
@@ -326,7 +332,7 @@
                          value="{{ media_type }}"
                          {% if user|get_attr:enabled_field %}checked{% endif %}>
                 {% endwith %}
-                <div class="w-9 h-5 bg-gray-600 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-px after:left-0.5 after:bg-white after:border-gray-300 after:border after:rounded-full after:h-4.5 after:w-4.5 after:transition-all peer-checked:bg-indigo-600">
+                <div class="w-9 h-5 bg-surface-hover rounded-full peer peer-focus:ring-2 peer-focus:ring-accent peer-focus:ring-offset-2 peer-focus:ring-offset-surface peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-px after:left-0.5 after:bg-white after:border-border after:border after:rounded-full after:h-4.5 after:w-4.5 after:transition-all peer-checked:bg-accent">
                 </div>
               </label>
             </div>
@@ -335,8 +341,7 @@
       </div>
 
       <div class="mt-5 pt-4 border-border">
-        <button type="submit"
-                class="btn-primary">
+        <button type="submit" class="btn-primary">
           {% include "app/icons/save.svg" with classes="w-4 h-4 mr-2" %}
           Save Preferences
         </button>

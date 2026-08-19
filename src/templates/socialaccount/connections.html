@@ -35,14 +35,14 @@
                 {% endsetvar %}
 
                 <div class="flex items-center p-4 rounded-md border cursor-pointer"
-                     :class="selectedAccount === '{{ account.account.pk }}' ? 'border-indigo-500 bg-indigo-500/10' : 'border-border bg-surface-input'"
+                     :class="selectedAccount === '{{ account.account.pk }}' ? 'border-accent bg-accent-soft' : 'border-border bg-surface-input'"
                      x-on:click="selectedAccount = '{{ account.account.pk }}'; document.getElementById('{{ radio_id }}').checked = true;">
                   <input type="radio"
                          id="{{ radio_id }}"
                          name="account"
                          value="{{ account.account.pk }}"
                          @change="selectedAccount = '{{ account.account.pk }}'"
-                         class="h-4 w-4 text-indigo-600 focus:ring-indigo-500 border-gray-300">
+                         class="h-4 w-4 text-accent focus:ring-accent border-border">
 
                   <div class="ml-4 flex items-center flex-1">
                     {% include "app/icons/key.svg" with classes="w-5 h-5 mr-3 text-purple-400" %}
@@ -88,8 +88,7 @@
   {% endif %}
 
   <div class="flex mt-8">
-    <a href="{% url 'home' %}"
-       class="btn-primary">
+    <a href="{% url 'home' %}" class="btn-primary">
       {% include "app/icons/house.svg" with classes="w-5 h-5" %}
       <span>Back to Home</span></a>
   </div>

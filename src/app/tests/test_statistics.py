@@ -366,9 +366,7 @@ class StatisticsDateFilteringTests(TestCase):
         self.assertNotIn(self.movie4_item.id, movie_ids)
 
         # Verify the AnimeSeries included/excluded
-        animeseries_ids = [
-            a.item.id for a in user_media[MediaTypes.ANIME_SERIES.value]
-        ]
+        animeseries_ids = [a.item.id for a in user_media[MediaTypes.ANIME_SERIES.value]]
         self.assertIn(self.animeseries1_item.id, animeseries_ids)
         self.assertNotIn(self.animeseries2_item.id, animeseries_ids)
         self.assertNotIn(self.animeseries3_item.id, animeseries_ids)
@@ -570,9 +568,7 @@ class StatisticsDateFilteringTests(TestCase):
         )
 
         self.assertEqual(media_count[MediaTypes.ANIME_SERIES.value], 1)
-        animeseries_ids = [
-            a.item.id for a in user_media[MediaTypes.ANIME_SERIES.value]
-        ]
+        animeseries_ids = [a.item.id for a in user_media[MediaTypes.ANIME_SERIES.value]]
         self.assertIn(self.animeseries1_item.id, animeseries_ids)
 
     def test_animeseries_episode_end_date_out_of_range_excluded(self):
@@ -586,9 +582,7 @@ class StatisticsDateFilteringTests(TestCase):
             end_date,
         )
 
-        animeseries_ids = [
-            a.item.id for a in user_media[MediaTypes.ANIME_SERIES.value]
-        ]
+        animeseries_ids = [a.item.id for a in user_media[MediaTypes.ANIME_SERIES.value]]
         self.assertNotIn(self.animeseries2_item.id, animeseries_ids)
 
     def test_animeseries_no_watched_episodes_excluded_from_date_range(self):
@@ -602,9 +596,7 @@ class StatisticsDateFilteringTests(TestCase):
             end_date,
         )
 
-        animeseries_ids = [
-            a.item.id for a in user_media[MediaTypes.ANIME_SERIES.value]
-        ]
+        animeseries_ids = [a.item.id for a in user_media[MediaTypes.ANIME_SERIES.value]]
         self.assertNotIn(self.animeseries3_item.id, animeseries_ids)
 
         # But should be included in "All Time" results
@@ -614,9 +606,7 @@ class StatisticsDateFilteringTests(TestCase):
             None,
         )
 
-        animeseries_ids = [
-            a.item.id for a in user_media[MediaTypes.ANIME_SERIES.value]
-        ]
+        animeseries_ids = [a.item.id for a in user_media[MediaTypes.ANIME_SERIES.value]]
         self.assertIn(self.animeseries3_item.id, animeseries_ids)
 
     def test_animeseries_no_rows_does_not_crash_with_date_range(self):
@@ -907,6 +897,60 @@ class StatisticsTests(TestCase):
             top_rated[1].score,
             7.5,
         )  # Movie should be second
+
+    def test_get_score_distribution_dedupes_rewatches(self):
+        """Rewatching the same item must not multiply its rating in stats."""
+        # A rewatch of the same movie item - separate row, same underlying item.
+        Movie.objects.create(
+            user=self.user,
+            item=self.movie_item,
+            status=Status.COMPLETED.value,
+            score=7.5,
+            start_date=datetime.datetime(2025, 4, 1, 0, 0, tzinfo=datetime.UTC),
+            end_date=datetime.datetime(2025, 4, 1, 0, 0, tzinfo=datetime.UTC),
+        )
+
+        user_media = {
+            MediaTypes.MOVIE.value: Movie.objects.filter(user=self.user),
+        }
+
+        score_distribution, top_rated = statistics.get_score_distribution(user_media)
+
+        self.assertEqual(score_distribution["total_scored"], 1)
+        self.assertEqual(len(top_rated), 1)
+        self.assertEqual(top_rated[0].score, 7.5)
+
+    def test_get_media_type_distribution_consolidates_season_and_series(self):
+        """TV/Season and AnimeSeries/AnimeSeason collapse into one slice each."""
+        media_count = {
+            "total": 10,
+            MediaTypes.TV.value: 2,
+            MediaTypes.SEASON.value: 3,
+            MediaTypes.MOVIE.value: 1,
+            MediaTypes.ANIME.value: 1,
+            MediaTypes.ANIME_SERIES.value: 1,
+            MediaTypes.ANIME_SEASON.value: 2,
+        }
+
+        chart_data = statistics.get_media_type_distribution(media_count)
+
+        self.assertEqual(len(chart_data["labels"]), 4)
+        self.assertIn("Shows", chart_data["labels"])
+        self.assertIn("Movies", chart_data["labels"])
+        self.assertIn("Anime Movies", chart_data["labels"])
+        self.assertIn("Anime Shows", chart_data["labels"])
+
+        shows_index = chart_data["labels"].index("Shows")
+        self.assertEqual(
+            chart_data["datasets"][0]["data"][shows_index],
+            5,
+        )  # TV(2) + Season(3)
+
+        anime_shows_index = chart_data["labels"].index("Anime Shows")
+        self.assertEqual(
+            chart_data["datasets"][0]["data"][anime_shows_index],
+            3,
+        )  # AnimeSeries(1) + AnimeSeason(2)
 
     def test_get_status_color(self):
         """Test the get_status_color function."""

@@ -94,7 +94,7 @@
 
         {# Watch Date Input with Inline Clear Button #}
         <div class="relative">
-          <input class="w-full p-3 bg-surface-input rounded-md text-primary border border-border focus:outline-none focus:ring-2 focus:ring-[#4a9eff] appearance-none"
+          <input class="w-full p-3 bg-surface-input rounded-md text-primary border border-border focus:outline-none focus:ring-2 focus:ring-accent appearance-none"
                  x-bind:type="inputType"
                  name="end_date"
                  @pointerdown="pointerOnPickerIcon = $event.clientX >= $el.getBoundingClientRect().right - 40"
@@ -110,14 +110,14 @@
 
             {# Main Button #}
             <button type="submit"
-                    class="px-4 py-2 bg-indigo-600 hover:bg-indigo-700 text-white rounded-l-md transition duration-300 cursor-pointer font-medium"
+                    class="px-4 py-2 bg-accent hover:bg-accent-strong text-on-accent rounded-l-md transition duration-300 cursor-pointer font-medium"
                     title="Add watched entry with current settings">Add watch</button>
 
             {# Dropdown Toggle #}
             <button type="button"
                     @click="dropdownOpen = !dropdownOpen"
-                    :style="dropdownOpen ? 'background-color: #4338ca;' : 'background-color: #4f46e5;'"
-                    class="px-2 py-2 text-white rounded-r-md border-l border-indigo-500 transition duration-300 cursor-pointer flex items-center justify-center">
+                    :style="dropdownOpen ? 'background-color: var(--color-accent-strong);' : 'background-color: var(--color-accent);'"
+                    class="px-2 py-2 text-on-accent rounded-r-md border-l border-accent-strong transition duration-300 cursor-pointer flex items-center justify-center">
               <svg class="w-4 h-4 transition-transform duration-200"
                    :class="{'rotate-180': dropdownOpen}"
                    fill="none"
@@ -136,14 +136,14 @@
               {# Option A - Current Time #}
               <button type="button"
                       @click="inputDateTime = '{% if TRACK_TIME %}{% now "Y-m-d\TH:i" %}{% else %}{% now "Y-m-d" %}{% endif %}'; dropdownOpen = false"
-                      class="w-full text-left px-4 py-3 text-sm text-secondary hover:bg-indigo-600 hover:text-white transition-colors cursor-pointer"
+                      class="w-full text-left px-4 py-3 text-sm text-secondary hover:bg-accent hover:text-on-accent transition-colors cursor-pointer"
                       title="Fills in the current date and time">Fill in current time</button>
 
               {% if episode.runtime_minutes %}
                 {# Option B - Finish Time #}
                 <button type="button"
                         @click="inputDateTime = '{{ finish_datetime|escapejs }}'; dropdownOpen = false"
-                        class="w-full text-left px-4 py-3 text-sm text-secondary hover:bg-indigo-600 hover:text-white transition-colors cursor-pointer"
+                        class="w-full text-left px-4 py-3 text-sm text-secondary hover:bg-accent hover:text-on-accent transition-colors cursor-pointer"
                         title="Fills in the date and time the episode will be finished if started now">
                   Fill in end time
                 </button>
@@ -153,7 +153,7 @@
               {% if episode.air_date %}
                 <button type="button"
                         @click="inputDateTime = '{% if TRACK_TIME %}{{ episode.air_date|escapejs }}T{% now "H:i" %}{% else %}{{ episode.air_date|escapejs }}{% endif %}'; dropdownOpen = false"
-                        class="w-full text-left px-4 py-3 text-sm text-secondary hover:bg-indigo-600 hover:text-white transition-colors cursor-pointer"
+                        class="w-full text-left px-4 py-3 text-sm text-secondary hover:bg-accent hover:text-on-accent transition-colors cursor-pointer"
                         title="Fills in the air date of the episode, if available">Fill in air date</button>
               {% endif %}
             </div>

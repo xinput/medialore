@@ -28,7 +28,7 @@
                  class="block text-sm font-medium mb-2 text-secondary">Username</label>
           <input id="{{ user_form.username.id_for_label }}"
                  name="{{ user_form.username.html_name }}"
-                 class="w-full py-2 px-3 bg-surface-input rounded-md text-primary text-sm border {% if user_form.username.errors %}border-red-500{% else %}border-border{% endif %} focus:border-indigo-500 focus:ring focus:ring-indigo-200 focus:ring-opacity-50"
+                 class="w-full py-2 px-3 bg-surface-input rounded-md text-primary text-sm border {% if user_form.username.errors %}border-red-500{% else %}border-border{% endif %} focus:border-accent focus:ring focus:ring-accent-soft focus:ring-opacity-50"
                  type="text"
                  value="{{ user_form.username.value|default:user.username }}">
           {% if user_form.username.errors %}
@@ -54,15 +54,14 @@
                      name="{{ user_form.profile_private.html_name }}"
                      class="sr-only peer"
                      {% if user_form.profile_private.value %}checked{% endif %}>
-              <div class="w-9 h-5 bg-gray-600 rounded-full peer peer-focus:ring-2 peer-focus:ring-indigo-400 peer-focus:ring-offset-2 peer-focus:ring-offset-[#39404b] peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-px after:left-0.5 after:bg-white after:border-gray-300 after:border after:rounded-full after:h-4.5 after:w-4.5 after:transition-all peer-checked:bg-indigo-600">
+              <div class="w-9 h-5 bg-surface-hover rounded-full peer peer-focus:ring-2 peer-focus:ring-accent peer-focus:ring-offset-2 peer-focus:ring-offset-surface peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-px after:left-0.5 after:bg-white after:border-border after:border after:rounded-full after:h-4.5 after:w-4.5 after:transition-all peer-checked:bg-accent">
               </div>
             </label>
           </div>
         </div>
 
         <div class="pt-2">
-          <button type="submit"
-                  class="btn-primary">
+          <button type="submit" class="btn-primary">
             {% include "app/icons/save.svg" with classes="w-4 h-4 mr-2" %}
             Save Changes
           </button>
@@ -92,7 +91,7 @@
           <div class="relative">
             <input id="{{ password_form.old_password.id_for_label }}"
                    name="{{ password_form.old_password.html_name }}"
-                   class="w-full py-2 px-3 pr-10 bg-surface-input rounded-md text-primary text-sm border {% if password_form.old_password.errors %}border-red-500{% else %}border-border{% endif %} focus:border-indigo-500 focus:ring focus:ring-indigo-200 focus:ring-opacity-50"
+                   class="w-full py-2 px-3 pr-10 bg-surface-input rounded-md text-primary text-sm border {% if password_form.old_password.errors %}border-red-500{% else %}border-border{% endif %} focus:border-accent focus:ring focus:ring-accent-soft focus:ring-opacity-50"
                    :type="showCurrentPassword ? 'text' : 'password'"
                    value="">
             <button type="button"
@@ -116,7 +115,7 @@
           <div class="relative">
             <input id="{{ password_form.new_password1.id_for_label }}"
                    name="{{ password_form.new_password1.html_name }}"
-                   class="w-full py-2 px-3 pr-10 bg-surface-input rounded-md text-primary text-sm border {% if password_form.new_password1.errors %}border-red-500{% else %}border-border{% endif %} focus:border-indigo-500 focus:ring focus:ring-indigo-200 focus:ring-opacity-50"
+                   class="w-full py-2 px-3 pr-10 bg-surface-input rounded-md text-primary text-sm border {% if password_form.new_password1.errors %}border-red-500{% else %}border-border{% endif %} focus:border-accent focus:ring focus:ring-accent-soft focus:ring-opacity-50"
                    :type="showNewPassword ? 'text' : 'password'"
                    value="">
             <button type="button"
@@ -140,7 +139,7 @@
           <div class="relative">
             <input id="{{ password_form.new_password2.id_for_label }}"
                    name="{{ password_form.new_password2.html_name }}"
-                   class="w-full py-2 px-3 pr-10 bg-surface-input rounded-md text-primary text-sm border {% if password_form.new_password2.errors %}border-red-500{% else %}border-border{% endif %} focus:border-indigo-500 focus:ring focus:ring-indigo-200 focus:ring-opacity-50"
+                   class="w-full py-2 px-3 pr-10 bg-surface-input rounded-md text-primary text-sm border {% if password_form.new_password2.errors %}border-red-500{% else %}border-border{% endif %} focus:border-accent focus:ring focus:ring-accent-soft focus:ring-opacity-50"
                    :type="showConfirmPassword ? 'text' : 'password'"
                    value="">
             <button type="button"
@@ -159,8 +158,7 @@
         </div>
 
         <div class="pt-2">
-          <button type="submit"
-                  class="btn-primary">
+          <button type="submit" class="btn-primary">
             {% include "app/icons/save.svg" with classes="w-4 h-4 mr-2" %}
             Update Password
           </button>
@@ -176,8 +174,7 @@
           <h2 class="text-xl font-semibold">Third-Party Connections</h2>
         </div>
         <p class="text-muted mb-5 text-sm">Manage your connected third-party accounts for easier sign-in.</p>
-        <a href="{% url 'socialaccount_connections' %}"
-           class="btn-primary">
+        <a href="{% url 'socialaccount_connections' %}" class="btn-primary">
           {% include "app/icons/link.svg" with classes="w-4 h-4 mr-2" %}
           Manage Account Connections
         </a>

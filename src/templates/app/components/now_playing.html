@@ -10,17 +10,14 @@
     <div class="flex-1 min-w-0">
       <div class="flex items-center gap-2">
         <p class="font-semibold text-primary truncate">{{ now_playing.title }}</p>
-        {% if now_playing.subtitle %}
-          <span class="text-sm text-muted shrink-0">{{ now_playing.subtitle }}</span>
-        {% endif %}
+        {% if now_playing.subtitle %}<span class="text-sm text-muted shrink-0">{{ now_playing.subtitle }}</span>{% endif %}
         {% if now_playing.state == "paused" %}
-          <span class="shrink-0 rounded-full bg-gray-700 px-2 py-0.5 text-xs text-secondary">Paused</span>
+          <span class="shrink-0 rounded-full bg-surface-hover px-2 py-0.5 text-xs text-secondary">Paused</span>
         {% endif %}
       </div>
-      <div class="mt-2 h-1.5 w-full overflow-hidden rounded-full bg-gray-700">
-        <div class="h-full rounded-full {% if now_playing.state == "paused" %}bg-gray-500{% else %}bg-indigo-500{% endif %}"
-             style="width: {% widthratio now_playing.progress 1 100 %}%">
-        </div>
+      <div class="mt-2 h-1.5 w-full overflow-hidden rounded-full bg-surface-hover">
+        <div class="h-full rounded-full {% if now_playing.state == "paused" %}bg-muted{% else %}bg-accent{% endif %}"
+             style="width: {% widthratio now_playing.progress 1 100 %}%"></div>
       </div>
     </div>
   </div>
@@ -28,6 +25,5 @@
   <div id="now-playing-banner"
        hx-get="{% url 'now_playing' %}"
        hx-trigger="every 15s"
-       hx-swap="outerHTML">
-  </div>
+       hx-swap="outerHTML"></div>
 {% endif %}

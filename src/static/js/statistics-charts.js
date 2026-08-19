@@ -169,12 +169,18 @@ document.addEventListener("DOMContentLoaded", function () {
       datalabels: {
         color: chartTextColor,
         font: { size: 12 },
+        // Below this share, a slice is too thin to fit "Label\n12%" without
+        // spilling into its neighbor - the legend already shows the exact
+        // count, so small slices skip the inline label entirely.
         formatter: (value, ctx) => {
           const total = ctx.dataset.data.reduce((acc, data) => acc + data, 0);
           const percentage = Math.round((value / total) * 100);
           const label = ctx.chart.data.labels[ctx.dataIndex];
-          return percentage > 5 ? `${label}\n${percentage}%` : "";
+          return percentage >= 10 ? `${label}\n${percentage}%` : "";
         },
+        // Safety net for two adjacent slices that both clear the threshold
+        // but still crowd each other - hide whichever would overlap.
+        display: "auto",
         textAlign: "center",
         textStrokeColor: "rgba(0,0,0,0.5)",
         textStrokeWidth: 2,

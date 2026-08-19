@@ -40,11 +40,11 @@
         </form>
 
         <div class="bg-surface-input rounded-md p-1 space-x-0.5 flex">
-          <a class="p-2 rounded-md transition-colors cursor-pointer {% if view_type == 'grid' %}bg-indigo-600 text-white{% else %}hover:bg-surface-hover{% endif %}"
+          <a class="p-2 rounded-md transition-colors cursor-pointer {% if view_type == 'grid' %}bg-accent text-on-accent{% else %}hover:bg-surface-hover{% endif %}"
              href="{% url 'calendar' %}?month={{ month }}&year={{ year }}&view=grid">
             {% include "app/icons/grid.svg" with classes="w-4 h-4" %}
           </a>
-          <a class="p-2 rounded-md transition-colors cursor-pointer {% if view_type == 'list' %}bg-indigo-600 text-white{% else %}hover:bg-surface-hover{% endif %}"
+          <a class="p-2 rounded-md transition-colors cursor-pointer {% if view_type == 'list' %}bg-accent text-on-accent{% else %}hover:bg-surface-hover{% endif %}"
              href="{% url 'calendar' %}?month={{ month }}&year={{ year }}&view=list">
             {% include "app/icons/list.svg" with classes="w-4 h-4" %}
           </a>

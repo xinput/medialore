@@ -55,7 +55,7 @@
             </p>
           </div>
 
-          {{ form.notification_urls|add_class:"w-full p-3 bg-surface-input rounded-md text-primary text-sm border border-border focus:border-indigo-500 focus:ring focus:ring-indigo-200 focus:ring-opacity-50 min-h-[150px]" }}
+          {{ form.notification_urls|add_class:"w-full p-3 bg-surface-input rounded-md text-primary text-sm border border-border focus:border-accent focus:ring focus:ring-accent-soft focus:ring-opacity-50 min-h-[150px]" }}
           <p class="mt-1 text-xs text-muted">
             Enter each Apprise URL on a separate line to send notifications to multiple services.
           </p>
@@ -83,7 +83,7 @@
                        name="daily_digest_enabled"
                        id="id_daily_digest_enabled"
                        {% if form.daily_digest_enabled.value %}checked{% endif %}>
-                <div class="w-9 h-5 bg-gray-600 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-px after:left-0.5 after:bg-white after:border-gray-300 after:border after:rounded-full after:h-4.5 after:w-4.5 after:transition-all peer-checked:bg-indigo-600">
+                <div class="w-9 h-5 bg-surface-hover rounded-full peer peer-focus:ring-2 peer-focus:ring-accent peer-focus:ring-offset-2 peer-focus:ring-offset-surface peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-px after:left-0.5 after:bg-white after:border-border after:border after:rounded-full after:h-4.5 after:w-4.5 after:transition-all peer-checked:bg-accent">
                 </div>
               </label>
             </div>
@@ -104,7 +104,7 @@
                        name="release_notifications_enabled"
                        id="id_release_notifications_enabled"
                        {% if form.release_notifications_enabled.value %}checked{% endif %}>
-                <div class="w-9 h-5 bg-gray-600 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-px after:left-0.5 after:bg-white after:border-gray-300 after:border after:rounded-full after:h-4.5 after:w-4.5 after:transition-all peer-checked:bg-indigo-600">
+                <div class="w-9 h-5 bg-surface-hover rounded-full peer peer-focus:ring-2 peer-focus:ring-accent peer-focus:ring-offset-2 peer-focus:ring-offset-surface peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-px after:left-0.5 after:bg-white after:border-border after:border after:rounded-full after:h-4.5 after:w-4.5 after:transition-all peer-checked:bg-accent">
                 </div>
               </label>
             </div>
@@ -127,7 +127,7 @@
                        name="push_notifications_enabled"
                        id="id_push_notifications_enabled"
                        {% if form.push_notifications_enabled.value %}checked{% endif %}>
-                <div class="w-9 h-5 bg-gray-600 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-px after:left-0.5 after:bg-white after:border-gray-300 after:border after:rounded-full after:h-4.5 after:w-4.5 after:transition-all peer-checked:bg-indigo-600">
+                <div class="w-9 h-5 bg-surface-hover rounded-full peer peer-focus:ring-2 peer-focus:ring-accent peer-focus:ring-offset-2 peer-focus:ring-offset-surface peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-px after:left-0.5 after:bg-white after:border-border after:border after:rounded-full after:h-4.5 after:w-4.5 after:transition-all peer-checked:bg-accent">
                 </div>
               </label>
             </div>
@@ -140,8 +140,7 @@
             {% include "app/icons/bell.svg" with classes="w-4 h-4 mr-2" %}
             Test Notifications
           </a>
-          <button type="submit"
-                  class="btn-primary">
+          <button type="submit" class="btn-primary">
             {% include "app/icons/save.svg" with classes="w-4 h-4 mr-2" %}
             Save Settings
           </button>
@@ -160,7 +159,7 @@
 
       <div class="relative mb-4">
         <input placeholder="Search for media to exclude..."
-               class="w-full p-2 pl-8 bg-surface-input rounded-md text-primary border border-border focus:border-indigo-500 focus:ring focus:ring-indigo-200 focus:ring-opacity-50 text-sm"
+               class="w-full p-2 pl-8 bg-surface-input rounded-md text-primary border border-border focus:border-accent focus:ring focus:ring-accent-soft focus:ring-opacity-50 text-sm"
                name="q"
                type="text"
                autocomplete="off"
@@ -183,16 +182,12 @@
         {% include "app/icons/bell-ringing.svg" with classes="w-6 h-6 text-accent mr-3" %}
         <h2 class="text-xl font-semibold">Browser Push</h2>
       </div>
-      <p class="text-muted mb-5 text-sm">
-        Subscribe this browser to receive push notifications, then test it below.
-      </p>
+      <p class="text-muted mb-5 text-sm">Subscribe this browser to receive push notifications, then test it below.</p>
       <div class="flex gap-3">
         <button type="button"
                 id="subscribe-push-btn"
                 data-vapid-key="{{ vapid_public_key }}"
-                class="btn-primary">
-          Subscribe this browser
-        </button>
+                class="btn-primary">Subscribe this browser</button>
         <button type="button"
                 id="unsubscribe-push-btn"
                 class="flex items-center px-4 py-2 bg-surface-input text-primary rounded-md hover:bg-surface-hover transition-colors text-sm cursor-pointer">
@@ -206,8 +201,8 @@
       <p id="push-status" class="text-muted mt-3 text-sm"></p>
     </div>
   </div>
-    <script src="{% static 'js/pushSubscribe.js' %}{% get_static_file_mtime 'js/pushSubscribe.js' %}"></script>
-    <script>
+  <script src="{% static 'js/pushSubscribe.js' %}{% get_static_file_mtime 'js/pushSubscribe.js' %}"></script>
+  <script>
       (() => {
         const statusEl = document.getElementById('push-status');
         const setStatus = (msg, isError = false) => {
@@ -234,5 +229,5 @@
           setStatus('Setup error: ' + err.message, true);
         }
       })();
-    </script>
+  </script>
 {% endblock settings_content %}

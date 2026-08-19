@@ -16,8 +16,7 @@
         <h1 class="text-3xl font-bold mb-2">Lists</h1>
         <p class="text-muted">Organize and share your media lists</p>
       </div>
-      <button @click="showModal = true"
-              class="btn-primary">
+      <button @click="showModal = true" class="btn-primary">
         {% include "app/icons/plus.svg" with classes="w-5 h-5 mr-2" %}
         New List
       </button>
@@ -34,7 +33,7 @@
 
       <div class="relative flex-1">
         <input placeholder="Search lists..."
-               class="w-full py-2 pl-10 pr-4 bg-surface-input rounded-md text-primary focus:outline-none focus:ring-2 focus:ring-[#4a9eff] appearance-none"
+               class="w-full py-2 pl-10 pr-4 bg-surface-input rounded-md text-primary focus:outline-none focus:ring-2 focus:ring-accent appearance-none"
                type="text"
                x-model="query"
                autocomplete="off"
@@ -46,7 +45,7 @@
         {% include "app/icons/magnifying-glass.svg" with classes="absolute left-3 top-1/2 transform -translate-y-1/2 text-muted w-5 h-5" %}
         <div id="search-indicator"
              class="htmx-indicator absolute right-3 top-1/2 transform -translate-y-1/2">
-          <div class="animate-spin rounded-full h-4 w-4 border-b-2 border-indigo-500"></div>
+          <div class="animate-spin rounded-full h-4 w-4 border-b-2 border-accent"></div>
         </div>
       </div>
 
@@ -76,7 +75,7 @@
                     hx-include="#filter-form"
                     hx-indicator="#loading-indicator"
                     class="block w-full px-4 py-2 text-left text-sm transition-colors cursor-pointer"
-                    :class="sort === '{{ value }}' ? 'bg-indigo-600 text-white font-medium' : 'text-secondary hover:bg-surface-hover hover:text-primary'"
+                    :class="sort === '{{ value }}' ? 'bg-accent text-on-accent font-medium' : 'text-secondary hover:bg-surface-hover hover:text-primary'"
                     @click="sort = '{{ value }}'; open = false"
                     type="button">{{ label }}</button>
           {% endfor %}
@@ -97,17 +96,14 @@
           </div>
           <h3 class="text-xl font-semibold mb-2">No Lists Created Yet</h3>
           <p class="text-muted mb-6">Create custom lists to organize your media collection and share with friends.</p>
-          <button @click="showModal = true"
-                  class="btn-primary">
-            Create Your First List
-          </button>
+          <button @click="showModal = true" class="btn-primary">Create Your First List</button>
         </div>
       </div>
     {% endif %}
 
     <div id="loading-indicator" class="htmx-indicator text-center pt-8">
       <div class="inline-flex justify-center items-center">
-        <div class="animate-spin rounded-full h-8 w-8 border-b-2 border-indigo-500"></div>
+        <div class="animate-spin rounded-full h-8 w-8 border-b-2 border-accent"></div>
       </div>
     </div>
 
