@@ -38,12 +38,48 @@ function serviceWorkerReadyOrTimeout(timeoutMs = 8000) {
   ]);
 }
 
+function notificationPermissionOrTimeout(timeoutMs = 8000) {
+  return Promise.race([
+    Notification.requestPermission(),
+    new Promise((_, reject) =>
+      setTimeout(
+        () =>
+          reject(
+            new Error(
+              'Notification permission prompt did not respond in time — try reopening the app from your Home Screen icon'
+            )
+          ),
+        timeoutMs
+      )
+    ),
+  ]);
+}
+
+function isIosStandaloneRequired() {
+  const isIos = /iPad|iPhone|iPod/.test(navigator.userAgent) && !window.MSStream;
+  if (!isIos) {
+    return false;
+  }
+  const isStandalone =
+    window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+  return !isStandalone;
+}
+
 async function subscribeToPush(vapidPublicKey, onStatus = console.log) {
+  if (!('serviceWorker' in navigator) || !('PushManager' in window) || !('Notification' in window)) {
+    throw new Error('Push notifications are not supported in this browser.');
+  }
+  if (isIosStandaloneRequired()) {
+    throw new Error(
+      'On iOS, push notifications only work after adding this site to your Home Screen (Share → Add to Home Screen) and opening it from there.'
+    );
+  }
+
   onStatus('Waiting for service worker…');
   const registration = await serviceWorkerReadyOrTimeout();
 
   onStatus('Requesting notification permission…');
-  const permission = await Notification.requestPermission();
+  const permission = await notificationPermissionOrTimeout();
   if (permission !== 'granted') {
     throw new Error('Notification permission denied (current state: ' + permission + ')');
   }
@@ -83,6 +119,11 @@ async function subscribeToPush(vapidPublicKey, onStatus = console.log) {
 }
 
 async function unsubscribeFromPush(onStatus = console.log) {
+  if (!('serviceWorker' in navigator) || !('PushManager' in window)) {
+    onStatus('Push notifications are not supported in this browser.');
+    return;
+  }
+
   onStatus('Waiting for service worker…');
   const registration = await serviceWorkerReadyOrTimeout();
 
