@@ -138,6 +138,40 @@ class AnimeSeasonModel(TestCase):
         self.series.refresh_from_db()
         self.assertEqual(self.series.status, Status.PAUSED.value)
 
+    def _watch_episode(self, episode_number, end_date):
+        """Create (or add a repeat watch for) an episode of self.season."""
+        item, _ = Item.objects.get_or_create(
+            media_id="1",
+            source=Sources.TVDB.value,
+            media_type=MediaTypes.ANIME_EPISODE.value,
+            season_number=1,
+            episode_number=episode_number,
+            defaults={"title": "Test Anime", "image": "http://example.com/image.jpg"},
+        )
+        episode = AnimeEpisode(item=item, related_season=self.season, end_date=end_date)
+        AnimeEpisode.save_base(episode)
+
+    def test_is_rewatching_false_when_progressing_normally(self):
+        """is_rewatching is False when progress matches the highest watched episode."""
+        self.season.status = Status.IN_PROGRESS.value
+        AnimeSeason.save_base(self.season)
+        self._watch_episode(1, datetime(2023, 6, 1, tzinfo=UTC))
+        self._watch_episode(2, datetime(2023, 6, 2, tzinfo=UTC))
+
+        self.assertEqual(self.season.progress, 2)
+        self.assertFalse(self.season.is_rewatching)
+
+    def test_is_rewatching_true_when_earlier_episode_rewatched(self):
+        """is_rewatching is True once an earlier episode outpaces a later one."""
+        self.season.status = Status.IN_PROGRESS.value
+        AnimeSeason.save_base(self.season)
+        self._watch_episode(1, datetime(2023, 6, 1, tzinfo=UTC))
+        self._watch_episode(2, datetime(2023, 6, 2, tzinfo=UTC))
+        self._watch_episode(1, datetime(2023, 6, 3, tzinfo=UTC))
+
+        self.assertEqual(self.season.progress, 1)
+        self.assertTrue(self.season.is_rewatching)
+
     @patch("app.models.providers.services.get_media_metadata")
     @patch("app.models.AnimeSeason.get_episode_item")
     def test_watch_method(self, mock_get_episode_item, mock_get_metadata):

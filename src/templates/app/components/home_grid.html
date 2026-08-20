@@ -11,6 +11,14 @@
              src="{{ IMG_NONE }}">
       </a>
 
+      {% if media.is_rewatching %}
+        <div class="absolute top-2 right-2 flex items-center gap-1 rounded-md bg-black/80 px-2 py-1 shadow-md"
+             title="You've already watched further into this season before">
+          {% include "app/icons/repeat.svg" with classes="w-3.5 h-3.5 text-accent" %}
+          <span class="text-xs font-medium text-white drop-shadow-sm">Rewatching</span>
+        </div>
+      {% endif %}
+
       {% if media.next_event and not media.next_event.is_max_datetime %}
         <div class="absolute top-2 left-1/2 flex max-w-[98%] -translate-x-1/2 items-center gap-1.5 rounded-md bg-black/80 px-2 py-1.5 shadow-md whitespace-nowrap">
           {% if home_status == Status.PLANNING.value %}

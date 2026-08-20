@@ -202,6 +202,37 @@ class HomeViewTests(TestCase):
         planning_movie = planning_section["media_list"]["items"][0]
         self.assertEqual(planning_movie.status, Status.PLANNING.value)
 
+    def test_home_view_shows_rewatching_badge_on_in_progress_card(self):
+        """The In Progress card flags rewatches instead of implying "barely started".
+
+        The setUp season has already watched episodes 1-5 in order
+        (progress=5). Rewatching episode 1 now makes progress drop back to
+        1, even though episode 5 already has watch history - without a
+        "Rewatching" indicator this reads as "barely started" instead of
+        "partway through a second pass".
+        """
+        episode_1_item = Item.objects.get(
+            media_id="1668",
+            media_type=MediaTypes.EPISODE.value,
+            season_number=1,
+            episode_number=1,
+        )
+        Episode.objects.create(
+            item=episode_1_item,
+            related_season=Season.objects.get(user=self.user),
+            end_date=timezone.now(),
+        )
+
+        response = self.client.get(reverse("home"))
+
+        season = next(
+            media
+            for media in response.context["home_sections"][0]["media_list"]["items"]
+            if media.item.media_type == MediaTypes.SEASON.value
+        )
+        self.assertTrue(season.is_rewatching)
+        self.assertContains(response, "Rewatching")
+
     def test_home_view_with_sort(self):
         """Test the home view with sorting parameter."""
         response = self.client.get(reverse("home") + "?sort=completion")

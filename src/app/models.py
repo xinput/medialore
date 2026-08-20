@@ -668,9 +668,7 @@ class MediaManager(models.Manager):
         combined.sort(
             key=lambda media: (
                 -timezone.datetime.timestamp(
-                    media.end_date
-                    or media.progressed_at
-                    or media.created_at,
+                    media.end_date or media.progressed_at or media.created_at,
                 ),
                 media.item.title.lower(),
             ),
@@ -1851,6 +1849,21 @@ class Season(Media):
 
         return latest_watched_ep_num or 0
 
+    @property
+    def is_rewatching(self):
+        """Return True if a higher-numbered episode already has watch history.
+
+        `progress` follows whichever episode was watched most recently, so
+        rewatching an earlier episode reports a low number again even
+        though later episodes were already seen in a prior pass - this
+        flags that case so callers can show a "Rewatching" indicator
+        instead of implying the season has barely been started.
+        """
+        return (
+            self.status == Status.IN_PROGRESS.value
+            and self._get_latest_watched_episode_number() > self.progress
+        )
+
     def _all_episodes_have_been_watched(self, max_progress):
         """Return True if every known episode has at least one watch record."""
         watched_episode_numbers = set(
@@ -2317,8 +2330,7 @@ class AnimeSeries(Media):
                 self._start_next_available_season()
 
             elif (
-                self.status == Status.PLANNING.value
-                and not self.anime_seasons.exists()
+                self.status == Status.PLANNING.value and not self.anime_seasons.exists()
             ):
                 self._start_planning_season()
 
@@ -2787,6 +2799,21 @@ class AnimeSeason(Media):
         )["latest_watched_ep_num"]
 
         return latest_watched_ep_num or 0
+
+    @property
+    def is_rewatching(self):
+        """Return True if a higher-numbered episode already has watch history.
+
+        `progress` follows whichever episode was watched most recently, so
+        rewatching an earlier episode reports a low number again even
+        though later episodes were already seen in a prior pass - this
+        flags that case so callers can show a "Rewatching" indicator
+        instead of implying the season has barely been started.
+        """
+        return (
+            self.status == Status.IN_PROGRESS.value
+            and self._get_latest_watched_episode_number() > self.progress
+        )
 
     def _all_episodes_have_been_watched(self, max_progress):
         """Return True if every known episode has at least one watch record."""

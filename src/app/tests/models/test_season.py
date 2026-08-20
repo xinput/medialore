@@ -165,6 +165,29 @@ class SeasonModel(TestCase):
 
         self.assertEqual(self.season.progress, 1)
 
+    def test_season_is_rewatching_false_when_progressing_normally(self):
+        """is_rewatching is False when progress matches the highest watched episode."""
+        self.assertEqual(self.season.progress, 2)
+        self.assertFalse(self.season.is_rewatching)
+
+    def test_season_is_rewatching_true_when_earlier_episode_rewatched(self):
+        """is_rewatching is True once an earlier episode outpaces a later one."""
+        item_ep1 = Item.objects.get(
+            media_id="1668",
+            media_type=MediaTypes.EPISODE.value,
+            season_number=1,
+            episode_number=1,
+        )
+        episode = Episode(
+            item=item_ep1,
+            related_season=self.season,
+            end_date=datetime(2023, 6, 3, 0, 0, tzinfo=UTC),
+        )
+        Episode.save_base(episode)
+
+        self.assertEqual(self.season.progress, 1)
+        self.assertTrue(self.season.is_rewatching)
+
     def test_season_progress_handles_missing_watch_dates(self):
         """Progress should fall back to episode number when dates are missing."""
         undated_item_ep3 = Item.objects.create(
