@@ -16,31 +16,27 @@ document.addEventListener("alpine:init", () => {
       const endDateField = this.$el.querySelector('[name="end_date"]');
       const startDateField = this.$el.querySelector('[name="start_date"]');
       const instanceIdField = this.$el.querySelector('[name="instance_id"]');
-      const releaseDateToggle = this.$el.querySelector(
-        "[data-release-date-toggle]",
-      );
       const releaseDate = this.$el.dataset.releaseDate || "";
 
-      if (releaseDateToggle && endDateField) {
-        releaseDateToggle.addEventListener("change", (e) => {
-          if (e.target.checked) {
-            this.autoFilled.end_date = false;
-            this.setDateFieldValue(
-              endDateField,
-              this.formatReleaseDate(endDateField, releaseDate),
-            );
-          } else {
-            this.setDateFieldValue(endDateField, "");
-            if (statusField && statusField.value === "Completed") {
-              this.setDateFieldValue(
-                endDateField,
-                this.getCurrentDateTime(endDateField),
-              );
-              this.autoFilled.end_date = true;
-            }
-          }
-        });
-      }
+      // One toggle per date field that offers the shortcut (end_date for
+      // "played it, don't remember exactly when" / start_date for "been
+      // playing a long-running game since it released") — each is wired
+      // the same way, just against a different field and the status value
+      // that would otherwise auto-fill "now" into it.
+      this.wireReleaseDateToggle({
+        fieldName: "end_date",
+        field: endDateField,
+        statusField,
+        releaseDate,
+        activeStatus: "Completed",
+      });
+      this.wireReleaseDateToggle({
+        fieldName: "start_date",
+        field: startDateField,
+        statusField,
+        releaseDate,
+        activeStatus: "In progress",
+      });
 
       // Check if this is a new form (no instance_id) vs editing existing record
       const isNewForm = !instanceIdField || !instanceIdField.value;
@@ -135,6 +131,28 @@ document.addEventListener("alpine:init", () => {
           this.syncOptionalDateField(endDateField);
         });
       }
+    },
+
+    wireReleaseDateToggle({ fieldName, field, statusField, releaseDate, activeStatus }) {
+      const toggle = this.$el.querySelector(
+        `[data-release-date-toggle="${fieldName}"]`,
+      );
+      if (!toggle || !field) {
+        return;
+      }
+
+      toggle.addEventListener("change", (e) => {
+        if (e.target.checked) {
+          this.autoFilled[fieldName] = false;
+          this.setDateFieldValue(field, this.formatReleaseDate(field, releaseDate));
+        } else {
+          this.setDateFieldValue(field, "");
+          if (statusField && statusField.value === activeStatus) {
+            this.setDateFieldValue(field, this.getCurrentDateTime(field));
+            this.autoFilled[fieldName] = true;
+          }
+        }
+      });
     },
 
     setDateFieldValue(field, value) {

@@ -53,7 +53,14 @@
               {% if field.name == 'end_date' and release_date %}
                 <label class="mt-1.5 flex items-center gap-1.5 text-sm text-secondary">
                   <input type="checkbox"
-                         data-release-date-toggle
+                         data-release-date-toggle="end_date"
+                         class="rounded border-border bg-surface-input">
+                  Use release date ({{ release_date }})
+                </label>
+              {% elif field.name == 'start_date' and release_date %}
+                <label class="mt-1.5 flex items-center gap-1.5 text-sm text-secondary">
+                  <input type="checkbox"
+                         data-release-date-toggle="start_date"
                          class="rounded border-border bg-surface-input">
                   Use release date ({{ release_date }})
                 </label>
