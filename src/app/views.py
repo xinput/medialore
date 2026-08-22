@@ -336,11 +336,15 @@ def media_list(request, username, media_type):  # noqa: C901, PLR0912 redirect +
         }
         if target_user.anime_enabled:
             merged_context["anime_section"] = _build_media_list_section(
-                request, target_user, MediaTypes.ANIME.value,
+                request,
+                target_user,
+                MediaTypes.ANIME.value,
             )
         if target_user.animeseries_enabled:
             merged_context["animeseries_section"] = _build_media_list_section(
-                request, target_user, MediaTypes.ANIME_SERIES.value,
+                request,
+                target_user,
+                MediaTypes.ANIME_SERIES.value,
             )
         return render(request, "app/media_list_merged.html", merged_context)
 
@@ -781,11 +785,15 @@ def track_modal(
         if media_type == MediaTypes.SEASON.value:
             title += f" S{season_number}"
 
-        # Movie/Anime are the only types with a single user-facing end_date
-        # field (TV/Season and their anime equivalents compute dates from
-        # episodes), so they're the only ones that can offer a "use release
-        # date" shortcut.
-        if media_type in {MediaTypes.MOVIE.value, MediaTypes.ANIME.value}:
+        # Movie/Anime/Game are the only types with a single user-facing
+        # end_date field (TV/Season and their anime equivalents compute
+        # dates from episodes), so they're the only ones that can offer a
+        # "use release date" shortcut.
+        if media_type in {
+            MediaTypes.MOVIE.value,
+            MediaTypes.ANIME.value,
+            MediaTypes.GAME.value,
+        }:
             release_date = metadata.get("details", {}).get("release_date")
 
     form = get_form_class(media_type)(instance=media, initial=initial_data)
