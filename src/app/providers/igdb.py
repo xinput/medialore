@@ -188,31 +188,37 @@ def search(query, page):
             "Authorization": f"Bearer {access_token}",
         }
 
-        type_and_theme_filter = "game_type = (0,1,2,3,4,5,6,7,8,9,10)"
+        base_conditions = (
+            f'where name ~ *"{query}"* & game_type = (0,1,2,3,4,5,6,7,8,9,10)'
+        )
+
         if not settings.IGDB_NSFW:
-            type_and_theme_filter += " & themes != (42)"
+            base_conditions += " & themes != (42)"
 
         offset = (page - 1) * settings.PER_PAGE
 
-        # IGDB's `search` keyword ranks by text relevance to the query, unlike
-        # `where name ~ *"..."*` sorted by total_rating_count — that buried
-        # recently-released or niche titles (few/no ratings yet) behind every
-        # higher-rated game that merely also matched the substring (e.g.
-        # "Dune Awakening" never surfaced on a "dune" search behind older,
-        # better-rated Dune games). `search` can't be combined with `sort`,
-        # so there's no rating-count sort here anymore. The count query still
-        # uses `where name ~` — IGDB's /count endpoint doesn't support
-        # `search`, and an exact result count isn't relevance-sensitive.
+        # Sorting by total_rating_count buried recently-released or niche
+        # titles (few/no ratings yet) behind every higher-rated game that
+        # merely also matched the substring (e.g. "Dune Awakening" never
+        # surfaced on a "dune" search behind older, better-rated Dune
+        # games). Tried switching to IGDB's `search` keyword (ranks by text
+        # relevance) instead, but that broke matching entirely — even a
+        # plain "Final Fantasy" query returned zero results against the
+        # real API, for reasons not fully understood without deeper IGDB
+        # API access to debug live. Reverted to the known-working `where
+        # name ~` substring filter, sorted alphabetically instead of by
+        # rating count — keeps every match visible instead of ranked by
+        # popularity, without the `search` keyword's unexplained breakage.
         multiquery = (
             'query games "SearchResults" {'
             "fields name,cover.image_id;"
-            f'search "{query}";'
+            "sort name asc;"
             f"limit {settings.PER_PAGE};"
             f"offset {offset};"
-            f"where {type_and_theme_filter};"
+            f"{base_conditions};"
             "};"
             'query games/count "TotalCount" {'
-            f'where name ~ *"{query}"* & {type_and_theme_filter};'
+            f"{base_conditions};"
             "};"
         )
 
