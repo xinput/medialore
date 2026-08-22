@@ -350,3 +350,16 @@
   font-size: 15px;
   margin-top: 3px;
 }
+
+/* iOS Safari auto-zooms the viewport when a focused form control's computed
+   font-size is under 16px, regardless of the viewport meta tag's
+   user-scalable=no in some WebKit versions — this app's inputs mostly use
+   Tailwind's text-sm (14px). Force 16px on touch-width viewports only, so
+   desktop keeps its intended 14px sizing. */
+@layer base {
+  @media (max-width: 767px) {
+    input, select, textarea {
+      font-size: 16px;
+    }
+  }
+}
