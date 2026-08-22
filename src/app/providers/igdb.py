@@ -188,26 +188,31 @@ def search(query, page):
             "Authorization": f"Bearer {access_token}",
         }
 
-        base_conditions = (
-            f'where name ~ *"{query}"* & game_type = (0,1,2,3,4,5,6,7,8,9,10)'
-        )
-
+        type_and_theme_filter = "game_type = (0,1,2,3,4,5,6,7,8,9,10)"
         if not settings.IGDB_NSFW:
-            base_conditions += " & themes != (42)"
+            type_and_theme_filter += " & themes != (42)"
 
         offset = (page - 1) * settings.PER_PAGE
 
-        # Create the multiquery with both search and count
+        # IGDB's `search` keyword ranks by text relevance to the query, unlike
+        # `where name ~ *"..."*` sorted by total_rating_count — that buried
+        # recently-released or niche titles (few/no ratings yet) behind every
+        # higher-rated game that merely also matched the substring (e.g.
+        # "Dune Awakening" never surfaced on a "dune" search behind older,
+        # better-rated Dune games). `search` can't be combined with `sort`,
+        # so there's no rating-count sort here anymore. The count query still
+        # uses `where name ~` — IGDB's /count endpoint doesn't support
+        # `search`, and an exact result count isn't relevance-sensitive.
         multiquery = (
             'query games "SearchResults" {'
             "fields name,cover.image_id;"
-            "sort total_rating_count desc;"
+            f'search "{query}";'
             f"limit {settings.PER_PAGE};"
             f"offset {offset};"
-            f"{base_conditions};"
+            f"where {type_and_theme_filter};"
             "};"
             'query games/count "TotalCount" {'
-            f"{base_conditions};"
+            f'where name ~ *"{query}"* & {type_and_theme_filter};'
             "};"
         )
 
