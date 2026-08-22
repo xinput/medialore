@@ -271,7 +271,13 @@ def search(query, page):
             results,
         )
 
-        cache.set(cache_key, data)
+        # A zero-result response is far more likely to be a transient glitch
+        # (a bad query build, an API hiccup) than a permanently correct
+        # answer — caching it for the full 24h TIMEOUT turned one broken
+        # deploy into a day of "no results" for that search term even after
+        # the underlying bug was fixed and redeployed. Only cache real hits.
+        if total_results > 0:
+            cache.set(cache_key, data)
 
     return data
 
