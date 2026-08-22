@@ -1,0 +1,94 @@
+name: Docker Image (self-hosted)
+
+# Handles the tag-triggered release build on your self-hosted runner while
+# GitHub-hosted minutes are exhausted. Deliberately does NOT listen for
+# pull_request — this repo is public, and a self-hosted runner processing a
+# fork PR would run that PR's arbitrary code on your machine. PR preview
+# builds stay on docker-image.yml (GitHub-hosted, currently paused instead
+# of removed — flip its triggers back once minutes reset, or add
+# pull_request here too if you're fine with that risk).
+#
+# Needs a runner actually registered against THIS repo (or your account/org
+# if registered at that level) — the crest-mtg runner only serves crest-mtg.
+
+on:
+  workflow_dispatch:
+  push:
+    tags:
+      - "v*"
+
+env:
+  REGISTRY: ghcr.io
+  IMAGE_NAME: ${{ github.repository }}
+
+jobs:
+  build:
+    runs-on: [self-hosted, linux, x64, docker]
+    if: github.actor != 'dependabot[bot]'
+    permissions:
+      contents: read
+      packages: write
+      id-token: write
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v6
+        with:
+          fetch-depth: 0 # This ensures all tags are fetched for git describe
+
+      - name: Get version from git
+        id: get-version
+        run: |
+          VERSION=$(git describe --tags 2>/dev/null || echo "dev")
+          echo "VERSION=$VERSION" >> $GITHUB_OUTPUT
+          echo "Using version: $VERSION"
+
+      - name: Setup Docker buildx
+        uses: docker/setup-buildx-action@v4
+
+      - name: Set up QEMU
+        uses: docker/setup-qemu-action@v4
+
+      - name: Extract Docker metadata tags
+        id: meta
+        uses: docker/metadata-action@v6
+        with:
+          images: ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}
+          tags: |
+            type=semver,pattern={{version}}
+            type=semver,pattern={{major}}.{{minor}}
+            type=semver,pattern={{major}}
+            type=raw,value=latest
+
+      - name: Log into registry ${{ env.REGISTRY }}
+        uses: docker/login-action@v4
+        with:
+          registry: ${{ env.REGISTRY }}
+          username: ${{ github.repository_owner }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Build and push Docker image
+        id: build-and-push
+        uses: docker/build-push-action@v7
+        with:
+          context: .
+          push: true
+          tags: ${{ steps.meta.outputs.tags }}
+          labels: ${{ steps.meta.outputs.labels }}
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+          provenance: false
+          platforms: linux/amd64,linux/arm64
+          build-args: |
+            VERSION=${{ steps.get-version.outputs.VERSION }}
+
+      # Self-hosted runners aren't wiped between jobs the way GitHub-hosted
+      # ones are — the layers/cache built up above sit on your disk forever
+      # otherwise. The real build cache lives in the GHA cache backend
+      # (cache-from/to: type=gha above), not locally, so pruning everything
+      # local costs nothing on the next build.
+      - name: Clean up local Docker images and build cache
+        if: always()
+        run: |
+          docker image prune -af
+          docker buildx prune -af

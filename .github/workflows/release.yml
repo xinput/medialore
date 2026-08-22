@@ -93,6 +93,8 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           set -euo pipefail
-          # A GITHUB_TOKEN-authored tag push doesn't trigger docker-image.yml's
-          # own `push: tags: v*` listener, so dispatch it explicitly at the tag.
-          gh workflow run docker-image.yml --ref "v${{ steps.bump.outputs.version }}"
+          # A GITHUB_TOKEN-authored tag push doesn't trigger a workflow's own
+          # `push: tags: v*` listener, so dispatch it explicitly at the tag.
+          # Points at the self-hosted build while GitHub-hosted minutes are
+          # exhausted — switch back to docker-image.yml once that's restored.
+          gh workflow run docker-image-self-hosted.yml --ref "v${{ steps.bump.outputs.version }}"
