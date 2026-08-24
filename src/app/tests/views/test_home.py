@@ -10,6 +10,7 @@ from app.models import (
     AnimeSeason,
     AnimeSeries,
     Episode,
+    Game,
     Item,
     MediaTypes,
     Movie,
@@ -443,6 +444,63 @@ class HomeViewTests(TestCase):
             titles_in_order.index("Z New Movie"),
             titles_in_order.index("A Old Movie"),
         )
+
+    def test_home_view_planning_excludes_games(self):
+        """Games get their own section, not a slice of the dashboard."""
+        game_item = Item.objects.create(
+            media_id="2000",
+            source=Sources.IGDB.value,
+            media_type=MediaTypes.GAME.value,
+            title="Planned Game",
+            image="http://example.com/game.jpg",
+        )
+        Game.objects.create(
+            item=game_item,
+            user=self.user,
+            status=Status.PLANNING.value,
+        )
+
+        response = self.client.get(reverse("home"))
+
+        sections_by_key = {
+            section["key"]: section for section in response.context["home_sections"]
+        }
+        planning_section = sections_by_key[Status.PLANNING.value]
+        planning_types = {
+            media.item.media_type for media in planning_section["media_list"]["items"]
+        }
+
+        self.assertNotIn(MediaTypes.GAME.value, planning_types)
+        # The setUp Movie should still show up - only Game is excluded.
+        self.assertIn(MediaTypes.MOVIE.value, planning_types)
+
+    def test_home_view_recently_watched_excludes_games(self):
+        """Games get their own section, not a slice of the dashboard."""
+        game_item = Item.objects.create(
+            media_id="2001",
+            source=Sources.IGDB.value,
+            media_type=MediaTypes.GAME.value,
+            title="Completed Game",
+            image="http://example.com/game.jpg",
+        )
+        Game.objects.create(
+            item=game_item,
+            user=self.user,
+            status=Status.COMPLETED.value,
+            progress=120,
+        )
+
+        response = self.client.get(reverse("home"))
+
+        sections_by_key = {
+            section["key"]: section for section in response.context["home_sections"]
+        }
+        recently_watched_types = {
+            media.item.media_type
+            for media in sections_by_key["recently_watched"]["media_list"]["items"]
+        }
+
+        self.assertNotIn(MediaTypes.GAME.value, recently_watched_types)
 
     def test_home_view_recently_watched_sorts_by_end_date_not_progressed_at(self):
         """Test end_date, not progressed_at, is the primary recency signal.

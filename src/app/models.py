@@ -587,6 +587,7 @@ class MediaManager(models.Manager):
         *,
         load_more=False,
         allowed_media_types=None,
+        excluded_media_types=None,
     ):
         """Get a single flat, cross-media-type list for a home status.
 
@@ -602,6 +603,12 @@ class MediaManager(models.Manager):
                 media_type
                 for media_type in media_types
                 if media_type in allowed_media_types
+            ]
+        if excluded_media_types is not None:
+            media_types = [
+                media_type
+                for media_type in media_types
+                if media_type not in excluded_media_types
             ]
 
         combined = []
@@ -631,7 +638,14 @@ class MediaManager(models.Manager):
             "total": total_count,
         }
 
-    def get_recently_watched(self, user, items_limit, *, load_more=False):
+    def get_recently_watched(
+        self,
+        user,
+        items_limit,
+        *,
+        load_more=False,
+        excluded_media_types=None,
+    ):
         """Get a single flat, cross-media-type "recently watched" list.
 
         Unlike get_home_status_flat, this ignores status entirely (any
@@ -641,6 +655,12 @@ class MediaManager(models.Manager):
         item) rather than the user's chosen sort_by.
         """
         media_types = self._get_media_types_to_process(user, specific_media_type=None)
+        if excluded_media_types is not None:
+            media_types = [
+                media_type
+                for media_type in media_types
+                if media_type not in excluded_media_types
+            ]
         combined = []
 
         for media_type in media_types:

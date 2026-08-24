@@ -57,6 +57,10 @@ IN_PROGRESS_MEDIA_TYPES = frozenset(
     {MediaTypes.SEASON.value, MediaTypes.ANIME_SEASON.value},
 )
 
+# Games get their own dedicated section/browse page, not a mixed-in slice of
+# the dashboard's cross-media-type lists.
+DASHBOARD_EXCLUDED_MEDIA_TYPES = frozenset({MediaTypes.GAME.value})
+
 SECTION_DISPLAY = {
     Status.IN_PROGRESS.value: {
         "label": "In Progress",
@@ -119,6 +123,7 @@ def home(request):
                 user=request.user,
                 items_limit=items_limit,
                 load_more=True,
+                excluded_media_types=DASHBOARD_EXCLUDED_MEDIA_TYPES,
             )
         else:
             media_list = BasicMedia.objects.get_home_status_flat(
@@ -132,6 +137,7 @@ def home(request):
                     if status_to_load == Status.IN_PROGRESS.value
                     else None
                 ),
+                excluded_media_types=DASHBOARD_EXCLUDED_MEDIA_TYPES,
             )
         context = {
             "media_list": media_list,
@@ -149,6 +155,7 @@ def home(request):
             allowed_media_types=(
                 IN_PROGRESS_MEDIA_TYPES if key == Status.IN_PROGRESS.value else None
             ),
+            excluded_media_types=DASHBOARD_EXCLUDED_MEDIA_TYPES,
         )
         home_sections.append(
             {
@@ -163,6 +170,7 @@ def home(request):
     recently_watched = BasicMedia.objects.get_recently_watched(
         user=request.user,
         items_limit=items_limit,
+        excluded_media_types=DASHBOARD_EXCLUDED_MEDIA_TYPES,
     )
     home_sections.append(
         {
