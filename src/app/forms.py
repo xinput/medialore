@@ -1,4 +1,5 @@
 import math
+from datetime import timedelta
 
 from django import forms
 from django.conf import settings
@@ -22,6 +23,7 @@ from app.models import (
     Season,
     Sources,
 )
+from app.providers import services
 
 
 def get_form_class(media_type):
@@ -284,6 +286,36 @@ class MovieForm(MediaForm):
             "end_date",
             "notes",
         ]
+
+    def clean(self):
+        """Backfill a missing start_date from runtime for manual entries.
+
+        Scrobbling sets start_date from a real playback-start event, so it's
+        always present there. Manual entries often only get an end_date, so
+        estimate the start from the movie's runtime when it's known.
+        """
+        cleaned_data = super().clean()
+        start_date = cleaned_data.get("start_date")
+        end_date = cleaned_data.get("end_date")
+
+        if not start_date and end_date and self.instance.item_id:
+            runtime_minutes = self._get_runtime_minutes()
+            if runtime_minutes:
+                cleaned_data["start_date"] = end_date - timedelta(
+                    minutes=runtime_minutes,
+                )
+
+        return cleaned_data
+
+    def _get_runtime_minutes(self):
+        """Return the movie's runtime in minutes, if known."""
+        item = self.instance.item
+        metadata = services.get_media_metadata(
+            MediaTypes.MOVIE.value,
+            item.media_id,
+            item.source,
+        )
+        return metadata.get("details", {}).get("runtime_minutes")
 
 
 class GameForm(MediaForm):
