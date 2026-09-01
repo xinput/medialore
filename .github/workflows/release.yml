@@ -8,6 +8,8 @@ on:
   push:
     branches:
       - main
+    paths-ignore:
+      - "**/*.md"
 
 permissions:
   contents: write
@@ -29,7 +31,7 @@ jobs:
     # blocked. Self-hosted's base image doesn't ship git/gh CLI the way
     # GitHub-hosted runners do, so the next step installs whichever is
     # missing before anything else needs them.
-    runs-on: [self-hosted, linux, x64, docker]
+    runs-on: ubuntu-latest
     steps:
       - name: Ensure git and GitHub CLI are installed
         run: |
@@ -119,4 +121,4 @@ jobs:
           # `push: tags: v*` listener, so dispatch it explicitly at the tag.
           # Points at the self-hosted build while GitHub-hosted minutes are
           # exhausted — switch back to docker-image.yml once that's restored.
-          gh workflow run docker-image-self-hosted.yml --ref "v${{ steps.bump.outputs.version }}"
+          gh workflow run docker-image.yml --ref "v${{ steps.bump.outputs.version }}"

@@ -1,21 +1,11 @@
 name: Docker Image (self-hosted)
 
-# Handles the tag-triggered release build on your self-hosted runner while
-# GitHub-hosted minutes are exhausted. Deliberately does NOT listen for
-# pull_request — this repo is public, and a self-hosted runner processing a
-# fork PR would run that PR's arbitrary code on your machine. PR preview
-# builds stay on docker-image.yml (GitHub-hosted, currently paused instead
-# of removed — flip its triggers back once minutes reset, or add
-# pull_request here too if you're fine with that risk).
-#
-# Needs a runner actually registered against THIS repo (or your account/org
-# if registered at that level) — the crest-mtg runner only serves crest-mtg.
+# Paused — GitHub-hosted minutes reset, tag/release builds moved back to
+# docker-image.yml (GitHub-hosted). Kept as manual fallback (workflow_dispatch)
+# only in case the self-hosted runner needs to come back.
 
 on:
   workflow_dispatch:
-  push:
-    tags:
-      - "v*"
 
 env:
   REGISTRY: ghcr.io

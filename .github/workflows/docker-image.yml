@@ -1,13 +1,13 @@
 name: Docker Image
 
-# Paused as the tag/release build path while GitHub-hosted minutes are
-# exhausted — docker-image-self-hosted.yml owns that now. Left running for
-# pull_request only, since fork PR builds stay on GitHub-hosted rather than
-# a self-hosted runner (see the self-hosted workflow's comment for why).
-# Restore the workflow_dispatch/push:tags triggers below once minutes reset,
-# and either disable or delete docker-image-self-hosted.yml.
+# GitHub-hosted build for both PR preview and tag/release. Minutes reset —
+# self-hosted runner (docker-image-self-hosted.yml) is paused again.
 
 on:
+  workflow_dispatch:
+  push:
+    tags:
+      - "v*"
   pull_request:
     branches:
       - "main"
