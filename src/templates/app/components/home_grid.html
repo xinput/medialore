@@ -1,7 +1,7 @@
 {% load app_tags %}
 
 {% for media in media_list.items %}
-  <div class="bg-surface-raised rounded-lg overflow-hidden shadow-lg transition-all duration-300"
+  <div class="bg-surface-raised rounded-lg overflow-hidden shadow-lg transition-all duration-300 flex flex-col"
        x-data="{ trackOpen: false, listsOpen: false, historyOpen: false }">
     {% with recent_episode=media.last_watched_episode %}
       <div class="relative">
@@ -110,15 +110,17 @@
         </div>
       {% endif %}
 
-      {% if home_status == Status.PLANNING.value %}
-        {% if user.progress_bar %}<div class="h-[5px] {{ Status.PLANNING.value|status_background_color }}"></div>{% endif %}
-      {% elif home_status == "recently_watched" %}
-        {% include "app/components/progress_bar.html" with media=media user=user %}
-      {% else %}
-        <div id="progress-{{ media.item.media_type }}-{{ media.id }}">
-          {% include "app/components/progress_changer.html" with media=media user=user csrf_token=csrf_token MediaTypes=MediaTypes only %}
-        </div>
-      {% endif %}
+      <div class="mt-auto">
+        {% if home_status == Status.PLANNING.value %}
+          {% if user.progress_bar %}<div class="h-[5px] {{ Status.PLANNING.value|status_background_color }}"></div>{% endif %}
+        {% elif home_status == "recently_watched" %}
+          {% include "app/components/progress_bar.html" with media=media user=user %}
+        {% else %}
+          <div id="progress-{{ media.item.media_type }}-{{ media.id }}">
+            {% include "app/components/progress_changer.html" with media=media user=user csrf_token=csrf_token MediaTypes=MediaTypes only %}
+          </div>
+        {% endif %}
+      </div>
 
       <div x-show="trackOpen"
            @keydown.escape.window="trackOpen = false"
