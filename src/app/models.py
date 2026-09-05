@@ -1957,8 +1957,8 @@ class Season(Media):
         return max(dates) if dates else None
 
     @property
-    def last_watched_episode_number(self):
-        """Return the episode number of the most recently watched episode.
+    def last_watched_episode(self):
+        """Return the most recently watched episode.
 
         Distinct from `progress`, which - once the season is Completed -
         reports the highest known episode number rather than which one was
@@ -1969,11 +1969,16 @@ class Season(Media):
         ]
         if not watched_episodes:
             return None
-        latest_episode = max(
+        return max(
             watched_episodes,
             key=lambda episode: episode.end_date,
         )
-        return latest_episode.item.episode_number
+
+    @property
+    def last_watched_episode_number(self):
+        """Return the episode number of the most recently watched episode."""
+        episode = self.last_watched_episode
+        return episode.item.episode_number if episode else None
 
     @property
     def start_date(self):
@@ -2908,8 +2913,8 @@ class AnimeSeason(Media):
         return max(dates) if dates else None
 
     @property
-    def last_watched_episode_number(self):
-        """Return the episode number of the most recently watched episode.
+    def last_watched_episode(self):
+        """Return the most recently watched episode.
 
         Distinct from `progress`, which - once the season is Completed -
         reports the highest known episode number rather than which one was
@@ -2920,11 +2925,16 @@ class AnimeSeason(Media):
         ]
         if not watched_episodes:
             return None
-        latest_episode = max(
+        return max(
             watched_episodes,
             key=lambda episode: episode.end_date,
         )
-        return latest_episode.item.episode_number
+
+    @property
+    def last_watched_episode_number(self):
+        """Return the episode number of the most recently watched episode."""
+        episode = self.last_watched_episode
+        return episode.item.episode_number if episode else None
 
     @property
     def start_date(self):
