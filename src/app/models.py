@@ -1,6 +1,7 @@
 import logging
 import uuid
 
+import requests
 from django.apps import apps
 from django.conf import settings
 from django.core.validators import (
@@ -1981,6 +1982,42 @@ class Season(Media):
         return episode.item.episode_number if episode else None
 
     @property
+    def last_watched_episode_title(self):
+        """Return the real title of the most recently watched episode.
+
+        The episode's own Item.title always mirrors the season/show title
+        (see get_episode_item), so the per-episode name has to come from the
+        provider's season metadata instead. Failures here are non-fatal -
+        this only feeds a "nice to have" label, not core functionality.
+        """
+        episode = self.last_watched_episode
+        if episode is None:
+            return None
+        try:
+            season_metadata = providers.services.get_media_metadata(
+                self.item.media_type,
+                self.item.media_id,
+                self.item.source,
+                [self.item.season_number],
+            )
+        except (
+            requests.exceptions.RequestException,
+            providers.services.ProviderAPIError,
+        ):
+            logger.warning(
+                "Failed to fetch episode title for %s S%sE%s",
+                self.item.title,
+                self.item.season_number,
+                episode.item.episode_number,
+                exc_info=True,
+            )
+            return None
+        for ep in season_metadata.get("episodes", []):
+            if ep["episode_number"] == episode.item.episode_number:
+                return ep.get("name") or ep.get("title")
+        return None
+
+    @property
     def start_date(self):
         """Return the date of the first episode watched."""
         dates = [
@@ -2935,6 +2972,42 @@ class AnimeSeason(Media):
         """Return the episode number of the most recently watched episode."""
         episode = self.last_watched_episode
         return episode.item.episode_number if episode else None
+
+    @property
+    def last_watched_episode_title(self):
+        """Return the real title of the most recently watched episode.
+
+        The episode's own Item.title always mirrors the season/show title
+        (see get_episode_item), so the per-episode name has to come from the
+        provider's season metadata instead. Failures here are non-fatal -
+        this only feeds a "nice to have" label, not core functionality.
+        """
+        episode = self.last_watched_episode
+        if episode is None:
+            return None
+        try:
+            season_metadata = providers.services.get_media_metadata(
+                self.item.media_type,
+                self.item.media_id,
+                self.item.source,
+                [self.item.season_number],
+            )
+        except (
+            requests.exceptions.RequestException,
+            providers.services.ProviderAPIError,
+        ):
+            logger.warning(
+                "Failed to fetch episode title for %s S%sE%s",
+                self.item.title,
+                self.item.season_number,
+                episode.item.episode_number,
+                exc_info=True,
+            )
+            return None
+        for ep in season_metadata.get("episodes", []):
+            if ep["episode_number"] == episode.item.episode_number:
+                return ep.get("name") or ep.get("title")
+        return None
 
     @property
     def start_date(self):

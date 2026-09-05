@@ -594,7 +594,7 @@ class HomeViewTests(TestCase):
         self.assertContains(response, "Recently Watched")
 
     def test_home_view_last_watched_caption_only_on_recently_watched_cards(self):
-        """Test the 'Last watched' caption appears exactly once per item.
+        """Test the last-watched caption appears exactly once per item.
 
         Appears once per Recently Watched item that has watch data, and
         nowhere else on the page.
@@ -612,7 +612,7 @@ class HomeViewTests(TestCase):
 
         self.assertContains(
             response,
-            "Last watched:",
+            'class="px-3 pb-2 text-center text-xs text-muted"',
             count=recently_watched_items_count,
         )
 
@@ -702,7 +702,6 @@ class HomeViewTests(TestCase):
 
         response = self.client.get(reverse("home"))
 
-        self.assertContains(response, "Last watched:")
         self.assertContains(response, "E3")
 
     def test_home_view_recently_watched_cards_have_no_progress_buttons(self):
@@ -795,7 +794,6 @@ class HomeViewTests(TestCase):
 
         response = self.client.get(reverse("home"))
 
-        self.assertContains(response, "Last watched:")
         self.assertContains(response, "E1")
 
     def test_home_view_recently_watched_excludes_never_watched_items(self):
