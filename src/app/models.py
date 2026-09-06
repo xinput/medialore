@@ -691,7 +691,7 @@ class MediaManager(models.Manager):
         user,
         items_limit,
         *,
-        load_more=False,
+        offset=0,
         excluded_media_types=None,
     ):
         """Get a single flat, cross-media-type "recently watched" list.
@@ -701,6 +701,12 @@ class MediaManager(models.Manager):
         end_date descending (falling back to progressed_at/created_at for
         rows with no end_date yet, e.g. a partially-watched in-progress
         item) rather than the user's chosen sort_by.
+
+        Episode-level expansion (see _expand_recently_watched_episodes)
+        means this list can run into the thousands, so pagination is a
+        fixed-size `offset`/`items_limit` window rather than "everything
+        after the first page" - the latter previously made "load more"
+        try to fetch and render every remaining item in one go.
         """
         media_types = self._get_media_types_to_process(user, specific_media_type=None)
         if excluded_media_types is not None:
@@ -747,7 +753,7 @@ class MediaManager(models.Manager):
         )
 
         total_count = len(combined)
-        paginated_list = combined[items_limit:] if load_more else combined[:items_limit]
+        paginated_list = combined[offset : offset + items_limit]
 
         return {
             "items": paginated_list,

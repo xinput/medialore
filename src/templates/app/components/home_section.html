@@ -37,10 +37,27 @@
       </div>
 
       {% if section.media_list.total > items_limit %}
-        <div class="mt-5 flex justify-center">
+        <div id="load-more-area-{{ section.id }}" class="mt-5 flex justify-center">
           {% if section.link_to_full_page %}
             <a href="{% url 'recently_watched' %}"
                class="rounded-md border border-border bg-surface-raised px-4 py-2 text-sm font-medium text-primary transition-colors hover:bg-surface-raised">View all ({{ section.media_list.total }})</a>
+          {% elif section.paginated_load_more %}
+            <button id="load-more-{{ section.id }}"
+                    hx-get="{{ section.load_more_url }}"
+                    hx-target="this"
+                    hx-swap="outerHTML"
+                    hx-indicator="#loading-indicator-{{ section.id }}"
+                    hx-trigger="click"
+                    type="button"
+                    class="rounded-md border border-border bg-surface-raised px-4 py-2 text-sm font-medium text-primary transition-colors hover:bg-surface-raised cursor-pointer">
+              Load more
+            </button>
+            <div id="loading-indicator-{{ section.id }}"
+                 class="htmx-indicator hidden text-center">
+              <div class="inline-flex items-center justify-center">
+                <div class="h-8 w-8 animate-spin rounded-full border-b-2 border-violet-400"></div>
+              </div>
+            </div>
           {% else %}
             <button hx-get="{{ section.load_more_url }}"
                     hx-target="#media-grid-{{ section.id }}"

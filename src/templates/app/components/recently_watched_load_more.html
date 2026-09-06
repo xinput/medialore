@@ -1,0 +1,18 @@
+{% load app_tags %}
+
+<div hx-swap-oob="beforeend:#media-grid-{{ section_id }}">
+  {% include "app/components/home_grid.html" with media_list=media_list home_status=home_status %}
+</div>
+
+{% if has_more %}
+  <button id="load-more-{{ section_id }}"
+          hx-get="{% url 'recently_watched' %}?offset={{ next_offset }}"
+          hx-target="this"
+          hx-swap="outerHTML"
+          hx-indicator="#loading-indicator-{{ section_id }}"
+          hx-trigger="click"
+          type="button"
+          class="rounded-md border border-border bg-surface-raised px-4 py-2 text-sm font-medium text-primary transition-colors hover:bg-surface-raised cursor-pointer">
+    Load more
+  </button>
+{% endif %}

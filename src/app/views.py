@@ -116,29 +116,24 @@ def home(request):
     items_limit = 14
 
     # Every section is one flat cross-media-type list, so a "load more" HTMX
-    # request only ever needs a status, never a media_type.
+    # request only ever needs a status, never a media_type. Recently
+    # Watched isn't handled here - its "load more" lives on its own
+    # paginated page (see recently_watched()) since episode-level
+    # expansion can make that list run into the thousands.
     if request.headers.get("HX-Request"):
-        if status_to_load == RECENTLY_WATCHED_KEY:
-            media_list = BasicMedia.objects.get_recently_watched(
-                user=request.user,
-                items_limit=items_limit,
-                load_more=True,
-                excluded_media_types=DASHBOARD_EXCLUDED_MEDIA_TYPES,
-            )
-        else:
-            media_list = BasicMedia.objects.get_home_status_flat(
-                user=request.user,
-                status=status_to_load,
-                sort_by=sort_by,
-                items_limit=items_limit,
-                load_more=True,
-                allowed_media_types=(
-                    IN_PROGRESS_MEDIA_TYPES
-                    if status_to_load == Status.IN_PROGRESS.value
-                    else None
-                ),
-                excluded_media_types=DASHBOARD_EXCLUDED_MEDIA_TYPES,
-            )
+        media_list = BasicMedia.objects.get_home_status_flat(
+            user=request.user,
+            status=status_to_load,
+            sort_by=sort_by,
+            items_limit=items_limit,
+            load_more=True,
+            allowed_media_types=(
+                IN_PROGRESS_MEDIA_TYPES
+                if status_to_load == Status.IN_PROGRESS.value
+                else None
+            ),
+            excluded_media_types=DASHBOARD_EXCLUDED_MEDIA_TYPES,
+        )
         context = {
             "media_list": media_list,
             "home_status": status_to_load,
@@ -201,31 +196,44 @@ def home(request):
     return render(request, "app/home.html", context)
 
 
+RECENTLY_WATCHED_PAGE_SIZE = 20
+
+
 @require_GET
 def recently_watched(request):
     """Dedicated page listing every Recently Watched item.
 
     Split out from the dashboard because episode-level expansion (one card
-    per watched episode, not per season) can make this list huge.
+    per watched episode, not per season) can make this list huge. Paged in
+    fixed 20-item batches via "Load more" - fetching and rendering
+    thousands of items in one shot was the whole problem this page fixes.
     """
-    items_limit = 14
-
     if request.headers.get("HX-Request"):
+        offset = int(request.GET.get("offset", 0))
         media_list = BasicMedia.objects.get_recently_watched(
             user=request.user,
-            items_limit=items_limit,
-            load_more=True,
+            items_limit=RECENTLY_WATCHED_PAGE_SIZE,
+            offset=offset,
             excluded_media_types=DASHBOARD_EXCLUDED_MEDIA_TYPES,
         )
+        next_offset = offset + RECENTLY_WATCHED_PAGE_SIZE
+        section_id = slugify(RECENTLY_WATCHED_KEY)
         context = {
             "media_list": media_list,
             "home_status": RECENTLY_WATCHED_KEY,
+            "section_id": section_id,
+            "next_offset": next_offset,
+            "has_more": next_offset < media_list["total"],
         }
-        return render(request, "app/components/home_grid.html", context)
+        return render(
+            request,
+            "app/components/recently_watched_load_more.html",
+            context,
+        )
 
     media_list = BasicMedia.objects.get_recently_watched(
         user=request.user,
-        items_limit=items_limit,
+        items_limit=RECENTLY_WATCHED_PAGE_SIZE,
         excluded_media_types=DASHBOARD_EXCLUDED_MEDIA_TYPES,
     )
     section = {
@@ -234,11 +242,14 @@ def recently_watched(request):
         "display": SECTION_DISPLAY[RECENTLY_WATCHED_KEY],
         "media_list": media_list,
         "count": media_list["total"],
-        "load_more_url": reverse("recently_watched"),
+        "paginated_load_more": True,
+        "load_more_url": (
+            f"{reverse('recently_watched')}?offset={RECENTLY_WATCHED_PAGE_SIZE}"
+        ),
     }
     context = {
         "section": section,
-        "items_limit": items_limit,
+        "items_limit": RECENTLY_WATCHED_PAGE_SIZE,
     }
     return render(request, "app/recently_watched.html", context)
 

@@ -555,39 +555,6 @@ class HomeViewTests(TestCase):
             titles_in_order.index("Older By End Date"),
         )
 
-    def test_home_view_htmx_load_more_for_recently_watched(self):
-        """Test the HTMX load more functionality for the Recently Watched section."""
-        for i in range(1, 16):
-            movie_item = Item.objects.create(
-                media_id=f"recent-{i}",
-                source=Sources.TMDB.value,
-                media_type=MediaTypes.MOVIE.value,
-                title=f"Recent Movie {i}",
-                image="http://example.com/image.jpg",
-            )
-            Movie.objects.create(
-                item=movie_item,
-                user=self.user,
-                status=Status.COMPLETED.value,
-            )
-
-        response = self.client.get(
-            reverse("home") + "?load_status=recently_watched",
-            headers={"hx-request": "true"},
-        )
-
-        self.assertEqual(response.status_code, 200)
-        self.assertTemplateUsed(response, "app/components/home_grid.html")
-        self.assertEqual(response.context["home_status"], "recently_watched")
-        self.assertIn("media_list", response.context)
-        # 15 new completed movies + setUp's in-progress Season, which
-        # contributes one entry per watched episode (5) since each watch
-        # is its own Recently Watched card, and Anime (progress=10, a
-        # flat media type with no episode-level entries, so just 1); the
-        # 1 planning (never-watched) movie from setUp is correctly
-        # excluded from Recently Watched.
-        self.assertEqual(response.context["media_list"]["total"], 21)
-
     def test_home_view_renders_all_three_section_labels(self):
         """Test all three section headers render, including the new one."""
         response = self.client.get(reverse("home"))
@@ -939,9 +906,39 @@ class RecentlyWatchedPageViewTests(TestCase):
         self.assertTemplateUsed(response, "app/recently_watched.html")
         self.assertContains(response, "Dedicated Page Movie")
 
-    def test_recently_watched_page_htmx_load_more(self):
-        """Test the page's own "Load all" button works via HTMX."""
-        for i in range(1, 16):
+    def test_recently_watched_page_initial_load_more_button_targets_page_size_offset(
+        self,
+    ):
+        """Test the initial page's "Load more" button asks for the next batch.
+
+        Not "load all" - the whole point is bounding how many items (and
+        provider metadata lookups) get fetched and rendered per click.
+        """
+        for i in range(1, 26):
+            movie_item = Item.objects.create(
+                media_id=f"initial-{i}",
+                source=Sources.TMDB.value,
+                media_type=MediaTypes.MOVIE.value,
+                title=f"Initial Movie {i}",
+                image="http://example.com/image.jpg",
+            )
+            Movie.objects.create(
+                item=movie_item,
+                user=self.user,
+                status=Status.COMPLETED.value,
+            )
+
+        response = self.client.get(reverse("recently_watched"))
+
+        self.assertContains(
+            response,
+            f"{reverse('recently_watched')}?offset=20",
+        )
+        self.assertNotContains(response, "Load all")
+
+    def test_recently_watched_page_htmx_load_more_returns_next_batch(self):
+        """Test clicking "Load more" fetches just the next 20 items."""
+        for i in range(1, 26):
             movie_item = Item.objects.create(
                 media_id=f"page-{i}",
                 source=Sources.TMDB.value,
@@ -956,10 +953,45 @@ class RecentlyWatchedPageViewTests(TestCase):
             )
 
         response = self.client.get(
-            reverse("recently_watched"),
+            reverse("recently_watched") + "?offset=20",
             headers={"hx-request": "true"},
         )
 
         self.assertEqual(response.status_code, 200)
-        self.assertTemplateUsed(response, "app/components/home_grid.html")
+        self.assertTemplateUsed(
+            response,
+            "app/components/recently_watched_load_more.html",
+        )
         self.assertEqual(response.context["home_status"], "recently_watched")
+        self.assertEqual(len(response.context["media_list"]["items"]), 5)
+        # Exhausted after this batch (25 total, offset 20 + 20-item page
+        # covers the rest) - no further "Load more" button should render.
+        self.assertFalse(response.context["has_more"])
+        self.assertNotContains(response, "Load more")
+
+    def test_recently_watched_page_htmx_load_more_keeps_button_when_more_remain(self):
+        """Test the "Load more" button reappears with the next offset baked in."""
+        for i in range(1, 46):
+            movie_item = Item.objects.create(
+                media_id=f"more-{i}",
+                source=Sources.TMDB.value,
+                media_type=MediaTypes.MOVIE.value,
+                title=f"More Movie {i}",
+                image="http://example.com/image.jpg",
+            )
+            Movie.objects.create(
+                item=movie_item,
+                user=self.user,
+                status=Status.COMPLETED.value,
+            )
+
+        response = self.client.get(
+            reverse("recently_watched") + "?offset=20",
+            headers={"hx-request": "true"},
+        )
+
+        self.assertTrue(response.context["has_more"])
+        self.assertContains(
+            response,
+            f"{reverse('recently_watched')}?offset=40",
+        )
