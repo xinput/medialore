@@ -580,10 +580,13 @@ class HomeViewTests(TestCase):
         self.assertTemplateUsed(response, "app/components/home_grid.html")
         self.assertEqual(response.context["home_status"], "recently_watched")
         self.assertIn("media_list", response.context)
-        # 15 new completed movies + setUp's in-progress Season (5 episodes
-        # watched) and Anime (progress=10); the 1 planning (never-watched)
-        # movie from setUp is correctly excluded from Recently Watched.
-        self.assertEqual(response.context["media_list"]["total"], 17)
+        # 15 new completed movies + setUp's in-progress Season, which
+        # contributes one entry per watched episode (5) since each watch
+        # is its own Recently Watched card, and Anime (progress=10, a
+        # flat media type with no episode-level entries, so just 1); the
+        # 1 planning (never-watched) movie from setUp is correctly
+        # excluded from Recently Watched.
+        self.assertEqual(response.context["media_list"]["total"], 21)
 
     def test_home_view_renders_all_three_section_labels(self):
         """Test all three section headers render, including the new one."""

@@ -287,6 +287,53 @@ class Item(CalendarTriggerMixin, models.Model):
             events.tasks.reload_calendar(items_to_process=items_to_process)
 
 
+class RecentlyWatchedEpisodeEntry:
+    """Wraps a Season/AnimeSeason instance to represent one watched episode.
+
+    get_media_list dedupes to a single row per season, so a season with
+    several episodes watched in one sitting would otherwise only ever
+    surface its single most-recently-watched episode in "recently watched".
+    This wraps that same season instance once per watched episode, so each
+    watch shows up as its own card, while delegating everything that's
+    still season-level (progress bar, rewatching flag, next event, track/
+    lists/history actions) to the wrapped season.
+    """
+
+    def __init__(self, media, episode):
+        """Store the wrapped season and the episode this entry represents."""
+        self._media = media
+        self._episode = episode
+
+    def __getattr__(self, name):
+        """Delegate any attribute not overridden here to the wrapped season."""
+        return getattr(self._media, name)
+
+    @property
+    def last_watched_episode(self):
+        """Return the episode this entry represents."""
+        return self._episode
+
+    @property
+    def last_watched_episode_number(self):
+        """Return the episode number of the episode this entry represents."""
+        return self._episode.item.episode_number
+
+    @property
+    def last_watched_episode_title(self):
+        """Return the real title of the episode this entry represents."""
+        return self._media._episode_title_for(self._episode)
+
+    @property
+    def progressed_at(self):
+        """Return the watch date of the episode this entry represents."""
+        return self._episode.end_date
+
+    @property
+    def end_date(self):
+        """Return the watch date of the episode this entry represents."""
+        return self._episode.end_date
+
+
 class MediaManager(models.Manager):
     """Custom manager for media models."""
 
@@ -683,7 +730,11 @@ class MediaManager(models.Manager):
                 continue
 
             self.annotate_max_progress(media_list, media_type)
-            combined.extend(media_list)
+
+            if media_type in {MediaTypes.SEASON.value, MediaTypes.ANIME_SEASON.value}:
+                combined.extend(self._expand_recently_watched_episodes(media_list))
+            else:
+                combined.extend(media_list)
 
         self._annotate_next_event(combined)
         combined.sort(
@@ -702,6 +753,29 @@ class MediaManager(models.Manager):
             "items": paginated_list,
             "total": total_count,
         }
+
+    def _expand_recently_watched_episodes(self, media_list):
+        """Turn each season into one entry per watched episode.
+
+        Without this, a season with several episodes watched in one
+        sitting would collapse to a single row showing only the last one.
+        """
+        expanded = []
+        for media in media_list:
+            watched_episodes = sorted(
+                (
+                    episode
+                    for episode in media.episodes.all()
+                    if episode.end_date is not None
+                ),
+                key=lambda episode: episode.end_date,
+                reverse=True,
+            )
+            expanded.extend(
+                RecentlyWatchedEpisodeEntry(media, episode)
+                for episode in watched_episodes
+            )
+        return expanded
 
     def _get_media_types_to_process(self, user, specific_media_type):
         """Determine which media types to process based on user settings."""
@@ -1983,14 +2057,17 @@ class Season(Media):
 
     @property
     def last_watched_episode_title(self):
-        """Return the real title of the most recently watched episode.
+        """Return the real title of the most recently watched episode."""
+        return self._episode_title_for(self.last_watched_episode)
+
+    def _episode_title_for(self, episode):
+        """Return the real title of the given episode.
 
         The episode's own Item.title always mirrors the season/show title
         (see get_episode_item), so the per-episode name has to come from the
         provider's season metadata instead. Failures here are non-fatal -
         this only feeds a "nice to have" label, not core functionality.
         """
-        episode = self.last_watched_episode
         if episode is None:
             return None
         try:
@@ -2975,14 +3052,17 @@ class AnimeSeason(Media):
 
     @property
     def last_watched_episode_title(self):
-        """Return the real title of the most recently watched episode.
+        """Return the real title of the most recently watched episode."""
+        return self._episode_title_for(self.last_watched_episode)
+
+    def _episode_title_for(self, episode):
+        """Return the real title of the given episode.
 
         The episode's own Item.title always mirrors the season/show title
         (see get_episode_item), so the per-episode name has to come from the
         provider's season metadata instead. Failures here are non-fatal -
         this only feeds a "nice to have" label, not core functionality.
         """
-        episode = self.last_watched_episode
         if episode is None:
             return None
         try:

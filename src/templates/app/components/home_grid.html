@@ -4,150 +4,152 @@
   <div class="bg-surface-raised rounded-lg overflow-hidden shadow-lg transition-all duration-300 flex flex-col"
        x-data="{ trackOpen: false, listsOpen: false, historyOpen: false }">
     {% with recent_episode=media.last_watched_episode %}
-      <div class="relative">
-        <a href="{{ media.item|media_url }}">
-          {% if home_status == "recently_watched" and recent_episode and recent_episode.item.image != IMG_NONE %}
-            <img alt="{{ recent_episode.item.title }}"
-                 class="lazyload w-full aspect-2/3 object-cover"
-                 data-src="{{ recent_episode.item.image }}"
-                 src="{{ IMG_NONE }}">
-          {% else %}
-            <img alt="{{ media|display_title:request.user }}"
-                 class="lazyload w-full aspect-2/3 {% if media.item.image != IMG_NONE %}object-cover{% endif %}"
-                 data-src="{{ media.item.image }}"
-                 src="{{ IMG_NONE }}">
-          {% endif %}
-        </a>
-
-        {% if media.is_rewatching %}
-          <div class="absolute bottom-2 right-2 flex items-center gap-1 rounded-md bg-black/80 px-2 py-1 shadow-md"
-               title="You've already watched further into this season before">
-            {% include "app/icons/repeat.svg" with classes="w-3.5 h-3.5 text-accent" %}
-            <span class="text-xs font-medium text-white drop-shadow-sm">Rewatching</span>
-          </div>
-        {% endif %}
-
-        {% if media.next_event and not media.next_event.is_max_datetime %}
-          <div class="absolute top-2 left-1/2 flex max-w-[98%] -translate-x-1/2 items-center gap-1.5 rounded-md bg-black/80 px-2 py-1.5 shadow-md whitespace-nowrap">
-            {% if home_status == Status.PLANNING.value %}
-              {% include "app/icons/clock.svg" with classes="w-3.5 h-3.5 text-sky-400" %}
+      {% with instance_id=recent_episode.id|default:media.id %}
+        <div class="relative">
+          <a href="{{ media.item|media_url }}">
+            {% if home_status == "recently_watched" and recent_episode and recent_episode.item.image != IMG_NONE %}
+              <img alt="{{ recent_episode.item.title }}"
+                   class="lazyload w-full aspect-2/3 object-cover"
+                   data-src="{{ recent_episode.item.image }}"
+                   src="{{ IMG_NONE }}">
             {% else %}
-              {% include "app/icons/clock.svg" with classes="w-3.5 h-3.5 text-accent" %}
+              <img alt="{{ media|display_title:request.user }}"
+                   class="lazyload w-full aspect-2/3 {% if media.item.image != IMG_NONE %}object-cover{% endif %}"
+                   data-src="{{ media.item.image }}"
+                   src="{{ IMG_NONE }}">
             {% endif %}
-            <span class="text-xs font-medium text-white drop-shadow-sm truncate">
-              {% if media.next_event.content_number %}
-                {{ media.item.media_type|short_unit }}{{ media.next_event.content_number }} •
+          </a>
+
+          {% if media.is_rewatching %}
+            <div class="absolute bottom-2 right-2 flex items-center gap-1 rounded-md bg-black/80 px-2 py-1 shadow-md"
+                 title="You've already watched further into this season before">
+              {% include "app/icons/repeat.svg" with classes="w-3.5 h-3.5 text-accent" %}
+              <span class="text-xs font-medium text-white drop-shadow-sm">Rewatching</span>
+            </div>
+          {% endif %}
+
+          {% if media.next_event and not media.next_event.is_max_datetime %}
+            <div class="absolute top-2 left-1/2 flex max-w-[98%] -translate-x-1/2 items-center gap-1.5 rounded-md bg-black/80 px-2 py-1.5 shadow-md whitespace-nowrap">
+              {% if home_status == Status.PLANNING.value %}
+                {% include "app/icons/clock.svg" with classes="w-3.5 h-3.5 text-sky-400" %}
+              {% else %}
+                {% include "app/icons/clock.svg" with classes="w-3.5 h-3.5 text-accent" %}
               {% endif %}
-              {{ media.next_event.datetime|natural_day:user }}
-            </span>
-          </div>
-        {% endif %}
+              <span class="text-xs font-medium text-white drop-shadow-sm truncate">
+                {% if media.next_event.content_number %}
+                  {{ media.item.media_type|short_unit }}{{ media.next_event.content_number }} •
+                {% endif %}
+                {{ media.next_event.datetime|natural_day:user }}
+              </span>
+            </div>
+          {% endif %}
 
-        <div class="absolute inset-0 flex items-center justify-center bg-black/50 opacity-0 hover-tap:opacity-100{% if user.clickable_media_cards %} pointer-coarse:hidden{% endif %}">
-          <a href="{{ media.item|media_url }}" class="absolute inset-0"></a>
+          <div class="absolute inset-0 flex items-center justify-center bg-black/50 opacity-0 hover-tap:opacity-100{% if user.clickable_media_cards %} pointer-coarse:hidden{% endif %}">
+            <a href="{{ media.item|media_url }}" class="absolute inset-0"></a>
 
-          <div class="relative flex items-center justify-center space-x-2.5">
-            <button class="touch-target-lg cursor-pointer rounded-full bg-accent text-on-accent transition-all duration-200 hover:scale-110 hover:bg-accent-strong hover:shadow-[0_0_15px_rgba(46,168,154,0.5)]"
-                    title="Add to tracker"
-                    hx-get="{% media_view_url 'track_modal' media.item %}"
-                    hx-vals='{"return_url": "{{ request.get_full_path|urlencode }}", "instance_id": "{{ media.id }}"}'
-                    hx-target="#{% component_id 'track' media.item media.id %}"
-                    hx-trigger="click once"
-                    @click="trackOpen = true">{% include "app/icons/edit.svg" with classes="w-4 h-4" %}</button>
+            <div class="relative flex items-center justify-center space-x-2.5">
+              <button class="touch-target-lg cursor-pointer rounded-full bg-accent text-on-accent transition-all duration-200 hover:scale-110 hover:bg-accent-strong hover:shadow-[0_0_15px_rgba(46,168,154,0.5)]"
+                      title="Add to tracker"
+                      hx-get="{% media_view_url 'track_modal' media.item %}"
+                      hx-vals='{"return_url": "{{ request.get_full_path|urlencode }}", "instance_id": "{{ instance_id }}"}'
+                      hx-target="#{% component_id 'track' media.item instance_id %}"
+                      hx-trigger="click once"
+                      @click="trackOpen = true">{% include "app/icons/edit.svg" with classes="w-4 h-4" %}</button>
 
-            <button class="touch-target-lg cursor-pointer rounded-full bg-emerald-600 text-white transition-all duration-200 hover:scale-110 hover:bg-emerald-500 hover:shadow-[0_0_15px_rgba(16,185,129,0.5)]"
-                    title="Add to custom lists"
-                    hx-get="{% media_view_url 'lists_modal' media.item %}"
-                    hx-vals='{"return_url": "{{ request.get_full_path|urlencode }}"}'
-                    hx-target="#{% component_id 'lists' media.item %}"
-                    hx-trigger="click once"
-                    @click="listsOpen = true">{% include "app/icons/list-add.svg" with classes="w-4 h-4" %}</button>
+              <button class="touch-target-lg cursor-pointer rounded-full bg-emerald-600 text-white transition-all duration-200 hover:scale-110 hover:bg-emerald-500 hover:shadow-[0_0_15px_rgba(16,185,129,0.5)]"
+                      title="Add to custom lists"
+                      hx-get="{% media_view_url 'lists_modal' media.item %}"
+                      hx-vals='{"return_url": "{{ request.get_full_path|urlencode }}"}'
+                      hx-target="#{% component_id 'lists' media.item instance_id %}"
+                      hx-trigger="click once"
+                      @click="listsOpen = true">{% include "app/icons/list-add.svg" with classes="w-4 h-4" %}</button>
 
-            <button class="touch-target-lg cursor-pointer rounded-full bg-amber-600 text-white transition-all duration-200 hover:scale-110 hover:bg-amber-500 hover:shadow-[0_0_15px_rgba(245,158,11,0.5)]"
-                    title="View your activity history"
-                    hx-get="{% media_view_url 'history_modal' media.item %}"
-                    hx-vals='{"return_url": "{{ request.get_full_path|urlencode }}"}'
-                    hx-target="#{% component_id 'history' media.item %}"
-                    hx-trigger="click once"
-                    @click="historyOpen = true">{% include "app/icons/history.svg" with classes="w-4 h-4" %}</button>
+              <button class="touch-target-lg cursor-pointer rounded-full bg-amber-600 text-white transition-all duration-200 hover:scale-110 hover:bg-amber-500 hover:shadow-[0_0_15px_rgba(245,158,11,0.5)]"
+                      title="View your activity history"
+                      hx-get="{% media_view_url 'history_modal' media.item %}"
+                      hx-vals='{"return_url": "{{ request.get_full_path|urlencode }}"}'
+                      hx-target="#{% component_id 'history' media.item instance_id %}"
+                      hx-trigger="click once"
+                      @click="historyOpen = true">{% include "app/icons/history.svg" with classes="w-4 h-4" %}</button>
+            </div>
           </div>
         </div>
-      </div>
 
-      <div class="p-3">
-        {% if home_status == "recently_watched" and recent_episode %}
-          {% comment %}
+        <div class="p-3">
+          {% if home_status == "recently_watched" and recent_episode %}
+            {% comment %}
             progress caps at the highest known episode once Completed - use
             the episode actually watched last, so rewatching an earlier
             episode reflects correctly instead of always showing the finale.
-          {% endcomment %}
-          {% with episode_title=media.last_watched_episode_title %}
+            {% endcomment %}
+            {% with episode_title=media.last_watched_episode_title %}
+              <a href="{{ media.item|media_url }}"
+                 class="line-clamp-2 min-h-10 text-center text-sm font-semibold text-primary transition duration-300 hover:text-accent"
+                 title="S{{ media.item.season_number }}{{ media.item.media_type|short_unit }}{{ media.last_watched_episode_number }}{% if episode_title %} • {{ episode_title }}{% endif %}">
+                S{{ media.item.season_number }}{{ media.item.media_type|short_unit }}{{ media.last_watched_episode_number }}
+                {% if episode_title %}• {{ episode_title }}{% endif %}
+              </a>
+            {% endwith %}
+          {% else %}
             <a href="{{ media.item|media_url }}"
-               class="line-clamp-2 min-h-10 text-center text-sm font-semibold text-primary transition duration-300 hover:text-accent"
-               title="S{{ media.item.season_number }}{{ media.item.media_type|short_unit }}{{ media.last_watched_episode_number }}{% if episode_title %} • {{ episode_title }}{% endif %}">
-              S{{ media.item.season_number }}{{ media.item.media_type|short_unit }}{{ media.last_watched_episode_number }}
-              {% if episode_title %}• {{ episode_title }}{% endif %}
-            </a>
-          {% endwith %}
-        {% else %}
-          <a href="{{ media.item|media_url }}"
-             class="line-clamp-2 min-h-10 text-center text-sm font-semibold text-primary transition duration-300 {% if home_status == Status.PLANNING.value %}hover:text-sky-400{% else %}hover:text-accent{% endif %}"
-             title="{{ media|display_title:request.user }}">{{ media|display_title:request.user }}</a>
-        {% endif %}
-      </div>
-
-      {% if home_status == "recently_watched" and media.progressed_at %}
-        <div class="px-3 pb-2 text-center text-xs text-muted">
-          <p>
-            {% if not recent_episode and media.item.media_type != MediaTypes.GAME.value and media.item.media_type != MediaTypes.MOVIE.value %}
-              {{ media.item.media_type|short_unit }}{{ media.progress }} •
-            {% endif %}
-            {{ media.progressed_at|natural_day:user }}
-          </p>
-          {% if recent_episode %}
-            <p class="line-clamp-1" title="{{ media|display_title:request.user }}">{{ media|display_title:request.user }}</p>
+               class="line-clamp-2 min-h-10 text-center text-sm font-semibold text-primary transition duration-300 {% if home_status == Status.PLANNING.value %}hover:text-sky-400{% else %}hover:text-accent{% endif %}"
+               title="{{ media|display_title:request.user }}">{{ media|display_title:request.user }}</a>
           {% endif %}
         </div>
-      {% endif %}
 
-      <div class="mt-auto">
-        {% if home_status == Status.PLANNING.value %}
-          {% if user.progress_bar %}<div class="h-[5px] {{ Status.PLANNING.value|status_background_color }}"></div>{% endif %}
-        {% elif home_status == "recently_watched" %}
-          {% include "app/components/progress_bar.html" with media=media user=user %}
-        {% else %}
-          <div id="progress-{{ media.item.media_type }}-{{ media.id }}">
-            {% include "app/components/progress_changer.html" with media=media user=user csrf_token=csrf_token MediaTypes=MediaTypes only %}
+        {% if home_status == "recently_watched" and media.progressed_at %}
+          <div class="px-3 pb-2 text-center text-xs text-muted">
+            <p>
+              {% if not recent_episode and media.item.media_type != MediaTypes.GAME.value and media.item.media_type != MediaTypes.MOVIE.value %}
+                {{ media.item.media_type|short_unit }}{{ media.progress }} •
+              {% endif %}
+              {{ media.progressed_at|natural_day:user }}
+            </p>
+            {% if recent_episode %}
+              <p class="line-clamp-1" title="{{ media|display_title:request.user }}">{{ media|display_title:request.user }}</p>
+            {% endif %}
           </div>
         {% endif %}
-      </div>
 
-      <div x-show="trackOpen"
-           @keydown.escape.window="trackOpen = false"
-           class="fixed inset-0 z-50 flex items-center justify-center bg-black/50">
-        <div class="relative z-60 max-h-[90vh] w-152 px-4 md:px-0"
-             @click.outside="trackOpen = false">
-          <div id="{% component_id 'track' media.item media.id %}"></div>
+        <div class="mt-auto">
+          {% if home_status == Status.PLANNING.value %}
+            {% if user.progress_bar %}<div class="h-[5px] {{ Status.PLANNING.value|status_background_color }}"></div>{% endif %}
+          {% elif home_status == "recently_watched" %}
+            {% include "app/components/progress_bar.html" with media=media user=user %}
+          {% else %}
+            <div id="progress-{{ media.item.media_type }}-{{ media.id }}">
+              {% include "app/components/progress_changer.html" with media=media user=user csrf_token=csrf_token MediaTypes=MediaTypes only %}
+            </div>
+          {% endif %}
+        </div>
+
+        <div x-show="trackOpen"
+             @keydown.escape.window="trackOpen = false"
+             class="fixed inset-0 z-50 flex items-center justify-center bg-black/50">
+          <div class="relative z-60 max-h-[90vh] w-152 px-4 md:px-0"
+               @click.outside="trackOpen = false">
+            <div id="{% component_id 'track' media.item instance_id %}"></div>
+          </div>
+        </div>
+
+        <div x-show="listsOpen"
+             @keydown.escape.window="listsOpen = false"
+             class="fixed inset-0 z-50 flex items-center justify-center bg-black/50">
+          <div class="relative z-60 max-h-[90vh] w-96 px-4 md:px-0"
+               @click.outside="listsOpen = false">
+            <div id="{% component_id 'lists' media.item instance_id %}"></div>
+          </div>
+        </div>
+
+        <div x-show="historyOpen"
+             @keydown.escape.window="historyOpen = false"
+             class="fixed inset-0 z-50 flex items-center justify-center bg-black/50">
+          <div class="relative z-60 max-h-[90vh] w-96 px-4 md:px-0"
+               @click.outside="historyOpen = false">
+            <div id="{% component_id 'history' media.item instance_id %}"></div>
+          </div>
         </div>
       </div>
-
-      <div x-show="listsOpen"
-           @keydown.escape.window="listsOpen = false"
-           class="fixed inset-0 z-50 flex items-center justify-center bg-black/50">
-        <div class="relative z-60 max-h-[90vh] w-96 px-4 md:px-0"
-             @click.outside="listsOpen = false">
-          <div id="{% component_id 'lists' media.item %}"></div>
-        </div>
-      </div>
-
-      <div x-show="historyOpen"
-           @keydown.escape.window="historyOpen = false"
-           class="fixed inset-0 z-50 flex items-center justify-center bg-black/50">
-        <div class="relative z-60 max-h-[90vh] w-96 px-4 md:px-0"
-             @click.outside="historyOpen = false">
-          <div id="{% component_id 'history' media.item %}"></div>
-        </div>
-      </div>
-    </div>
+    {% endwith %}
   {% endwith %}
 {% endfor %}
