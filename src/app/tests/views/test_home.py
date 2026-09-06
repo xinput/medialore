@@ -873,3 +873,93 @@ class HomeViewTests(TestCase):
         ]
 
         self.assertNotIn("Unwatched Watchlist Movie", titles)
+
+    def test_home_view_recently_watched_load_all_links_to_dedicated_page(self):
+        """Test the dashboard's Recently Watched "Load all" is a page link.
+
+        Episode-level expansion can make this list huge, so it must send
+        the user to its own page instead of dumping everything into the
+        dashboard via HTMX.
+        """
+        for i in range(1, 16):
+            movie_item = Item.objects.create(
+                media_id=f"link-{i}",
+                source=Sources.TMDB.value,
+                media_type=MediaTypes.MOVIE.value,
+                title=f"Link Movie {i}",
+                image="http://example.com/image.jpg",
+            )
+            Movie.objects.create(
+                item=movie_item,
+                user=self.user,
+                status=Status.COMPLETED.value,
+            )
+
+        response = self.client.get(reverse("home"))
+
+        self.assertContains(response, f'href="{reverse("recently_watched")}"')
+        self.assertNotContains(response, "load_status=recently_watched")
+
+
+class RecentlyWatchedPageViewTests(TestCase):
+    """Test the dedicated Recently Watched page."""
+
+    def setUp(self):
+        """Create a user, log in, and mock provider metadata for Movie."""
+        self.credentials = {"username": "test", "password": "12345"}
+        self.user = get_user_model().objects.create_user(**self.credentials)
+        self.client.login(**self.credentials)
+        metadata_patcher = patch("app.providers.services.get_media_metadata")
+        mock_get_media_metadata = metadata_patcher.start()
+        mock_get_media_metadata.return_value = {
+            "title": "Mock Movie",
+            "image": "http://example.com/image.jpg",
+            "max_progress": 1,
+        }
+        self.addCleanup(metadata_patcher.stop)
+
+    def test_recently_watched_page_loads(self):
+        """Test the page renders its own template with a section in context."""
+        movie_item = Item.objects.create(
+            media_id="8001",
+            source=Sources.TMDB.value,
+            media_type=MediaTypes.MOVIE.value,
+            title="Dedicated Page Movie",
+            image="http://example.com/image.jpg",
+        )
+        Movie.objects.create(
+            item=movie_item,
+            user=self.user,
+            status=Status.COMPLETED.value,
+        )
+
+        response = self.client.get(reverse("recently_watched"))
+
+        self.assertEqual(response.status_code, 200)
+        self.assertTemplateUsed(response, "app/recently_watched.html")
+        self.assertContains(response, "Dedicated Page Movie")
+
+    def test_recently_watched_page_htmx_load_more(self):
+        """Test the page's own "Load all" button works via HTMX."""
+        for i in range(1, 16):
+            movie_item = Item.objects.create(
+                media_id=f"page-{i}",
+                source=Sources.TMDB.value,
+                media_type=MediaTypes.MOVIE.value,
+                title=f"Page Movie {i}",
+                image="http://example.com/image.jpg",
+            )
+            Movie.objects.create(
+                item=movie_item,
+                user=self.user,
+                status=Status.COMPLETED.value,
+            )
+
+        response = self.client.get(
+            reverse("recently_watched"),
+            headers={"hx-request": "true"},
+        )
+
+        self.assertEqual(response.status_code, 200)
+        self.assertTemplateUsed(response, "app/components/home_grid.html")
+        self.assertEqual(response.context["home_status"], "recently_watched")

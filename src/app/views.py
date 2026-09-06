@@ -164,10 +164,11 @@ def home(request):
                 "display": SECTION_DISPLAY[key],
                 "media_list": media_list,
                 "count": media_list["total"],
+                "load_more_url": f"{reverse('home')}?sort={sort_by}&load_status={key}",
             },
         )
 
-    recently_watched = BasicMedia.objects.get_recently_watched(
+    recently_watched_media_list = BasicMedia.objects.get_recently_watched(
         user=request.user,
         items_limit=items_limit,
         excluded_media_types=DASHBOARD_EXCLUDED_MEDIA_TYPES,
@@ -177,8 +178,11 @@ def home(request):
             "key": RECENTLY_WATCHED_KEY,
             "id": slugify(RECENTLY_WATCHED_KEY),
             "display": SECTION_DISPLAY[RECENTLY_WATCHED_KEY],
-            "media_list": recently_watched,
-            "count": recently_watched["total"],
+            "media_list": recently_watched_media_list,
+            "count": recently_watched_media_list["total"],
+            # Episode-level expansion can make this list huge - point to its
+            # own page instead of dumping everything into the dashboard.
+            "link_to_full_page": True,
         },
     )
 
@@ -195,6 +199,48 @@ def home(request):
         "now_playing": playing,
     }
     return render(request, "app/home.html", context)
+
+
+@require_GET
+def recently_watched(request):
+    """Dedicated page listing every Recently Watched item.
+
+    Split out from the dashboard because episode-level expansion (one card
+    per watched episode, not per season) can make this list huge.
+    """
+    items_limit = 14
+
+    if request.headers.get("HX-Request"):
+        media_list = BasicMedia.objects.get_recently_watched(
+            user=request.user,
+            items_limit=items_limit,
+            load_more=True,
+            excluded_media_types=DASHBOARD_EXCLUDED_MEDIA_TYPES,
+        )
+        context = {
+            "media_list": media_list,
+            "home_status": RECENTLY_WATCHED_KEY,
+        }
+        return render(request, "app/components/home_grid.html", context)
+
+    media_list = BasicMedia.objects.get_recently_watched(
+        user=request.user,
+        items_limit=items_limit,
+        excluded_media_types=DASHBOARD_EXCLUDED_MEDIA_TYPES,
+    )
+    section = {
+        "key": RECENTLY_WATCHED_KEY,
+        "id": slugify(RECENTLY_WATCHED_KEY),
+        "display": SECTION_DISPLAY[RECENTLY_WATCHED_KEY],
+        "media_list": media_list,
+        "count": media_list["total"],
+        "load_more_url": reverse("recently_watched"),
+    }
+    context = {
+        "section": section,
+        "items_limit": items_limit,
+    }
+    return render(request, "app/recently_watched.html", context)
 
 
 @require_POST

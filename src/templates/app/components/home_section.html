@@ -38,21 +38,26 @@
 
       {% if section.media_list.total > items_limit %}
         <div class="mt-5 flex justify-center">
-          <button hx-get="{% url 'home' %}?sort={{ current_sort }}&load_status={{ section.key }}"
-                  hx-target="#media-grid-{{ section.id }}"
-                  hx-swap="beforeend"
-                  hx-indicator="#loading-indicator-{{ section.id }}"
-                  hx-trigger="click"
-                  type="button"
-                  class="rounded-md border border-border bg-surface-raised px-4 py-2 text-sm font-medium text-primary transition-colors hover:bg-surface-raised cursor-pointer"
-                  hx-on:click="this.remove()">Load all ({{ section.media_list.total }})</button>
-          <div id="loading-indicator-{{ section.id }}"
-               class="htmx-indicator hidden text-center">
-            <div class="inline-flex items-center justify-center">
-              <div class="h-8 w-8 animate-spin rounded-full border-b-2 {% if section.key == Status.IN_PROGRESS.value %}border-accent{% elif section.key == Status.PLANNING.value %}border-sky-400{% else %}border-violet-400{% endif %}">
+          {% if section.link_to_full_page %}
+            <a href="{% url 'recently_watched' %}"
+               class="rounded-md border border-border bg-surface-raised px-4 py-2 text-sm font-medium text-primary transition-colors hover:bg-surface-raised">View all ({{ section.media_list.total }})</a>
+          {% else %}
+            <button hx-get="{{ section.load_more_url }}"
+                    hx-target="#media-grid-{{ section.id }}"
+                    hx-swap="beforeend"
+                    hx-indicator="#loading-indicator-{{ section.id }}"
+                    hx-trigger="click"
+                    type="button"
+                    class="rounded-md border border-border bg-surface-raised px-4 py-2 text-sm font-medium text-primary transition-colors hover:bg-surface-raised cursor-pointer"
+                    hx-on:click="this.remove()">Load all ({{ section.media_list.total }})</button>
+            <div id="loading-indicator-{{ section.id }}"
+                 class="htmx-indicator hidden text-center">
+              <div class="inline-flex items-center justify-center">
+                <div class="h-8 w-8 animate-spin rounded-full border-b-2 {% if section.key == Status.IN_PROGRESS.value %}border-accent{% elif section.key == Status.PLANNING.value %}border-sky-400{% else %}border-violet-400{% endif %}">
+                </div>
               </div>
             </div>
-          </div>
+          {% endif %}
         </div>
       {% endif %}
     </div>
