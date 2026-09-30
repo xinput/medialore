@@ -25,14 +25,14 @@ interactions:
       Content-Type:
       - application/json; charset=UTF-8
       Date:
-      - Wed, 30 Sep 2026 22:38:06 GMT
+      - Wed, 30 Sep 2026 23:02:42 GMT
       Vary:
       - Origin
       - Accept-Encoding
       Via:
-      - 1.1 27f45b37d8058458a0fcf5f41e20288a.cloudfront.net (CloudFront)
+      - 1.1 a519b78387f012b2d3b1ed2288111abe.cloudfront.net (CloudFront)
       X-Amz-Cf-Id:
-      - C6AGFfxQsA-a1syNVYUquAowLuZBQOV6XHyTmTJbUPTNVlApB8UlPQ==
+      - AbdycVUvXbJ5dglCz7xkavb2obZORZp6_pcMyRGA75SnNJGOqc8NMA==
       X-Amz-Cf-Pop:
       - DUS51-P4
       X-Cache:
@@ -76,14 +76,14 @@ interactions:
       Content-Type:
       - application/json; charset=UTF-8
       Date:
-      - Wed, 30 Sep 2026 22:38:07 GMT
+      - Wed, 30 Sep 2026 23:02:42 GMT
       Vary:
       - Origin
       - Accept-Encoding
       Via:
-      - 1.1 4916e178488f684789738aa0c104421a.cloudfront.net (CloudFront)
+      - 1.1 a519b78387f012b2d3b1ed2288111abe.cloudfront.net (CloudFront)
       X-Amz-Cf-Id:
-      - -vwNyPVFTLLBppilA-16s6AZjK11o15RetV2HJ_i6CV49n9cKGtNGw==
+      - vH5ssS-BvWNNY-gjSqIFImkNpNg4EuQJ2rJgbRgDnmw1dSLGra2F2w==
       X-Amz-Cf-Pop:
       - DUS51-P4
       X-Cache:
@@ -113,7 +113,7 @@ interactions:
         that independence is not so easy, particularly without Daddy's credit cards.\",\"media_type\":\"tv_episode\",\"vote_average\":7.26,\"vote_count\":154,\"air_date\":\"1994-09-22\",\"episode_number\":1,\"episode_type\":\"standard\",\"production_code\":\"456650\",\"runtime\":23,\"season_number\":1,\"show_id\":1668,\"still_path\":\"/avlrGgZhwkszL6xxE2ThNFs3CZj.jpg\"}],\"tv_season_results\":[]}"
     headers:
       Age:
-      - '3715'
+      - '5190'
       Alt-Svc:
       - h3=":443"; ma=86400
       Cache-Control:
@@ -134,9 +134,9 @@ interactions:
       - accept-encoding
       - Origin
       Via:
-      - 1.1 68ce2f06efd4c9639aadce9f9d7fb096.cloudfront.net (CloudFront)
+      - 1.1 656be55f933cf25841b96f9c9070a178.cloudfront.net (CloudFront)
       X-Amz-Cf-Id:
-      - fKaiAz9czIDzF1AEKJtRVCji6PtEfxRMHuo4i-kDvxS_wE3Bpm8S6A==
+      - yLlhaIdUvivO_gkugMXMudTr5GeaCPkMRGYSixHOoLWPHOyiVbYx-w==
       X-Amz-Cf-Pop:
       - DUS51-P2
       X-Cache:
@@ -1893,7 +1893,7 @@ interactions:
         1\",\"overview\":\"\"}},{\"iso_3166_1\":\"MK\",\"iso_639_1\":\"mk\",\"name\":\"\",\"english_name\":\"Macedonian\",\"data\":{\"name\":\"\",\"overview\":\"\"}},{\"iso_3166_1\":\"AZ\",\"iso_639_1\":\"az\",\"name\":\"Az\u0259rbaycan\",\"english_name\":\"Azerbaijani\",\"data\":{\"name\":\"\",\"overview\":\"\"}}]}}"
     headers:
       Age:
-      - '11986'
+      - '13461'
       Alt-Svc:
       - h3=":443"; ma=86400
       Cache-Control:
@@ -1914,9 +1914,9 @@ interactions:
       - accept-encoding
       - Origin
       Via:
-      - 1.1 b0067143f1e1520182fe27b53cced2a6.cloudfront.net (CloudFront)
+      - 1.1 7d3641d40bf14ff52890e44b9947a454.cloudfront.net (CloudFront)
       X-Amz-Cf-Id:
-      - urhV81Jcz0Xz7tC_guJkBIc2w5sizWMUZhAp-MGywn2uQP1NQ65Gkw==
+      - _L38ChjgBK4dYKYgdEC2x4NawQMmbQpT3c1dlTSwygWp-mvSnjoudQ==
       X-Amz-Cf-Pop:
       - DUS51-P2
       X-Cache:
