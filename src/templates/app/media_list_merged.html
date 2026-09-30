@@ -15,10 +15,28 @@
   {% endif %}
 
   {% if anime_section %}
-    {% if animeseries_section %}<h2 class="text-xl font-bold mb-4">Movies</h2>{% endif %}
-    {% with media_type=anime_section.media_type media_type_plural=anime_section.media_type_plural media_list=anime_section.media_list current_layout=anime_section.current_layout layout_class=anime_section.layout_class current_sort=anime_section.current_sort current_status=anime_section.current_status sort_choices=anime_section.sort_choices status_choices=anime_section.status_choices %}
-      {% include "app/components/media_list_section.html" %}
-    {% endwith %}
+    {# Movies can be collapsed when shown alongside Series; state is remembered per browser #}
+    <div x-data="{ collapsed: (() => { try { return localStorage.getItem('almanac-anime-movies-collapsed') === '1' } catch (e) { return false } })() }"
+         x-init="$watch('collapsed', v => { try { localStorage.setItem('almanac-anime-movies-collapsed', v ? '1' : '0') } catch (e) {} })">
+      {% if animeseries_section %}
+        <h2 class="text-xl font-bold mb-4">
+          <button type="button"
+                  @click="collapsed = !collapsed"
+                  :aria-expanded="(!collapsed).toString()"
+                  aria-controls="anime-movies-section"
+                  class="flex items-center gap-2 cursor-pointer hover:text-accent transition-colors">
+            <span>Movies</span>
+            <span x-show="!collapsed">{% include "app/icons/chevron-down.svg" with classes="w-5 h-5" %}</span>
+            <span x-show="collapsed" x-cloak>{% include "app/icons/chevron-right.svg" with classes="w-5 h-5" %}</span>
+          </button>
+        </h2>
+      {% endif %}
+      <div id="anime-movies-section" {% if animeseries_section %}x-show="!collapsed" x-cloak{% endif %}>
+        {% with media_type=anime_section.media_type media_type_plural=anime_section.media_type_plural media_list=anime_section.media_list current_layout=anime_section.current_layout layout_class=anime_section.layout_class current_sort=anime_section.current_sort current_status=anime_section.current_status sort_choices=anime_section.sort_choices status_choices=anime_section.status_choices %}
+          {% include "app/components/media_list_section.html" %}
+        {% endwith %}
+      </div>
+    </div>
   {% endif %}
 
   {% if animeseries_section %}
