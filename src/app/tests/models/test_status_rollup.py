@@ -17,8 +17,7 @@ from app.models import (
     Status,
     _compute_rollup_status,
     _is_season_unreleased,
-    recompute_anime_series_status,
-    recompute_tv_status,
+    recompute_series_status,
 )
 from events.models import Event
 
@@ -208,7 +207,7 @@ class IsSeasonUnreleasedTests(TestCase):
 
 
 class RecomputeTvStatusTests(TestCase):
-    """Test recompute_tv_status persistence behavior."""
+    """Test recompute_series_status persistence behavior."""
 
     def setUp(self):
         """Create a user and a Completed TV with one Completed season."""
@@ -229,7 +228,7 @@ class RecomputeTvStatusTests(TestCase):
     def test_noop_returns_none_and_does_not_write(self):
         """No change needed -> returns None, status untouched."""
         with patch("app.models.bulk_update_with_history") as mock_bulk_update:
-            result = recompute_tv_status(self.tv)
+            result = recompute_series_status(self.tv)
 
         self.assertIsNone(result)
         mock_bulk_update.assert_not_called()
@@ -238,7 +237,7 @@ class RecomputeTvStatusTests(TestCase):
         """A real change is written via bulk_update_with_history."""
         make_season(self.user, self.tv, 2, Status.IN_PROGRESS.value)
 
-        result = recompute_tv_status(self.tv)
+        result = recompute_series_status(self.tv)
 
         self.assertEqual(result, Status.IN_PROGRESS.value)
         self.tv.refresh_from_db()
@@ -260,7 +259,7 @@ def make_anime_season(user, series, season_number, status):
 
 
 class RecomputeAnimeSeriesStatusTests(TestCase):
-    """Test recompute_anime_series_status persistence behavior."""
+    """Test recompute_series_status persistence behavior."""
 
     def setUp(self):
         """Create a user and a Completed AnimeSeries with one Completed season."""
@@ -284,13 +283,13 @@ class RecomputeAnimeSeriesStatusTests(TestCase):
 
     def test_noop_returns_none(self):
         """No change needed -> returns None."""
-        self.assertIsNone(recompute_anime_series_status(self.series))
+        self.assertIsNone(recompute_series_status(self.series))
 
     def test_change_persists(self):
         """A real change is written and returned."""
         make_anime_season(self.user, self.series, 2, Status.DROPPED.value)
 
-        result = recompute_anime_series_status(self.series)
+        result = recompute_series_status(self.series)
 
         self.assertEqual(result, Status.DROPPED.value)
         self.series.refresh_from_db()
