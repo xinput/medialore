@@ -1025,7 +1025,7 @@ class MediaManager(models.Manager):
         """Get the common filter parameters for media queries."""
         params = {"id": instance_id}
 
-        if media_type == MediaTypes.EPISODE.value:
+        if media_type in (MediaTypes.EPISODE.value, MediaTypes.ANIME_EPISODE.value):
             params["related_season__user"] = user
         else:
             params["user"] = user

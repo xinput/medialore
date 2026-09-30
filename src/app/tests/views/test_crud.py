@@ -528,3 +528,75 @@ class DeleteMedia(TestCase):
             Episode.objects.filter(related_season__user=self.user).count(),
             0,
         )
+
+    def _create_anime_episode(self, user):
+        series_item = Item.objects.create(
+            media_id="371310",
+            source=Sources.TVDB.value,
+            media_type=MediaTypes.ANIME_SERIES.value,
+            title="Mushoku Tensei",
+            image="http://example.com/image.jpg",
+        )
+        series = AnimeSeries.objects.create(
+            item=series_item,
+            user=user,
+            status=Status.IN_PROGRESS.value,
+        )
+        season_item = Item.objects.create(
+            media_id="371310",
+            source=Sources.TVDB.value,
+            media_type=MediaTypes.ANIME_SEASON.value,
+            title="Mushoku Tensei",
+            image="http://example.com/image.jpg",
+            season_number=3,
+        )
+        season = AnimeSeason.objects.create(
+            item=season_item,
+            user=user,
+            related_series=series,
+            status=Status.IN_PROGRESS.value,
+        )
+        episode_item = Item.objects.create(
+            media_id="371310",
+            source=Sources.TVDB.value,
+            media_type=MediaTypes.ANIME_EPISODE.value,
+            title="Mushoku Tensei",
+            image="http://example.com/image.jpg",
+            season_number=3,
+            episode_number=1,
+        )
+        return AnimeEpisode.objects.create(
+            item=episode_item,
+            related_season=season,
+            end_date=datetime.datetime(2026, 9, 1, 0, 0, tzinfo=datetime.UTC),
+        )
+
+    def test_unwatch_anime_episode(self):
+        """Test unwatching of an anime episode through views."""
+        episode = self._create_anime_episode(self.user)
+
+        response = self.client.post(
+            reverse("media_delete"),
+            data={
+                "instance_id": episode.id,
+                "media_type": MediaTypes.ANIME_EPISODE.value,
+            },
+        )
+
+        self.assertEqual(response.status_code, 302)
+        self.assertFalse(AnimeEpisode.objects.filter(id=episode.id).exists())
+
+    def test_cannot_unwatch_another_users_anime_episode(self):
+        """Test users cannot delete another user's anime episode."""
+        episode = self._create_anime_episode(self.external_user)
+
+        response = self.client.post(
+            reverse("media_delete"),
+            data={
+                "instance_id": episode.id,
+                "media_type": MediaTypes.ANIME_EPISODE.value,
+            },
+        )
+
+        self.assertEqual(response.status_code, 404)
+        self.assertTrue(AnimeEpisode.objects.filter(id=episode.id).exists())

@@ -55,7 +55,7 @@
                       action="{% url 'media_delete' %}?next={{ request.path }}">
                   {% csrf_token %}
                   <input type="hidden" name="instance_id" value="{{ entry.id }}">
-                  <input type="hidden" name="media_type" value="episode">
+                  <input type="hidden" name="media_type" value="{% if media.media_type == "animeseason" or media.media_type == "animeepisode" %}animeepisode{% else %}episode{% endif %}">
                   <button type="submit"
                           class="text-red-400 hover:text-red-300 transition-colors text-sm px-2 py-1 hover:bg-red-600/20 rounded-md cursor-pointer">
                     Delete
