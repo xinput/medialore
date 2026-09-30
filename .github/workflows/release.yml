@@ -25,12 +25,14 @@ jobs:
   release:
     # The bump commit below is pushed by this same workflow; GitHub doesn't
     # re-trigger workflows from GITHUB_TOKEN-authored pushes, but this guard
-    # is kept as a safety net in case the push credential ever changes.
+    # is kept as a safety net in case the push credential ever changes. It
+    # checks the author, not the message, so a version bumped by hand is
+    # still released (see the Bump version step).
     if: |
       github.repository == 'xinput/almanac' &&
       github.event.workflow_run.conclusion == 'success' &&
       github.event.workflow_run.event == 'push' &&
-      !startsWith(github.event.workflow_run.head_commit.message, 'chore: bump version')
+      github.event.workflow_run.head_commit.author.email != '41898282+github-actions[bot]@users.noreply.github.com'
     # Moved off ubuntu-latest while GitHub-hosted minutes/billing are
     # blocked. Self-hosted's base image doesn't ship git/gh CLI the way
     # GitHub-hosted runners do, so the next step installs whichever is
@@ -68,6 +70,15 @@ jobs:
         run: |
           set -euo pipefail
           current=$(grep -m1 '^version = "' pyproject.toml | sed -E 's/version = "([^"]+)"/\1/')
+
+          # A version bumped by hand has no tag yet: release it as is
+          # instead of skipping it or bumping a second time.
+          if ! git rev-parse -q --verify "refs/tags/v${current}" >/dev/null; then
+            echo "version=${current}" >> "$GITHUB_OUTPUT"
+            echo "bumped=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+
           IFS='.' read -r major minor patch <<< "$current"
           new="${major}.${minor}.$((patch + 1))"
 
@@ -80,6 +91,7 @@ jobs:
           ' uv.lock > uv.lock.tmp && mv uv.lock.tmp uv.lock
 
           echo "version=${new}" >> "$GITHUB_OUTPUT"
+          echo "bumped=true" >> "$GITHUB_OUTPUT"
 
       - name: Build release notes
         run: |
@@ -95,11 +107,15 @@ jobs:
             echo "- chore: version bump" > release_notes.txt
           fi
 
-      - name: Commit version bump
+      - name: Configure git identity
         run: |
-          set -euo pipefail
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+      - name: Commit version bump
+        if: steps.bump.outputs.bumped == 'true'
+        run: |
+          set -euo pipefail
           git add pyproject.toml uv.lock
           git commit -m "chore: bump version to ${{ steps.bump.outputs.version }}"
           git push origin HEAD:main

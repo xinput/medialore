@@ -154,6 +154,12 @@ uv run pytest -m browser
 
 The `CI` workflow (`.github/workflows/ci.yml`) runs on every push and pull request to `main`. It runs `ruff` on `src`, `djlint`, the missing-migrations check and the default pytest run. The `Release` workflow only starts after `CI` succeeds on `main`, so a failing commit is never tagged or published as an image.
 
+## Releases
+
+Every push to `main` that passes CI is released automatically: the `Release` workflow bumps the patch version in `pyproject.toml` and `uv.lock`, commits the bump, tags it, creates the GitHub release and starts the Docker image build.
+
+Do not bump the patch version by hand. To release a new minor or major version, set it in `pyproject.toml` and `uv.lock` in your commit: when the version in `pyproject.toml` has no tag yet, the workflow releases it as it is instead of bumping again.
+
 ## Planning documents
 
 Design specs and implementation plans live in `.planning/superpowers/specs/` and `.planning/superpowers/plans/`. Do not put them under `docs/`: every Markdown file there is published on the documentation site, even when it is not in the navigation.
