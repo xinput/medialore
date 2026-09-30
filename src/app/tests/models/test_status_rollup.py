@@ -227,7 +227,7 @@ class RecomputeTvStatusTests(TestCase):
 
     def test_noop_returns_none_and_does_not_write(self):
         """No change needed -> returns None, status untouched."""
-        with patch("app.models.bulk_update_with_history") as mock_bulk_update:
+        with patch("app.models.series.bulk_update_with_history") as mock_bulk_update:
             result = recompute_series_status(self.tv)
 
         self.assertIsNone(result)
