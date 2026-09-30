@@ -1,7 +1,7 @@
 """Generate all favicon/PWA icon assets from the Almanac logo mark.
 
 Regenerates every raster file listed in the redesign spec
-(docs/superpowers/specs/2026-08-17-teal-charcoal-redesign-design.md) from
+(.planning/superpowers/specs/2026-08-17-teal-charcoal-redesign-design.md) from
 the bookshelf mark geometry - the same shapes as the evenodd path in
 src/templates/app/icons/logo.svg, hand-drawn at each target resolution
 since no SVG rasterizer is installed.

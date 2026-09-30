@@ -153,3 +153,7 @@ uv run pytest -m browser
 ## Continuous integration
 
 The `CI` workflow (`.github/workflows/ci.yml`) runs on every push and pull request to `main`. It runs `ruff` on `src`, `djlint`, the missing-migrations check and the default pytest run. The `Release` workflow only starts after `CI` succeeds on `main`, so a failing commit is never tagged or published as an image.
+
+## Planning documents
+
+Design specs and implementation plans live in `.planning/superpowers/specs/` and `.planning/superpowers/plans/`. Do not put them under `docs/`: every Markdown file there is published on the documentation site, even when it is not in the navigation.
