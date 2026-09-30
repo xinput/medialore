@@ -366,23 +366,19 @@
 
 /* Animated equalizer bars in the "Now Playing" badge */
 .now-playing-bars {
-  display: inline-flex;
-  align-items: flex-end;
-  gap: 2px;
+  width: 10px;
   height: 10px;
+  fill: currentColor;
 }
-.now-playing-bars > span {
-  width: 2px;
-  height: 100%;
-  border-radius: 9999px;
-  background-color: currentColor;
+.now-playing-bars rect {
+  transform-box: fill-box;
   transform-origin: bottom;
   animation: now-playing-bar 1s ease-in-out infinite;
 }
-.now-playing-bars > span:nth-child(2) {
+.now-playing-bars rect:nth-child(2) {
   animation-delay: -0.4s;
 }
-.now-playing-bars > span:nth-child(3) {
+.now-playing-bars rect:nth-child(3) {
   animation-delay: -0.7s;
 }
 @keyframes now-playing-bar {
@@ -390,7 +386,7 @@
   50% { transform: scaleY(1); }
 }
 @media (prefers-reduced-motion: reduce) {
-  .now-playing-bars > span {
+  .now-playing-bars rect {
     animation: none;
     transform: scaleY(0.7);
   }

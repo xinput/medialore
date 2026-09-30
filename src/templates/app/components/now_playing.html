@@ -26,7 +26,11 @@
           </span>
         {% else %}
           <span class="inline-flex items-center gap-1.5 rounded-full bg-accent/15 px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wider text-accent ring-1 ring-accent/30">
-            <span class="now-playing-bars" aria-hidden="true"><span></span><span></span><span></span></span>
+            <svg class="now-playing-bars" viewBox="0 0 10 10" aria-hidden="true">
+              <rect x="0" width="2" height="10" rx="1" />
+              <rect x="4" width="2" height="10" rx="1" />
+              <rect x="8" width="2" height="10" rx="1" />
+            </svg>
             Now Playing
           </span>
         {% endif %}
