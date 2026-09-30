@@ -76,6 +76,11 @@ urlpatterns = [
         name="history_modal",
     ),
     path(
+        "media/play/<str:media_type>/<int:play_id>/delete/",
+        views.delete_episode_play,
+        name="delete_episode_play",
+    ),
+    path(
         "media/history/<str:media_type>/<int:history_id>/delete/",
         views.delete_history_record,
         name="delete_history_record",

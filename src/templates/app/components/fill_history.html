@@ -1,6 +1,6 @@
 {% load app_tags %}
 
-<div class="bg-surface-raised p-6 rounded-lg max-h-[70svh] overflow-y-auto">
+<div class="history-modal bg-surface-raised p-6 rounded-lg max-h-[70svh] overflow-y-auto">
   <div class="flex items-center justify-between mb-6">
     <h2 class="text-2xl font-bold text-primary">Activity History</h2>
     <button class="text-muted hover:text-primary cursor-pointer"
@@ -17,11 +17,23 @@
           <span class="text-sm text-muted">{{ entry.date|datetime_format:user }}</span>
 
           <button class="inline-flex items-center justify-center rounded-md h-8 w-8 text-muted hover:text-red-400 hover:bg-red-400/10 opacity-0 group-hover:opacity-100 transition-opacity duration-200 focus:outline-none focus:ring-2 focus:ring-red-500 focus:ring-opacity-50 cursor-pointer"
-                  hx-delete="{% url 'delete_history_record' media_type entry.id %}"
+                  {% if entry.play_id %}
+                    {# Deleting an episode's creation entry removes the play itself, not just its log #}
+                    title="Remove this play"
+                    hx-delete="{% url 'delete_episode_play' media_type entry.play_id %}?return_url={{ return_url|urlencode }}"
+                    hx-confirm="Remove this play? It will no longer count as watched."
+                    hx-target="closest .history-modal"
+                  {% else %}
+                    title="Delete this history entry"
+                    hx-delete="{% url 'delete_history_record' media_type entry.id %}"
+                    hx-target="#history-{{ entry.id }}"
+                  {% endif %}
                   hx-headers='{"X-CSRFToken": "{{ csrf_token }}"}'
-                  hx-target="#history-{{ entry.id }}"
                   hx-swap="outerHTML">{% include "app/icons/trashcan.svg" with classes="w-5 h-5" %}</button>
         </div>
+        {% if entry.orphan_play %}
+          <p class="text-primary">Watched on {{ entry.date|datetime_format:user }}</p>
+        {% endif %}
         {% for change in entry.changes %}<p class="text-primary">{{ change.description }}</p>{% endfor %}
       </li>
     {% empty %}
