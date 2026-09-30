@@ -1,0 +1,279 @@
+"""Home page: Now Playing, In Progress, Planning and Recently Watched."""
+
+from django.db.models import prefetch_related_objects
+from django.http import HttpResponse
+from django.shortcuts import render
+from django.urls import reverse
+from django.utils import timezone
+from django.utils.text import slugify
+from django.views.decorators.http import require_GET, require_POST
+
+from app import helpers
+from app.models import (
+    SEASON_MEDIA_TYPES,
+    BasicMedia,
+    MediaTypes,
+    Status,
+    UserMessage,
+)
+from events.models import NowPlaying
+from users.models import (
+    HomeSortChoices,
+)
+
+NOW_PLAYING_STALE_HOURS = 4
+
+
+RECENTLY_WATCHED_KEY = "recently_watched"
+
+
+# In Progress is episode-tracking territory - flat single-watch types
+# (Movie, Anime, Game, Book, ...) don't meaningfully sit "in progress" the
+# way a season with unwatched episodes does, so only these two show there.
+IN_PROGRESS_MEDIA_TYPES = SEASON_MEDIA_TYPES
+
+
+# Games get their own dedicated section/browse page, not a mixed-in slice of
+# the dashboard's cross-media-type lists.
+DASHBOARD_EXCLUDED_MEDIA_TYPES = frozenset({MediaTypes.GAME.value})
+
+
+SECTION_DISPLAY = {
+    Status.IN_PROGRESS.value: {
+        "label": "In Progress",
+        "icon": "app/icons/states/in-progress.svg",
+        "count_icon": "app/icons/pulse.svg",
+        "empty_title": "Nothing is actively moving right now",
+        "empty_body": (
+            "Start a title and mark it as in progress to see quick updates "
+            "and release reminders here."
+        ),
+        "browse_media_type": MediaTypes.TV.value,
+    },
+    Status.PLANNING.value: {
+        "label": "Planning",
+        "icon": "app/icons/states/planning.svg",
+        "count_icon": "app/icons/leaf.svg",
+        "empty_title": "Your planning shelf is still empty",
+        "empty_body": "Add a few titles to planning to see them here.",
+        "browse_media_type": MediaTypes.MOVIE.value,
+    },
+    RECENTLY_WATCHED_KEY: {
+        "label": "Recently Watched",
+        "icon": "app/icons/history.svg",
+        "count_icon": "app/icons/history.svg",
+        "empty_title": "Nothing watched yet",
+        "empty_body": "Once you mark something as watched, it'll show up here.",
+        "browse_media_type": MediaTypes.TV.value,
+    },
+}
+
+
+def now_playing(request):
+    """Return the live now-playing banner partial for the current user, if any."""
+    try:
+        playing = request.user.now_playing
+    except NowPlaying.DoesNotExist:
+        playing = None
+
+    if playing and (timezone.now() - playing.updated_at) > timezone.timedelta(
+        hours=NOW_PLAYING_STALE_HOURS,
+    ):
+        playing.delete()
+        playing = None
+
+    return render(request, "app/components/now_playing.html", {"now_playing": playing})
+
+
+@require_GET
+def home(request):
+    """Home page with media items in progress and planning."""
+    sort_by = request.user.update_preference("home_sort", request.GET.get("sort"))
+    status_to_load = request.GET.get("load_status", Status.IN_PROGRESS.value)
+    items_limit = 14
+
+    # Every section is one flat cross-media-type list, so a "load more" HTMX
+    # request only ever needs a status, never a media_type. Recently
+    # Watched isn't handled here - its "load more" lives on its own
+    # paginated page (see recently_watched()) since episode-level
+    # expansion can make that list run into the thousands.
+    if request.headers.get("HX-Request"):
+        media_list = BasicMedia.objects.get_home_status_flat(
+            user=request.user,
+            status=status_to_load,
+            sort_by=sort_by,
+            items_limit=items_limit,
+            load_more=True,
+            allowed_media_types=(
+                IN_PROGRESS_MEDIA_TYPES
+                if status_to_load == Status.IN_PROGRESS.value
+                else None
+            ),
+            excluded_media_types=DASHBOARD_EXCLUDED_MEDIA_TYPES,
+        )
+        context = {
+            "media_list": media_list,
+            "home_status": status_to_load,
+        }
+        return render(request, "app/components/home_grid.html", context)
+
+    home_sections = []
+    for key in (Status.IN_PROGRESS.value, Status.PLANNING.value):
+        media_list = BasicMedia.objects.get_home_status_flat(
+            user=request.user,
+            status=key,
+            sort_by=sort_by,
+            items_limit=items_limit,
+            allowed_media_types=(
+                IN_PROGRESS_MEDIA_TYPES if key == Status.IN_PROGRESS.value else None
+            ),
+            excluded_media_types=DASHBOARD_EXCLUDED_MEDIA_TYPES,
+        )
+        home_sections.append(
+            {
+                "key": key,
+                "id": slugify(key),
+                "display": SECTION_DISPLAY[key],
+                "media_list": media_list,
+                "count": media_list["total"],
+                "load_more_url": f"{reverse('home')}?sort={sort_by}&load_status={key}",
+            },
+        )
+
+    recently_watched_media_list = BasicMedia.objects.get_recently_watched(
+        user=request.user,
+        items_limit=items_limit,
+        excluded_media_types=DASHBOARD_EXCLUDED_MEDIA_TYPES,
+    )
+    home_sections.append(
+        {
+            "key": RECENTLY_WATCHED_KEY,
+            "id": slugify(RECENTLY_WATCHED_KEY),
+            "display": SECTION_DISPLAY[RECENTLY_WATCHED_KEY],
+            "media_list": recently_watched_media_list,
+            "count": recently_watched_media_list["total"],
+            # Episode-level expansion can make this list huge - point to its
+            # own page instead of dumping everything into the dashboard.
+            "link_to_full_page": True,
+        },
+    )
+
+    try:
+        playing = request.user.now_playing
+    except NowPlaying.DoesNotExist:
+        playing = None
+
+    context = {
+        "home_sections": home_sections,
+        "current_sort": sort_by,
+        "sort_choices": HomeSortChoices.choices,
+        "items_limit": items_limit,
+        "now_playing": playing,
+    }
+    return render(request, "app/home.html", context)
+
+
+RECENTLY_WATCHED_PAGE_SIZE = 20
+
+
+@require_GET
+def recently_watched(request):
+    """Dedicated page listing every Recently Watched item.
+
+    Split out from the dashboard because episode-level expansion (one card
+    per watched episode, not per season) can make this list huge. Paged in
+    fixed 20-item batches via "Load more" - fetching and rendering
+    thousands of items in one shot was the whole problem this page fixes.
+    """
+    if request.headers.get("HX-Request"):
+        offset = int(request.GET.get("offset", 0))
+        media_list = BasicMedia.objects.get_recently_watched(
+            user=request.user,
+            items_limit=RECENTLY_WATCHED_PAGE_SIZE,
+            offset=offset,
+            excluded_media_types=DASHBOARD_EXCLUDED_MEDIA_TYPES,
+        )
+        next_offset = offset + RECENTLY_WATCHED_PAGE_SIZE
+        section_id = slugify(RECENTLY_WATCHED_KEY)
+        context = {
+            "media_list": media_list,
+            "home_status": RECENTLY_WATCHED_KEY,
+            "section_id": section_id,
+            "next_offset": next_offset,
+            "has_more": next_offset < media_list["total"],
+        }
+        return render(
+            request,
+            "app/components/recently_watched_load_more.html",
+            context,
+        )
+
+    media_list = BasicMedia.objects.get_recently_watched(
+        user=request.user,
+        items_limit=RECENTLY_WATCHED_PAGE_SIZE,
+        excluded_media_types=DASHBOARD_EXCLUDED_MEDIA_TYPES,
+    )
+    section = {
+        "key": RECENTLY_WATCHED_KEY,
+        "id": slugify(RECENTLY_WATCHED_KEY),
+        "display": SECTION_DISPLAY[RECENTLY_WATCHED_KEY],
+        "media_list": media_list,
+        "count": media_list["total"],
+        "paginated_load_more": True,
+        "load_more_url": (
+            f"{reverse('recently_watched')}?offset={RECENTLY_WATCHED_PAGE_SIZE}"
+        ),
+    }
+    context = {
+        "section": section,
+        "items_limit": RECENTLY_WATCHED_PAGE_SIZE,
+    }
+    return render(request, "app/recently_watched.html", context)
+
+
+@require_POST
+def progress_edit(request, media_type, instance_id):
+    """Increase or decrease the progress of a media item from home page."""
+    operation = request.POST["operation"]
+
+    media = helpers.get_owned_media_or_404(
+        request, media_type, instance_id, prefetch=True
+    )
+
+    if operation == "increase":
+        media.increase_progress()
+    elif operation == "decrease":
+        media.decrease_progress()
+
+    if media_type in SEASON_MEDIA_TYPES:
+        # clear prefetch cache to get the updated episodes
+        media.refresh_from_db()
+        prefetch_related_objects([media], "episodes")
+
+    context = {
+        "media": media,
+    }
+    return render(
+        request,
+        "app/components/progress_changer.html",
+        context,
+    )
+
+
+@require_POST
+def mark_user_messages_shown(request):
+    """Mark all unseen persistent messages for the user as shown."""
+    message_ids = [
+        int(message_id)
+        for message_id in request.POST.getlist("message_ids")
+        if message_id.isdigit()
+    ]
+    if not message_ids:
+        return HttpResponse(status=204)
+
+    UserMessage.objects.filter(
+        id__in=message_ids,
+        user=request.user,
+        shown_at__isnull=True,
+    ).update(shown_at=timezone.now())
+    return HttpResponse(status=204)
