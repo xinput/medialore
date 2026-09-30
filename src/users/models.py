@@ -5,7 +5,7 @@ from django.db import models
 from django_celery_beat.models import PeriodicTask
 from django_celery_results.models import TaskResult
 
-from app.models import Item, MediaTypes, Status
+from app.models import EPISODE_MEDIA_TYPES, Item, MediaTypes, Status
 from users import helpers
 
 EXCLUDED_SEARCH_TYPES = [
@@ -675,7 +675,7 @@ class User(AbstractUser):
         enabled_types = []
 
         for media_type in MediaTypes.values:
-            if media_type == MediaTypes.EPISODE.value:
+            if media_type in EPISODE_MEDIA_TYPES:
                 continue
 
             enabled_field = f"{media_type}_enabled"

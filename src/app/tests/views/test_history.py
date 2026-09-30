@@ -4,6 +4,9 @@ from django.urls import reverse
 from django.utils import timezone
 
 from app.models import (
+    AnimeEpisode,
+    AnimeSeason,
+    AnimeSeries,
     BasicMedia,
     Episode,
     Item,
@@ -253,3 +256,83 @@ class EpisodePlayDeletionTests(TestCase):
 
         self.assertEqual(response.status_code, 404)
         self.assertTrue(Episode.objects.filter(id=self.second_play.id).exists())
+
+
+class AnimeEpisodePlayHistoryTests(TestCase):
+    """Test anime episode plays in the history modal."""
+
+    def setUp(self):
+        """Create an anime season with one undated episode play."""
+        self.credentials = {"username": "test", "password": "12345"}
+        self.user = get_user_model().objects.create_user(**self.credentials)
+        self.client.login(**self.credentials)
+
+        series_item = Item.objects.create(
+            media_id="371310",
+            source=Sources.TVDB.value,
+            media_type=MediaTypes.ANIME_SERIES.value,
+            title="Mushoku Tensei",
+            image="http://example.com/image.jpg",
+        )
+        series = AnimeSeries.objects.create(
+            item=series_item,
+            user=self.user,
+            status=Status.IN_PROGRESS.value,
+        )
+        season_item = Item.objects.create(
+            media_id="371310",
+            source=Sources.TVDB.value,
+            media_type=MediaTypes.ANIME_SEASON.value,
+            title="Mushoku Tensei",
+            image="http://example.com/image.jpg",
+            season_number=3,
+        )
+        season = AnimeSeason.objects.create(
+            item=season_item,
+            user=self.user,
+            related_series=series,
+            status=Status.IN_PROGRESS.value,
+        )
+        episode_item = Item.objects.create(
+            media_id="371310",
+            source=Sources.TVDB.value,
+            media_type=MediaTypes.ANIME_EPISODE.value,
+            title="Mushoku Tensei",
+            image="http://example.com/image.jpg",
+            season_number=3,
+            episode_number=1,
+        )
+        self.play = AnimeEpisode.objects.create(
+            item=episode_item,
+            related_season=season,
+            end_date=None,
+        )
+
+    def test_undated_play_is_listed_and_removable(self):
+        """An anime play watched without a date still gets a creation entry."""
+        response = self.client.get(
+            reverse(
+                "history_modal",
+                kwargs={
+                    "source": Sources.TVDB.value,
+                    "media_type": MediaTypes.ANIME_EPISODE.value,
+                    "media_id": "371310",
+                    "season_number": 3,
+                    "episode_number": 1,
+                },
+            ),
+            {"return_url": "/"},
+        )
+
+        play_ids = [entry.get("play_id") for entry in response.context["timeline"]]
+        self.assertEqual(play_ids, [self.play.id])
+        self.assertContains(
+            response,
+            reverse(
+                "delete_episode_play",
+                kwargs={
+                    "media_type": MediaTypes.ANIME_EPISODE.value,
+                    "play_id": self.play.id,
+                },
+            ),
+        )

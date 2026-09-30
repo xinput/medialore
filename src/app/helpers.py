@@ -12,7 +12,7 @@ from django.utils import timezone
 from django.utils.encoding import iri_to_uri
 from django.utils.http import url_has_allowed_host_and_scheme
 
-from app.models import BasicMedia, Item, MediaTypes, Status
+from app.models import SEASON_MEDIA_TYPES, BasicMedia, Item, MediaTypes, Status
 
 YEAR_ONLY_PARTS = 1
 YEAR_MONTH_PARTS = 2
@@ -186,7 +186,7 @@ def enrich_items_with_user_data(request, items, section_name):
     enriched_items = []
     items_to_refresh = []
     for item in items:
-        if media_type in (MediaTypes.SEASON.value, MediaTypes.ANIME_SEASON.value):
+        if media_type in SEASON_MEDIA_TYPES:
             key = (str(item["media_id"]), item["source"], item.get("season_number"))
         else:
             key = (str(item["media_id"]), item["source"])
@@ -222,7 +222,7 @@ def _build_user_media_lookup(user, items, media_type):
             "item__media_type": media_type,
             "item__source": source,
         }
-        if media_type in (MediaTypes.SEASON.value, MediaTypes.ANIME_SEASON.value):
+        if media_type in SEASON_MEDIA_TYPES:
             filter_params["item__season_number"] = item.get("season_number")
         q_objects |= Q(**filter_params)
 
@@ -238,7 +238,7 @@ def _build_user_media_lookup(user, items, media_type):
 
     media_lookup = {}
     for media in media_queryset:
-        if media_type in (MediaTypes.SEASON.value, MediaTypes.ANIME_SEASON.value):
+        if media_type in SEASON_MEDIA_TYPES:
             key = (media.item.media_id, media.item.source, media.item.season_number)
         else:
             key = (media.item.media_id, media.item.source)

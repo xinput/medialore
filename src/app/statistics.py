@@ -20,6 +20,7 @@ from django.utils import timezone
 from app import config
 from app.models import (
     MEDIA_TYPES_WITH_COMPUTED_DATES,
+    SERIES_MEDIA_TYPES,
     TV,
     AnimeSeason,
     AnimeSeries,
@@ -450,7 +451,7 @@ def get_timeline(user_media):
 
     # Process each media type
     for media_type, queryset in user_media.items():
-        if media_type in (MediaTypes.TV.value, MediaTypes.ANIME_SERIES.value):
+        if media_type in SERIES_MEDIA_TYPES:
             continue
         for media in queryset:
             local_start_date = timezone.localdate(media.start_date)

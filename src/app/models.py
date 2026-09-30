@@ -69,18 +69,33 @@ class MediaTypes(models.TextChoices):
     BOARDGAME = "boardgame", "Boardgame"
 
 
+# Media types grouped by their level in the series -> season -> episode
+# hierarchy. TV and TVDB-backed anime mirror each other level by level, so
+# check membership in these sets rather than comparing against the TV type
+# alone - otherwise anime is silently left out.
+SERIES_MEDIA_TYPES = frozenset(
+    {MediaTypes.TV.value, MediaTypes.ANIME_SERIES.value},
+)
+SEASON_MEDIA_TYPES = frozenset(
+    {MediaTypes.SEASON.value, MediaTypes.ANIME_SEASON.value},
+)
+EPISODE_MEDIA_TYPES = frozenset(
+    {MediaTypes.EPISODE.value, MediaTypes.ANIME_EPISODE.value},
+)
+# The TVDB-backed anime hierarchy (not the flat MAL-backed ``anime`` type).
+ANIME_HIERARCHY_MEDIA_TYPES = frozenset(
+    {
+        MediaTypes.ANIME_SERIES.value,
+        MediaTypes.ANIME_SEASON.value,
+        MediaTypes.ANIME_EPISODE.value,
+    },
+)
+
 # TV/Season/AnimeSeries/AnimeSeason compute end_date/progressed_at as
 # read-only @property methods (aggregated from their episodes' real
 # end_date), not stored DB columns - an F("end_date") queryset annotation
 # would fail on these with "Cannot resolve keyword 'end_date' into field".
-MEDIA_TYPES_WITH_COMPUTED_DATES = frozenset(
-    {
-        MediaTypes.TV.value,
-        MediaTypes.SEASON.value,
-        MediaTypes.ANIME_SERIES.value,
-        MediaTypes.ANIME_SEASON.value,
-    },
-)
+MEDIA_TYPES_WITH_COMPUTED_DATES = SERIES_MEDIA_TYPES | SEASON_MEDIA_TYPES
 
 
 class Item(CalendarTriggerMixin, models.Model):
@@ -354,7 +369,7 @@ class MediaManager(models.Manager):
             queryset = queryset.filter(status=status_filter)
 
         if (
-            media_type in {MediaTypes.SEASON.value, MediaTypes.ANIME_SEASON.value}
+            media_type in SEASON_MEDIA_TYPES
             and user.hide_specials
         ):
             queryset = queryset.exclude(item__season_number=0)
@@ -737,7 +752,7 @@ class MediaManager(models.Manager):
 
             self.annotate_max_progress(media_list, media_type)
 
-            if media_type in {MediaTypes.SEASON.value, MediaTypes.ANIME_SEASON.value}:
+            if media_type in SEASON_MEDIA_TYPES:
                 combined.extend(self._expand_recently_watched_episodes(media_list))
             else:
                 combined.extend(media_list)
@@ -955,7 +970,7 @@ class MediaManager(models.Manager):
         for media_type in media_types:
             model = apps.get_model("app", media_type)
 
-            if media_type in (MediaTypes.EPISODE.value, MediaTypes.ANIME_EPISODE.value):
+            if media_type in EPISODE_MEDIA_TYPES:
                 filter_kwargs = {
                     "item__in": item_ids,
                     "related_season__user": user,
@@ -1025,7 +1040,7 @@ class MediaManager(models.Manager):
         """Get the common filter parameters for media queries."""
         params = {"id": instance_id}
 
-        if media_type in (MediaTypes.EPISODE.value, MediaTypes.ANIME_EPISODE.value):
+        if media_type in EPISODE_MEDIA_TYPES:
             params["related_season__user"] = user
         else:
             params["user"] = user
@@ -1111,10 +1126,10 @@ class MediaManager(models.Manager):
             "item__media_id": media_id,
         }
 
-        if media_type in (MediaTypes.SEASON.value, MediaTypes.ANIME_SEASON.value):
+        if media_type in SEASON_MEDIA_TYPES:
             params["item__season_number"] = season_number
             params["user"] = user
-        elif media_type in (MediaTypes.EPISODE.value, MediaTypes.ANIME_EPISODE.value):
+        elif media_type in EPISODE_MEDIA_TYPES:
             params["item__season_number"] = season_number
             params["item__episode_number"] = episode_number
             params["related_season__user"] = user

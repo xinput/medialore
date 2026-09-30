@@ -180,3 +180,36 @@ class TrackModalViewTests(TestCase):
         )
         mock_fetch_mapping.assert_not_called()
         mock_get_mal_id.assert_not_called()
+
+    @patch("app.providers.services.get_media_metadata")
+    def test_track_modal_new_season_titles_include_season_number(
+        self,
+        mock_get_metadata,
+    ):
+        """TV and anime seasons both show their season number in the title."""
+        mock_get_metadata.return_value = {
+            "title": "Mushoku Tensei",
+            "image": "http://example.com/image.jpg",
+            "max_progress": 12,
+            "details": {},
+        }
+
+        for source, media_type in (
+            (Sources.TMDB.value, MediaTypes.SEASON.value),
+            (Sources.TVDB.value, MediaTypes.ANIME_SEASON.value),
+        ):
+            with self.subTest(media_type=media_type):
+                response = self.client.get(
+                    reverse(
+                        "track_modal",
+                        kwargs={
+                            "source": source,
+                            "media_type": media_type,
+                            "media_id": "371310",
+                            "season_number": 3,
+                        },
+                    )
+                    + "?return_url=/home",
+                )
+
+                self.assertEqual(response.context["title"], "Mushoku Tensei S3")

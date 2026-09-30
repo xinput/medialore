@@ -5,7 +5,7 @@ from django.apps import apps
 from django.db.models import Field, Prefetch
 
 from app import helpers
-from app.models import Episode, Item, MediaTypes, Season
+from app.models import EPISODE_MEDIA_TYPES, Episode, Item, MediaTypes, Season
 
 logger = logging.getLogger(__name__)
 
@@ -56,7 +56,7 @@ def generate_rows(user):
 
         filter_kwargs = (
             {"related_season__user": user}
-            if media_type in (MediaTypes.EPISODE.value, MediaTypes.ANIME_EPISODE.value)
+            if media_type in EPISODE_MEDIA_TYPES
             else {"user": user}
         )
 

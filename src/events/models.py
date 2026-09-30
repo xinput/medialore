@@ -16,7 +16,17 @@ from django.db.models import (
 from django.utils import timezone
 
 from app import config
-from app.models import TV, AnimeSeason, AnimeSeries, Item, MediaTypes, Season, Status
+from app.models import (
+    SEASON_MEDIA_TYPES,
+    SERIES_MEDIA_TYPES,
+    TV,
+    AnimeSeason,
+    AnimeSeries,
+    Item,
+    MediaTypes,
+    Season,
+    Status,
+)
 
 # Statuses that represent inactive tracking
 # will be ignored when creating events
@@ -54,12 +64,7 @@ class EventManager(models.Manager):
         non_tv_types = [
             media_type
             for media_type in enabled_types
-            if media_type
-            not in [
-                MediaTypes.TV.value,
-                MediaTypes.SEASON.value,
-                MediaTypes.ANIME_SERIES.value,
-            ]
+            if media_type not in SERIES_MEDIA_TYPES | SEASON_MEDIA_TYPES
         ]
 
         # Build base query for non-TV media types

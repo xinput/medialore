@@ -22,6 +22,8 @@ from app import config, helpers, history_processor
 from app import statistics as stats
 from app.forms import AnimeepisodeForm, EpisodeForm, ManualItemForm, get_form_class
 from app.models import (
+    ANIME_HIERARCHY_MEDIA_TYPES,
+    SEASON_MEDIA_TYPES,
     TV,
     AnimeEpisode,
     AnimeSeason,
@@ -55,9 +57,7 @@ RECENTLY_WATCHED_KEY = "recently_watched"
 # In Progress is episode-tracking territory - flat single-watch types
 # (Movie, Anime, Game, Book, ...) don't meaningfully sit "in progress" the
 # way a season with unwatched episodes does, so only these two show there.
-IN_PROGRESS_MEDIA_TYPES = frozenset(
-    {MediaTypes.SEASON.value, MediaTypes.ANIME_SEASON.value},
-)
+IN_PROGRESS_MEDIA_TYPES = SEASON_MEDIA_TYPES
 
 # Games get their own dedicated section/browse page, not a mixed-in slice of
 # the dashboard's cross-media-type lists.
@@ -270,7 +270,7 @@ def progress_edit(request, media_type, instance_id):
     elif operation == "decrease":
         media.decrease_progress()
 
-    if media_type in (MediaTypes.SEASON.value, MediaTypes.ANIME_SEASON.value):
+    if media_type in SEASON_MEDIA_TYPES:
         # clear prefetch cache to get the updated episodes
         media.refresh_from_db()
         prefetch_related_objects([media], "episodes")
@@ -667,7 +667,7 @@ def sync_metadata(request, source, media_type, media_id, season_number=None):
         )
 
     cache_key = f"{source}_{media_type}_{media_id}"
-    if media_type in (MediaTypes.SEASON.value, MediaTypes.ANIME_SEASON.value):
+    if media_type in SEASON_MEDIA_TYPES:
         cache_key += f"_{season_number}"
 
     ttl = cache.ttl(cache_key)
@@ -702,7 +702,7 @@ def sync_metadata(request, source, media_type, media_id, season_number=None):
         if season_number:
             title += f" - Season {season_number}"
 
-        if media_type in (MediaTypes.SEASON.value, MediaTypes.ANIME_SEASON.value):
+        if media_type in SEASON_MEDIA_TYPES:
             is_anime = media_type == MediaTypes.ANIME_SEASON.value
             process_episodes = (
                 tvdb.process_episodes if is_anime else tmdb.process_episodes
@@ -849,7 +849,7 @@ def track_modal(
             [season_number],
         )
         title = metadata["title"]
-        if media_type == MediaTypes.SEASON.value:
+        if media_type in SEASON_MEDIA_TYPES:
             title += f" S{season_number}"
 
         # Movie/Anime/Game are the only types with a single user-facing
@@ -968,10 +968,7 @@ def episode_save(request):
     source = request.POST["source"]
     media_type = request.POST["media_type"]
 
-    is_anime = media_type in (
-        MediaTypes.ANIME_SEASON.value,
-        MediaTypes.ANIME_EPISODE.value,
-    )
+    is_anime = media_type in ANIME_HIERARCHY_MEDIA_TYPES
     form_class = AnimeepisodeForm if is_anime else EpisodeForm
     season_model = AnimeSeason if is_anime else Season
 
@@ -1033,11 +1030,7 @@ def create_entry(request):
     if request.method == "GET":
         # TVDB-backed anime types have no manual-creation form support yet
         # (no parent-series field handling, no add flow at all in this phase).
-        no_manual_creation_yet = {
-            MediaTypes.ANIME_SERIES.value,
-            MediaTypes.ANIME_SEASON.value,
-            MediaTypes.ANIME_EPISODE.value,
-        }
+        no_manual_creation_yet = ANIME_HIERARCHY_MEDIA_TYPES
         media_types = [
             mt
             for mt in MediaTypes.values

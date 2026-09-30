@@ -10,7 +10,7 @@ from django_celery_beat.models import PeriodicTask
 
 import app
 from app import helpers as app_helpers
-from app.models import MediaTypes, Sources, Status
+from app.models import SEASON_MEDIA_TYPES, MediaTypes, Sources, Status
 from app.providers import anime_mappings, services
 from app.providers import tvdb as tvdb_provider
 from integrations.imports import helpers
@@ -514,10 +514,7 @@ class TraktImporter:
             )
         except services.ProviderAPIError as error:
             if error.status_code == requests.codes.not_found:
-                if media_type in (
-                    MediaTypes.SEASON.value,
-                    MediaTypes.ANIME_SEASON.value,
-                ):
+                if media_type in SEASON_MEDIA_TYPES:
                     title = f"{title} S{season_number}"
                 source_label = Sources(source).label
                 self.warnings.append(
@@ -1298,7 +1295,7 @@ class TraktImporter:
             return
 
         key = f"{media_id}"
-        if media_type in (MediaTypes.SEASON.value, MediaTypes.ANIME_SEASON.value):
+        if media_type in SEASON_MEDIA_TYPES:
             key = f"{key}:{season_number}"
 
         if key in self.media_instances[media_type]:

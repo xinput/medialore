@@ -2,7 +2,7 @@ from django.apps import apps
 from django.template.defaultfilters import pluralize
 
 from app import config, helpers
-from app.models import MediaTypes, Status
+from app.models import EPISODE_MEDIA_TYPES, MediaTypes, Status
 from app.templatetags import app_tags
 
 
@@ -124,7 +124,7 @@ def collect_creation_changes(new_record, history_model, media_type, user):
 
         value = getattr(new_record, field.attname, None)
         if not value and not (
-            media_type == MediaTypes.EPISODE.value and field.name == "end_date"
+            media_type in EPISODE_MEDIA_TYPES and field.name == "end_date"
         ):
             continue
 

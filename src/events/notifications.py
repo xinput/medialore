@@ -10,11 +10,32 @@ from django.db.models import Q
 from django.utils import timezone
 from pywebpush import WebPushException, webpush
 
-from app.models import TV, MediaTypes, Season
+from app.models import (
+    SEASON_MEDIA_TYPES,
+    TV,
+    AnimeSeason,
+    AnimeSeries,
+    MediaTypes,
+    Season,
+)
 from app.templatetags import app_tags
 from events.models import INACTIVE_TRACKING_STATUSES, Event
 
 logger = logging.getLogger(__name__)
+
+# Season media type -> (series model, season model). A season release is
+# announced while the user tracks the series, unless that season or an
+# earlier one was dropped - the same rule for TV and TVDB-backed anime.
+SEASON_TRACKING_MODELS = {
+    MediaTypes.SEASON.value: (TV, Season),
+    MediaTypes.ANIME_SEASON.value: (AnimeSeries, AnimeSeason),
+}
+
+# Notification section headers for types whose raw value reads badly.
+NOTIFICATION_HEADERS = {
+    MediaTypes.SEASON.value: "TV Shows",
+    MediaTypes.ANIME_SEASON.value: "Anime",
+}
 
 
 def send_releases():
@@ -181,7 +202,7 @@ def get_user_releases(users, target_events):
 
         for event in target_events.values():
             # Check if user has excluded this item
-            if event.item.media_type != Season and event.item.id in excluded_items:
+            if event.item.id in excluded_items:
                 continue
 
             # Check if user is tracking this media type
@@ -212,7 +233,7 @@ def get_all_user_tracking_data(users, target_events, user_exclusions):
     for event in target_events.values():
         media_type = event.item.media_type
 
-        if media_type == MediaTypes.SEASON.value:
+        if media_type in SEASON_MEDIA_TYPES:
             season_items.append(event.item)
             continue
 
@@ -241,7 +262,7 @@ def get_all_user_tracking_data(users, target_events, user_exclusions):
             key = (media_obj.user_id, media_obj.item_id)
             tracking_data[key] = media_obj
 
-    # Handle TV seasons separately
+    # Handle TV and anime seasons separately
     tv_tracking_data = get_tv_tracking_data(users, season_items, user_exclusions)
     tracking_data.update(tv_tracking_data)
 
@@ -249,37 +270,53 @@ def get_all_user_tracking_data(users, target_events, user_exclusions):
 
 
 def get_tv_tracking_data(users, season_items, user_exclusions):
-    """Get tracking data for TV shows and seasons."""
+    """Get tracking data for TV and anime seasons through their series."""
     user_ids = [user.id for user in users]
+    tracking_data = {}
 
-    if not season_items:
-        return {}
+    for media_type, (series_model, season_model) in SEASON_TRACKING_MODELS.items():
+        items = [item for item in season_items if item.media_type == media_type]
+        if not items:
+            continue
 
-    media_ids = list({item.media_id for item in season_items})
+        media_ids = list({item.media_id for item in items})
 
-    # Pre-fetch all TV shows and seasons
-    tv_lookup, season_lookup = build_tv_lookups(
-        user_ids,
-        media_ids,
-        user_exclusions,
-    )
+        # Pre-fetch all series and seasons
+        tv_lookup, season_lookup = build_tv_lookups(
+            user_ids,
+            media_ids,
+            user_exclusions,
+            series_model=series_model,
+            season_model=season_model,
+        )
 
-    return determine_season_tracking_status(
-        season_items,
-        user_ids,
-        tv_lookup,
-        season_lookup,
-    )
+        tracking_data.update(
+            determine_season_tracking_status(
+                items,
+                user_ids,
+                tv_lookup,
+                season_lookup,
+            ),
+        )
+
+    return tracking_data
 
 
-def build_tv_lookups(user_ids, media_ids, user_exclusions):
-    """Build lookup structures for TV shows and seasons."""
-    tv_shows = TV.objects.filter(
+def build_tv_lookups(
+    user_ids,
+    media_ids,
+    user_exclusions,
+    *,
+    series_model=TV,
+    season_model=Season,
+):
+    """Build lookup structures for series (TV or anime) and their seasons."""
+    tv_shows = series_model.objects.filter(
         user_id__in=user_ids,
         item__media_id__in=media_ids,
     ).select_related("item")
 
-    seasons = Season.objects.filter(
+    seasons = season_model.objects.filter(
         user_id__in=user_ids,
         item__media_id__in=media_ids,
     ).select_related("item")
@@ -358,8 +395,8 @@ def is_user_tracking_item(user, item, user_tracking_data):
     """Check if user is tracking item using pre-fetched data."""
     media_type = item.media_type
 
-    # Handle TV seasons
-    if media_type == MediaTypes.SEASON.value:
+    # Handle TV and anime seasons
+    if media_type in SEASON_MEDIA_TYPES:
         key = (user.id, item.id)
         return user_tracking_data.get(key, False)
 
@@ -456,10 +493,8 @@ def format_notification(releases):
         icon = app_tags.unicode_icon(media_type)
 
         # Add a header for each media type with icon
-        if media_type == MediaTypes.SEASON.value:
-            notification_body.append(f"{icon}  TV Shows")
-        else:
-            notification_body.append(f"{icon}  {media_type.upper()}")
+        header = NOTIFICATION_HEADERS.get(media_type, media_type.upper())
+        notification_body.append(f"{icon}  {header}")
 
         for event in media_events:
             if event.is_sentinel_time:

@@ -6,7 +6,18 @@ from django.db import models
 from django.test import TestCase, override_settings
 from django.utils import timezone
 
-from app.models import TV, Anime, Item, Manga, MediaTypes, Season, Sources, Status
+from app.models import (
+    TV,
+    Anime,
+    AnimeSeason,
+    AnimeSeries,
+    Item,
+    Manga,
+    MediaTypes,
+    Season,
+    Sources,
+    Status,
+)
 from events.models import Event
 from events.notifications import (
     format_notification,
@@ -1148,3 +1159,94 @@ class NotificationTests(TestCase):
 
         # Verify the result message
         self.assertEqual(result, "Daily digest sent for 5 releases")
+
+
+class AnimeSeasonNotificationTests(TestCase):
+    """Anime season releases follow the same tracking rules as TV seasons."""
+
+    def setUp(self):
+        """Track an anime series with a release for seasons 1 and 2."""
+        self.credentials = {
+            "username": "user",
+            "password": "12345",
+            "notification_urls": "https://example.com/notify",
+        }
+        self.user = get_user_model().objects.create_user(**self.credentials)
+        series_item = Item.objects.create(
+            media_id="371310",
+            source=Sources.TVDB.value,
+            media_type=MediaTypes.ANIME_SERIES.value,
+            title="Mushoku Tensei",
+            image="http://example.com/image.jpg",
+        )
+        self.series = AnimeSeries.objects.create(
+            item=series_item,
+            user=self.user,
+            status=Status.IN_PROGRESS.value,
+        )
+        # Starting a series auto-adds its first season; begin without any
+        # season rows so each test sets up exactly the seasons it needs.
+        AnimeSeason.objects.filter(user=self.user).delete()
+        self.season_items = {}
+        self.events = {}
+        for season_number in (1, 2):
+            season_item, _ = Item.objects.get_or_create(
+                media_id="371310",
+                source=Sources.TVDB.value,
+                media_type=MediaTypes.ANIME_SEASON.value,
+                season_number=season_number,
+                defaults={
+                    "title": "Mushoku Tensei",
+                    "image": "http://example.com/image.jpg",
+                },
+            )
+            self.season_items[season_number] = season_item
+            self.events[season_number] = Event.objects.create(
+                item=season_item,
+                content_number=1,
+                datetime=timezone.now() - timedelta(minutes=10),
+            )
+
+    def _released_event_ids(self):
+        users = get_user_model().objects.filter(
+            id=self.user.id,
+        ).prefetch_related("notification_excluded_items")
+        target_events = {
+            (event.item.id, event.content_number): event
+            for event in self.events.values()
+        }
+        releases = get_user_releases(users, target_events)
+        return {event.id for event in releases.get(self.user.id, [])}
+
+    def test_new_season_of_tracked_series_is_notified(self):
+        """A season not added yet is announced while the series is tracked."""
+        self.assertEqual(
+            self._released_event_ids(),
+            {self.events[1].id, self.events[2].id},
+        )
+
+    def test_dropped_season_stops_later_seasons(self):
+        """Dropping a season stops releases for it and every later season."""
+        AnimeSeason.objects.create(
+            item=self.season_items[1],
+            user=self.user,
+            related_series=self.series,
+            status=Status.DROPPED.value,
+        )
+
+        self.assertEqual(self._released_event_ids(), set())
+
+    def test_dropped_series_stops_all_seasons(self):
+        """A dropped series gets no season releases."""
+        AnimeSeries.objects.filter(id=self.series.id).update(
+            status=Status.DROPPED.value,
+        )
+
+        self.assertEqual(self._released_event_ids(), set())
+
+    def test_format_notification_labels_anime_seasons(self):
+        """Anime season releases get an Anime header, not the raw type value."""
+        body = format_notification(releases=list(self.events.values()))
+
+        self.assertIn("Anime", body)
+        self.assertNotIn("ANIMESEASON", body)

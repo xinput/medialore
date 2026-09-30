@@ -8,7 +8,7 @@ from django.shortcuts import get_object_or_404, redirect, render
 from django.views.decorators.http import require_GET, require_POST
 
 from app import helpers
-from app.models import Item, MediaManager, MediaTypes
+from app.models import ANIME_HIERARCHY_MEDIA_TYPES, Item, MediaManager, MediaTypes
 from app.providers import services
 from lists.forms import CustomListForm
 from lists.models import CustomList, CustomListItem
@@ -192,12 +192,7 @@ def list_detail(request, list_id):
                 "media_types": [
                     mt
                     for mt in MediaTypes.values
-                    if mt
-                    not in (
-                        MediaTypes.ANIME_SERIES.value,
-                        MediaTypes.ANIME_SEASON.value,
-                        MediaTypes.ANIME_EPISODE.value,
-                    )
+                    if mt not in ANIME_HIERARCHY_MEDIA_TYPES
                     and helpers.model_exists("app", mt)
                 ],
                 "items_count": paginator.count,
