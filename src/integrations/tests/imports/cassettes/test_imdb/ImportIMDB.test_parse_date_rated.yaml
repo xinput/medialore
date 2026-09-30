@@ -1,0 +1,482 @@
+interactions:
+- request:
+    body: null
+    headers:
+      Accept:
+      - '*/*'
+      Accept-Encoding:
+      - gzip, deflate
+      Connection:
+      - keep-alive
+      User-Agent:
+      - python-requests/2.33.1
+    method: GET
+    uri: https://api.themoviedb.org/3/find/tt0468569?api_key=REDACTED&external_source=imdb_id&language=en
+  response:
+    body:
+      string: '{"movie_results":[{"adult":false,"backdrop_path":"/9FE5eD92WfVCiivM9Pq9GVSrlWk.jpg","id":155,"title":"The
+        Dark Knight","original_title":"The Dark Knight","overview":"Batman raises
+        the stakes in his war on crime. With the help of Lt. Jim Gordon and District
+        Attorney Harvey Dent, Batman sets out to dismantle the remaining criminal
+        organizations that plague the streets. The partnership proves to be effective,
+        but they soon find themselves prey to a reign of chaos unleashed by a rising
+        criminal mastermind known to the terrified citizens of Gotham as the Joker.","poster_path":"/qJ2tW6WMUDux911r6m7haRef0WH.jpg","media_type":"movie","original_language":"en","genre_ids":[28,53,80],"popularity":61.9394,"release_date":"2008-07-16","softcore":false,"video":false,"vote_average":8.536,"vote_count":36850}],"person_results":[],"tv_results":[],"tv_episode_results":[],"tv_season_results":[]}'
+    headers:
+      Age:
+      - '11214'
+      Alt-Svc:
+      - h3=":443"; ma=86400
+      Cache-Control:
+      - public, max-age=21113
+      Connection:
+      - keep-alive
+      Content-Type:
+      - application/json;charset=utf-8
+      Date:
+      - Wed, 30 Sep 2026 19:30:01 GMT
+      ETag:
+      - W/"3a7a91619b975a7f8263242ab780ecf615c43604a7f173724182e26b8915c116"
+      Server:
+      - openresty
+      Transfer-Encoding:
+      - chunked
+      Vary:
+      - Origin
+      Via:
+      - 1.1 3b5a3bc53642845f1ba1a839609aac0e.cloudfront.net (CloudFront)
+      X-Amz-Cf-Id:
+      - lcssWFLyZDe-0Ega0aV4LFIfKeoO3RLybdDM2Mc3TyioD6ISrllY3w==
+      X-Amz-Cf-Pop:
+      - DUS51-P2
+      X-Cache:
+      - Hit from cloudfront
+      X-Gateway-Cache-Status:
+      - HIT
+      content-length:
+      - '887'
+      x-az:
+      - us-east-1c
+      x-task-id:
+      - 568791ade56f4784b4a1c451c19836f0
+    status:
+      code: 200
+      message: OK
+- request:
+    body: null
+    headers:
+      Accept:
+      - '*/*'
+      Accept-Encoding:
+      - gzip, deflate
+      Connection:
+      - keep-alive
+      User-Agent:
+      - python-requests/2.33.1
+    method: GET
+    uri: https://api.themoviedb.org/3/find/tt0111161?api_key=REDACTED&external_source=imdb_id&language=en
+  response:
+    body:
+      string: '{"movie_results":[{"adult":false,"backdrop_path":"/pNjh59JSxChQktamG3LMp9ZoQzp.jpg","id":278,"title":"The
+        Shawshank Redemption","original_title":"The Shawshank Redemption","overview":"Imprisoned
+        in the 1940s for the double murder of his wife and her lover, upstanding banker
+        Andy Dufresne begins a new life at the Shawshank prison, where he puts his
+        accounting skills to work for an amoral warden. During his long stretch in
+        prison, Dufresne comes to be admired by the other inmates -- including an
+        older prisoner named Red -- for his integrity and unquenchable sense of hope.","poster_path":"/9cqNxx0GxF0bflZmeSMuL5tnGzr.jpg","media_type":"movie","original_language":"en","genre_ids":[18,80],"popularity":63.3744,"release_date":"1994-09-23","softcore":false,"video":false,"vote_average":8.731,"vote_count":31459}],"person_results":[],"tv_results":[],"tv_episode_results":[],"tv_season_results":[]}'
+    headers:
+      Age:
+      - '3770'
+      Alt-Svc:
+      - h3=":443"; ma=86400
+      Cache-Control:
+      - public, max-age=28143
+      Connection:
+      - keep-alive
+      Content-Type:
+      - application/json;charset=utf-8
+      Date:
+      - Wed, 30 Sep 2026 21:34:05 GMT
+      ETag:
+      - W/"72ac08de9c2103281f07547837380919db2053879ffccd81e093e7f23928eca7"
+      Server:
+      - openresty
+      Transfer-Encoding:
+      - chunked
+      Vary:
+      - Origin
+      Via:
+      - 1.1 fa544a973edca8926f95609301f23b66.cloudfront.net (CloudFront)
+      X-Amz-Cf-Id:
+      - RJjlDXvE5I31hnxm2hAtS5kBXK2Z1JHPqBLqHVd8jSVVIpq8OEzsXg==
+      X-Amz-Cf-Pop:
+      - DUS51-P2
+      X-Cache:
+      - Hit from cloudfront
+      X-Gateway-Cache-Status:
+      - HIT
+      content-length:
+      - '898'
+      x-az:
+      - us-east-1a
+      x-task-id:
+      - 02de9fb52f1140a39e039d1791f59029
+    status:
+      code: 200
+      message: OK
+- request:
+    body: null
+    headers:
+      Accept:
+      - '*/*'
+      Accept-Encoding:
+      - gzip, deflate
+      Connection:
+      - keep-alive
+      User-Agent:
+      - python-requests/2.33.1
+    method: GET
+    uri: https://api.themoviedb.org/3/find/tt0944947?api_key=REDACTED&external_source=imdb_id&language=en
+  response:
+    body:
+      string: '{"movie_results":[],"person_results":[],"tv_results":[{"adult":false,"backdrop_path":"/zZqpAXxVSBtxV9qPBcscfXBcL2w.jpg","id":1399,"name":"Game
+        of Thrones","original_name":"Game of Thrones","overview":"Seven noble families
+        fight for control of the mythical land of Westeros. Friction between the houses
+        leads to full-scale war. All while a very ancient evil awakens in the farthest
+        north. Amidst the war, a neglected military order of misfits, the Night''s
+        Watch, is all that stands between the realms of men and icy horrors beyond.","poster_path":"/1XS1oqL89opfnbLl8WnZY1O1uJx.jpg","media_type":"tv","original_language":"en","genre_ids":[10765,18,10759],"popularity":283.3717,"first_air_date":"2011-04-17","softcore":false,"vote_average":8.472,"vote_count":27853,"origin_country":["US"]}],"tv_episode_results":[],"tv_season_results":[]}'
+    headers:
+      Age:
+      - '3769'
+      Alt-Svc:
+      - h3=":443"; ma=86400
+      Cache-Control:
+      - public, max-age=27227
+      Connection:
+      - keep-alive
+      Content-Type:
+      - application/json;charset=utf-8
+      Date:
+      - Wed, 30 Sep 2026 21:34:05 GMT
+      ETag:
+      - W/"3e78af0642c070a0e33b8e7e5ad3e4ac6f22b4ffff57ec5ea6df73f59b929592"
+      Server:
+      - openresty
+      Transfer-Encoding:
+      - chunked
+      Vary:
+      - Origin
+      Via:
+      - 1.1 6c90efa18f660ef893fb03f41073cde8.cloudfront.net (CloudFront)
+      X-Amz-Cf-Id:
+      - 9YTkcS3zF1XU4crEK7DtwKqg_OqqwYrqY8WLLpM9BYY3wUbIVh1I6g==
+      X-Amz-Cf-Pop:
+      - DUS51-P2
+      X-Cache:
+      - Hit from cloudfront
+      X-Gateway-Cache-Status:
+      - HIT
+      content-length:
+      - '835'
+      x-az:
+      - us-east-1b
+      x-task-id:
+      - 68c948105ab34ec8b97f344c93b0480d
+    status:
+      code: 200
+      message: OK
+- request:
+    body: null
+    headers:
+      Accept:
+      - '*/*'
+      Accept-Encoding:
+      - gzip, deflate
+      Connection:
+      - keep-alive
+      User-Agent:
+      - python-requests/2.33.1
+    method: GET
+    uri: https://api.themoviedb.org/3/find/tt16968450?api_key=REDACTED&external_source=imdb_id&language=en
+  response:
+    body:
+      string: '{"movie_results":[{"adult":false,"backdrop_path":"/dS4JR8gmj8UnamjuLEyAkEFoppy.jpg","id":923939,"title":"The
+        Wonderful Story of Henry Sugar","original_title":"The Wonderful Story of Henry
+        Sugar","overview":"A rich man learns about a guru who can see without using
+        his eyes. He sets out to master the skill in order to cheat at gambling.","poster_path":"/fDUywEHwHh6nsLnVXAdPN9m4ZUG.jpg","media_type":"movie","original_language":"en","genre_ids":[14,12,18],"popularity":9.2552,"release_date":"2023-09-20","softcore":false,"video":false,"vote_average":7.266,"vote_count":1512}],"person_results":[],"tv_results":[],"tv_episode_results":[],"tv_season_results":[]}'
+    headers:
+      Age:
+      - '11213'
+      Alt-Svc:
+      - h3=":443"; ma=86400
+      Cache-Control:
+      - public, max-age=19463
+      Connection:
+      - keep-alive
+      Content-Type:
+      - application/json;charset=utf-8
+      Date:
+      - Wed, 30 Sep 2026 19:30:02 GMT
+      ETag:
+      - W/"f71b3f9ce49571b566d65f0e7b6be99da0261e10f6bade3fe87fb72460e27a1c"
+      Server:
+      - openresty
+      Transfer-Encoding:
+      - chunked
+      Vary:
+      - Origin
+      Via:
+      - 1.1 e60c6ee10489538b535a3fc65e54d028.cloudfront.net (CloudFront)
+      X-Amz-Cf-Id:
+      - TfUJHZ8olOuvI-15GxNEmYL9v6CXjFB40J_zQHs6F4Lpos1JP4gMIA==
+      X-Amz-Cf-Pop:
+      - DUS51-P2
+      X-Cache:
+      - Hit from cloudfront
+      X-Gateway-Cache-Status:
+      - HIT
+      content-length:
+      - '659'
+      x-az:
+      - us-east-1c
+      x-task-id:
+      - 568791ade56f4784b4a1c451c19836f0
+    status:
+      code: 200
+      message: OK
+- request:
+    body: null
+    headers:
+      Accept:
+      - '*/*'
+      Accept-Encoding:
+      - gzip, deflate
+      Connection:
+      - keep-alive
+      User-Agent:
+      - python-requests/2.33.1
+    method: GET
+    uri: https://api.themoviedb.org/3/find/tt7366338?api_key=REDACTED&external_source=imdb_id&language=en
+  response:
+    body:
+      string: '{"movie_results":[],"person_results":[],"tv_results":[{"adult":false,"backdrop_path":"/900tHlUYUkp7Ol04XFSoAaEIXcT.jpg","id":87108,"name":"Chernobyl","original_name":"Chernobyl","overview":"The
+        true story of one of the worst man-made catastrophes in history: the catastrophic
+        nuclear accident at Chernobyl. A tale of the brave men and women who sacrificed
+        to save Europe from unimaginable disaster.","poster_path":"/hlLXt2tOPT6RRnjiUmoxyG1LTFi.jpg","media_type":"tv","original_language":"en","genre_ids":[18],"popularity":46.3812,"first_air_date":"2019-05-06","softcore":false,"vote_average":8.726,"vote_count":8355,"origin_country":["US"]}],"tv_episode_results":[],"tv_season_results":[]}'
+    headers:
+      Age:
+      - '3769'
+      Alt-Svc:
+      - h3=":443"; ma=86400
+      Cache-Control:
+      - public, max-age=21749
+      Connection:
+      - keep-alive
+      Content-Type:
+      - application/json;charset=utf-8
+      Date:
+      - Wed, 30 Sep 2026 21:34:06 GMT
+      ETag:
+      - W/"104429941b4fa2fb7e9f88e11113178ba8037ebf3dc233c22555eee0985587a7"
+      Server:
+      - openresty
+      Transfer-Encoding:
+      - chunked
+      Vary:
+      - Origin
+      Via:
+      - 1.1 8080d8bfc581f6befaaa7736f6d0003e.cloudfront.net (CloudFront)
+      X-Amz-Cf-Id:
+      - pPhdgqMggPwAGXb7Oc1ufUjK-wTIxqMUBXS8mX7xBUN3Axwm08Vdeg==
+      X-Amz-Cf-Pop:
+      - DUS51-P2
+      X-Cache:
+      - Hit from cloudfront
+      X-Gateway-Cache-Status:
+      - HIT
+      content-length:
+      - '689'
+      x-az:
+      - us-east-1c
+      x-task-id:
+      - 984b8ce6f73441a58e25072c3d05baef
+    status:
+      code: 200
+      message: OK
+- request:
+    body: null
+    headers:
+      Accept:
+      - '*/*'
+      Accept-Encoding:
+      - gzip, deflate
+      Connection:
+      - keep-alive
+      User-Agent:
+      - python-requests/2.33.1
+    method: GET
+    uri: https://api.themoviedb.org/3/find/tt0475293?api_key=REDACTED&external_source=imdb_id&language=en
+  response:
+    body:
+      string: '{"movie_results":[{"adult":false,"backdrop_path":"/2p1nyBVSEBiCTrrZeVSV9nIsqHr.jpg","id":10947,"title":"High
+        School Musical","original_title":"High School Musical","overview":"A popular
+        high school athlete and an academically gifted girl get roles in the school
+        musical and develop a friendship that threatens East High''s social order.","poster_path":"/1DGmWZjUJPeKGFRHGCA6VPFUBML.jpg","media_type":"movie","original_language":"en","genre_ids":[35,10751,10770,10402,10749],"popularity":7.5014,"release_date":"2006-01-20","softcore":false,"video":false,"vote_average":6.5,"vote_count":4857}],"person_results":[],"tv_results":[],"tv_episode_results":[],"tv_season_results":[]}'
+    headers:
+      Age:
+      - '3770'
+      Alt-Svc:
+      - h3=":443"; ma=86400
+      Cache-Control:
+      - public, max-age=26387
+      Connection:
+      - keep-alive
+      Content-Type:
+      - application/json;charset=utf-8
+      Date:
+      - Wed, 30 Sep 2026 21:34:06 GMT
+      ETag:
+      - W/"623ef31f094e3bf943df692d848631a6"
+      Server:
+      - openresty
+      Transfer-Encoding:
+      - chunked
+      Vary:
+      - Origin
+      Via:
+      - 1.1 e4aaaf9d55a242f83ddc793442b0ebe2.cloudfront.net (CloudFront)
+      X-Amz-Cf-Id:
+      - Dz2UG4Lkpvd2mzIsMnUfdcezj3cCZE2SdhPpYBnoorP1pN6Q_UHvQw==
+      X-Amz-Cf-Pop:
+      - DUS51-P2
+      X-Cache:
+      - Hit from cloudfront
+      X-Gateway-Cache-Status:
+      - HIT
+      content-length:
+      - '674'
+      x-az:
+      - us-east-1a
+      x-task-id:
+      - bfd66c02117841bfb26e6259a77e1f1e
+    status:
+      code: 200
+      message: OK
+- request:
+    body: null
+    headers:
+      Accept:
+      - '*/*'
+      Accept-Encoding:
+      - gzip, deflate
+      Connection:
+      - keep-alive
+      User-Agent:
+      - python-requests/2.33.1
+    method: GET
+    uri: https://api.themoviedb.org/3/find/tt13623136?api_key=REDACTED&external_source=imdb_id&language=en
+  response:
+    body:
+      string: '{"movie_results":[{"adult":false,"backdrop_path":"/rfnmMYuZ6EKOBvQLp2wqP21v7sI.jpg","id":774752,"title":"The
+        Guardians of the Galaxy Holiday Special","original_title":"The Guardians of
+        the Galaxy Holiday Special","overview":"On a mission to make Christmas unforgettable
+        for Quill, the Guardians head to Earth in search of the perfect present.","poster_path":"/8dqXyslZ2hv49Oiob9UjlGSHSTR.jpg","media_type":"movie","original_language":"en","genre_ids":[35,878,12],"popularity":11.4845,"release_date":"2022-11-24","softcore":false,"video":false,"vote_average":7.082,"vote_count":2490}],"person_results":[],"tv_results":[],"tv_episode_results":[],"tv_season_results":[]}'
+    headers:
+      Age:
+      - '11213'
+      Alt-Svc:
+      - h3=":443"; ma=86400
+      Cache-Control:
+      - public, max-age=12281
+      Connection:
+      - keep-alive
+      Content-Type:
+      - application/json;charset=utf-8
+      Date:
+      - Wed, 30 Sep 2026 19:30:02 GMT
+      ETag:
+      - W/"b702cc17f3077fde541c266343221a437afe697f5e48b8866da0095cf389f44d"
+      Server:
+      - openresty
+      Transfer-Encoding:
+      - chunked
+      Vary:
+      - Origin
+      Via:
+      - 1.1 5db4f6b1c04035a37ba6548e89b362be.cloudfront.net (CloudFront)
+      X-Amz-Cf-Id:
+      - j2MQYR6zdGpPiH-qnheYkIfAannNMrSHMoG4W49mz7MJ_goF2LGONA==
+      X-Amz-Cf-Pop:
+      - DUS51-P2
+      X-Cache:
+      - Hit from cloudfront
+      X-Gateway-Cache-Status:
+      - HIT
+      content-length:
+      - '667'
+      x-az:
+      - us-east-1a
+      x-task-id:
+      - bfd66c02117841bfb26e6259a77e1f1e
+    status:
+      code: 200
+      message: OK
+- request:
+    body: null
+    headers:
+      Accept:
+      - '*/*'
+      Accept-Encoding:
+      - gzip, deflate
+      Connection:
+      - keep-alive
+      User-Agent:
+      - python-requests/2.33.1
+    method: GET
+    uri: https://api.themoviedb.org/3/find/tt1117563?api_key=REDACTED&external_source=imdb_id&language=en
+  response:
+    body:
+      string: '{"movie_results":[{"adult":false,"backdrop_path":"/sGVOhdD4nlzJX5PV8xArhLSJZC9.jpg","id":13851,"title":"Batman:
+        Gotham Knight","original_title":"Batman: Gotham Knight","overview":"Six interlocking
+        stories reveal Bruce Wayne''s earliest adventures as Batman and the steps
+        he took to become the grim avenger of Gotham City.","poster_path":"/3i1o0sHBP0VUpuSVmkdCRKYoDBC.jpg","media_type":"movie","original_language":"en","genre_ids":[28,80,16,18,878],"popularity":6.195,"release_date":"2008-07-08","softcore":false,"video":false,"vote_average":6.742,"vote_count":799}],"person_results":[],"tv_results":[],"tv_episode_results":[],"tv_season_results":[]}'
+    headers:
+      Age:
+      - '11213'
+      Alt-Svc:
+      - h3=":443"; ma=86400
+      Cache-Control:
+      - public, max-age=24263
+      Connection:
+      - keep-alive
+      Content-Type:
+      - application/json;charset=utf-8
+      Date:
+      - Wed, 30 Sep 2026 19:30:03 GMT
+      ETag:
+      - W/"37c84d8804eb4da91d65c5728cb9a1b6"
+      Server:
+      - openresty
+      Transfer-Encoding:
+      - chunked
+      Vary:
+      - Origin
+      Via:
+      - 1.1 268679e7d17267a1a7a03722822fb800.cloudfront.net (CloudFront)
+      X-Amz-Cf-Id:
+      - iABQIkoZ_eSX1fPiJOh0I6omiQ-goSYkUoCRLj8hfch-1pykeV0_GQ==
+      X-Amz-Cf-Pop:
+      - DUS51-P2
+      X-Cache:
+      - Hit from cloudfront
+      X-Gateway-Cache-Status:
+      - HIT
+      content-length:
+      - '648'
+      x-az:
+      - us-east-1c
+      x-task-id:
+      - e56dcd8705d941d88c3594d5251d17a9
+    status:
+      code: 200
+      message: OK
+version: 1

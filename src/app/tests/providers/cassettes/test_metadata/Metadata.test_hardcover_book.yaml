@@ -1,0 +1,103 @@
+interactions:
+- request:
+    body: '{"query": "\n        query GetBookDetails($book_id: Int!) {\n          books_by_pk(id:
+      $book_id) {\n            id\n            title\n            cached_image(path:
+      \"url\")\n            description\n            cached_tags(path: \"Genre\")\n            rating\n            ratings_count\n            pages\n            release_date\n            slug\n            cached_contributors(path:
+      \"[0][''author''][''name'']\")\n            default_cover_edition {\n              edition_format\n              isbn_13\n              isbn_10\n              release_date\n              publisher
+      {\n                name\n              }\n            }\n          }\n        }\n        ",
+      "variables": {"book_id": 377193}}'
+    headers:
+      Accept:
+      - '*/*'
+      Accept-Encoding:
+      - gzip, deflate
+      Connection:
+      - keep-alive
+      Content-Length:
+      - '709'
+      Content-Type:
+      - application/json
+      User-Agent:
+      - python-requests/2.33.1
+      authorization:
+      - REDACTED
+    method: POST
+    uri: https://api.hardcover.app/v1/graphql
+  response:
+    body:
+      string: '{"data":{"books_by_pk":{"id":377193,"title":"The Great Gatsby","cached_image":"https://assets.hardcover.app/edition/20216419/2a81c52c-7cf2-4477-9bfc-726d0c69f43e.jpg","description":"Extravagant
+        rumors abound of a man named Jay Gatsby who has newly arrived to the coastline
+        of a section of Long Island known colloquially as West Egg. Long into the
+        night, the mysterious Gatsby threw lavish parties at his sprawling estate,
+        but when alone, Gatsby could be found staring longingly at a solitary green
+        light across the dark water. For all Gatsby has attained in his life, that
+        green light represents all that he lost.\n\nThe greatest story to encapsulate
+        the roaring twenties, The Great Gatsby follows the eventful lives of the denizens
+        from East and West Egg in this timeless classic of American literature.","cached_tags":[{"tag":
+        "Classics", "count": 16, "tagSlug": "classics", "category": "Genre", "categorySlug":
+        "genre", "spoilerRatio": 0.0}, {"tag": "Literary Fiction", "count": 4, "tagSlug":
+        "literary-fiction", "category": "Genre", "categorySlug": "genre", "spoilerRatio":
+        0.0}, {"tag": "Romance", "count": 3, "tagSlug": "romance", "category": "Genre",
+        "categorySlug": "genre", "spoilerRatio": 0.0}, {"tag": "Young Adult", "count":
+        2, "tagSlug": "young-adult", "category": "Genre", "categorySlug": "genre",
+        "spoilerRatio": 0.0}, {"tag": "Comics", "count": 1, "tagSlug": "comics", "category":
+        "Genre", "categorySlug": "genre", "spoilerRatio": 0.0}, {"tag": "Literature",
+        "count": 1, "tagSlug": "literature", "category": "Genre", "categorySlug":
+        "genre", "spoilerRatio": 0.0}, {"tag": "Biography", "count": 1, "tagSlug":
+        "biography", "category": "Genre", "categorySlug": "genre", "spoilerRatio":
+        0.0}, {"tag": "Spanish", "count": 1, "tagSlug": "spanish", "category": "Genre",
+        "categorySlug": "genre", "spoilerRatio": 0.0}, {"tag": "Man-woman relationships",
+        "count": 1, "tagSlug": "man-woman-relationships", "category": "Genre", "categorySlug":
+        "genre", "spoilerRatio": 0.0}, {"tag": "Friendship", "count": 1, "tagSlug":
+        "friendship", "category": "Genre", "categorySlug": "genre", "spoilerRatio":
+        0.0}],"rating":3.7151329243353783,"ratings_count":4890,"pages":180,"release_date":"1925-04-10","slug":"the-great-gatsby","cached_contributors":"F.
+        Scott Fitzgerald","default_cover_edition":{"edition_format":null,"isbn_13":"9780743246392","isbn_10":"074324639X","release_date":"2003-05-27","publisher":{"name":"Scribner"}}}}}'
+    headers:
+      Cache-Control:
+      - max-age=0, private, must-revalidate
+      Content-Type:
+      - application/json; charset=utf-8
+      Date:
+      - Wed, 30 Sep 2026 22:24:49 GMT
+      Etag:
+      - W/"9ce00a69ceed58f64ea5db15187f4b9a"
+      Ratelimit:
+      - '"Free (JWT)";r=4;t=0, "daily";r=2745;t=5711'
+      Ratelimit-Policy:
+      - '"Free (JWT)";q=60;w=60;burst=5, "daily";q=5000;w=86400'
+      Referrer-Policy:
+      - strict-origin-when-cross-origin
+      Strict-Transport-Security:
+      - max-age=63072000; includeSubDomains
+      Vary:
+      - Accept, Origin
+      X-Content-Type-Options:
+      - nosniff
+      X-Frame-Options:
+      - SAMEORIGIN
+      X-Permitted-Cross-Domain-Policies:
+      - none
+      X-Ratelimit-Daily-Limit:
+      - '5000'
+      X-Ratelimit-Daily-Remaining:
+      - '2745'
+      X-Ratelimit-Daily-Reset:
+      - '1790812800'
+      X-Ratelimit-Limit:
+      - '5'
+      X-Ratelimit-Remaining:
+      - '4'
+      X-Ratelimit-Reset:
+      - '1790807089'
+      X-Request-Id:
+      - a52ff915-fc47-49ba-8581-0eed51eac4aa
+      X-Runtime:
+      - '0.033435'
+      X-Xss-Protection:
+      - '0'
+      content-length:
+      - '2424'
+    status:
+      code: 200
+      message: OK
+version: 1

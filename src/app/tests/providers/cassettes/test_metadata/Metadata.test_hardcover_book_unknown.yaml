@@ -1,0 +1,78 @@
+interactions:
+- request:
+    body: '{"query": "\n        query GetBookDetails($book_id: Int!) {\n          books_by_pk(id:
+      $book_id) {\n            id\n            title\n            cached_image(path:
+      \"url\")\n            description\n            cached_tags(path: \"Genre\")\n            rating\n            ratings_count\n            pages\n            release_date\n            slug\n            cached_contributors(path:
+      \"[0][''author''][''name'']\")\n            default_cover_edition {\n              edition_format\n              isbn_13\n              isbn_10\n              release_date\n              publisher
+      {\n                name\n              }\n            }\n          }\n        }\n        ",
+      "variables": {"book_id": 1265528}}'
+    headers:
+      Accept:
+      - '*/*'
+      Accept-Encoding:
+      - gzip, deflate
+      Connection:
+      - keep-alive
+      Content-Length:
+      - '710'
+      Content-Type:
+      - application/json
+      User-Agent:
+      - python-requests/2.33.1
+      authorization:
+      - REDACTED
+    method: POST
+    uri: https://api.hardcover.app/v1/graphql
+  response:
+    body:
+      string: '{"data":{"books_by_pk":{"id":1265528,"title":"MiNRS","cached_image":"https://assets.hardcover.app/external_data/60409575/4818187065495be121683e1be82eafd400f2a049.jpeg","description":null,"cached_tags":null,"rating":4.75,"ratings_count":4,"pages":null,"release_date":"2015-09-22","slug":"minrs","cached_contributors":"Kevin
+        Sylvester","default_cover_edition":{"edition_format":"","isbn_13":"9781481440394","isbn_10":"148144039X","release_date":"2015-09-22","publisher":null}}}}'
+    headers:
+      Cache-Control:
+      - no-cache
+      Content-Type:
+      - application/json; charset=utf-8
+      Date:
+      - Wed, 30 Sep 2026 22:24:50 GMT
+      Ratelimit:
+      - '"Free (JWT)";r=3;t=0, "daily";r=2744;t=5710'
+      Ratelimit-Policy:
+      - '"Free (JWT)";q=60;w=60;burst=5, "daily";q=5000;w=86400'
+      Referrer-Policy:
+      - strict-origin-when-cross-origin
+      Strict-Transport-Security:
+      - max-age=63072000; includeSubDomains
+      Transfer-Encoding:
+      - chunked
+      Vary:
+      - Accept, Accept-Encoding, Origin
+      X-Content-Type-Options:
+      - nosniff
+      X-Frame-Options:
+      - SAMEORIGIN
+      X-Permitted-Cross-Domain-Policies:
+      - none
+      X-Ratelimit-Daily-Limit:
+      - '5000'
+      X-Ratelimit-Daily-Remaining:
+      - '2744'
+      X-Ratelimit-Daily-Reset:
+      - '1790812800'
+      X-Ratelimit-Limit:
+      - '5'
+      X-Ratelimit-Remaining:
+      - '3'
+      X-Ratelimit-Reset:
+      - '1790807090'
+      X-Request-Id:
+      - 16a82faf-f03c-429d-9ffb-aa9cf9a79393
+      X-Runtime:
+      - '0.029324'
+      X-Xss-Protection:
+      - '0'
+      content-length:
+      - '476'
+    status:
+      code: 200
+      message: OK
+version: 1

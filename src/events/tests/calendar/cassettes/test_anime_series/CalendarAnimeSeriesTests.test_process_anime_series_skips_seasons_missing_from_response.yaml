@@ -1,0 +1,1229 @@
+interactions:
+- request:
+    body: null
+    headers:
+      Accept:
+      - '*/*'
+      Accept-Encoding:
+      - gzip, deflate
+      Connection:
+      - keep-alive
+      User-Agent:
+      - python-requests/2.33.1
+    method: GET
+    uri: https://api.tvmaze.com/lookup/shows?thetvdb=305074
+  response:
+    body:
+      string: 'null'
+    headers:
+      Access-Control-Allow-Origin:
+      - '*'
+      Cache-Control:
+      - public, max-age=3600
+      Connection:
+      - keep-alive
+      Content-Type:
+      - application/json; charset=UTF-8
+      Date:
+      - Wed, 30 Sep 2026 22:32:37 GMT
+      Location:
+      - https://api.tvmaze.com/shows/13615
+      Server:
+      - nginx/1.24.0 (Ubuntu)
+      Transfer-Encoding:
+      - chunked
+    status:
+      code: 301
+      message: Moved Permanently
+- request:
+    body: null
+    headers:
+      Accept:
+      - '*/*'
+      Accept-Encoding:
+      - gzip, deflate
+      Connection:
+      - keep-alive
+      User-Agent:
+      - python-requests/2.33.1
+    method: GET
+    uri: https://api.tvmaze.com/shows/13615
+  response:
+    body:
+      string: '{"id":13615,"url":"https://www.tvmaze.com/shows/13615/my-hero-academia","name":"My
+        Hero Academia","type":"Animation","language":"Japanese","genres":["Comedy","Action","Adventure","Anime"],"status":"Ended","runtime":25,"averageRuntime":25,"premiered":"2016-04-03","ended":"2026-08-05","officialSite":"http://heroaca.com/","schedule":{"time":"17:30","days":["Saturday"]},"rating":{"average":7.5},"weight":98,"network":{"id":24,"name":"MBS","country":{"name":"Japan","code":"JP","timezone":"Asia/Tokyo"},"officialSite":null},"webChannel":null,"dvdCountry":null,"externals":{"tvrage":null,"thetvdb":305074,"imdb":"tt5626028"},"image":{"medium":"https://static.tvmaze.com/uploads/images/medium_portrait/599/1499141.jpg","original":"https://static.tvmaze.com/uploads/images/original_untouched/599/1499141.jpg"},"summary":"<p>People
+        are not born equal, a realization that 4-year-old Midoriya Izuku faced when
+        bullied by his classmates who had unique special powers. Izuku was one of
+        the rare cases where he was born with absolutely no unique powers. This did
+        not stop Izuku from pursuing his dream, a dream of becoming a great hero like
+        the legendary All-Might. To become the great hero he hopelessly wants to become,
+        he now will join the ranks of one of the highest rated \"Hero Academies\"
+        in the country: Yueiko. With the help of his idol All-Might, will he be able
+        to claim the ranks and become a true hero?</p>","updated":1786295196,"_links":{"self":{"href":"https://api.tvmaze.com/shows/13615"},"previousepisode":{"href":"https://api.tvmaze.com/episodes/3693778","name":"My
+        Hero Academia: I am a hero too"}}}'
+    headers:
+      Access-Control-Allow-Origin:
+      - '*'
+      Cache-Control:
+      - public, max-age=3600
+      Connection:
+      - keep-alive
+      Content-Type:
+      - application/json; charset=UTF-8
+      Date:
+      - Wed, 30 Sep 2026 22:32:37 GMT
+      Server:
+      - nginx/1.24.0 (Ubuntu)
+      Transfer-Encoding:
+      - chunked
+      Vary:
+      - Accept-Encoding
+      content-length:
+      - '1607'
+    status:
+      code: 200
+      message: OK
+- request:
+    body: null
+    headers:
+      Accept:
+      - '*/*'
+      Accept-Encoding:
+      - gzip, deflate
+      Connection:
+      - keep-alive
+      User-Agent:
+      - python-requests/2.33.1
+    method: GET
+    uri: https://api.tvmaze.com/shows/13615?embed=episodes
+  response:
+    body:
+      string: "{\"id\":13615,\"url\":\"https://www.tvmaze.com/shows/13615/my-hero-academia\",\"name\":\"My
+        Hero Academia\",\"type\":\"Animation\",\"language\":\"Japanese\",\"genres\":[\"Comedy\",\"Action\",\"Adventure\",\"Anime\"],\"status\":\"Ended\",\"runtime\":25,\"averageRuntime\":25,\"premiered\":\"2016-04-03\",\"ended\":\"2026-08-05\",\"officialSite\":\"http://heroaca.com/\",\"schedule\":{\"time\":\"17:30\",\"days\":[\"Saturday\"]},\"rating\":{\"average\":7.5},\"weight\":98,\"network\":{\"id\":24,\"name\":\"MBS\",\"country\":{\"name\":\"Japan\",\"code\":\"JP\",\"timezone\":\"Asia/Tokyo\"},\"officialSite\":null},\"webChannel\":null,\"dvdCountry\":null,\"externals\":{\"tvrage\":null,\"thetvdb\":305074,\"imdb\":\"tt5626028\"},\"image\":{\"medium\":\"https://static.tvmaze.com/uploads/images/medium_portrait/599/1499141.jpg\",\"original\":\"https://static.tvmaze.com/uploads/images/original_untouched/599/1499141.jpg\"},\"summary\":\"<p>People
+        are not born equal, a realization that 4-year-old Midoriya Izuku faced when
+        bullied by his classmates who had unique special powers. Izuku was one of
+        the rare cases where he was born with absolutely no unique powers. This did
+        not stop Izuku from pursuing his dream, a dream of becoming a great hero like
+        the legendary All-Might. To become the great hero he hopelessly wants to become,
+        he now will join the ranks of one of the highest rated \\\"Hero Academies\\\"
+        in the country: Yueiko. With the help of his idol All-Might, will he be able
+        to claim the ranks and become a true hero?</p>\",\"updated\":1786295196,\"_links\":{\"self\":{\"href\":\"https://api.tvmaze.com/shows/13615\"},\"previousepisode\":{\"href\":\"https://api.tvmaze.com/episodes/3693778\",\"name\":\"My
+        Hero Academia: I am a hero too\"}},\"_embedded\":{\"episodes\":[{\"id\":634175,\"url\":\"https://www.tvmaze.com/episodes/634175/my-hero-academia-1x01-izuku-midoriya-origin\",\"name\":\"Izuku
+        Midoriya: Origin\",\"season\":1,\"number\":1,\"type\":\"regular\",\"airdate\":\"2016-04-03\",\"airtime\":\"17:00\",\"airstamp\":\"2016-04-03T08:00:00+00:00\",\"runtime\":25,\"rating\":{\"average\":8.6},\"image\":{\"medium\":\"https://static.tvmaze.com/uploads/images/medium_landscape/97/242673.jpg\",\"original\":\"https://static.tvmaze.com/uploads/images/original_untouched/97/242673.jpg\"},\"summary\":\"<p>Izuku
+        Midoriya desperately wants to be a hero, but he is one of the few in his generation
+        born without a Quirk. Will meeting the number one hero, All Might, change
+        his fate?</p>\",\"_links\":{\"self\":{\"href\":\"https://api.tvmaze.com/episodes/634175\"},\"show\":{\"href\":\"https://api.tvmaze.com/shows/13615\",\"name\":\"My
+        Hero Academia\"}}},{\"id\":634177,\"url\":\"https://www.tvmaze.com/episodes/634177/my-hero-academia-1x02-what-it-takes-to-be-a-hero\",\"name\":\"What
+        It Takes to Be a Hero\",\"season\":1,\"number\":2,\"type\":\"regular\",\"airdate\":\"2016-04-10\",\"airtime\":\"17:00\",\"airstamp\":\"2016-04-10T08:00:00+00:00\",\"runtime\":25,\"rating\":{\"average\":8.8},\"image\":{\"medium\":\"https://static.tvmaze.com/uploads/images/medium_landscape/97/242674.jpg\",\"original\":\"https://static.tvmaze.com/uploads/images/original_untouched/97/242674.jpg\"},\"summary\":\"<p>Izuku
+        accidentally learns of All Might's secret, but there's trouble in town again
+        before Izuku has time to process it. Will All Might be able to save the day
+        again?</p>\",\"_links\":{\"self\":{\"href\":\"https://api.tvmaze.com/episodes/634177\"},\"show\":{\"href\":\"https://api.tvmaze.com/shows/13615\",\"name\":\"My
+        Hero Academia\"}}},{\"id\":634178,\"url\":\"https://www.tvmaze.com/episodes/634178/my-hero-academia-1x03-roaring-muscles\",\"name\":\"Roaring
+        Muscles\",\"season\":1,\"number\":3,\"type\":\"regular\",\"airdate\":\"2016-04-17\",\"airtime\":\"17:00\",\"airstamp\":\"2016-04-17T08:00:00+00:00\",\"runtime\":25,\"rating\":{\"average\":8.9},\"image\":{\"medium\":\"https://static.tvmaze.com/uploads/images/medium_landscape/97/242684.jpg\",\"original\":\"https://static.tvmaze.com/uploads/images/original_untouched/97/242684.jpg\"},\"summary\":\"<p>All
+        Might reveals Izuku's quirk can transfer strength from person to person, then
+        he designs a training course to prepare for the transfer.</p>\",\"_links\":{\"self\":{\"href\":\"https://api.tvmaze.com/episodes/634178\"},\"show\":{\"href\":\"https://api.tvmaze.com/shows/13615\",\"name\":\"My
+        Hero Academia\"}}},{\"id\":677463,\"url\":\"https://www.tvmaze.com/episodes/677463/my-hero-academia-1x04-start-line\",\"name\":\"Start
+        Line\",\"season\":1,\"number\":4,\"type\":\"regular\",\"airdate\":\"2016-04-24\",\"airtime\":\"17:00\",\"airstamp\":\"2016-04-24T08:00:00+00:00\",\"runtime\":25,\"rating\":{\"average\":8.8},\"image\":{\"medium\":\"https://static.tvmaze.com/uploads/images/medium_landscape/420/1051285.jpg\",\"original\":\"https://static.tvmaze.com/uploads/images/original_untouched/420/1051285.jpg\"},\"summary\":\"<p>After
+        obtaining All Might's Quirk, the time has come for Izuku to attend the exams
+        for the prestigious U.A's entrance exam.</p>\",\"_links\":{\"self\":{\"href\":\"https://api.tvmaze.com/episodes/677463\"},\"show\":{\"href\":\"https://api.tvmaze.com/shows/13615\",\"name\":\"My
+        Hero Academia\"}}},{\"id\":677464,\"url\":\"https://www.tvmaze.com/episodes/677464/my-hero-academia-1x05-what-i-can-do-for-now\",\"name\":\"What
+        I Can Do for Now\",\"season\":1,\"number\":5,\"type\":\"regular\",\"airdate\":\"2016-05-01\",\"airtime\":\"17:00\",\"airstamp\":\"2016-05-01T08:00:00+00:00\",\"runtime\":25,\"rating\":{\"average\":8.8},\"image\":{\"medium\":\"https://static.tvmaze.com/uploads/images/medium_landscape/97/242686.jpg\",\"original\":\"https://static.tvmaze.com/uploads/images/original_untouched/97/242686.jpg\"},\"summary\":\"<p>It
+        is the first day at the U.A. High School and Izuku faces possible expulsion
+        as his teacher decides to hold a physical test to see how students use their
+        quirks.</p>\",\"_links\":{\"self\":{\"href\":\"https://api.tvmaze.com/episodes/677464\"},\"show\":{\"href\":\"https://api.tvmaze.com/shows/13615\",\"name\":\"My
+        Hero Academia\"}}},{\"id\":677465,\"url\":\"https://www.tvmaze.com/episodes/677465/my-hero-academia-1x06-rage-you-damn-nerd\",\"name\":\"Rage,
+        You Damn Nerd\",\"season\":1,\"number\":6,\"type\":\"regular\",\"airdate\":\"2016-05-08\",\"airtime\":\"17:00\",\"airstamp\":\"2016-05-08T08:00:00+00:00\",\"runtime\":25,\"rating\":{\"average\":8.7},\"image\":{\"medium\":\"https://static.tvmaze.com/uploads/images/medium_landscape/97/242687.jpg\",\"original\":\"https://static.tvmaze.com/uploads/images/original_untouched/97/242687.jpg\"},\"summary\":\"<p>The
+        Quirk students form teams of good and bad to test their quirks and Izuku faces
+        a challenge.</p>\",\"_links\":{\"self\":{\"href\":\"https://api.tvmaze.com/episodes/677465\"},\"show\":{\"href\":\"https://api.tvmaze.com/shows/13615\",\"name\":\"My
+        Hero Academia\"}}},{\"id\":677466,\"url\":\"https://www.tvmaze.com/episodes/677466/my-hero-academia-1x07-deku-vs-kacchan\",\"name\":\"Deku
+        vs. Kacchan\",\"season\":1,\"number\":7,\"type\":\"regular\",\"airdate\":\"2016-05-15\",\"airtime\":\"17:00\",\"airstamp\":\"2016-05-15T08:00:00+00:00\",\"runtime\":25,\"rating\":{\"average\":8.7},\"image\":{\"medium\":\"https://static.tvmaze.com/uploads/images/medium_landscape/420/1051403.jpg\",\"original\":\"https://static.tvmaze.com/uploads/images/original_untouched/420/1051403.jpg\"},\"summary\":\"<p>Izuku
+        and Bakugo continue their mock battle with Izuku trying to figure out how
+        to deal with giving his body time to adjust to the strength of the Quirk.</p>\",\"_links\":{\"self\":{\"href\":\"https://api.tvmaze.com/episodes/677466\"},\"show\":{\"href\":\"https://api.tvmaze.com/shows/13615\",\"name\":\"My
+        Hero Academia\"}}},{\"id\":677467,\"url\":\"https://www.tvmaze.com/episodes/677467/my-hero-academia-1x08-bakugos-start-line\",\"name\":\"Bakugo's
+        Start Line\",\"season\":1,\"number\":8,\"type\":\"regular\",\"airdate\":\"2016-05-22\",\"airtime\":\"17:00\",\"airstamp\":\"2016-05-22T08:00:00+00:00\",\"runtime\":25,\"rating\":{\"average\":8.5},\"image\":{\"medium\":\"https://static.tvmaze.com/uploads/images/medium_landscape/420/1051404.jpg\",\"original\":\"https://static.tvmaze.com/uploads/images/original_untouched/420/1051404.jpg\"},\"summary\":\"<p>After
+        loosing to Izuku, Bakugo watches the rest of his classmates and broods about
+        what he should have done during the training battle.</p>\",\"_links\":{\"self\":{\"href\":\"https://api.tvmaze.com/episodes/677467\"},\"show\":{\"href\":\"https://api.tvmaze.com/shows/13615\",\"name\":\"My
+        Hero Academia\"}}},{\"id\":677468,\"url\":\"https://www.tvmaze.com/episodes/677468/my-hero-academia-1x09-yeah-just-do-your-best-lida\",\"name\":\"Yeah,
+        Just Do Your Best, lida!\",\"season\":1,\"number\":9,\"type\":\"regular\",\"airdate\":\"2016-05-29\",\"airtime\":\"17:00\",\"airstamp\":\"2016-05-29T08:00:00+00:00\",\"runtime\":25,\"rating\":{\"average\":8.5},\"image\":{\"medium\":\"https://static.tvmaze.com/uploads/images/medium_landscape/420/1051466.jpg\",\"original\":\"https://static.tvmaze.com/uploads/images/original_untouched/420/1051466.jpg\"},\"summary\":\"<p>Izuku
+        gives away his position as class president to Iida after Iida preforms a selfless
+        act, the students go to a new training ground.</p>\",\"_links\":{\"self\":{\"href\":\"https://api.tvmaze.com/episodes/677468\"},\"show\":{\"href\":\"https://api.tvmaze.com/shows/13615\",\"name\":\"My
+        Hero Academia\"}}},{\"id\":677469,\"url\":\"https://www.tvmaze.com/episodes/677469/my-hero-academia-1x10-encounter-with-the-unknown\",\"name\":\"Encounter
+        with the Unknown\",\"season\":1,\"number\":10,\"type\":\"regular\",\"airdate\":\"2016-06-05\",\"airtime\":\"17:00\",\"airstamp\":\"2016-06-05T08:00:00+00:00\",\"runtime\":25,\"rating\":{\"average\":8.6},\"image\":{\"medium\":\"https://static.tvmaze.com/uploads/images/medium_landscape/420/1051467.jpg\",\"original\":\"https://static.tvmaze.com/uploads/images/original_untouched/420/1051467.jpg\"},\"summary\":\"<p>Izuku
+        Midoriya gets the superpower 'quirk' after he rescues his childhood bully
+        from a villain.</p>\",\"_links\":{\"self\":{\"href\":\"https://api.tvmaze.com/episodes/677469\"},\"show\":{\"href\":\"https://api.tvmaze.com/shows/13615\",\"name\":\"My
+        Hero Academia\"}}},{\"id\":677470,\"url\":\"https://www.tvmaze.com/episodes/677470/my-hero-academia-1x11-game-over\",\"name\":\"Game
+        Over\",\"season\":1,\"number\":11,\"type\":\"regular\",\"airdate\":\"2016-06-12\",\"airtime\":\"17:00\",\"airstamp\":\"2016-06-12T08:00:00+00:00\",\"runtime\":25,\"rating\":{\"average\":8.7},\"image\":{\"medium\":\"https://static.tvmaze.com/uploads/images/medium_landscape/97/242692.jpg\",\"original\":\"https://static.tvmaze.com/uploads/images/original_untouched/97/242692.jpg\"},\"summary\":\"<p>The
+        students combat the villains and Lida manages to escape with the help of his
+        friend.</p>\",\"_links\":{\"self\":{\"href\":\"https://api.tvmaze.com/episodes/677470\"},\"show\":{\"href\":\"https://api.tvmaze.com/shows/13615\",\"name\":\"My
+        Hero Academia\"}}},{\"id\":677471,\"url\":\"https://www.tvmaze.com/episodes/677471/my-hero-academia-1x12-all-might\",\"name\":\"All
+        Might\",\"season\":1,\"number\":12,\"type\":\"regular\",\"airdate\":\"2016-06-19\",\"airtime\":\"17:00\",\"airstamp\":\"2016-06-19T08:00:00+00:00\",\"runtime\":25,\"rating\":{\"average\":9.2},\"image\":{\"medium\":\"https://static.tvmaze.com/uploads/images/medium_landscape/420/1051470.jpg\",\"original\":\"https://static.tvmaze.com/uploads/images/original_untouched/420/1051470.jpg\"},\"summary\":\"<p>All
+        Might has finally shown up, but will he be able to defeat Nomu and save the
+        day?!</p>\",\"_links\":{\"self\":{\"href\":\"https://api.tvmaze.com/episodes/677471\"},\"show\":{\"href\":\"https://api.tvmaze.com/shows/13615\",\"name\":\"My
+        Hero Academia\"}}},{\"id\":677472,\"url\":\"https://www.tvmaze.com/episodes/677472/my-hero-academia-1x13-in-each-of-our-hearts\",\"name\":\"In
+        Each of Our Hearts\",\"season\":1,\"number\":13,\"type\":\"regular\",\"airdate\":\"2016-06-26\",\"airtime\":\"17:00\",\"airstamp\":\"2016-06-26T08:00:00+00:00\",\"runtime\":25,\"rating\":{\"average\":8.8},\"image\":{\"medium\":\"https://static.tvmaze.com/uploads/images/medium_landscape/97/242694.jpg\",\"original\":\"https://static.tvmaze.com/uploads/images/original_untouched/97/242694.jpg\"},\"summary\":\"<p>The
+        battle as USJ begins to wind down, raising questions about repercussions.</p>\",\"_links\":{\"self\":{\"href\":\"https://api.tvmaze.com/episodes/677472\"},\"show\":{\"href\":\"https://api.tvmaze.com/shows/13615\",\"name\":\"My
+        Hero Academia\"}}},{\"id\":1065209,\"url\":\"https://www.tvmaze.com/episodes/1065209/my-hero-academia-2x01-thats-the-idea-ochako\",\"name\":\"That's
+        the Idea, Ochako\",\"season\":2,\"number\":1,\"type\":\"regular\",\"airdate\":\"2017-04-01\",\"airtime\":\"17:30\",\"airstamp\":\"2017-04-01T08:30:00+00:00\",\"runtime\":25,\"rating\":{\"average\":8.1},\"image\":{\"medium\":\"https://static.tvmaze.com/uploads/images/medium_landscape/104/262281.jpg\",\"original\":\"https://static.tvmaze.com/uploads/images/original_untouched/104/262281.jpg\"},\"summary\":\"<p>After
+        their face-off, Deku and the rest of his classmates are informed about the
+        much awaited sports tournament.</p>\",\"_links\":{\"self\":{\"href\":\"https://api.tvmaze.com/episodes/1065209\"},\"show\":{\"href\":\"https://api.tvmaze.com/shows/13615\",\"name\":\"My
+        Hero Academia\"}}},{\"id\":1105639,\"url\":\"https://www.tvmaze.com/episodes/1105639/my-hero-academia-2x02-roaring-sports-festival\",\"name\":\"Roaring
+        Sports Festival\",\"season\":2,\"number\":2,\"type\":\"regular\",\"airdate\":\"2017-04-07\",\"airtime\":\"17:30\",\"airstamp\":\"2017-04-07T08:30:00+00:00\",\"runtime\":25,\"rating\":{\"average\":8.1},\"image\":{\"medium\":\"https://static.tvmaze.com/uploads/images/medium_landscape/422/1056479.jpg\",\"original\":\"https://static.tvmaze.com/uploads/images/original_untouched/422/1056479.jpg\"},\"summary\":\"<p>Deku
+        is under pressure because of expectations on him during the sports festival.</p>\",\"_links\":{\"self\":{\"href\":\"https://api.tvmaze.com/episodes/1105639\"},\"show\":{\"href\":\"https://api.tvmaze.com/shows/13615\",\"name\":\"My
+        Hero Academia\"}}},{\"id\":1105640,\"url\":\"https://www.tvmaze.com/episodes/1105640/my-hero-academia-2x03-in-their-own-quirky-ways\",\"name\":\"In
+        Their Own Quirky Ways\",\"season\":2,\"number\":3,\"type\":\"regular\",\"airdate\":\"2017-04-14\",\"airtime\":\"17:30\",\"airstamp\":\"2017-04-14T08:30:00+00:00\",\"runtime\":25,\"rating\":{\"average\":8.5},\"image\":{\"medium\":\"https://static.tvmaze.com/uploads/images/medium_landscape/107/268121.jpg\",\"original\":\"https://static.tvmaze.com/uploads/images/original_untouched/107/268121.jpg\"},\"summary\":\"<p>The
+        sports festival takes off with the first event. Deku is in the lead in spite
+        of not using his quirk.</p>\",\"_links\":{\"self\":{\"href\":\"https://api.tvmaze.com/episodes/1105640\"},\"show\":{\"href\":\"https://api.tvmaze.com/shows/13615\",\"name\":\"My
+        Hero Academia\"}}},{\"id\":1105641,\"url\":\"https://www.tvmaze.com/episodes/1105641/my-hero-academia-2x04-strategy-strategy-strategy\",\"name\":\"Strategy,
+        Strategy, Strategy\",\"season\":2,\"number\":4,\"type\":\"regular\",\"airdate\":\"2017-04-21\",\"airtime\":\"17:30\",\"airstamp\":\"2017-04-21T08:30:00+00:00\",\"runtime\":25,\"rating\":{\"average\":8.3},\"image\":{\"medium\":\"https://static.tvmaze.com/uploads/images/medium_landscape/108/270504.jpg\",\"original\":\"https://static.tvmaze.com/uploads/images/original_untouched/108/270504.jpg\"},\"summary\":\"<p>Deku.
+        Ochaco, Mei and Fumikage team up together as the second event of the sports
+        festival is about to start.</p>\",\"_links\":{\"self\":{\"href\":\"https://api.tvmaze.com/episodes/1105641\"},\"show\":{\"href\":\"https://api.tvmaze.com/shows/13615\",\"name\":\"My
+        Hero Academia\"}}},{\"id\":1121014,\"url\":\"https://www.tvmaze.com/episodes/1121014/my-hero-academia-2x05-cavalry-battle-finale\",\"name\":\"Cavalry
+        Battle Finale\",\"season\":2,\"number\":5,\"type\":\"regular\",\"airdate\":\"2017-04-29\",\"airtime\":\"17:30\",\"airstamp\":\"2017-04-29T08:30:00+00:00\",\"runtime\":25,\"rating\":{\"average\":8.5},\"image\":{\"medium\":\"https://static.tvmaze.com/uploads/images/medium_landscape/109/273531.jpg\",\"original\":\"https://static.tvmaze.com/uploads/images/original_untouched/109/273531.jpg\"},\"summary\":\"<p>Thanks
+        to his great observations skills, Deku's team manages to sail through the
+        challenge.</p>\",\"_links\":{\"self\":{\"href\":\"https://api.tvmaze.com/episodes/1121014\"},\"show\":{\"href\":\"https://api.tvmaze.com/shows/13615\",\"name\":\"My
+        Hero Academia\"}}},{\"id\":1121015,\"url\":\"https://www.tvmaze.com/episodes/1121015/my-hero-academia-2x06-the-boy-born-with-everything\",\"name\":\"The
+        Boy Born with Everything\",\"season\":2,\"number\":6,\"type\":\"regular\",\"airdate\":\"2017-05-06\",\"airtime\":\"17:30\",\"airstamp\":\"2017-05-06T08:30:00+00:00\",\"runtime\":25,\"rating\":{\"average\":8.5},\"image\":{\"medium\":\"https://static.tvmaze.com/uploads/images/medium_landscape/110/276570.jpg\",\"original\":\"https://static.tvmaze.com/uploads/images/original_untouched/110/276570.jpg\"},\"summary\":\"<p>Shoto
+        has a talk with Deku regarding his own situation after he suspects that Deku
+        and All Might may have a connection.</p>\",\"_links\":{\"self\":{\"href\":\"https://api.tvmaze.com/episodes/1121015\"},\"show\":{\"href\":\"https://api.tvmaze.com/shows/13615\",\"name\":\"My
+        Hero Academia\"}}},{\"id\":1121016,\"url\":\"https://www.tvmaze.com/episodes/1121016/my-hero-academia-2x07-victory-or-defeat\",\"name\":\"Victory
+        or Defeat\",\"season\":2,\"number\":7,\"type\":\"regular\",\"airdate\":\"2017-05-13\",\"airtime\":\"17:30\",\"airstamp\":\"2017-05-13T08:30:00+00:00\",\"runtime\":25,\"rating\":{\"average\":8.5},\"image\":{\"medium\":\"https://static.tvmaze.com/uploads/images/medium_landscape/422/1056529.jpg\",\"original\":\"https://static.tvmaze.com/uploads/images/original_untouched/422/1056529.jpg\"},\"summary\":\"<p>The
+        face off between Deku and Shinso starts. Deku manages to tame Shinso and begins
+        to walk toward the periphery.</p>\",\"_links\":{\"self\":{\"href\":\"https://api.tvmaze.com/episodes/1121016\"},\"show\":{\"href\":\"https://api.tvmaze.com/shows/13615\",\"name\":\"My
+        Hero Academia\"}}},{\"id\":1121017,\"url\":\"https://www.tvmaze.com/episodes/1121017/my-hero-academia-2x08-battle-on-challengers\",\"name\":\"Battle
+        On, Challengers!\",\"season\":2,\"number\":8,\"type\":\"regular\",\"airdate\":\"2017-05-20\",\"airtime\":\"17:30\",\"airstamp\":\"2017-05-20T08:30:00+00:00\",\"runtime\":25,\"rating\":{\"average\":8.3},\"image\":{\"medium\":\"https://static.tvmaze.com/uploads/images/medium_landscape/422/1056540.jpg\",\"original\":\"https://static.tvmaze.com/uploads/images/original_untouched/422/1056540.jpg\"},\"summary\":\"<p>The
+        tournament goes on. Shoto's hatred for his father helps him beat his rival
+        and he moves on to the next round.</p>\",\"_links\":{\"self\":{\"href\":\"https://api.tvmaze.com/episodes/1121017\"},\"show\":{\"href\":\"https://api.tvmaze.com/shows/13615\",\"name\":\"My
+        Hero Academia\"}}},{\"id\":1121018,\"url\":\"https://www.tvmaze.com/episodes/1121018/my-hero-academia-2x09-bakugo-vs-uraraka\",\"name\":\"Bakugo
+        vs. Uraraka\",\"season\":2,\"number\":9,\"type\":\"regular\",\"airdate\":\"2017-05-27\",\"airtime\":\"17:30\",\"airstamp\":\"2017-05-27T08:30:00+00:00\",\"runtime\":25,\"rating\":{\"average\":8.8},\"image\":{\"medium\":\"https://static.tvmaze.com/uploads/images/medium_landscape/422/1056546.jpg\",\"original\":\"https://static.tvmaze.com/uploads/images/original_untouched/422/1056546.jpg\"},\"summary\":\"<p>The
+        battle between Bakugo and Ochaco begins, but Ochaco is not able to use her
+        quirk on Bakugo.</p>\",\"_links\":{\"self\":{\"href\":\"https://api.tvmaze.com/episodes/1121018\"},\"show\":{\"href\":\"https://api.tvmaze.com/shows/13615\",\"name\":\"My
+        Hero Academia\"}}},{\"id\":1121019,\"url\":\"https://www.tvmaze.com/episodes/1121019/my-hero-academia-2x10-shoto-todoroki-origin\",\"name\":\"Shoto
+        Todoroki: Origin\",\"season\":2,\"number\":10,\"type\":\"regular\",\"airdate\":\"2017-06-03\",\"airtime\":\"17:30\",\"airstamp\":\"2017-06-03T08:30:00+00:00\",\"runtime\":25,\"rating\":{\"average\":9.4},\"image\":{\"medium\":\"https://static.tvmaze.com/uploads/images/medium_landscape/422/1056557.jpg\",\"original\":\"https://static.tvmaze.com/uploads/images/original_untouched/422/1056557.jpg\"},\"summary\":\"<p>The
+        Deku and Shoto fight begins. Deku throws safety to the winds by using his
+        quirk on Shoto who in turn uses his ice quirk.</p>\",\"_links\":{\"self\":{\"href\":\"https://api.tvmaze.com/episodes/1121019\"},\"show\":{\"href\":\"https://api.tvmaze.com/shows/13615\",\"name\":\"My
+        Hero Academia\"}}},{\"id\":1121020,\"url\":\"https://www.tvmaze.com/episodes/1121020/my-hero-academia-2x11-fight-on-iida\",\"name\":\"Fight
+        On, Iida\",\"season\":2,\"number\":11,\"type\":\"regular\",\"airdate\":\"2017-06-10\",\"airtime\":\"17:30\",\"airstamp\":\"2017-06-10T08:30:00+00:00\",\"runtime\":25,\"rating\":{\"average\":8.8},\"image\":{\"medium\":\"https://static.tvmaze.com/uploads/images/medium_landscape/116/290470.jpg\",\"original\":\"https://static.tvmaze.com/uploads/images/original_untouched/116/290470.jpg\"},\"summary\":\"<p>Shoto
+        is struggling with the decision of whether or not to use the quirk from his
+        fathers side.</p>\",\"_links\":{\"self\":{\"href\":\"https://api.tvmaze.com/episodes/1121020\"},\"show\":{\"href\":\"https://api.tvmaze.com/shows/13615\",\"name\":\"My
+        Hero Academia\"}}},{\"id\":1121021,\"url\":\"https://www.tvmaze.com/episodes/1121021/my-hero-academia-2x12-todoroki-vs-bakugo\",\"name\":\"Todoroki
+        vs. Bakugo\",\"season\":2,\"number\":12,\"type\":\"regular\",\"airdate\":\"2017-06-17\",\"airtime\":\"17:30\",\"airstamp\":\"2017-06-17T08:30:00+00:00\",\"runtime\":25,\"rating\":{\"average\":8.8},\"image\":{\"medium\":\"https://static.tvmaze.com/uploads/images/medium_landscape/422/1056598.jpg\",\"original\":\"https://static.tvmaze.com/uploads/images/original_untouched/422/1056598.jpg\"},\"summary\":\"<p>The
+        final between Shoto and Bakugo begins. Shoto has had a dilemma ever since
+        the end of his fight with Deku.</p>\",\"_links\":{\"self\":{\"href\":\"https://api.tvmaze.com/episodes/1121021\"},\"show\":{\"href\":\"https://api.tvmaze.com/shows/13615\",\"name\":\"My
+        Hero Academia\"}}},{\"id\":1121022,\"url\":\"https://www.tvmaze.com/episodes/1121022/my-hero-academia-2x13-time-to-pick-some-names\",\"name\":\"Time
+        to Pick Some Names\",\"season\":2,\"number\":13,\"type\":\"regular\",\"airdate\":\"2017-06-24\",\"airtime\":\"17:30\",\"airstamp\":\"2017-06-24T08:30:00+00:00\",\"runtime\":25,\"rating\":{\"average\":8.4},\"image\":{\"medium\":\"https://static.tvmaze.com/uploads/images/medium_landscape/118/295215.jpg\",\"original\":\"https://static.tvmaze.com/uploads/images/original_untouched/118/295215.jpg\"},\"summary\":\"<p>With
+        the sports event finished, the students are asked to pick their Hero names
+        once they attend their class.</p>\",\"_links\":{\"self\":{\"href\":\"https://api.tvmaze.com/episodes/1121022\"},\"show\":{\"href\":\"https://api.tvmaze.com/shows/13615\",\"name\":\"My
+        Hero Academia\"}}},{\"id\":1121023,\"url\":\"https://www.tvmaze.com/episodes/1121023/my-hero-academia-2x14-bizarre-gran-torino-appears\",\"name\":\"Bizarre!
+        Gran Torino Appears\",\"season\":2,\"number\":14,\"type\":\"regular\",\"airdate\":\"2017-07-08\",\"airtime\":\"17:30\",\"airstamp\":\"2017-07-08T08:30:00+00:00\",\"runtime\":25,\"rating\":{\"average\":8.6},\"image\":{\"medium\":\"https://static.tvmaze.com/uploads/images/medium_landscape/422/1056673.jpg\",\"original\":\"https://static.tvmaze.com/uploads/images/original_untouched/422/1056673.jpg\"},\"summary\":\"<p>While
+        everyone adjusts to their new tasks, Izuku starts training with Gran Torino,
+        the same man who taught All Might.</p>\",\"_links\":{\"self\":{\"href\":\"https://api.tvmaze.com/episodes/1121023\"},\"show\":{\"href\":\"https://api.tvmaze.com/shows/13615\",\"name\":\"My
+        Hero Academia\"}}},{\"id\":1121024,\"url\":\"https://www.tvmaze.com/episodes/1121024/my-hero-academia-2x15-midoriya-and-shigaraki\",\"name\":\"Midoriya
+        and Shigaraki\",\"season\":2,\"number\":15,\"type\":\"regular\",\"airdate\":\"2017-07-15\",\"airtime\":\"17:30\",\"airstamp\":\"2017-07-15T08:30:00+00:00\",\"runtime\":25,\"rating\":{\"average\":8.5},\"image\":{\"medium\":\"https://static.tvmaze.com/uploads/images/medium_landscape/120/301544.jpg\",\"original\":\"https://static.tvmaze.com/uploads/images/original_untouched/120/301544.jpg\"},\"summary\":\"<p>The
+        U.A. students are finally starting to get the hang of their internships, but
+        Izuku has much more to learn about One For All.</p>\",\"_links\":{\"self\":{\"href\":\"https://api.tvmaze.com/episodes/1121024\"},\"show\":{\"href\":\"https://api.tvmaze.com/shows/13615\",\"name\":\"My
+        Hero Academia\"}}},{\"id\":1121025,\"url\":\"https://www.tvmaze.com/episodes/1121025/my-hero-academia-2x16-hero-killer-stain-vs-ua-students\",\"name\":\"Hero
+        Killer: Stain vs U.A. Students\",\"season\":2,\"number\":16,\"type\":\"regular\",\"airdate\":\"2017-07-22\",\"airtime\":\"17:30\",\"airstamp\":\"2017-07-22T08:30:00+00:00\",\"runtime\":25,\"rating\":{\"average\":9},\"image\":{\"medium\":\"https://static.tvmaze.com/uploads/images/medium_landscape/121/304133.jpg\",\"original\":\"https://static.tvmaze.com/uploads/images/original_untouched/121/304133.jpg\"},\"summary\":\"<p>Stain
+        strikes again, and this time some U.A. students are around when it happens.
+        Will they be able to hold him off until the pros come?</p>\",\"_links\":{\"self\":{\"href\":\"https://api.tvmaze.com/episodes/1121025\"},\"show\":{\"href\":\"https://api.tvmaze.com/shows/13615\",\"name\":\"My
+        Hero Academia\"}}},{\"id\":1121026,\"url\":\"https://www.tvmaze.com/episodes/1121026/my-hero-academia-2x17-climax\",\"name\":\"Climax\",\"season\":2,\"number\":17,\"type\":\"regular\",\"airdate\":\"2017-07-29\",\"airtime\":\"17:30\",\"airstamp\":\"2017-07-29T08:30:00+00:00\",\"runtime\":25,\"rating\":{\"average\":9.3},\"image\":{\"medium\":\"https://static.tvmaze.com/uploads/images/medium_landscape/122/306285.jpg\",\"original\":\"https://static.tvmaze.com/uploads/images/original_untouched/122/306285.jpg\"},\"summary\":\"<p>It
+        all comes to a head as Izuku, Iida, and Todoroki face off against Stain while
+        the pro heroes in Hosu City fight against the Nomus.</p>\",\"_links\":{\"self\":{\"href\":\"https://api.tvmaze.com/episodes/1121026\"},\"show\":{\"href\":\"https://api.tvmaze.com/shows/13615\",\"name\":\"My
+        Hero Academia\"}}},{\"id\":1121027,\"url\":\"https://www.tvmaze.com/episodes/1121027/my-hero-academia-2x18-the-aftermath-of-hero-killer-stain\",\"name\":\"The
+        Aftermath of Hero Killer: Stain\",\"season\":2,\"number\":18,\"type\":\"regular\",\"airdate\":\"2017-08-05\",\"airtime\":\"17:30\",\"airstamp\":\"2017-08-05T08:30:00+00:00\",\"runtime\":25,\"rating\":{\"average\":8.7},\"image\":{\"medium\":\"https://static.tvmaze.com/uploads/images/medium_landscape/422/1056676.jpg\",\"original\":\"https://static.tvmaze.com/uploads/images/original_untouched/422/1056676.jpg\"},\"summary\":\"<p>Stain
+        is finally captured, but now the hero community must deal with the consequences
+        of their actions.</p>\",\"_links\":{\"self\":{\"href\":\"https://api.tvmaze.com/episodes/1121027\"},\"show\":{\"href\":\"https://api.tvmaze.com/shows/13615\",\"name\":\"My
+        Hero Academia\"}}},{\"id\":1121028,\"url\":\"https://www.tvmaze.com/episodes/1121028/my-hero-academia-2x19-everyones-internships\",\"name\":\"Everyone's
+        Internships\",\"season\":2,\"number\":19,\"type\":\"regular\",\"airdate\":\"2017-08-12\",\"airtime\":\"17:30\",\"airstamp\":\"2017-08-12T08:30:00+00:00\",\"runtime\":25,\"rating\":{\"average\":7.9},\"image\":{\"medium\":\"https://static.tvmaze.com/uploads/images/medium_landscape/124/310302.jpg\",\"original\":\"https://static.tvmaze.com/uploads/images/original_untouched/124/310302.jpg\"},\"summary\":\"<p>As
+        Izuku, Iida, and Todoroki recover from their fight with Stain, the other members
+        of Class 1-A work hard at their own internships.</p>\",\"_links\":{\"self\":{\"href\":\"https://api.tvmaze.com/episodes/1121028\"},\"show\":{\"href\":\"https://api.tvmaze.com/shows/13615\",\"name\":\"My
+        Hero Academia\"}}},{\"id\":1121029,\"url\":\"https://www.tvmaze.com/episodes/1121029/my-hero-academia-2x20-listen-up-a-tale-from-the-past\",\"name\":\"Listen
+        Up!! A Tale from the Past\",\"season\":2,\"number\":20,\"type\":\"regular\",\"airdate\":\"2017-08-19\",\"airtime\":\"17:30\",\"airstamp\":\"2017-08-19T08:30:00+00:00\",\"runtime\":25,\"rating\":{\"average\":8.4},\"image\":{\"medium\":\"https://static.tvmaze.com/uploads/images/medium_landscape/422/1056678.jpg\",\"original\":\"https://static.tvmaze.com/uploads/images/original_untouched/422/1056678.jpg\"},\"summary\":\"<p>The
+        students return to their daily lives while All Might has a special history
+        lesson for Izuku. It's time to learn about One For All!</p>\",\"_links\":{\"self\":{\"href\":\"https://api.tvmaze.com/episodes/1121029\"},\"show\":{\"href\":\"https://api.tvmaze.com/shows/13615\",\"name\":\"My
+        Hero Academia\"}}},{\"id\":1121030,\"url\":\"https://www.tvmaze.com/episodes/1121030/my-hero-academia-2x21-gear-up-for-final-exams\",\"name\":\"Gear
+        Up for Final Exams\",\"season\":2,\"number\":21,\"type\":\"regular\",\"airdate\":\"2017-09-02\",\"airtime\":\"17:30\",\"airstamp\":\"2017-09-02T08:30:00+00:00\",\"runtime\":25,\"rating\":{\"average\":8.5},\"image\":{\"medium\":\"https://static.tvmaze.com/uploads/images/medium_landscape/126/315784.jpg\",\"original\":\"https://static.tvmaze.com/uploads/images/original_untouched/126/315784.jpg\"},\"summary\":\"<p>Finals
+        are coming up, and Class 1-A is going to need more than a cram session. This
+        year, the teachers are changing the practical exams.</p>\",\"_links\":{\"self\":{\"href\":\"https://api.tvmaze.com/episodes/1121030\"},\"show\":{\"href\":\"https://api.tvmaze.com/shows/13615\",\"name\":\"My
+        Hero Academia\"}}},{\"id\":1121031,\"url\":\"https://www.tvmaze.com/episodes/1121031/my-hero-academia-2x22-yaoyorozu-rising\",\"name\":\"Yaoyorozu:
+        Rising\",\"season\":2,\"number\":22,\"type\":\"regular\",\"airdate\":\"2017-09-09\",\"airtime\":\"17:30\",\"airstamp\":\"2017-09-09T08:30:00+00:00\",\"runtime\":25,\"rating\":{\"average\":8.8},\"image\":{\"medium\":\"https://static.tvmaze.com/uploads/images/medium_landscape/127/318108.jpg\",\"original\":\"https://static.tvmaze.com/uploads/images/original_untouched/127/318108.jpg\"},\"summary\":\"<p>The
+        exams are turning out to be much more challenging than the students expected.
+        Can any of the teams hold their own against a teacher?</p>\",\"_links\":{\"self\":{\"href\":\"https://api.tvmaze.com/episodes/1121031\"},\"show\":{\"href\":\"https://api.tvmaze.com/shows/13615\",\"name\":\"My
+        Hero Academia\"}}},{\"id\":1121032,\"url\":\"https://www.tvmaze.com/episodes/1121032/my-hero-academia-2x23-stripping-the-varnish\",\"name\":\"Stripping
+        the Varnish\",\"season\":2,\"number\":23,\"type\":\"regular\",\"airdate\":\"2017-09-16\",\"airtime\":\"17:30\",\"airstamp\":\"2017-09-16T08:30:00+00:00\",\"runtime\":25,\"rating\":{\"average\":7.9},\"image\":{\"medium\":\"https://static.tvmaze.com/uploads/images/medium_landscape/128/320227.jpg\",\"original\":\"https://static.tvmaze.com/uploads/images/original_untouched/128/320227.jpg\"},\"summary\":\"<p>As
+        the students of Class 1-A fight in their practical exams, their resolve to
+        become heroes is put to the test.</p>\",\"_links\":{\"self\":{\"href\":\"https://api.tvmaze.com/episodes/1121032\"},\"show\":{\"href\":\"https://api.tvmaze.com/shows/13615\",\"name\":\"My
+        Hero Academia\"}}},{\"id\":1121033,\"url\":\"https://www.tvmaze.com/episodes/1121033/my-hero-academia-2x24-katsuki-bakugo-origin\",\"name\":\"Katsuki
+        Bakugo: Origin\",\"season\":2,\"number\":24,\"type\":\"regular\",\"airdate\":\"2017-09-23\",\"airtime\":\"17:30\",\"airstamp\":\"2017-09-23T08:30:00+00:00\",\"runtime\":25,\"rating\":{\"average\":8.6},\"image\":{\"medium\":\"https://static.tvmaze.com/uploads/images/medium_landscape/128/321794.jpg\",\"original\":\"https://static.tvmaze.com/uploads/images/original_untouched/128/321794.jpg\"},\"summary\":\"<p>Midoriya
+        and Bakugo begin their match with All Might but the two of them have different
+        plans.</p>\",\"_links\":{\"self\":{\"href\":\"https://api.tvmaze.com/episodes/1121033\"},\"show\":{\"href\":\"https://api.tvmaze.com/shows/13615\",\"name\":\"My
+        Hero Academia\"}}},{\"id\":1121034,\"url\":\"https://www.tvmaze.com/episodes/1121034/my-hero-academia-2x25-encounter\",\"name\":\"Encounter\",\"season\":2,\"number\":25,\"type\":\"regular\",\"airdate\":\"2017-09-30\",\"airtime\":\"17:30\",\"airstamp\":\"2017-09-30T08:30:00+00:00\",\"runtime\":25,\"rating\":{\"average\":8.6},\"image\":{\"medium\":\"https://static.tvmaze.com/uploads/images/medium_landscape/129/324072.jpg\",\"original\":\"https://static.tvmaze.com/uploads/images/original_untouched/129/324072.jpg\"},\"summary\":\"<p>The
+        league of villains has two people wanting to join them. UA students go to
+        the mall. When they're at the mall everyone goes off on their own leaving
+        Midoriya by himself where he encounters Tomura Shigaraki.</p>\",\"_links\":{\"self\":{\"href\":\"https://api.tvmaze.com/episodes/1121034\"},\"show\":{\"href\":\"https://api.tvmaze.com/shows/13615\",\"name\":\"My
+        Hero Academia\"}}},{\"id\":1374298,\"url\":\"https://www.tvmaze.com/episodes/1374298/my-hero-academia-3x01-game-start\",\"name\":\"Game
+        Start\",\"season\":3,\"number\":1,\"type\":\"regular\",\"airdate\":\"2018-04-07\",\"airtime\":\"17:00\",\"airstamp\":\"2018-04-07T08:00:00+00:00\",\"runtime\":25,\"rating\":{\"average\":7.2},\"image\":{\"medium\":\"https://static.tvmaze.com/uploads/images/medium_landscape/193/484332.jpg\",\"original\":\"https://static.tvmaze.com/uploads/images/original_untouched/193/484332.jpg\"},\"summary\":\"<p>A
+        recap episode highlighting the first 2 seasons as Class-1A and Class-1B prepare
+        to start summer camp.</p>\",\"_links\":{\"self\":{\"href\":\"https://api.tvmaze.com/episodes/1374298\"},\"show\":{\"href\":\"https://api.tvmaze.com/shows/13615\",\"name\":\"My
+        Hero Academia\"}}},{\"id\":1441364,\"url\":\"https://www.tvmaze.com/episodes/1441364/my-hero-academia-3x02-wild-wild-pussycats\",\"name\":\"Wild,
+        Wild Pussycats\",\"season\":3,\"number\":2,\"type\":\"regular\",\"airdate\":\"2018-04-14\",\"airtime\":\"17:00\",\"airstamp\":\"2018-04-14T08:00:00+00:00\",\"runtime\":25,\"rating\":{\"average\":7.7},\"image\":{\"medium\":\"https://static.tvmaze.com/uploads/images/medium_landscape/193/484333.jpg\",\"original\":\"https://static.tvmaze.com/uploads/images/original_untouched/193/484333.jpg\"},\"summary\":\"<p>The
+        kids arrive at camp, where they will be subjected to hard work like they've
+        never experienced before.</p>\",\"_links\":{\"self\":{\"href\":\"https://api.tvmaze.com/episodes/1441364\"},\"show\":{\"href\":\"https://api.tvmaze.com/shows/13615\",\"name\":\"My
+        Hero Academia\"}}},{\"id\":1442240,\"url\":\"https://www.tvmaze.com/episodes/1442240/my-hero-academia-3x03-kota\",\"name\":\"Kota\",\"season\":3,\"number\":3,\"type\":\"regular\",\"airdate\":\"2018-04-21\",\"airtime\":\"17:00\",\"airstamp\":\"2018-04-21T08:00:00+00:00\",\"runtime\":25,\"rating\":{\"average\":7.9},\"image\":{\"medium\":\"https://static.tvmaze.com/uploads/images/medium_landscape/193/484334.jpg\",\"original\":\"https://static.tvmaze.com/uploads/images/original_untouched/193/484334.jpg\"},\"summary\":\"<p>Midoriya
+        finds out more about Kota and why he feels so strongly about heroes as a small
+        but competent group of villains threaten to endanger the lives of everyone
+        in the camp.</p>\",\"_links\":{\"self\":{\"href\":\"https://api.tvmaze.com/episodes/1442240\"},\"show\":{\"href\":\"https://api.tvmaze.com/shows/13615\",\"name\":\"My
+        Hero Academia\"}}},{\"id\":1442241,\"url\":\"https://www.tvmaze.com/episodes/1442241/my-hero-academia-3x04-my-hero\",\"name\":\"My
+        Hero\",\"season\":3,\"number\":4,\"type\":\"regular\",\"airdate\":\"2018-04-28\",\"airtime\":\"17:00\",\"airstamp\":\"2018-04-28T08:00:00+00:00\",\"runtime\":25,\"rating\":{\"average\":9.6},\"image\":{\"medium\":\"https://static.tvmaze.com/uploads/images/medium_landscape/193/484335.jpg\",\"original\":\"https://static.tvmaze.com/uploads/images/original_untouched/193/484335.jpg\"},\"summary\":\"<p>The
+        villains launch their attack, and only Izuku knows where Kota is. Can he get
+        to him in time?</p>\",\"_links\":{\"self\":{\"href\":\"https://api.tvmaze.com/episodes/1442241\"},\"show\":{\"href\":\"https://api.tvmaze.com/shows/13615\",\"name\":\"My
+        Hero Academia\"}}},{\"id\":1442242,\"url\":\"https://www.tvmaze.com/episodes/1442242/my-hero-academia-3x05-drive-it-home-iron-fist\",\"name\":\"Drive
+        It Home, Iron Fist!!!\",\"season\":3,\"number\":5,\"type\":\"regular\",\"airdate\":\"2018-05-05\",\"airtime\":\"17:00\",\"airstamp\":\"2018-05-05T08:00:00+00:00\",\"runtime\":25,\"rating\":{\"average\":8.6},\"image\":{\"medium\":\"https://static.tvmaze.com/uploads/images/medium_landscape/193/484336.jpg\",\"original\":\"https://static.tvmaze.com/uploads/images/original_untouched/193/484336.jpg\"},\"summary\":\"<p>As
+        the students and teachers retaliate against the villains, two students take
+        it into their own hands to handle the unknown gas swirling across the forest.</p>\",\"_links\":{\"self\":{\"href\":\"https://api.tvmaze.com/episodes/1442242\"},\"show\":{\"href\":\"https://api.tvmaze.com/shows/13615\",\"name\":\"My
+        Hero Academia\"}}},{\"id\":1444304,\"url\":\"https://www.tvmaze.com/episodes/1444304/my-hero-academia-3x06-roaring-upheaval\",\"name\":\"Roaring
+        Upheaval\",\"season\":3,\"number\":6,\"type\":\"regular\",\"airdate\":\"2018-05-12\",\"airtime\":\"17:00\",\"airstamp\":\"2018-05-12T08:00:00+00:00\",\"runtime\":25,\"rating\":{\"average\":8.4},\"image\":{\"medium\":\"https://static.tvmaze.com/uploads/images/medium_landscape/193/484337.jpg\",\"original\":\"https://static.tvmaze.com/uploads/images/original_untouched/193/484337.jpg\"},\"summary\":\"<p>The
+        students and teachers of U.A. are still fighting in the woods, but has the
+        Vanguard Action Squad accomplished its mission already?.</p>\",\"_links\":{\"self\":{\"href\":\"https://api.tvmaze.com/episodes/1444304\"},\"show\":{\"href\":\"https://api.tvmaze.com/shows/13615\",\"name\":\"My
+        Hero Academia\"}}},{\"id\":1444305,\"url\":\"https://www.tvmaze.com/episodes/1444305/my-hero-academia-3x07-what-a-twist\",\"name\":\"What
+        a Twist!\",\"season\":3,\"number\":7,\"type\":\"regular\",\"airdate\":\"2018-05-19\",\"airtime\":\"17:00\",\"airstamp\":\"2018-05-19T08:00:00+00:00\",\"runtime\":25,\"rating\":{\"average\":8.5},\"image\":{\"medium\":\"https://static.tvmaze.com/uploads/images/medium_landscape/193/484338.jpg\",\"original\":\"https://static.tvmaze.com/uploads/images/original_untouched/193/484338.jpg\"},\"summary\":\"<p>The
+        battle at the training camp concludes, and now the students and teachers of
+        U.A. have to deal with the aftermath.</p>\",\"_links\":{\"self\":{\"href\":\"https://api.tvmaze.com/episodes/1444305\"},\"show\":{\"href\":\"https://api.tvmaze.com/shows/13615\",\"name\":\"My
+        Hero Academia\"}}},{\"id\":1444306,\"url\":\"https://www.tvmaze.com/episodes/1444306/my-hero-academia-3x08-from-iida-to-midoriya\",\"name\":\"From
+        Iida to Midoriya\",\"season\":3,\"number\":8,\"type\":\"regular\",\"airdate\":\"2018-05-26\",\"airtime\":\"17:00\",\"airstamp\":\"2018-05-26T08:00:00+00:00\",\"runtime\":25,\"rating\":{\"average\":8.2},\"image\":{\"medium\":\"https://static.tvmaze.com/uploads/images/medium_landscape/193/484339.jpg\",\"original\":\"https://static.tvmaze.com/uploads/images/original_untouched/193/484339.jpg\"},\"summary\":\"<p>Todoroki,
+        Kirishima, and Midoriya want to go after Bakugo, but the class rep is standing
+        in their way. Meanwhile, Shigaraki makes Bakugo an offer</p>\",\"_links\":{\"self\":{\"href\":\"https://api.tvmaze.com/episodes/1444306\"},\"show\":{\"href\":\"https://api.tvmaze.com/shows/13615\",\"name\":\"My
+        Hero Academia\"}}},{\"id\":1444307,\"url\":\"https://www.tvmaze.com/episodes/1444307/my-hero-academia-3x09-all-for-one\",\"name\":\"All
+        for One\",\"season\":3,\"number\":9,\"type\":\"regular\",\"airdate\":\"2018-06-02\",\"airtime\":\"17:00\",\"airstamp\":\"2018-06-02T08:00:00+00:00\",\"runtime\":25,\"rating\":{\"average\":8.8},\"image\":{\"medium\":\"https://static.tvmaze.com/uploads/images/medium_landscape/422/1056839.jpg\",\"original\":\"https://static.tvmaze.com/uploads/images/original_untouched/422/1056839.jpg\"},\"summary\":\"<p>The
+        heroes and U.A. students close in on the League of Villains' hideouts, but
+        the League still has an ace up its sleeve.</p>\",\"_links\":{\"self\":{\"href\":\"https://api.tvmaze.com/episodes/1444307\"},\"show\":{\"href\":\"https://api.tvmaze.com/shows/13615\",\"name\":\"My
+        Hero Academia\"}}},{\"id\":1444308,\"url\":\"https://www.tvmaze.com/episodes/1444308/my-hero-academia-3x10-symbol-of-peace\",\"name\":\"Symbol
+        of Peace\",\"season\":3,\"number\":10,\"type\":\"regular\",\"airdate\":\"2018-06-09\",\"airtime\":\"17:00\",\"airstamp\":\"2018-06-09T08:00:00+00:00\",\"runtime\":25,\"rating\":{\"average\":9.2},\"image\":{\"medium\":\"https://static.tvmaze.com/uploads/images/medium_landscape/193/484341.jpg\",\"original\":\"https://static.tvmaze.com/uploads/images/original_untouched/193/484341.jpg\"},\"summary\":\"<p>As
+        the fight against the League of Villains escalates, can the U.A. students
+        get Bakugo out in time for All Might to make a big comeback?</p>\",\"_links\":{\"self\":{\"href\":\"https://api.tvmaze.com/episodes/1444308\"},\"show\":{\"href\":\"https://api.tvmaze.com/shows/13615\",\"name\":\"My
+        Hero Academia\"}}},{\"id\":1444309,\"url\":\"https://www.tvmaze.com/episodes/1444309/my-hero-academia-3x11-one-for-all\",\"name\":\"One
+        for All\",\"season\":3,\"number\":11,\"type\":\"regular\",\"airdate\":\"2018-06-16\",\"airtime\":\"17:00\",\"airstamp\":\"2018-06-16T08:00:00+00:00\",\"runtime\":25,\"rating\":{\"average\":9.8},\"image\":{\"medium\":\"https://static.tvmaze.com/uploads/images/medium_landscape/422/1056857.jpg\",\"original\":\"https://static.tvmaze.com/uploads/images/original_untouched/422/1056857.jpg\"},\"summary\":\"<p>All
+        Might's time is running out as he faces his ultimate nemesis head on. Will
+        he finally be able to defeat All For One once and for all?</p>\",\"_links\":{\"self\":{\"href\":\"https://api.tvmaze.com/episodes/1444309\"},\"show\":{\"href\":\"https://api.tvmaze.com/shows/13615\",\"name\":\"My
+        Hero Academia\"}}},{\"id\":1444310,\"url\":\"https://www.tvmaze.com/episodes/1444310/my-hero-academia-3x12-end-of-the-beginning-beginning-of-the-end\",\"name\":\"End
+        of the Beginning, Beginning of the End\",\"season\":3,\"number\":12,\"type\":\"regular\",\"airdate\":\"2018-06-23\",\"airtime\":\"17:00\",\"airstamp\":\"2018-06-23T08:00:00+00:00\",\"runtime\":25,\"rating\":{\"average\":8.9},\"image\":{\"medium\":\"https://static.tvmaze.com/uploads/images/medium_landscape/193/484344.jpg\",\"original\":\"https://static.tvmaze.com/uploads/images/original_untouched/193/484344.jpg\"},\"summary\":\"<p>All
+        Might has finally retired and is counting on someone to take his place, but
+        this is only the beginning.</p>\",\"_links\":{\"self\":{\"href\":\"https://api.tvmaze.com/episodes/1444310\"},\"show\":{\"href\":\"https://api.tvmaze.com/shows/13615\",\"name\":\"My
+        Hero Academia\"}}},{\"id\":1453473,\"url\":\"https://www.tvmaze.com/episodes/1453473/my-hero-academia-3x13-moving-into-dorms\",\"name\":\"Moving
+        Into Dorms\",\"season\":3,\"number\":13,\"type\":\"regular\",\"airdate\":\"2018-06-30\",\"airtime\":\"17:00\",\"airstamp\":\"2018-06-30T08:00:00+00:00\",\"runtime\":25,\"rating\":{\"average\":7.9},\"image\":{\"medium\":\"https://static.tvmaze.com/uploads/images/medium_landscape/193/484345.jpg\",\"original\":\"https://static.tvmaze.com/uploads/images/original_untouched/193/484345.jpg\"},\"summary\":\"<p>The
+        students of Class 1-A move into the dorms and have a competition to determine
+        who has the best room as they settle in.</p>\",\"_links\":{\"self\":{\"href\":\"https://api.tvmaze.com/episodes/1453473\"},\"show\":{\"href\":\"https://api.tvmaze.com/shows/13615\",\"name\":\"My
+        Hero Academia\"}}},{\"id\":1477772,\"url\":\"https://www.tvmaze.com/episodes/1477772/my-hero-academia-3x14-create-those-ultimate-moves\",\"name\":\"Create
+        Those Ultimate Moves\",\"season\":3,\"number\":14,\"type\":\"regular\",\"airdate\":\"2018-07-14\",\"airtime\":\"17:00\",\"airstamp\":\"2018-07-14T08:00:00+00:00\",\"runtime\":25,\"rating\":{\"average\":7.7},\"image\":{\"medium\":\"https://static.tvmaze.com/uploads/images/medium_landscape/422/1057189.jpg\",\"original\":\"https://static.tvmaze.com/uploads/images/original_untouched/422/1057189.jpg\"},\"summary\":\"<p>Class
+        1-A works on developing their Quirks and creating ultimate moves in order
+        to get ready for the provisional hero licensing exam.</p>\",\"_links\":{\"self\":{\"href\":\"https://api.tvmaze.com/episodes/1477772\"},\"show\":{\"href\":\"https://api.tvmaze.com/shows/13615\",\"name\":\"My
+        Hero Academia\"}}},{\"id\":1497409,\"url\":\"https://www.tvmaze.com/episodes/1497409/my-hero-academia-3x15-the-test\",\"name\":\"The
+        Test\",\"season\":3,\"number\":15,\"type\":\"regular\",\"airdate\":\"2018-07-21\",\"airtime\":\"17:00\",\"airstamp\":\"2018-07-21T08:00:00+00:00\",\"runtime\":25,\"rating\":{\"average\":8},\"image\":{\"medium\":\"https://static.tvmaze.com/uploads/images/medium_landscape/422/1057190.jpg\",\"original\":\"https://static.tvmaze.com/uploads/images/original_untouched/422/1057190.jpg\"},\"summary\":\"<p>Izuku
+        and his classmates make some final adjustments to their ultimate moves and
+        then head off to the provisional licensing exam.</p>\",\"_links\":{\"self\":{\"href\":\"https://api.tvmaze.com/episodes/1497409\"},\"show\":{\"href\":\"https://api.tvmaze.com/shows/13615\",\"name\":\"My
+        Hero Academia\"}}},{\"id\":1497410,\"url\":\"https://www.tvmaze.com/episodes/1497410/my-hero-academia-3x16-shiketsu-high-lurking\",\"name\":\"Shiketsu
+        High Lurking\",\"season\":3,\"number\":16,\"type\":\"regular\",\"airdate\":\"2018-07-28\",\"airtime\":\"17:00\",\"airstamp\":\"2018-07-28T08:00:00+00:00\",\"runtime\":25,\"rating\":{\"average\":8.1},\"image\":{\"medium\":\"https://static.tvmaze.com/uploads/images/medium_landscape/193/484348.jpg\",\"original\":\"https://static.tvmaze.com/uploads/images/original_untouched/193/484348.jpg\"},\"summary\":\"<p>The
+        provisional licensing exam has begun, and everyone's after Class 1-A. Can
+        they last long enough to pass this first test?</p>\",\"_links\":{\"self\":{\"href\":\"https://api.tvmaze.com/episodes/1497410\"},\"show\":{\"href\":\"https://api.tvmaze.com/shows/13615\",\"name\":\"My
+        Hero Academia\"}}},{\"id\":1497411,\"url\":\"https://www.tvmaze.com/episodes/1497411/my-hero-academia-3x17-class-1-a\",\"name\":\"Class
+        1-A\",\"season\":3,\"number\":17,\"type\":\"regular\",\"airdate\":\"2018-08-04\",\"airtime\":\"17:00\",\"airstamp\":\"2018-08-04T08:00:00+00:00\",\"runtime\":25,\"rating\":{\"average\":8.1},\"image\":{\"medium\":\"https://static.tvmaze.com/uploads/images/medium_landscape/193/484350.jpg\",\"original\":\"https://static.tvmaze.com/uploads/images/original_untouched/193/484350.jpg\"},\"summary\":\"<p>Todoroki's
+        on his own against Seijin High, and Yaoyorozu's group is pitted against Seiai
+        Academy as they and the rest of Class 1-A fight to pass the first test.</p>\",\"_links\":{\"self\":{\"href\":\"https://api.tvmaze.com/episodes/1497411\"},\"show\":{\"href\":\"https://api.tvmaze.com/shows/13615\",\"name\":\"My
+        Hero Academia\"}}},{\"id\":1508273,\"url\":\"https://www.tvmaze.com/episodes/1508273/my-hero-academia-3x18-rush\",\"name\":\"RUSH!\",\"season\":3,\"number\":18,\"type\":\"regular\",\"airdate\":\"2018-08-11\",\"airtime\":\"17:00\",\"airstamp\":\"2018-08-11T08:00:00+00:00\",\"runtime\":25,\"rating\":{\"average\":7.9},\"image\":{\"medium\":\"https://static.tvmaze.com/uploads/images/medium_landscape/193/484356.jpg\",\"original\":\"https://static.tvmaze.com/uploads/images/original_untouched/193/484356.jpg\"},\"summary\":\"<p>It's
+        down to the final minutes of the first test of the provisional licensing exam
+        and almost half of Class A is still left.</p>\",\"_links\":{\"self\":{\"href\":\"https://api.tvmaze.com/episodes/1508273\"},\"show\":{\"href\":\"https://api.tvmaze.com/shows/13615\",\"name\":\"My
+        Hero Academia\"}}},{\"id\":1508274,\"url\":\"https://www.tvmaze.com/episodes/1508274/my-hero-academia-3x19-rescue-exercises\",\"name\":\"Rescue
+        Exercises\",\"season\":3,\"number\":19,\"type\":\"regular\",\"airdate\":\"2018-08-18\",\"airtime\":\"17:00\",\"airstamp\":\"2018-08-18T08:00:00+00:00\",\"runtime\":25,\"rating\":{\"average\":8},\"image\":{\"medium\":\"https://static.tvmaze.com/uploads/images/medium_landscape/193/484360.jpg\",\"original\":\"https://static.tvmaze.com/uploads/images/original_untouched/193/484360.jpg\"},\"summary\":\"<p>The
+        second test of the provisional licensing exam has begun, and the hero candidates
+        are suddenly thrust into a rescue operation.</p>\",\"_links\":{\"self\":{\"href\":\"https://api.tvmaze.com/episodes/1508274\"},\"show\":{\"href\":\"https://api.tvmaze.com/shows/13615\",\"name\":\"My
+        Hero Academia\"}}},{\"id\":1508275,\"url\":\"https://www.tvmaze.com/episodes/1508275/my-hero-academia-3x20-save-the-world-with-love\",\"name\":\"Save
+        the World with Love!\",\"season\":3,\"number\":20,\"type\":\"regular\",\"airdate\":\"2018-08-25\",\"airtime\":\"17:00\",\"airstamp\":\"2018-08-25T08:00:00+00:00\",\"runtime\":25,\"rating\":{\"average\":6.8},\"image\":{\"medium\":\"https://static.tvmaze.com/uploads/images/medium_landscape/193/484361.jpg\",\"original\":\"https://static.tvmaze.com/uploads/images/original_untouched/193/484361.jpg\"},\"summary\":\"<p>We
+        take a break from the provisional licensing exam to visit a class held before
+        the summer training camp.</p>\",\"_links\":{\"self\":{\"href\":\"https://api.tvmaze.com/episodes/1508275\"},\"show\":{\"href\":\"https://api.tvmaze.com/shows/13615\",\"name\":\"My
+        Hero Academia\"}}},{\"id\":1509335,\"url\":\"https://www.tvmaze.com/episodes/1509335/my-hero-academia-3x21-whats-the-big-idea\",\"name\":\"What's
+        the Big Idea?\",\"season\":3,\"number\":21,\"type\":\"regular\",\"airdate\":\"2018-09-01\",\"airtime\":\"17:00\",\"airstamp\":\"2018-09-01T08:00:00+00:00\",\"runtime\":25,\"rating\":{\"average\":8.3},\"image\":{\"medium\":\"https://static.tvmaze.com/uploads/images/medium_landscape/193/484363.jpg\",\"original\":\"https://static.tvmaze.com/uploads/images/original_untouched/193/484363.jpg\"},\"summary\":\"<p>The
+        exam nears its end, but Izuku and the other hero candidates must fend off
+        Gang Orca to finish the rescue mission.</p>\",\"_links\":{\"self\":{\"href\":\"https://api.tvmaze.com/episodes/1509335\"},\"show\":{\"href\":\"https://api.tvmaze.com/shows/13615\",\"name\":\"My
+        Hero Academia\"}}},{\"id\":1509336,\"url\":\"https://www.tvmaze.com/episodes/1509336/my-hero-academia-3x22-a-talk-about-your-quirk\",\"name\":\"A
+        Talk About Your Quirk\",\"season\":3,\"number\":22,\"type\":\"regular\",\"airdate\":\"2018-09-08\",\"airtime\":\"17:00\",\"airstamp\":\"2018-09-08T08:00:00+00:00\",\"runtime\":25,\"rating\":{\"average\":8.3},\"image\":{\"medium\":\"https://static.tvmaze.com/uploads/images/medium_landscape/193/484365.jpg\",\"original\":\"https://static.tvmaze.com/uploads/images/original_untouched/193/484365.jpg\"},\"summary\":\"<p>While
+        the U.A. students finish up the provisional licensing exam and get their results,
+        All Might has a talk with All For One.</p>\",\"_links\":{\"self\":{\"href\":\"https://api.tvmaze.com/episodes/1509336\"},\"show\":{\"href\":\"https://api.tvmaze.com/shows/13615\",\"name\":\"My
+        Hero Academia\"}}},{\"id\":1509337,\"url\":\"https://www.tvmaze.com/episodes/1509337/my-hero-academia-3x23-deku-vs-kacchan-part-2\",\"name\":\"Deku
+        vs. Kacchan, Part 2\",\"season\":3,\"number\":23,\"type\":\"regular\",\"airdate\":\"2018-09-15\",\"airtime\":\"17:00\",\"airstamp\":\"2018-09-15T08:00:00+00:00\",\"runtime\":25,\"rating\":{\"average\":9},\"image\":{\"medium\":\"https://static.tvmaze.com/uploads/images/medium_landscape/193/484366.jpg\",\"original\":\"https://static.tvmaze.com/uploads/images/original_untouched/193/484366.jpg\"},\"summary\":\"<p>Following
+        the provisional licensing exam, Izuku tries out his Shoot Style on Bakugo
+        as they have a heart-to-heart through their fight.</p>\",\"_links\":{\"self\":{\"href\":\"https://api.tvmaze.com/episodes/1509337\"},\"show\":{\"href\":\"https://api.tvmaze.com/shows/13615\",\"name\":\"My
+        Hero Academia\"}}},{\"id\":1509338,\"url\":\"https://www.tvmaze.com/episodes/1509338/my-hero-academia-3x24-a-season-for-encounters\",\"name\":\"A
+        Season for Encounters\",\"season\":3,\"number\":24,\"type\":\"regular\",\"airdate\":\"2018-09-22\",\"airtime\":\"17:00\",\"airstamp\":\"2018-09-22T08:00:00+00:00\",\"runtime\":25,\"rating\":{\"average\":8.2},\"image\":{\"medium\":\"https://static.tvmaze.com/uploads/images/medium_landscape/422/1057314.jpg\",\"original\":\"https://static.tvmaze.com/uploads/images/original_untouched/422/1057314.jpg\"},\"summary\":\"<p>The
+        world has changed for villains and heroes alike in the weeks after All Might's
+        fight with All For One, and the U.A. students start their second semester.</p>\",\"_links\":{\"self\":{\"href\":\"https://api.tvmaze.com/episodes/1509338\"},\"show\":{\"href\":\"https://api.tvmaze.com/shows/13615\",\"name\":\"My
+        Hero Academia\"}}},{\"id\":1509339,\"url\":\"https://www.tvmaze.com/episodes/1509339/my-hero-academia-3x25-unrivaled\",\"name\":\"Unrivaled\",\"season\":3,\"number\":25,\"type\":\"regular\",\"airdate\":\"2018-09-29\",\"airtime\":\"17:00\",\"airstamp\":\"2018-09-29T08:00:00+00:00\",\"runtime\":25,\"rating\":{\"average\":8.6},\"image\":{\"medium\":\"https://static.tvmaze.com/uploads/images/medium_landscape/193/484369.jpg\",\"original\":\"https://static.tvmaze.com/uploads/images/original_untouched/193/484369.jpg\"},\"summary\":\"<p>The
+        students of Class 1-A learn about work studies from the Big Three. Meanwhile,
+        the villains also prepare their next steps.</p>\",\"_links\":{\"self\":{\"href\":\"https://api.tvmaze.com/episodes/1509339\"},\"show\":{\"href\":\"https://api.tvmaze.com/shows/13615\",\"name\":\"My
+        Hero Academia\"}}},{\"id\":1669750,\"url\":\"https://www.tvmaze.com/episodes/1669750/my-hero-academia-4x01-the-scoop-on-ua-class-1-a\",\"name\":\"The
+        Scoop on U.A. Class 1-A\",\"season\":4,\"number\":1,\"type\":\"regular\",\"airdate\":\"2019-10-12\",\"airtime\":\"17:00\",\"airstamp\":\"2019-10-12T08:00:00+00:00\",\"runtime\":25,\"rating\":{\"average\":7},\"image\":{\"medium\":\"https://static.tvmaze.com/uploads/images/medium_landscape/216/541940.jpg\",\"original\":\"https://static.tvmaze.com/uploads/images/original_untouched/216/541940.jpg\"},\"summary\":\"<p>After
+        All Might announces his retirement, freelance reporter Taneo Tokuda goes to
+        the dorms to investigate U.A. Class 1-A.</p>\",\"_links\":{\"self\":{\"href\":\"https://api.tvmaze.com/episodes/1669750\"},\"show\":{\"href\":\"https://api.tvmaze.com/shows/13615\",\"name\":\"My
+        Hero Academia\"}}},{\"id\":1725008,\"url\":\"https://www.tvmaze.com/episodes/1725008/my-hero-academia-4x02-overhaul\",\"name\":\"Overhaul\",\"season\":4,\"number\":2,\"type\":\"regular\",\"airdate\":\"2019-10-19\",\"airtime\":\"17:00\",\"airstamp\":\"2019-10-19T08:00:00+00:00\",\"runtime\":25,\"rating\":{\"average\":7.4},\"image\":{\"medium\":\"https://static.tvmaze.com/uploads/images/medium_landscape/216/541941.jpg\",\"original\":\"https://static.tvmaze.com/uploads/images/original_untouched/216/541941.jpg\"},\"summary\":\"<p>The
+        villain known as Overhaul meets with Shigaraki in order to propose an alliance
+        that ends badly for the two sides. Meanwhile, Izuku continues to think about
+        where he wants to intern and gets a tip from Togata.</p>\",\"_links\":{\"self\":{\"href\":\"https://api.tvmaze.com/episodes/1725008\"},\"show\":{\"href\":\"https://api.tvmaze.com/shows/13615\",\"name\":\"My
+        Hero Academia\"}}},{\"id\":1725009,\"url\":\"https://www.tvmaze.com/episodes/1725009/my-hero-academia-4x03-boy-meets\",\"name\":\"Boy
+        Meets...\",\"season\":4,\"number\":3,\"type\":\"regular\",\"airdate\":\"2019-10-26\",\"airtime\":\"17:00\",\"airstamp\":\"2019-10-26T08:00:00+00:00\",\"runtime\":25,\"rating\":{\"average\":7.5},\"image\":{\"medium\":\"https://static.tvmaze.com/uploads/images/medium_landscape/218/546476.jpg\",\"original\":\"https://static.tvmaze.com/uploads/images/original_untouched/218/546476.jpg\"},\"summary\":\"<p>Izuku
+        battles Sir Nighteye to get his stamp and approval to join his agency. However,
+        midway through battle, Nighteye reveals a secret about All Might that shakes
+        Izuku's confidence greatly.</p>\",\"_links\":{\"self\":{\"href\":\"https://api.tvmaze.com/episodes/1725009\"},\"show\":{\"href\":\"https://api.tvmaze.com/shows/13615\",\"name\":\"My
+        Hero Academia\"}}},{\"id\":1728227,\"url\":\"https://www.tvmaze.com/episodes/1728227/my-hero-academia-4x04-fighting-fate\",\"name\":\"Fighting
+        Fate\",\"season\":4,\"number\":4,\"type\":\"regular\",\"airdate\":\"2019-11-09\",\"airtime\":\"17:00\",\"airstamp\":\"2019-11-09T08:00:00+00:00\",\"runtime\":25,\"rating\":{\"average\":8.2},\"image\":{\"medium\":\"https://static.tvmaze.com/uploads/images/medium_landscape/222/555511.jpg\",\"original\":\"https://static.tvmaze.com/uploads/images/original_untouched/222/555511.jpg\"},\"summary\":\"<p>Izuku's
+        first day on patrol takes a shocking turn where he meets Chisaki and a mysterious
+        girl. Later, he decides to confront All Might about the truth surrounding
+        One for All's successor.</p>\",\"_links\":{\"self\":{\"href\":\"https://api.tvmaze.com/episodes/1728227\"},\"show\":{\"href\":\"https://api.tvmaze.com/shows/13615\",\"name\":\"My
+        Hero Academia\"}}},{\"id\":1728219,\"url\":\"https://www.tvmaze.com/episodes/1728219/my-hero-academia-4x05-lets-go-gutsy-red-riot\",\"name\":\"Let's
+        Go, Gutsy Red Riot\",\"season\":4,\"number\":5,\"type\":\"regular\",\"airdate\":\"2019-11-16\",\"airtime\":\"17:00\",\"airstamp\":\"2019-11-16T08:00:00+00:00\",\"runtime\":25,\"rating\":{\"average\":7.9},\"image\":{\"medium\":\"https://static.tvmaze.com/uploads/images/medium_landscape/224/562357.jpg\",\"original\":\"https://static.tvmaze.com/uploads/images/original_untouched/224/562357.jpg\"},\"summary\":\"<p>Kirishima
+        begins his work study with Fat Gum and Amajiki and runs into a criminal situation.
+        Meanwhile, Shigaraki and Chisaki meet up in order to discuss an alliance.</p>\",\"_links\":{\"self\":{\"href\":\"https://api.tvmaze.com/episodes/1728219\"},\"show\":{\"href\":\"https://api.tvmaze.com/shows/13615\",\"name\":\"My
+        Hero Academia\"}}},{\"id\":1761030,\"url\":\"https://www.tvmaze.com/episodes/1761030/my-hero-academia-4x06-an-unpleasant-talk\",\"name\":\"An
+        Unpleasant Talk\",\"season\":4,\"number\":6,\"type\":\"regular\",\"airdate\":\"2019-11-23\",\"airtime\":\"17:30\",\"airstamp\":\"2019-11-23T08:30:00+00:00\",\"runtime\":25,\"rating\":{\"average\":7.5},\"image\":{\"medium\":\"https://static.tvmaze.com/uploads/images/medium_landscape/227/568447.jpg\",\"original\":\"https://static.tvmaze.com/uploads/images/original_untouched/227/568447.jpg\"},\"summary\":\"<p>Pro
+        heroes from all across the country meet up to discuss the situation with the
+        Shie Hassaikai, including the U.A students. The discussion takes a shocking
+        turn when a horrible truth is revealed about the girl named Eri.</p>\",\"_links\":{\"self\":{\"href\":\"https://api.tvmaze.com/episodes/1761030\"},\"show\":{\"href\":\"https://api.tvmaze.com/shows/13615\",\"name\":\"My
+        Hero Academia\"}}},{\"id\":1761031,\"url\":\"https://www.tvmaze.com/episodes/1761031/my-hero-academia-4x07-go\",\"name\":\"GO!!\",\"season\":4,\"number\":7,\"type\":\"regular\",\"airdate\":\"2019-11-30\",\"airtime\":\"17:30\",\"airstamp\":\"2019-11-30T08:30:00+00:00\",\"runtime\":25,\"rating\":{\"average\":7.8},\"image\":{\"medium\":\"https://static.tvmaze.com/uploads/images/medium_landscape/229/572696.jpg\",\"original\":\"https://static.tvmaze.com/uploads/images/original_untouched/229/572696.jpg\"},\"summary\":\"<p>To
+        save Eri and to stop the machinations of the Hassaikai Group, the pro heroes
+        prepare to mount an all out attack on the bad guys' stronghold. Deku and Togata
+        steel themselves for the battle ahead.</p>\",\"_links\":{\"self\":{\"href\":\"https://api.tvmaze.com/episodes/1761031\"},\"show\":{\"href\":\"https://api.tvmaze.com/shows/13615\",\"name\":\"My
+        Hero Academia\"}}},{\"id\":1761032,\"url\":\"https://www.tvmaze.com/episodes/1761032/my-hero-academia-4x08-suneater-of-the-big-three\",\"name\":\"Suneater
+        of the Big Three\",\"season\":4,\"number\":8,\"type\":\"regular\",\"airdate\":\"2019-12-07\",\"airtime\":\"17:30\",\"airstamp\":\"2019-12-07T08:30:00+00:00\",\"runtime\":25,\"rating\":{\"average\":8.2},\"image\":{\"medium\":\"https://static.tvmaze.com/uploads/images/medium_landscape/230/576234.jpg\",\"original\":\"https://static.tvmaze.com/uploads/images/original_untouched/230/576234.jpg\"},\"summary\":\"<p>The
+        Shie Hassaikai is going all out to stop the heroes, and Suneater volunteers
+        to take out the first batch of Eight Bullets members in their way.</p>\",\"_links\":{\"self\":{\"href\":\"https://api.tvmaze.com/episodes/1761032\"},\"show\":{\"href\":\"https://api.tvmaze.com/shows/13615\",\"name\":\"My
+        Hero Academia\"}}},{\"id\":1761033,\"url\":\"https://www.tvmaze.com/episodes/1761033/my-hero-academia-4x09-red-riot\",\"name\":\"Red
+        Riot\",\"season\":4,\"number\":9,\"type\":\"regular\",\"airdate\":\"2019-12-14\",\"airtime\":\"17:30\",\"airstamp\":\"2019-12-14T08:30:00+00:00\",\"runtime\":25,\"rating\":{\"average\":8},\"image\":{\"medium\":\"https://static.tvmaze.com/uploads/images/medium_landscape/231/579865.jpg\",\"original\":\"https://static.tvmaze.com/uploads/images/original_untouched/231/579865.jpg\"},\"summary\":\"<p>As
+        the fight with the Shie Hassaikai continues, Kirishima has to face his past
+        when he and Fat Gum get separated from the others.</p>\",\"_links\":{\"self\":{\"href\":\"https://api.tvmaze.com/episodes/1761033\"},\"show\":{\"href\":\"https://api.tvmaze.com/shows/13615\",\"name\":\"My
+        Hero Academia\"}}},{\"id\":1765338,\"url\":\"https://www.tvmaze.com/episodes/1765338/my-hero-academia-4x10-temp-squad\",\"name\":\"Temp
+        Squad\",\"season\":4,\"number\":10,\"type\":\"regular\",\"airdate\":\"2019-12-21\",\"airtime\":\"17:30\",\"airstamp\":\"2019-12-21T08:30:00+00:00\",\"runtime\":25,\"rating\":{\"average\":7.3},\"image\":{\"medium\":\"https://static.tvmaze.com/uploads/images/medium_landscape/232/582432.jpg\",\"original\":\"https://static.tvmaze.com/uploads/images/original_untouched/232/582432.jpg\"},\"summary\":\"<p>Still
+        fused with the walls and floors, Irinaka continues to separate the heroes
+        and police attacking the Hassaikai. Toga and Twice continue to assist the
+        yakuza as part of a deal with Shigaraki</p>\",\"_links\":{\"self\":{\"href\":\"https://api.tvmaze.com/episodes/1765338\"},\"show\":{\"href\":\"https://api.tvmaze.com/shows/13615\",\"name\":\"My
+        Hero Academia\"}}},{\"id\":1765339,\"url\":\"https://www.tvmaze.com/episodes/1765339/my-hero-academia-4x11-lemillion\",\"name\":\"Lemillion\",\"season\":4,\"number\":11,\"type\":\"regular\",\"airdate\":\"2019-12-28\",\"airtime\":\"17:30\",\"airstamp\":\"2019-12-28T08:30:00+00:00\",\"runtime\":25,\"rating\":{\"average\":8.9},\"image\":{\"medium\":\"https://static.tvmaze.com/uploads/images/medium_landscape/235/587763.jpg\",\"original\":\"https://static.tvmaze.com/uploads/images/original_untouched/235/587763.jpg\"},\"summary\":\"<p>Twice
+        and Toga betray the Shie Hassasaki meanwhile Mirio finally catches up to Overhaul
+        and Chrono.</p>\",\"_links\":{\"self\":{\"href\":\"https://api.tvmaze.com/episodes/1765339\"},\"show\":{\"href\":\"https://api.tvmaze.com/shows/13615\",\"name\":\"My
+        Hero Academia\"}}},{\"id\":1765340,\"url\":\"https://www.tvmaze.com/episodes/1765340/my-hero-academia-4x12-unforeseen-hope\",\"name\":\"Unforeseen
+        Hope\",\"season\":4,\"number\":12,\"type\":\"regular\",\"airdate\":\"2020-01-04\",\"airtime\":\"17:30\",\"airstamp\":\"2020-01-04T08:30:00+00:00\",\"runtime\":25,\"rating\":{\"average\":8.6},\"image\":{\"medium\":\"https://static.tvmaze.com/uploads/images/medium_landscape/235/587765.jpg\",\"original\":\"https://static.tvmaze.com/uploads/images/original_untouched/235/587765.jpg\"},\"summary\":\"<p>Izuku,
+        Eraser Head, and Sir Nighteye finally reach the area where Chisaki and the
+        others are and find Togata past his limit.</p>\",\"_links\":{\"self\":{\"href\":\"https://api.tvmaze.com/episodes/1765340\"},\"show\":{\"href\":\"https://api.tvmaze.com/shows/13615\",\"name\":\"My
+        Hero Academia\"}}},{\"id\":1781996,\"url\":\"https://www.tvmaze.com/episodes/1781996/my-hero-academia-4x13-infinite-100\",\"name\":\"Infinite
+        100%\",\"season\":4,\"number\":13,\"type\":\"regular\",\"airdate\":\"2020-01-11\",\"airtime\":\"17:30\",\"airstamp\":\"2020-01-11T08:30:00+00:00\",\"runtime\":25,\"rating\":{\"average\":9.1},\"image\":{\"medium\":\"https://static.tvmaze.com/uploads/images/medium_landscape/235/589188.jpg\",\"original\":\"https://static.tvmaze.com/uploads/images/original_untouched/235/589188.jpg\"},\"summary\":\"<p>Despite
+        their efforts, Overhaul has only grown stronger. Nighteye and Mirio are too
+        injured to continue fighting. Aizawa has been incapacitated by Chrono. The
+        raid team is in shambles, with few left standing. But Eri is crying, and this
+        time, Deku will not let go.</p>\",\"_links\":{\"self\":{\"href\":\"https://api.tvmaze.com/episodes/1781996\"},\"show\":{\"href\":\"https://api.tvmaze.com/shows/13615\",\"name\":\"My
+        Hero Academia\"}}},{\"id\":1783533,\"url\":\"https://www.tvmaze.com/episodes/1783533/my-hero-academia-4x14-bright-future\",\"name\":\"Bright
+        Future\",\"season\":4,\"number\":14,\"type\":\"regular\",\"airdate\":\"2020-01-18\",\"airtime\":\"17:30\",\"airstamp\":\"2020-01-18T08:30:00+00:00\",\"runtime\":25,\"rating\":{\"average\":8.6},\"image\":{\"medium\":\"https://static.tvmaze.com/uploads/images/medium_landscape/236/591939.jpg\",\"original\":\"https://static.tvmaze.com/uploads/images/original_untouched/236/591939.jpg\"},\"summary\":\"<p>As
+        the heroes deal with the aftermath of the fight with the Shie Hassaikai, the
+        vehicle transporting Chisaki has an encounter with the League of Villains.</p>\",\"_links\":{\"self\":{\"href\":\"https://api.tvmaze.com/episodes/1783533\"},\"show\":{\"href\":\"https://api.tvmaze.com/shows/13615\",\"name\":\"My
+        Hero Academia\"}}},{\"id\":1783534,\"url\":\"https://www.tvmaze.com/episodes/1783534/my-hero-academia-4x15-smoldering-flames\",\"name\":\"Smoldering
+        Flames\",\"season\":4,\"number\":15,\"type\":\"regular\",\"airdate\":\"2020-01-25\",\"airtime\":\"17:30\",\"airstamp\":\"2020-01-25T08:30:00+00:00\",\"runtime\":25,\"rating\":{\"average\":7.6},\"image\":{\"medium\":\"https://static.tvmaze.com/uploads/images/medium_landscape/238/596496.jpg\",\"original\":\"https://static.tvmaze.com/uploads/images/original_untouched/238/596496.jpg\"},\"summary\":\"<p>Our
+        fight with the Shie Hassaikai has ended and we were able to change the future.
+        But it wasn't completely over yet. As we overcome, with grief at the loss
+        of Sir Nighteye, the league of Villains started to move towards a new stage.</p>\",\"_links\":{\"self\":{\"href\":\"https://api.tvmaze.com/episodes/1783534\"},\"show\":{\"href\":\"https://api.tvmaze.com/shows/13615\",\"name\":\"My
+        Hero Academia\"}}},{\"id\":1794188,\"url\":\"https://www.tvmaze.com/episodes/1794188/my-hero-academia-4x16-win-those-kids-hearts\",\"name\":\"Win
+        Those Kids' Hearts\",\"season\":4,\"number\":16,\"type\":\"regular\",\"airdate\":\"2020-02-01\",\"airtime\":\"17:30\",\"airstamp\":\"2020-02-01T08:30:00+00:00\",\"runtime\":25,\"rating\":{\"average\":7.4},\"image\":{\"medium\":\"https://static.tvmaze.com/uploads/images/medium_landscape/239/598881.jpg\",\"original\":\"https://static.tvmaze.com/uploads/images/original_untouched/239/598881.jpg\"},\"summary\":\"<p>Camie
+        joins the provisional license training course and is added to the team working
+        with the kids from Masegaki. Meanwhile, Endeavor has a serious talk with All
+        Might.</p>\",\"_links\":{\"self\":{\"href\":\"https://api.tvmaze.com/episodes/1794188\"},\"show\":{\"href\":\"https://api.tvmaze.com/shows/13615\",\"name\":\"My
+        Hero Academia\"}}},{\"id\":1795305,\"url\":\"https://www.tvmaze.com/episodes/1795305/my-hero-academia-4x17-relief-for-license-trainees\",\"name\":\"Relief
+        for License Trainees\",\"season\":4,\"number\":17,\"type\":\"regular\",\"airdate\":\"2020-02-08\",\"airtime\":\"17:30\",\"airstamp\":\"2020-02-08T08:30:00+00:00\",\"runtime\":25,\"rating\":{\"average\":7.6},\"image\":{\"medium\":\"https://static.tvmaze.com/uploads/images/medium_landscape/241/603121.jpg\",\"original\":\"https://static.tvmaze.com/uploads/images/original_untouched/241/603121.jpg\"},\"summary\":\"<p>The
+        trainees bond with the precocious Masegaki kids and life at U.A. goes back
+        to normal as autumn approaches, but Aoyama has been acting strangely.</p>\",\"_links\":{\"self\":{\"href\":\"https://api.tvmaze.com/episodes/1795305\"},\"show\":{\"href\":\"https://api.tvmaze.com/shows/13615\",\"name\":\"My
+        Hero Academia\"}}},{\"id\":1795306,\"url\":\"https://www.tvmaze.com/episodes/1795306/my-hero-academia-4x18-school-festival\",\"name\":\"School
+        Festival\",\"season\":4,\"number\":18,\"type\":\"regular\",\"airdate\":\"2020-02-15\",\"airtime\":\"17:30\",\"airstamp\":\"2020-02-15T08:30:00+00:00\",\"runtime\":25,\"rating\":{\"average\":6.3},\"image\":{\"medium\":\"https://static.tvmaze.com/uploads/images/medium_landscape/242/605209.jpg\",\"original\":\"https://static.tvmaze.com/uploads/images/original_untouched/242/605209.jpg\"},\"summary\":\"<p>As
+        the students of U.A prepare for their school festival, Deku and Togata visit
+        Eri in the hospital. Meanwhile, a new villain named Gentle Criminal begins
+        his reign of crime.</p>\",\"_links\":{\"self\":{\"href\":\"https://api.tvmaze.com/episodes/1795306\"},\"show\":{\"href\":\"https://api.tvmaze.com/shows/13615\",\"name\":\"My
+        Hero Academia\"}}},{\"id\":1795307,\"url\":\"https://www.tvmaze.com/episodes/1795307/my-hero-academia-4x19-prepping-for-the-school-festival-is-the-funnest-part\",\"name\":\"Prepping
+        for the School Festival Is the Funnest Part\",\"season\":4,\"number\":19,\"type\":\"regular\",\"airdate\":\"2020-02-22\",\"airtime\":\"17:30\",\"airstamp\":\"2020-02-22T08:30:00+00:00\",\"runtime\":25,\"rating\":{\"average\":6.4},\"image\":{\"medium\":\"https://static.tvmaze.com/uploads/images/medium_landscape/243/607849.jpg\",\"original\":\"https://static.tvmaze.com/uploads/images/original_untouched/243/607849.jpg\"},\"summary\":\"<p>As
+        the date of the school festival draws nearer, Deku and the rest of Class 1-A
+        decide who is going to do what in order to put on the greatest school festival
+        ever.</p>\",\"_links\":{\"self\":{\"href\":\"https://api.tvmaze.com/episodes/1795307\"},\"show\":{\"href\":\"https://api.tvmaze.com/shows/13615\",\"name\":\"My
+        Hero Academia\"}}},{\"id\":1795308,\"url\":\"https://www.tvmaze.com/episodes/1795308/my-hero-academia-4x20-golden-tips-imperial\",\"name\":\"Golden
+        Tips Imperial\",\"season\":4,\"number\":20,\"type\":\"regular\",\"airdate\":\"2020-02-29\",\"airtime\":\"17:30\",\"airstamp\":\"2020-02-29T08:30:00+00:00\",\"runtime\":25,\"rating\":{\"average\":6.4},\"image\":{\"medium\":\"https://static.tvmaze.com/uploads/images/medium_landscape/245/614118.jpg\",\"original\":\"https://static.tvmaze.com/uploads/images/original_untouched/245/614118.jpg\"},\"summary\":\"<p>The
+        day of the festival is at hand and Class 1-A is ready. As they relax on the
+        night before, Gentle Criminal hatches his plan to infiltrate the festival,
+        starting with a very special tea.</p>\",\"_links\":{\"self\":{\"href\":\"https://api.tvmaze.com/episodes/1795308\"},\"show\":{\"href\":\"https://api.tvmaze.com/shows/13615\",\"name\":\"My
+        Hero Academia\"}}},{\"id\":1795309,\"url\":\"https://www.tvmaze.com/episodes/1795309/my-hero-academia-4x21-deku-vs-gentle-criminal\",\"name\":\"Deku
+        vs. Gentle Criminal\",\"season\":4,\"number\":21,\"type\":\"regular\",\"airdate\":\"2020-03-07\",\"airtime\":\"17:30\",\"airstamp\":\"2020-03-07T08:30:00+00:00\",\"runtime\":25,\"rating\":{\"average\":6.8},\"image\":{\"medium\":\"https://static.tvmaze.com/uploads/images/medium_landscape/245/614119.jpg\",\"original\":\"https://static.tvmaze.com/uploads/images/original_untouched/245/614119.jpg\"},\"summary\":\"<p>While
+        getting something for the festival, Deku runs into Gentle Criminal. Learning
+        that he plans to infiltrate the festival, Deku begins to fight the mysterious
+        villain and his partner La Brava.</p>\",\"_links\":{\"self\":{\"href\":\"https://api.tvmaze.com/episodes/1795309\"},\"show\":{\"href\":\"https://api.tvmaze.com/shows/13615\",\"name\":\"My
+        Hero Academia\"}}},{\"id\":1795310,\"url\":\"https://www.tvmaze.com/episodes/1795310/my-hero-academia-4x22-school-festival-start\",\"name\":\"School
+        Festival Start!!\",\"season\":4,\"number\":22,\"type\":\"regular\",\"airdate\":\"2020-03-14\",\"airtime\":\"17:30\",\"airstamp\":\"2020-03-14T08:30:00+00:00\",\"runtime\":25,\"rating\":{\"average\":7.5},\"image\":{\"medium\":\"https://static.tvmaze.com/uploads/images/medium_landscape/246/617448.jpg\",\"original\":\"https://static.tvmaze.com/uploads/images/original_untouched/246/617448.jpg\"},\"summary\":\"<p>Deku
+        scrambles to stop Gentle Criminal from infiltrating U.A's school festival
+        using his Shoot Style technique. As La Brava uses her Quirk to power up Gentle,
+        his resolve hardens as he fights against Deku.</p>\",\"_links\":{\"self\":{\"href\":\"https://api.tvmaze.com/episodes/1795310\"},\"show\":{\"href\":\"https://api.tvmaze.com/shows/13615\",\"name\":\"My
+        Hero Academia\"}}},{\"id\":1795311,\"url\":\"https://www.tvmaze.com/episodes/1795311/my-hero-academia-4x23-let-it-flow-school-festival\",\"name\":\"Let
+        It Flow! School Festival!\",\"season\":4,\"number\":23,\"type\":\"regular\",\"airdate\":\"2020-03-21\",\"airtime\":\"17:30\",\"airstamp\":\"2020-03-21T08:30:00+00:00\",\"runtime\":25,\"rating\":{\"average\":7.4},\"image\":{\"medium\":\"https://static.tvmaze.com/uploads/images/medium_landscape/248/620420.jpg\",\"original\":\"https://static.tvmaze.com/uploads/images/original_untouched/248/620420.jpg\"},\"summary\":\"<p>Izuku
+        rushes back to the school festival after his encounter with Gentleman and
+        La Brava, but will he make it in time for his performance?</p>\",\"_links\":{\"self\":{\"href\":\"https://api.tvmaze.com/episodes/1795311\"},\"show\":{\"href\":\"https://api.tvmaze.com/shows/13615\",\"name\":\"My
+        Hero Academia\"}}},{\"id\":1795312,\"url\":\"https://www.tvmaze.com/episodes/1795312/my-hero-academia-4x24-japanese-hero-billboard-chart\",\"name\":\"Japanese
+        Hero Billboard Chart\",\"season\":4,\"number\":24,\"type\":\"regular\",\"airdate\":\"2020-03-28\",\"airtime\":\"17:30\",\"airstamp\":\"2020-03-28T08:30:00+00:00\",\"runtime\":25,\"rating\":{\"average\":7.8},\"image\":{\"medium\":\"https://static.tvmaze.com/uploads/images/medium_landscape/248/622459.jpg\",\"original\":\"https://static.tvmaze.com/uploads/images/original_untouched/248/622459.jpg\"},\"summary\":\"<p>It's
+        time for the next Japanese Hero Billboard Chart rankings to be announced,
+        and this time, all the top ten heroes make an appearance.</p>\",\"_links\":{\"self\":{\"href\":\"https://api.tvmaze.com/episodes/1795312\"},\"show\":{\"href\":\"https://api.tvmaze.com/shows/13615\",\"name\":\"My
+        Hero Academia\"}}},{\"id\":1795313,\"url\":\"https://www.tvmaze.com/episodes/1795313/my-hero-academia-4x25-his-start\",\"name\":\"His
+        Start\",\"season\":4,\"number\":25,\"type\":\"regular\",\"airdate\":\"2020-04-04\",\"airtime\":\"17:30\",\"airstamp\":\"2020-04-04T08:30:00+00:00\",\"runtime\":25,\"rating\":{\"average\":9.2},\"image\":{\"medium\":\"https://static.tvmaze.com/uploads/images/medium_landscape/250/625365.jpg\",\"original\":\"https://static.tvmaze.com/uploads/images/original_untouched/250/625365.jpg\"},\"summary\":\"<p>Endeavor
+        and Hawks continue to battle the mysterious Nomu enemy that attacked them.
+        The whole world watches what the new \\\"Symbol of Peace\\\" is capable of.\_</p>\",\"_links\":{\"self\":{\"href\":\"https://api.tvmaze.com/episodes/1795313\"},\"show\":{\"href\":\"https://api.tvmaze.com/shows/13615\",\"name\":\"My
+        Hero Academia\"}}},{\"id\":1987969,\"url\":\"https://www.tvmaze.com/episodes/1987969/my-hero-academia-5x01-all-hands-on-deck-class-1-a\",\"name\":\"All
+        Hands on Deck! Class 1-A\",\"season\":5,\"number\":1,\"type\":\"regular\",\"airdate\":\"2021-03-27\",\"airtime\":\"17:30\",\"airstamp\":\"2021-03-27T08:30:00+00:00\",\"runtime\":25,\"rating\":{\"average\":7.4},\"image\":{\"medium\":\"https://static.tvmaze.com/uploads/images/medium_landscape/305/762586.jpg\",\"original\":\"https://static.tvmaze.com/uploads/images/original_untouched/305/762586.jpg\"},\"summary\":\"<p>The
+        day after Endeavor's climatic battle, Izuku and his classmate take part in
+        a combat training exercise.</p>\",\"_links\":{\"self\":{\"href\":\"https://api.tvmaze.com/episodes/1987969\"},\"show\":{\"href\":\"https://api.tvmaze.com/shows/13615\",\"name\":\"My
+        Hero Academia\"}}},{\"id\":2032798,\"url\":\"https://www.tvmaze.com/episodes/2032798/my-hero-academia-5x02-vestiges\",\"name\":\"Vestiges\",\"season\":5,\"number\":2,\"type\":\"regular\",\"airdate\":\"2021-04-03\",\"airtime\":\"17:30\",\"airstamp\":\"2021-04-03T08:30:00+00:00\",\"runtime\":25,\"rating\":{\"average\":8.3},\"image\":{\"medium\":\"https://static.tvmaze.com/uploads/images/medium_landscape/305/762587.jpg\",\"original\":\"https://static.tvmaze.com/uploads/images/original_untouched/305/762587.jpg\"},\"summary\":\"<p>Hawks
+        reveals where his morals lie and Endeavour begins his journey to mend his
+        relationship with his family.</p>\",\"_links\":{\"self\":{\"href\":\"https://api.tvmaze.com/episodes/2032798\"},\"show\":{\"href\":\"https://api.tvmaze.com/shows/13615\",\"name\":\"My
+        Hero Academia\"}}},{\"id\":2032799,\"url\":\"https://www.tvmaze.com/episodes/2032799/my-hero-academia-5x03-clash-class-a-vs-class-b\",\"name\":\"Clash!
+        Class A vs. Class B!\",\"season\":5,\"number\":3,\"type\":\"regular\",\"airdate\":\"2021-04-10\",\"airtime\":\"17:30\",\"airstamp\":\"2021-04-10T08:30:00+00:00\",\"runtime\":25,\"rating\":{\"average\":7.3},\"image\":{\"medium\":\"https://static.tvmaze.com/uploads/images/medium_landscape/308/772266.jpg\",\"original\":\"https://static.tvmaze.com/uploads/images/original_untouched/308/772266.jpg\"},\"summary\":\"<p>Class
+        A and Class B are joined by a special guest as they battle it out during their
+        joint combat training.</p>\",\"_links\":{\"self\":{\"href\":\"https://api.tvmaze.com/episodes/2032799\"},\"show\":{\"href\":\"https://api.tvmaze.com/shows/13615\",\"name\":\"My
+        Hero Academia\"}}},{\"id\":2032800,\"url\":\"https://www.tvmaze.com/episodes/2032800/my-hero-academia-5x04-make-it-happen-shinso\",\"name\":\"Make
+        It Happen, Shinso!\",\"season\":5,\"number\":4,\"type\":\"regular\",\"airdate\":\"2021-04-17\",\"airtime\":\"17:30\",\"airstamp\":\"2021-04-17T08:30:00+00:00\",\"runtime\":25,\"rating\":{\"average\":7.7},\"image\":{\"medium\":\"https://static.tvmaze.com/uploads/images/medium_landscape/309/774016.jpg\",\"original\":\"https://static.tvmaze.com/uploads/images/original_untouched/309/774016.jpg\"},\"summary\":\"<p>The
+        Class A team tries to put Shinso and his new equipment to good use in the
+        first match against Class B.</p>\",\"_links\":{\"self\":{\"href\":\"https://api.tvmaze.com/episodes/2032800\"},\"show\":{\"href\":\"https://api.tvmaze.com/shows/13615\",\"name\":\"My
+        Hero Academia\"}}},{\"id\":2032801,\"url\":\"https://www.tvmaze.com/episodes/2032801/my-hero-academia-5x05-operation-new-improv-moves\",\"name\":\"Operation
+        New Improv Moves\",\"season\":5,\"number\":5,\"type\":\"regular\",\"airdate\":\"2021-04-24\",\"airtime\":\"17:30\",\"airstamp\":\"2021-04-24T08:30:00+00:00\",\"runtime\":25,\"rating\":{\"average\":7.7},\"image\":{\"medium\":\"https://static.tvmaze.com/uploads/images/medium_landscape/310/776793.jpg\",\"original\":\"https://static.tvmaze.com/uploads/images/original_untouched/310/776793.jpg\"},\"summary\":\"<p>It's
+        darkness versus darkness as Tokoyami and Kuroiro face off in the second match
+        of the class battles!</p>\",\"_links\":{\"self\":{\"href\":\"https://api.tvmaze.com/episodes/2032801\"},\"show\":{\"href\":\"https://api.tvmaze.com/shows/13615\",\"name\":\"My
+        Hero Academia\"}}},{\"id\":2032802,\"url\":\"https://www.tvmaze.com/episodes/2032802/my-hero-academia-5x06-foresight\",\"name\":\"Foresight\",\"season\":5,\"number\":6,\"type\":\"regular\",\"airdate\":\"2021-05-01\",\"airtime\":\"17:30\",\"airstamp\":\"2021-05-01T08:30:00+00:00\",\"runtime\":25,\"rating\":{\"average\":7.5},\"image\":{\"medium\":\"https://static.tvmaze.com/uploads/images/medium_landscape/312/780222.jpg\",\"original\":\"https://static.tvmaze.com/uploads/images/original_untouched/312/780222.jpg\"},\"summary\":\"<p>Separated
+        from her team, Yaoyorozu's leadership skills are put to the test in the second
+        match of the class battles.</p>\",\"_links\":{\"self\":{\"href\":\"https://api.tvmaze.com/episodes/2032802\"},\"show\":{\"href\":\"https://api.tvmaze.com/shows/13615\",\"name\":\"My
+        Hero Academia\"}}},{\"id\":2032803,\"url\":\"https://www.tvmaze.com/episodes/2032803/my-hero-academia-5x07-match-3\",\"name\":\"Match
+        3\",\"season\":5,\"number\":7,\"type\":\"regular\",\"airdate\":\"2021-05-08\",\"airtime\":\"17:30\",\"airstamp\":\"2021-05-08T08:30:00+00:00\",\"runtime\":25,\"rating\":{\"average\":7.4},\"image\":{\"medium\":\"https://static.tvmaze.com/uploads/images/medium_landscape/314/786958.jpg\",\"original\":\"https://static.tvmaze.com/uploads/images/original_untouched/314/786958.jpg\"},\"summary\":\"<p>In
+        the third match of the class battles, Honenuki leads the Class B team against
+        a well-balanced Class A team.</p>\",\"_links\":{\"self\":{\"href\":\"https://api.tvmaze.com/episodes/2032803\"},\"show\":{\"href\":\"https://api.tvmaze.com/shows/13615\",\"name\":\"My
+        Hero Academia\"}}},{\"id\":2032804,\"url\":\"https://www.tvmaze.com/episodes/2032804/my-hero-academia-5x08-match-3-conclusion\",\"name\":\"Match
+        3 Conclusion\",\"season\":5,\"number\":8,\"type\":\"regular\",\"airdate\":\"2021-05-15\",\"airtime\":\"17:30\",\"airstamp\":\"2021-05-15T08:30:00+00:00\",\"runtime\":25,\"rating\":{\"average\":8.5},\"image\":{\"medium\":\"https://static.tvmaze.com/uploads/images/medium_landscape/317/793917.jpg\",\"original\":\"https://static.tvmaze.com/uploads/images/original_untouched/317/793917.jpg\"},\"summary\":\"<p>It's
+        still anybody's game as the the third match continues with an endurance battle
+        between Todoroki and Tetsutetsu.</p>\",\"_links\":{\"self\":{\"href\":\"https://api.tvmaze.com/episodes/2032804\"},\"show\":{\"href\":\"https://api.tvmaze.com/shows/13615\",\"name\":\"My
+        Hero Academia\"}}},{\"id\":2032805,\"url\":\"https://www.tvmaze.com/episodes/2032805/my-hero-academia-5x09-early-bird\",\"name\":\"Early
+        Bird!\",\"season\":5,\"number\":9,\"type\":\"regular\",\"airdate\":\"2021-05-22\",\"airtime\":\"17:30\",\"airstamp\":\"2021-05-22T08:30:00+00:00\",\"runtime\":25,\"rating\":{\"average\":8.3},\"image\":{\"medium\":\"https://static.tvmaze.com/uploads/images/medium_landscape/320/801828.jpg\",\"original\":\"https://static.tvmaze.com/uploads/images/original_untouched/320/801828.jpg\"},\"summary\":\"<p>Bakugo
+        shows a different side of himself in the fourth team match as the class battles
+        continue.</p>\",\"_links\":{\"self\":{\"href\":\"https://api.tvmaze.com/episodes/2032805\"},\"show\":{\"href\":\"https://api.tvmaze.com/shows/13615\",\"name\":\"My
+        Hero Academia\"}}},{\"id\":2032806,\"url\":\"https://www.tvmaze.com/episodes/2032806/my-hero-academia-5x10-that-which-is-inherited\",\"name\":\"That
+        Which Is Inherited\",\"season\":5,\"number\":10,\"type\":\"regular\",\"airdate\":\"2021-05-29\",\"airtime\":\"17:30\",\"airstamp\":\"2021-05-29T08:30:00+00:00\",\"runtime\":25,\"rating\":{\"average\":8.8},\"image\":{\"medium\":\"https://static.tvmaze.com/uploads/images/medium_landscape/323/807894.jpg\",\"original\":\"https://static.tvmaze.com/uploads/images/original_untouched/323/807894.jpg\"},\"summary\":\"<p>Midoriya
+        and Shinso face off for the first time since the sports festival in the last
+        fight of the class battles.</p>\",\"_links\":{\"self\":{\"href\":\"https://api.tvmaze.com/episodes/2032806\"},\"show\":{\"href\":\"https://api.tvmaze.com/shows/13615\",\"name\":\"My
+        Hero Academia\"}}},{\"id\":2032807,\"url\":\"https://www.tvmaze.com/episodes/2032807/my-hero-academia-5x11-our-brawl\",\"name\":\"Our
+        Brawl\",\"season\":5,\"number\":11,\"type\":\"regular\",\"airdate\":\"2021-06-05\",\"airtime\":\"17:30\",\"airstamp\":\"2021-06-05T08:30:00+00:00\",\"runtime\":25,\"rating\":{\"average\":8},\"image\":{\"medium\":\"https://static.tvmaze.com/uploads/images/medium_landscape/325/814904.jpg\",\"original\":\"https://static.tvmaze.com/uploads/images/original_untouched/325/814904.jpg\"},\"summary\":\"<p>It's
+        an all-out brawl as the last two teams from Class A and Class B fight it out
+        to the finish!</p>\",\"_links\":{\"self\":{\"href\":\"https://api.tvmaze.com/episodes/2032807\"},\"show\":{\"href\":\"https://api.tvmaze.com/shows/13615\",\"name\":\"My
+        Hero Academia\"}}},{\"id\":2032808,\"url\":\"https://www.tvmaze.com/episodes/2032808/my-hero-academia-5x12-the-new-power-and-all-for-one\",\"name\":\"The
+        New Power and All For One\",\"season\":5,\"number\":12,\"type\":\"regular\",\"airdate\":\"2021-06-12\",\"airtime\":\"17:30\",\"airstamp\":\"2021-06-12T08:30:00+00:00\",\"runtime\":25,\"rating\":{\"average\":7.7},\"image\":{\"medium\":\"https://static.tvmaze.com/uploads/images/medium_landscape/423/1058877.jpg\",\"original\":\"https://static.tvmaze.com/uploads/images/original_untouched/423/1058877.jpg\"},\"summary\":\"<p>As
+        the class battles conclude, Midoriya works with All Might and Bakugo on learning
+        more about his new power.</p>\",\"_links\":{\"self\":{\"href\":\"https://api.tvmaze.com/episodes/2032808\"},\"show\":{\"href\":\"https://api.tvmaze.com/shows/13615\",\"name\":\"My
+        Hero Academia\"}}},{\"id\":2062322,\"url\":\"https://www.tvmaze.com/episodes/2062322/my-hero-academia-5x13-have-a-merry-christmas\",\"name\":\"Have
+        a Merry Christmas!\",\"season\":5,\"number\":13,\"type\":\"regular\",\"airdate\":\"2021-06-19\",\"airtime\":\"17:30\",\"airstamp\":\"2021-06-19T08:30:00+00:00\",\"runtime\":25,\"rating\":{\"average\":7.6},\"image\":{\"medium\":\"https://static.tvmaze.com/uploads/images/medium_landscape/423/1059032.jpg\",\"original\":\"https://static.tvmaze.com/uploads/images/original_untouched/423/1059032.jpg\"},\"summary\":\"<p>It's
+        Christmas at U.A. and the Class 1-A students celebrate with a Christmas party.</p>\",\"_links\":{\"self\":{\"href\":\"https://api.tvmaze.com/episodes/2062322\"},\"show\":{\"href\":\"https://api.tvmaze.com/shows/13615\",\"name\":\"My
+        Hero Academia\"}}},{\"id\":2062323,\"url\":\"https://www.tvmaze.com/episodes/2062323/my-hero-academia-5x14-off-to-endeavors-agency\",\"name\":\"Off
+        to Endeavor's Agency!\",\"season\":5,\"number\":14,\"type\":\"regular\",\"airdate\":\"2021-06-26\",\"airtime\":\"17:30\",\"airstamp\":\"2021-06-26T08:30:00+00:00\",\"runtime\":25,\"rating\":{\"average\":7.8},\"image\":{\"medium\":\"https://static.tvmaze.com/uploads/images/medium_landscape/333/834982.jpg\",\"original\":\"https://static.tvmaze.com/uploads/images/original_untouched/333/834982.jpg\"},\"summary\":\"<p>Hawks
+        acts strange when he meets Endeavor and his work study students on their way
+        to Endeavor Agency.</p>\",\"_links\":{\"self\":{\"href\":\"https://api.tvmaze.com/episodes/2062323\"},\"show\":{\"href\":\"https://api.tvmaze.com/shows/13615\",\"name\":\"My
+        Hero Academia\"}}},{\"id\":2062324,\"url\":\"https://www.tvmaze.com/episodes/2062324/my-hero-academia-5x15-one-thing-at-a-time\",\"name\":\"One
+        Thing at a Time\",\"season\":5,\"number\":15,\"type\":\"regular\",\"airdate\":\"2021-07-10\",\"airtime\":\"17:30\",\"airstamp\":\"2021-07-10T08:30:00+00:00\",\"runtime\":25,\"rating\":{\"average\":7.8},\"image\":{\"medium\":\"https://static.tvmaze.com/uploads/images/medium_landscape/338/847402.jpg\",\"original\":\"https://static.tvmaze.com/uploads/images/original_untouched/338/847402.jpg\"},\"summary\":\"<p>As
+        the villains continue to move behind the scenes, Endeavor helps his work-study
+        students with the next steps in their training.</p>\",\"_links\":{\"self\":{\"href\":\"https://api.tvmaze.com/episodes/2062324\"},\"show\":{\"href\":\"https://api.tvmaze.com/shows/13615\",\"name\":\"My
+        Hero Academia\"}}},{\"id\":2062325,\"url\":\"https://www.tvmaze.com/episodes/2062325/my-hero-academia-5x16-long-time-no-see-selkie\",\"name\":\"Long
+        Time No See, Selkie\",\"season\":5,\"number\":16,\"type\":\"regular\",\"airdate\":\"2021-07-17\",\"airtime\":\"17:30\",\"airstamp\":\"2021-07-17T08:30:00+00:00\",\"runtime\":25,\"rating\":{\"average\":6.2},\"image\":{\"medium\":\"https://static.tvmaze.com/uploads/images/medium_landscape/341/853858.jpg\",\"original\":\"https://static.tvmaze.com/uploads/images/original_untouched/341/853858.jpg\"},\"summary\":\"<p>Ryukyu
+        brings her work study students with her when Selkie asks her to team up with
+        him.</p>\",\"_links\":{\"self\":{\"href\":\"https://api.tvmaze.com/episodes/2062325\"},\"show\":{\"href\":\"https://api.tvmaze.com/shows/13615\",\"name\":\"My
+        Hero Academia\"}}},{\"id\":2062326,\"url\":\"https://www.tvmaze.com/episodes/2062326/my-hero-academia-5x17-the-hellish-todoroki-family\",\"name\":\"The
+        Hellish Todoroki Family\",\"season\":5,\"number\":17,\"type\":\"regular\",\"airdate\":\"2021-07-24\",\"airtime\":\"17:30\",\"airstamp\":\"2021-07-24T08:30:00+00:00\",\"runtime\":25,\"rating\":{\"average\":7.8},\"image\":{\"medium\":\"https://static.tvmaze.com/uploads/images/medium_landscape/343/858087.jpg\",\"original\":\"https://static.tvmaze.com/uploads/images/original_untouched/343/858087.jpg\"},\"summary\":\"<p>Endeavor
+        brings his work study students over for dinner at Fuyumi's request but faces
+        awkward conversations at home.</p>\",\"_links\":{\"self\":{\"href\":\"https://api.tvmaze.com/episodes/2062326\"},\"show\":{\"href\":\"https://api.tvmaze.com/shows/13615\",\"name\":\"My
+        Hero Academia\"}}},{\"id\":2062327,\"url\":\"https://www.tvmaze.com/episodes/2062327/my-hero-academia-5x18-the-unforgiven\",\"name\":\"The
+        Unforgiven\",\"season\":5,\"number\":18,\"type\":\"regular\",\"airdate\":\"2021-07-31\",\"airtime\":\"17:30\",\"airstamp\":\"2021-07-31T08:30:00+00:00\",\"runtime\":25,\"rating\":{\"average\":8.5},\"image\":{\"medium\":\"https://static.tvmaze.com/uploads/images/medium_landscape/345/863869.jpg\",\"original\":\"https://static.tvmaze.com/uploads/images/original_untouched/345/863869.jpg\"},\"summary\":\"<p>One
+        of Endeavor's biggest fans shows up to settle some unfinished business, and
+        he expects far more than an autograph.</p>\",\"_links\":{\"self\":{\"href\":\"https://api.tvmaze.com/episodes/2062327\"},\"show\":{\"href\":\"https://api.tvmaze.com/shows/13615\",\"name\":\"My
+        Hero Academia\"}}},{\"id\":2062328,\"url\":\"https://www.tvmaze.com/episodes/2062328/my-hero-academia-5x19-more-of-a-hero-than-anyone\",\"name\":\"More
+        of a Hero Than Anyone\",\"season\":5,\"number\":19,\"type\":\"regular\",\"airdate\":\"2021-08-14\",\"airtime\":\"17:30\",\"airstamp\":\"2021-08-14T08:30:00+00:00\",\"runtime\":25,\"rating\":{\"average\":8.4},\"image\":{\"medium\":\"https://static.tvmaze.com/uploads/images/medium_landscape/348/871970.jpg\",\"original\":\"https://static.tvmaze.com/uploads/images/original_untouched/348/871970.jpg\"},\"summary\":\"<p>When
+        an unsettling discovery is made regarding Kurogiri, Aizawa and Present Mic
+        are summoned to interrogate him.</p>\",\"_links\":{\"self\":{\"href\":\"https://api.tvmaze.com/episodes/2062328\"},\"show\":{\"href\":\"https://api.tvmaze.com/shows/13615\",\"name\":\"My
+        Hero Academia\"}}},{\"id\":2062329,\"url\":\"https://www.tvmaze.com/episodes/2062329/my-hero-academia-5x20-my-villain-academia\",\"name\":\"My
+        Villain Academia\",\"season\":5,\"number\":20,\"type\":\"regular\",\"airdate\":\"2021-08-21\",\"airtime\":\"17:30\",\"airstamp\":\"2021-08-21T08:30:00+00:00\",\"runtime\":25,\"rating\":{\"average\":7.6},\"image\":{\"medium\":\"https://static.tvmaze.com/uploads/images/medium_landscape/350/877190.jpg\",\"original\":\"https://static.tvmaze.com/uploads/images/original_untouched/350/877190.jpg\"},\"summary\":\"<p>A
+        series of surprise encounters helps give Shigaraki a new sense of direction
+        for the League of Villains.</p>\",\"_links\":{\"self\":{\"href\":\"https://api.tvmaze.com/episodes/2062329\"},\"show\":{\"href\":\"https://api.tvmaze.com/shows/13615\",\"name\":\"My
+        Hero Academia\"}}},{\"id\":2062330,\"url\":\"https://www.tvmaze.com/episodes/2062330/my-hero-academia-5x21-revival-party\",\"name\":\"Revival
+        Party\",\"season\":5,\"number\":21,\"type\":\"regular\",\"airdate\":\"2021-08-28\",\"airtime\":\"17:30\",\"airstamp\":\"2021-08-28T08:30:00+00:00\",\"runtime\":25,\"rating\":{\"average\":7.8},\"image\":{\"medium\":\"https://static.tvmaze.com/uploads/images/medium_landscape/353/882689.jpg\",\"original\":\"https://static.tvmaze.com/uploads/images/original_untouched/353/882689.jpg\"},\"summary\":\"<p>The
+        League of Villains waits for Gigantomachia to wake up as they clash with the
+        Meta Liberation Army.</p>\",\"_links\":{\"self\":{\"href\":\"https://api.tvmaze.com/episodes/2062330\"},\"show\":{\"href\":\"https://api.tvmaze.com/shows/13615\",\"name\":\"My
+        Hero Academia\"}}},{\"id\":2062331,\"url\":\"https://www.tvmaze.com/episodes/2062331/my-hero-academia-5x22-sad-mans-parade\",\"name\":\"Sad
+        Man's Parade\",\"season\":5,\"number\":22,\"type\":\"regular\",\"airdate\":\"2021-09-04\",\"airtime\":\"17:30\",\"airstamp\":\"2021-09-04T08:30:00+00:00\",\"runtime\":25,\"rating\":{\"average\":8.3},\"image\":{\"medium\":\"https://static.tvmaze.com/uploads/images/medium_landscape/354/886337.jpg\",\"original\":\"https://static.tvmaze.com/uploads/images/original_untouched/354/886337.jpg\"},\"summary\":\"<p>As
+        Twice tries to save Toga, he thinks back on his past and makes a realization
+        that helps him overcome it.</p>\",\"_links\":{\"self\":{\"href\":\"https://api.tvmaze.com/episodes/2062331\"},\"show\":{\"href\":\"https://api.tvmaze.com/shows/13615\",\"name\":\"My
+        Hero Academia\"}}},{\"id\":2062332,\"url\":\"https://www.tvmaze.com/episodes/2062332/my-hero-academia-5x23-tenko-shimura-origin\",\"name\":\"Tenko
+        Shimura: Origin\",\"season\":5,\"number\":23,\"type\":\"regular\",\"airdate\":\"2021-09-11\",\"airtime\":\"17:30\",\"airstamp\":\"2021-09-11T08:30:00+00:00\",\"runtime\":25,\"rating\":{\"average\":8.7},\"image\":{\"medium\":\"https://static.tvmaze.com/uploads/images/medium_landscape/356/891420.jpg\",\"original\":\"https://static.tvmaze.com/uploads/images/original_untouched/356/891420.jpg\"},\"summary\":\"<p>Memories
+        from Shigaraki's past as Tenko Shimura resurface as he confronts Re-Destro.</p>\",\"_links\":{\"self\":{\"href\":\"https://api.tvmaze.com/episodes/2062332\"},\"show\":{\"href\":\"https://api.tvmaze.com/shows/13615\",\"name\":\"My
+        Hero Academia\"}}},{\"id\":2062333,\"url\":\"https://www.tvmaze.com/episodes/2062333/my-hero-academia-5x24-tomura-shigaraki-origin\",\"name\":\"Tomura
+        Shigaraki: Origin\",\"season\":5,\"number\":24,\"type\":\"regular\",\"airdate\":\"2021-09-18\",\"airtime\":\"17:30\",\"airstamp\":\"2021-09-18T08:30:00+00:00\",\"runtime\":25,\"rating\":{\"average\":8.3},\"image\":{\"medium\":\"https://static.tvmaze.com/uploads/images/medium_landscape/358/895811.jpg\",\"original\":\"https://static.tvmaze.com/uploads/images/original_untouched/358/895811.jpg\"},\"summary\":\"<p>Shigaraki
+        remembers his first encounter with All For One during the climax of his battle
+        with Re-Destro.</p>\",\"_links\":{\"self\":{\"href\":\"https://api.tvmaze.com/episodes/2062333\"},\"show\":{\"href\":\"https://api.tvmaze.com/shows/13615\",\"name\":\"My
+        Hero Academia\"}}},{\"id\":2062334,\"url\":\"https://www.tvmaze.com/episodes/2062334/my-hero-academia-5x25-the-high-deep-blue-sky\",\"name\":\"The
+        High, Deep Blue Sky\",\"season\":5,\"number\":25,\"type\":\"regular\",\"airdate\":\"2021-09-25\",\"airtime\":\"17:30\",\"airstamp\":\"2021-09-25T08:30:00+00:00\",\"runtime\":25,\"rating\":{\"average\":7.8},\"image\":{\"medium\":\"https://static.tvmaze.com/uploads/images/medium_landscape/360/901022.jpg\",\"original\":\"https://static.tvmaze.com/uploads/images/original_untouched/360/901022.jpg\"},\"summary\":\"<p>Both
+        sides prepare for the confrontation between the heroes and the Paranormal
+        Liberation Front as Class 1-A finishes their first year of high school.</p>\",\"_links\":{\"self\":{\"href\":\"https://api.tvmaze.com/episodes/2062334\"},\"show\":{\"href\":\"https://api.tvmaze.com/shows/13615\",\"name\":\"My
+        Hero Academia\"}}},{\"id\":2367877,\"url\":\"https://www.tvmaze.com/episodes/2367877/my-hero-academia-6x01-a-quiet-beginning\",\"name\":\"A
+        Quiet Beginning\",\"season\":6,\"number\":1,\"type\":\"regular\",\"airdate\":\"2022-10-01\",\"airtime\":\"18:30\",\"airstamp\":\"2022-10-01T09:30:00+00:00\",\"runtime\":25,\"rating\":{\"average\":7.6},\"image\":{\"medium\":\"https://static.tvmaze.com/uploads/images/medium_landscape/424/1060768.jpg\",\"original\":\"https://static.tvmaze.com/uploads/images/original_untouched/424/1060768.jpg\"},\"summary\":\"<p>Using
+        the information Hawks gathered, the heroes and their work study students get
+        ready for an attack on the Paranormal Liberation Front led by Shigaraki.</p>\",\"_links\":{\"self\":{\"href\":\"https://api.tvmaze.com/episodes/2367877\"},\"show\":{\"href\":\"https://api.tvmaze.com/shows/13615\",\"name\":\"My
+        Hero Academia\"}}},{\"id\":2405819,\"url\":\"https://www.tvmaze.com/episodes/2405819/my-hero-academia-6x02-mirko-the-no-5-hero\",\"name\":\"Mirko,
+        the No. 5 Hero\",\"season\":6,\"number\":2,\"type\":\"regular\",\"airdate\":\"2022-10-08\",\"airtime\":\"18:30\",\"airstamp\":\"2022-10-08T09:30:00+00:00\",\"runtime\":25,\"rating\":{\"average\":8.1},\"image\":{\"medium\":\"https://static.tvmaze.com/uploads/images/medium_landscape/425/1063913.jpg\",\"original\":\"https://static.tvmaze.com/uploads/images/original_untouched/425/1063913.jpg\"},\"summary\":\"<p>Mirko
+        chases after Garaki while the rest of Team Endeavor deals with Nomus at Jaku
+        Hospital. Meanwhile, Team Edge Shot charges in for a surprise attack at Gunga
+        Villa.</p>\",\"_links\":{\"self\":{\"href\":\"https://api.tvmaze.com/episodes/2405819\"},\"show\":{\"href\":\"https://api.tvmaze.com/shows/13615\",\"name\":\"My
+        Hero Academia\"}}},{\"id\":2405820,\"url\":\"https://www.tvmaze.com/episodes/2405820/my-hero-academia-6x03-ones-justice\",\"name\":\"One's
+        Justice\",\"season\":6,\"number\":3,\"type\":\"regular\",\"airdate\":\"2022-10-15\",\"airtime\":\"18:30\",\"airstamp\":\"2022-10-15T09:30:00+00:00\",\"runtime\":25,\"rating\":{\"average\":8.7},\"image\":{\"medium\":\"https://static.tvmaze.com/uploads/images/medium_landscape/426/1066079.jpg\",\"original\":\"https://static.tvmaze.com/uploads/images/original_untouched/426/1066079.jpg\"},\"summary\":\"<p>The
+        heores overrun the Mountain Villa and block the villains' escape routes. Shielded
+        from all the commotion, Hawks has set a trap for the biggest threat to the
+        operation's success - Twice.\_</p>\",\"_links\":{\"self\":{\"href\":\"https://api.tvmaze.com/episodes/2405820\"},\"show\":{\"href\":\"https://api.tvmaze.com/shows/13615\",\"name\":\"My
+        Hero Academia\"}}},{\"id\":2405821,\"url\":\"https://www.tvmaze.com/episodes/2405821/my-hero-academia-6x04-inheritance\",\"name\":\"Inheritance\",\"season\":6,\"number\":4,\"type\":\"regular\",\"airdate\":\"2022-10-22\",\"airtime\":\"18:30\",\"airstamp\":\"2022-10-22T09:30:00+00:00\",\"runtime\":25,\"rating\":{\"average\":8.5},\"image\":{\"medium\":\"https://static.tvmaze.com/uploads/images/medium_landscape/427/1068979.jpg\",\"original\":\"https://static.tvmaze.com/uploads/images/original_untouched/427/1068979.jpg\"},\"summary\":\"<p>The
+        battle between Hawks and Dabi continues. Meanwhile, Mirko fights bravely against
+        the Nomus in the underground, but what she discovers in Garaki's laboratory
+        makes her shudder.</p>\",\"_links\":{\"self\":{\"href\":\"https://api.tvmaze.com/episodes/2405821\"},\"show\":{\"href\":\"https://api.tvmaze.com/shows/13615\",\"name\":\"My
+        Hero Academia\"}}},{\"id\":2405822,\"url\":\"https://www.tvmaze.com/episodes/2405822/my-hero-academia-6x05-the-thrill-of-destruction\",\"name\":\"The
+        Thrill of Destruction\",\"season\":6,\"number\":5,\"type\":\"regular\",\"airdate\":\"2022-10-29\",\"airtime\":\"18:30\",\"airstamp\":\"2022-10-29T09:30:00+00:00\",\"runtime\":25,\"rating\":{\"average\":8.8},\"image\":{\"medium\":\"https://static.tvmaze.com/uploads/images/medium_landscape/428/1071090.jpg\",\"original\":\"https://static.tvmaze.com/uploads/images/original_untouched/428/1071090.jpg\"},\"summary\":\"<p>The
+        heroes' fight against the Nomus continues. They were able to catch Garaki,
+        but the worst case occurs. The fight in the Gunga Mountain Villa also continues
+        but Hawks is unable to fight. Can he escape death?</p>\",\"_links\":{\"self\":{\"href\":\"https://api.tvmaze.com/episodes/2405822\"},\"show\":{\"href\":\"https://api.tvmaze.com/shows/13615\",\"name\":\"My
+        Hero Academia\"}}},{\"id\":2405823,\"url\":\"https://www.tvmaze.com/episodes/2405823/my-hero-academia-6x06-encounter-part-2\",\"name\":\"Encounter,
+        Part 2\",\"season\":6,\"number\":6,\"type\":\"regular\",\"airdate\":\"2022-11-05\",\"airtime\":\"18:30\",\"airstamp\":\"2022-11-05T09:30:00+00:00\",\"runtime\":25,\"rating\":{\"average\":8.8},\"image\":{\"medium\":\"https://static.tvmaze.com/uploads/images/medium_landscape/439/1099503.jpg\",\"original\":\"https://static.tvmaze.com/uploads/images/original_untouched/439/1099503.jpg\"},\"summary\":\"<p>At
+        the Villa, Tokoyami takes Hawks to safety while the Pro Heroes and the Liberation
+        Front continue their battle. Toga uses her Quirk to transform into another
+        hero, going on a killing spree enraged over Twice's death, with Mr. Compress
+        and Dabi watching on from the side, just as Gigantomachia's hand emerges from
+        beneath. Meanwhile in Jaku City, the Police HQ scramble to keep up with the
+        chaos caused by Shigaraki's Decay. Endeavor faces the villain head-on, who
+        is able to easily rebuff the flame hero with his new Super Regeneration, as
+        well as the extra Quirks from All For One. Despite this, a voice continues
+        to call out to Shigaraki from within, telling him to get \\\"One For All\\\".
+        Endeavor overhears this, which is promptly overheard by the others on the
+        comms, including Deku. Realizing that Shigaraki is now after him, which he
+        is able to thanks to the Search Quirk stolen from Ragdoll, Deku makes his
+        way back into the city away from the evacuees, accompanied by Bakugo, who
+        intends to use this opportunity to get revenge on Shigaraki for his previous
+        kidnapping. Deku informs Endeavor that he is Shigaraki's target, causing the
+        villain to use his Quirks to destroy their communication devices. Shigaraki
+        suddenly appears before Deku and Bakugo, ready to steal One For All, but they
+        are saved by Gran Torino. Endeavor and Ryukyuproceed to physically attack
+        Shigaraki, which they now can do thanks to Eraser Head using his Erasure on
+        him, however they are shocked to find that his new All Might-level physical
+        strength isn't a Quirk but his actual body physically enhanced, just like
+        the Nomu. Gran Torino tells Deku and Bakugo to remain on the sidelines while
+        the Heroes handle things, however everyone is stunned when suddenly a group
+        of Nomu appear from underground.</p>\",\"_links\":{\"self\":{\"href\":\"https://api.tvmaze.com/episodes/2405823\"},\"show\":{\"href\":\"https://api.tvmaze.com/shows/13615\",\"name\":\"My
+        Hero Academia\"}}},{\"id\":2406470,\"url\":\"https://www.tvmaze.com/episodes/2406470/my-hero-academia-6x07-disaster-walker\",\"name\":\"Disaster
+        Walker\",\"season\":6,\"number\":7,\"type\":\"regular\",\"airdate\":\"2022-11-12\",\"airtime\":\"18:30\",\"airstamp\":\"2022-11-12T09:30:00+00:00\",\"runtime\":25,\"rating\":{\"average\":8.9},\"image\":{\"medium\":\"https://static.tvmaze.com/uploads/images/medium_landscape/439/1099507.jpg\",\"original\":\"https://static.tvmaze.com/uploads/images/original_untouched/439/1099507.jpg\"},\"summary\":\"<p>A
+        news helicopter reports in on the devastating destruction of Jaku City, with
+        All Might watching on nervously. In the city, Shigaraki is able to efficiently
+        deal with Endeavor and Ryukyu's attacks, while the Heroes attempting to assist
+        are forced to face against the newly awakened \\\"Near High-End Nomu\\\";
+        Nomu with the strength of a High-End but lacking coherent thoughts. Shigaraki
+        tries to use this opportunity to kill Eraser Head, but Deku suddenly arrives
+        and tackles him, declaring his and Bakugo's intentions to save their teacher.
+        As Endeavor returns to the battle, he agrees to let the two students join
+        in the fight. Shigaraki hopes to try and capture Deku and escape, but in the
+        process, he ends up calling him his \\\"little brother\\\", surprising the
+        two. He realizes that the will of his master still persists within the Quirk,
+        rejecting it and declaring his desire to be better than All For One. The Heroes
+        proceed to overwhelm Shigaraki with their coordinated attacks. Meanwhile at
+        the Villa, Gigantomachia carries the League of Villains members on his back
+        in an attempt to reach Shigaraki; right before he does Dabi nabs Skeptic to
+        take with them, planning to use him for a specific purpose. Mt. Lady is able
+        to barely hold Gigantomachia off, slowing him down while being pushed backward.
+        Midnight attempts to use her Quirk to send the villain back to sleep but is
+        thwarted by the attacks of Dabi and Mr. Compress, which knocks her to the
+        ground, injuring her. She calls on Yaoyorozu and tells her to create anesthetics
+        in order to put the beast to sleep, just as their call is cut off. With the
+        Heroes busy fighting the villains and only the U.A. students remaining, Yaoyorozu
+        takes charge, issuing orders to her classmates as they prepare to intercept
+        Gigantomachia.</p>\",\"_links\":{\"self\":{\"href\":\"https://api.tvmaze.com/episodes/2406470\"},\"show\":{\"href\":\"https://api.tvmaze.com/shows/13615\",\"name\":\"My
+        Hero Academia\"}}},{\"id\":2406471,\"url\":\"https://www.tvmaze.com/episodes/2406471/my-hero-academia-6x08-league-of-villains-vs-ua-students\",\"name\":\"League
+        of Villains vs. U.A. Students\",\"season\":6,\"number\":8,\"type\":\"regular\",\"airdate\":\"2022-11-19\",\"airtime\":\"18:30\",\"airstamp\":\"2022-11-19T09:30:00+00:00\",\"runtime\":25,\"rating\":{\"average\":9.2},\"image\":{\"medium\":\"https://static.tvmaze.com/uploads/images/medium_landscape/439/1099527.jpg\",\"original\":\"https://static.tvmaze.com/uploads/images/original_untouched/439/1099527.jpg\"},\"summary\":\"<p>The
+        Class 1-A and 1-B students led by Yaoyorozu work together to set up their
+        trap, successfully getting Gigantomachia stuck in the ground, with the plan
+        of forcing his mouth open and injecting a sedative into him to knock him out.
+        They attempt to get in close to the League still on his back, but are pushed
+        back by the villains, and literally blown away by the beast as they try to
+        throw the sedatives inside. Dabi's fire prevents most of them from getting
+        any closer, but using her Quirk, Mina is able to rush through to reach the
+        beast. However, she ends up recognizing Gigantomachia from their encounter
+        during middle school, and hesitates just long enough to miss her shot. He
+        nearly crushes her, but is saved by Kirishima, who manages to hold onto his
+        leg and successfully throws Mina's sedative canister into his mouth. The Pro
+        Heroes return to battle, however everyone is stunned as Gigantomachia starts
+        to transform his body. Meanwhile in Jaku, Shigaraki declares his conviction
+        how heroes save people while abandoning their families, and that he is the
+        result of them all ignoring the true problems of their society. He refuses
+        to let up the assault, and ends up critically injuring Gran Torino, who at
+        this time remembers back to the incident when Nana abandoned her son to save
+        him, wondering if what they did was right. Shigaraki attempts to go after
+        Eraser Head, but is held back by Deku and Ryukyu using all of their strength.
+        Unbeknownst to them however, Shigaraki is in possession of a Quirk-Destroying
+        Bullet, and uses his fingers to shoot it toward Eraser Head, hitting him in
+        the leg.</p>\",\"_links\":{\"self\":{\"href\":\"https://api.tvmaze.com/episodes/2406471\"},\"show\":{\"href\":\"https://api.tvmaze.com/shows/13615\",\"name\":\"My
+        Hero Academia\"}}},{\"id\":2406472,\"url\":\"https://www.tvmaze.com/episodes/2406472/my-hero-academia-6x09-katsuki-bakugo-rising\",\"name\":\"Katsuki
+        Bakugo: Rising\",\"season\":6,\"number\":9,\"type\":\"regular\",\"airdate\":\"2022-11-26\",\"airtime\":\"18:30\",\"airstamp\":\"2022-11-26T09:30:00+00:00\",\"runtime\":25,\"rating\":{\"average\":9.5},\"image\":{\"medium\":\"https://static.tvmaze.com/uploads/images/medium_landscape/439/1099547.jpg\",\"original\":\"https://static.tvmaze.com/uploads/images/original_untouched/439/1099547.jpg\"},\"summary\":\"<p>To
+        desperately halt the effects of the Quirk-Destroying Drug, Eraser Head cuts
+        his leg off. Despite this, Shigaraki manages to reach his face, slicing one
+        of his eyes, just as Shoto appears, who had been following Deku and Bakugo,
+        blasting him with a mountain of ice, and further knocked back by Deku. With
+        Eraser unconscious, his Quirk is undone, and Shigaraki begins to regenerate
+        all of his injuries. Meanwhile, the evacuation team overhear of the mass destruction
+        caused by Gigantomachia as he makes a reckless beeline directly toward his
+        master; the rest of the U.A. students in Gunga can only look on in fear at
+        the devastation left in his wake. Shigaraki prepares to finish everyone off,
+        only for his body to suddenly split open, realizing that he was awakened too
+        early. Deku figures out that, just like him, his body can't withstand the
+        power of All For One. At this moment, Deku unlocks the Quirk of the 7th user:
+        Nana Shimura's Float, and combined with Blackwhip pulls Shigaraki into the
+        air and rescues his companions. He proceeds to duel Shigaraki in the air alone
+        while the Heroes recover on the ground, causing Bakugo to get anxious. He
+        recalls a conversation with All Might during their training prior where Bakugo
+        voiced his worries regarding a mystery of one of the One For All users, and
+        admitting his bullying of Deku came from not understanding his unselfish and
+        self-sacrifical attitude. While Deku unleashes the full power of One For All
+        to overwhelm Shigaraki, even despite the damage on his body, Bakugo and Shoto
+        get Endeavor into the air, so he can finish him off for good with a Prominence
+        Burn. As he burns alive, All For One's voice calls out to Shigaraki, his body
+        suddenly releasing an array of Rivet Stabs to knock Endeavor away. \\\"Shigaraki\\\"
+        shoots several Rivets out toward Deku, but with no hesitation, just like Deku
+        did for him before, Bakugo blasts forward, pushing him out of the way and
+        getting stabbed instead.</p>\",\"_links\":{\"self\":{\"href\":\"https://api.tvmaze.com/episodes/2406472\"},\"show\":{\"href\":\"https://api.tvmaze.com/shows/13615\",\"name\":\"My
+        Hero Academia\"}}},{\"id\":2406473,\"url\":\"https://www.tvmaze.com/episodes/2406473/my-hero-academia-6x10-the-ones-within-us\",\"name\":\"The
+        Ones Within Us\",\"season\":6,\"number\":10,\"type\":\"regular\",\"airdate\":\"2022-12-03\",\"airtime\":\"18:30\",\"airstamp\":\"2022-12-03T09:30:00+00:00\",\"runtime\":25,\"rating\":{\"average\":8.6},\"image\":{\"medium\":\"https://static.tvmaze.com/uploads/images/medium_landscape/439/1099621.jpg\",\"original\":\"https://static.tvmaze.com/uploads/images/original_untouched/439/1099621.jpg\"},\"summary\":\"<p>Upon
+        seeing Bakugo getting stabbed, Deku snaps and in an enraged haze attacks \\\"Shigaraki\\\",
+        who uses the opportunity to catch him off guard and touch his face, starting
+        to steal One For All. Deku suddenly appears in the vestige world of One For
+        All where he's faced against Shigaraki and All For One, who has begun to merge
+        into the former's body despite his resistance; due to being unable to move
+        in the world, Deku is supported by Nana Shimura. All For One introduces Shigaraki
+        to his grandmother and reveals that a part of a person's consciousness resides
+        within the Quirk Factors, explaining how the One For All predecessors still
+        reside within the Quirk. Shigaraki begins to try and erode all of One For
+        All, as well as All For One himself, but they are repelled away by All For
+        One's younger brother. All For One attempts to discredit Deku for his failures,
+        but his brother defends him for all the qualities he has in a hero. The two
+        re-emerge in the real world, as All For One tells Shigaraki to flee so his
+        body can adapt to the Quirk. Meanwhile, the evacuation team splits up to aid
+        the team fighting Shigaraki and continue the evacuation in Gigantomachia's
+        wake; Nejire and Iida go with the former and Ochaco and Tsuyu with the latter.
+        The League on Gigantomachia's back observe the incoming heroes, and when she
+        spots Ochaco and Tsuyu, Toga leaves to confront them, wanting to ask them
+        a question still distraught over Twice's death. Disguised as an old woman,
+        Toga lures Ochaco into an abandoned building where at knife point she asks
+        what she plans to do with her; Ochaco responds she will do whatever she can
+        to help the people in trouble. As she pushes Toga off, Ochaco plans to apprehend
+        her.</p>\",\"_links\":{\"self\":{\"href\":\"https://api.tvmaze.com/episodes/2406473\"},\"show\":{\"href\":\"https://api.tvmaze.com/shows/13615\",\"name\":\"My
+        Hero Academia\"}}},{\"id\":2406474,\"url\":\"https://www.tvmaze.com/episodes/2406474/my-hero-academia-6x11-dabis-dance\",\"name\":\"Dabi's
+        Dance\",\"season\":6,\"number\":11,\"type\":\"regular\",\"airdate\":\"2022-12-10\",\"airtime\":\"18:30\",\"airstamp\":\"2022-12-10T09:30:00+00:00\",\"runtime\":25,\"rating\":{\"average\":9.3},\"image\":{\"medium\":\"https://static.tvmaze.com/uploads/images/medium_landscape/440/1101420.jpg\",\"original\":\"https://static.tvmaze.com/uploads/images/original_untouched/440/1101420.jpg\"},\"summary\":\"<p>A
+        Hero rides on a plane making his way toward the battlefield. Shoto rescues
+        Deku, Bakugo, and Endeavor from falling, who are all shocked to see Shigaraki
+        still standing, refusing to listen to All For One's words to retreat. Nejire
+        and Iida arrive to warn the others of Gigantomachia's incoming rampage, with
+        the former assisting Shoto in fighting Shigaraki, while the latter helps escort
+        the injured heroes away. Meanwhile, Ochaco and Toga continue to fight in the
+        abandoned house. Toga reveals she was able to use Ochaco's Quirk and was able
+        to kill someone using it, which horrifies her. She also realizes that Ochaco
+        also likes Deku, leading to a scuffle over his Christmas gift to her. Ochaco
+        tells Toga that if she keeps disrupting people's lives she will have to face
+        the consequences, which she responds with tears in her eyes. Tsuyu appears
+        to help Ochaco, but Toga is able to escape, with Ochaco wondering why she
+        started crying; with her answer, Toga prepares to reunite with the League.
+        Gigantomachia finally arrives to Shigaraki's location, and reclaims him just
+        as he's knocked unconscious by Shoto and Nejire's attacks. Dabi then unveils
+        himself on the beast's back, washing the dye out of his hair and revealing
+        his real name: Toya Todoroki. At this same time, Skeptic hacks into all the
+        televisions across the country broadcasting a confessional from Dabi, revealing
+        his lineage as Endeavor's oldest son, and his abusive past all in the pursuit
+        of power. Endeavor and Shoto are horrified by the revelation, as Dabi gleefully
+        takes joy in the airing out of all the dirty laundry, including Hawks' murders
+        of Twice and Best Jeanist, and his father being a criminal who Endeavor had
+        locked away. Endeavor is left absolutely speechless, thinking about his past
+        raising Toya to be his successor and his supposed death, and Dabi prepares
+        to finish everyone off with his own Prominence Burn. But suddenly, he and
+        the other villains are restrained by metal cables from the sky, as an alive
+        Best Jeanist enters the battle.</p>\",\"_links\":{\"self\":{\"href\":\"https://api.tvmaze.com/episodes/2406474\"},\"show\":{\"href\":\"https://api.tvmaze.com/shows/13615\",\"name\":\"My
+        Hero Academia\"}}},{\"id\":2406475,\"url\":\"https://www.tvmaze.com/episodes/2406475/my-hero-academia-6x12-threads-of-hope\",\"name\":\"Threads
+        of Hope\",\"season\":6,\"number\":12,\"type\":\"regular\",\"airdate\":\"2022-12-17\",\"airtime\":\"18:30\",\"airstamp\":\"2022-12-17T09:30:00+00:00\",\"runtime\":25,\"rating\":{\"average\":8.5},\"image\":{\"medium\":\"https://static.tvmaze.com/uploads/images/medium_landscape/444/1110693.jpg\",\"original\":\"https://static.tvmaze.com/uploads/images/original_untouched/444/1110693.jpg\"},\"summary\":\"<p>Best
+        Jeanist uses his metal fibers to restrain Gigantomachia and the League, with
+        Dabi surprised that he is alive. Spinner attempts to wake Shigaraki up to
+        give Gigantomachia an order, and before Nejire can blast them, Dabi burns
+        her with his fire, escaping from his restraints by covering his whole body
+        in flames. Thinking about his past, Shigaraki manages to barely let out a
+        \\\"destroy\\\", re-inciting Machia and forcing Jeanist to keep his hold on
+        the giant. At this moment, several of the Near High-Ends the Heroes have been
+        fighting break off from the group to attack Jeanist. Deku laments unable to
+        do anything due to his broken body when suddenly Mirio returns, saving Jeanist
+        by punching the Nomu away; the previous day he had asked Eri to use her Rewind
+        Quirk on him so he could get his Quirk back and rejoin the battle, which she
+        happily agrees too. He receives assistance from Iida, Nejire, and Bakugo,
+        with the latter revealing to his old mentor his hero name: \\\"Great Explosion
+        Murder God Dynamight\\\"; the name is met with disdain from everyone other
+        than Mirio. Meanwhile, Shoto attempts to fight his brother but finds himself
+        overwhelmed by his fire and his insanity, all the while their father stands
+        motionless on the ground. Deku intervenes in their fight using Blackwhip from
+        his mouth, telling Dabi that he is not Endeavor. After a sudden ping in his
+        head, Gigantomachia breaks free from the fibers, but spurred on by Deku's
+        words, Endeavor uses his last remaining strength to knock into Machia, who
+        suddenly falls unconscious due to the anaesthetic the U.A. students inserted
+        into him finally taking into effect. As the War reaches its climax, Mr. Compress
+        declares that he and his teammates haven't accomplished their goals, and aren't
+        done yet.</p>\",\"_links\":{\"self\":{\"href\":\"https://api.tvmaze.com/episodes/2406475\"},\"show\":{\"href\":\"https://api.tvmaze.com/shows/13615\",\"name\":\"My
+        Hero Academia\"}}},{\"id\":2406476,\"url\":\"https://www.tvmaze.com/episodes/2406476/my-hero-academia-6x13-final-performance\",\"name\":\"Final
+        Performance\",\"season\":6,\"number\":13,\"type\":\"regular\",\"airdate\":\"2022-12-24\",\"airtime\":\"18:30\",\"airstamp\":\"2022-12-24T09:30:00+00:00\",\"runtime\":25,\"rating\":{\"average\":8.5},\"image\":{\"medium\":\"https://static.tvmaze.com/uploads/images/medium_landscape/444/1110695.jpg\",\"original\":\"https://static.tvmaze.com/uploads/images/original_untouched/444/1110695.jpg\"},\"summary\":\"<p>Mr.
+        Compress recalls back to before the League's encounter with the Meta Liberation
+        Army, when they faced against the Creature Rejection Clan, and Spinner voiced
+        his doubts on Shigaraki's plan for their future. In the present, Mr. Compress
+        uses his Quirk on himself, mutilating his body but being freed from Best Jeanist's
+        grasp, allowing him to compress Spinner and Shigaraki and escape up Gigantomachia's
+        back. He also compresses Skeptic as well as Dabi, who retreated upon defeating
+        Shoto, due to Endeavor being unconscious. Revealing himself to be the great-grandson
+        of the Peerless Thief Oji Harima, Compress frees Spinner and Shigaraki, sacrificing
+        himself to let them flee. At this same time, Deku's head continues to pound
+        away, which he realizes is the Quirk of the fourth user of One For All: Danger
+        Sense. Recalling Shigaraki's words about his stuffed hands giving him disgust
+        and peace, Spinner puts his remaining one on his face, causing him to re-awaken,
+        unleashing a Radio Waves blast that knocks the Heroes away. However, Spinner
+        discovers that All For One has taken control of Shigaraki's body, due to it
+        being on the verge of breaking, and had commanded the Near High-End Nomu to
+        help them escape, leaving behind Compress, Toga, and Machia as punishment
+        for Shigaraki's failure. The remaining Heroes try to attack \\\"Shigaraki\\\"
+        but are all blasted away as the Nomu pick him up and escape. As Deku attempts
+        one last chance to stop him, he too is blasted away, told they will meet again
+        when his body is repaired. With destruction and chaos all over the battlefield,
+        Deku thinks about even after all the terrible things Shigaraki did, when he
+        saw him being overpowered and taken over by All For One, he looked like someone
+        who needed help.</p>\",\"_links\":{\"self\":{\"href\":\"https://api.tvmaze.com/episodes/2406476\"},\"show\":{\"href\":\"https://api.tvmaze.com/shows/13615\",\"name\":\"My
+        Hero Academia\"}}},{\"id\":2455519,\"url\":\"https://www.tvmaze.com/episodes/2455519/my-hero-academia-6x14-hellish-hell\",\"name\":\"Hellish
+        Hell\",\"season\":6,\"number\":14,\"type\":\"regular\",\"airdate\":\"2023-01-07\",\"airtime\":\"17:30\",\"airstamp\":\"2023-01-07T08:30:00+00:00\",\"runtime\":25,\"rating\":{\"average\":7.4},\"image\":{\"medium\":\"https://static.tvmaze.com/uploads/images/medium_landscape/445/1114939.jpg\",\"original\":\"https://static.tvmaze.com/uploads/images/original_untouched/445/1114939.jpg\"},\"summary\":\"<p>Prior
+        to the start of the War, a Re-Destro Double created by Twice is invited to
+        the Hero Public Safety Commission for a joint operation, which turns out to
+        be an ambush for his arrest. The Double proceeds to rampage about before dissolving,
+        killing several Heroes including the President. In the aftermath of the War,
+        all the wounded Heroes are taken to hospitals to recover. Among the villains
+        who are arrested are Dr. Garaki, who is promptly interrogated by the Police,
+        Mr. Compress who is taken to the hospital for his injuries, Gigantomachia
+        who is air-lifted away, Re-Destro and Geten who are defeated in battle, as
+        well as 16,000+ members of the Paranormal Liberation Front. However, \\\"Shigaraki\\\",
+        most of his Nomu, Spinner, Dabi, Skeptic, and 132 other Liberation soldiers
+        manage to escape, as well as Toga also being missing in action. In the remains
+        of the city left behind by Gigantomachia's destruction, Ochaco and Tsuyu help
+        the remaining Heroes and Police help and save as many injured and trouble
+        civilians as they can. However, the casualties prove too overwhelming to the
+        point that some Heroes contemplate retiring, believing the work no longer
+        worth it. At the same time, the U.A. students discover the corpse of Midnight,
+        tearfully mourning their teacher and the other fallen Heroes. Meanwhile, many
+        other civilians continue to react over Dabi's confessional, wondering how
+        Endeavor will respond. That night, All For One within Shigaraki commands the
+        Nomu to storm Tartarus to free his main body.</p>\",\"_links\":{\"self\":{\"href\":\"https://api.tvmaze.com/episodes/2455519\"},\"show\":{\"href\":\"https://api.tvmaze.com/shows/13615\",\"name\":\"My
+        Hero Academia\"}}},{\"id\":2459723,\"url\":\"https://www.tvmaze.com/episodes/2459723/my-hero-academia-6x15-tartarus\",\"name\":\"Tartarus\",\"season\":6,\"number\":15,\"type\":\"regular\",\"airdate\":\"2023-01-14\",\"airtime\":\"17:30\",\"airstamp\":\"2023-01-14T08:30:00+00:00\",\"runtime\":25,\"rating\":{\"average\":8.3},\"image\":{\"medium\":\"https://static.tvmaze.com/uploads/images/medium_landscape/447/1117988.jpg\",\"original\":\"https://static.tvmaze.com/uploads/images/original_untouched/447/1117988.jpg\"},\"summary\":\"<p>The
+        All For One possessed Shigaraki and his army of Near High-Ends raid Tartarus,
+        the maximum security prison in which the \\\"dregs of society\\\" are thrown
+        in to never be released. They successfully destroy the main gate, killing
+        the guards, and make their way toward the main facility on an island. While
+        flying on a Nomu, Shigaraki attempts to regain control of his body, but his
+        master's will remains stronger, telling him to rest and that he is to become
+        \\\"the next me\\\". Using their shared consciousness, both All For Ones execute
+        dual EMP attacks, shutting down the power in the prison from the inside and
+        out. This results in all the prisoners being let free and proceeding to go
+        on a rampage, which includes Muscular, Moonfish, and Stain; a female prisoner
+        releases Overhaul out of his cell. \\\"Shigaraki\\\" reunites with All For
+        One, declaring to the prisoners to follow him if they want to escape, as it
+        is the start of how he became the greatest \\\"Demon Lord\\\". All For One
+        proceeds to commandeer several air crafts, sending the Nomu and inmates to
+        attack seven other prisons around the country, freeing the prisoners from
+        six of them. \\\"Shigaraki\\\" returns to the League to rest his body, leading
+        Spinner to argue that he intends to follow Shigaraki, not whoever's controlling
+        him, despite his claims that he has the best interests in mind. Two days later,
+        Bakugo awakens at Central Hospital where he learns from his classmates the
+        state of everyone after the War. Gran Torino and Eraser Head are still alive,
+        but in critical condition. Endeavor is taking part in surgery, while the hospital
+        is surrounded by protesters. Shoto recovers from his injuries, resolving that
+        he is the one who has to stop his brother, just as his siblings and mother
+        appear to greet him. While everyone else has regained consciousness, Midoriya
+        still remains in a comatose state, watched over by All Might.</p>\",\"_links\":{\"self\":{\"href\":\"https://api.tvmaze.com/episodes/2459723\"},\"show\":{\"href\":\"https://api.tvmaze.com/shows/13615\",\"name\":\"My
+        Hero Academia\"}}},{\"id\":2459728,\"url\":\"https://www.tvmaze.com/episodes/2459728/my-hero-academia-6x16-the-hellish-todoroki-family-part-2\",\"name\":\"The
+        Hellish Todoroki Family, Part 2\",\"season\":6,\"number\":16,\"type\":\"regular\",\"airdate\":\"2023-01-21\",\"airtime\":\"17:30\",\"airstamp\":\"2023-01-21T08:30:00+00:00\",\"runtime\":25,\"rating\":{\"average\":8},\"image\":{\"medium\":\"https://static.tvmaze.com/uploads/images/medium_landscape/448/1120411.jpg\",\"original\":\"https://static.tvmaze.com/uploads/images/original_untouched/448/1120411.jpg\"},\"summary\":\"<p>When
+        he was a child, Keigo Takami lived in a poor and abusive household. His father
+        was a villain who went on the run with his mother after killing someone, inadvertently
+        having a child, who he would treat terribly. Keigo would watch news broadcasts
+        of Heroes, but never believed in them beyond fantasy, clinging to his Endeavor
+        doll as his only source of happiness. One day, his father is arrested by Endeavor,
+        reinvigorating hope in the boy that Heroes are real. He and his mother are
+        left on the streets, as she begs him to use his wings to do something. After
+        Keigo saves some civilians from an incident, they are approached by the Hero
+        Public Safety Commission, recruiting Keigo to be a hero while also cutting
+        all ties of the \\\"Takami\\\" name for them both. In the present, Best Jeanist
+        and Hawks drive through the city, where they explain how they were able to
+        put Best Jeanist into a \\\"death-like state\\\" to fool Dabi before he was
+        revived. Best Jeanist stops a group of thugs on the street, where he learns
+        the police are too busy rounding up the escaped convicts, and the hero offices
+        nearby have shut down, causing them to notice how much the faith in heroes
+        has dwindled. They arrive at Hawks' mother's home where he finds a letter
+        from her explaining how Dabi had sent men to force her into revealing his
+        past, and that she has fled to not cause him anymore trouble. Hawks laments
+        on his failure to save his mother and instead run from his past, and declares
+        his intention to do what he wants to do now and help Endeavor. Meanwhile,
+        civilians have started to take matters into their own hands using support
+        items to fight villains, but their inexperience only leads to more damage
+        and more decrying for the Heroes being late. Endeavor regains consciousness
+        in the hospital, breaking down over Dabi and his past sins coming back to
+        haunt him. Shoto and his siblings awkwardly walk in on him as he tearfully
+        attempts to apologize for his guilt and actions. He is then confronted by
+        Rei regarding his current state, telling him they need to talk about Toya.</p>\",\"_links\":{\"self\":{\"href\":\"https://api.tvmaze.com/episodes/2459728\"},\"show\":{\"href\":\"https://api.tvmaze.com/shows/13615\",\"name\":\"My
+        Hero Academia\"}}},{\"id\":2459731,\"url\":\"https://www.tvmaze.com/episodes/2459731/my-hero-academia-6x17-the-wrong-way-to-put-out-a-fire\",\"name\":\"The
+        Wrong Way to Put Out a Fire\",\"season\":6,\"number\":17,\"type\":\"regular\",\"airdate\":\"2023-01-28\",\"airtime\":\"17:30\",\"airstamp\":\"2023-01-28T08:30:00+00:00\",\"runtime\":25,\"rating\":{\"average\":8.6},\"image\":{\"medium\":\"https://static.tvmaze.com/uploads/images/medium_landscape/449/1123876.jpg\",\"original\":\"https://static.tvmaze.com/uploads/images/original_untouched/449/1123876.jpg\"},\"summary\":\"<p>The
+        Todorokis reminisce on their past history that led them to this moment. Enji
+        and Rei had discovered that while Toya possessed a fire Quirk greater than
+        his father's, he had his mother's constitution, making him resistant to ice
+        but weak to his own fire. In an attempt to protect him, Enji ceased all training
+        with Toya, but when that refused to deter him, he decided to have more kids
+        to make him lose his resolve. After Natsuo's birth, Shoto is born with the
+        Quirk combination Enji desired, to his joy and Toya's devastation. After an
+        incident where Toya had a breakdown and nearly attacked Shoto, Enji banned
+        all interaction between Shoto and the other siblings. By the time he was 13,
+        Toya continued to grow more emotionally distraught with his siblings and mothers,
+        while also training his Quirk to the point his fire grew from red to blue.
+        He wanted to show his father his progress, but upon the realization he had
+        continued his training, a furious Enji took his anger out on Rei. This reached
+        her breaking point, resulting in the incident of Shoto's burning and her hospitalization,
+        followed shortly after by Toya's supposed death as his Quirk went overload
+        and burned the entire mountain down. In the present, Rei declares to Endeavor
+        that he isn't the one suffering the most, and they all carry a small weight
+        in Toya's downfall, so they will help deal with him together. Hawks and Best
+        Jeanist then arrive, telling Endeavor about the current state of the world
+        and requesting a team-up to help solve their problems together. Hawks then
+        asks him about \\\"One For All\\\", as Endeavor's mention of it during the
+        battle with Shigaraki has spread to the public asking questions, leading him
+        to tell them about Midoriya. Meanwhile, All Might continues to watch over
+        Midoriya alone, knowing he is currently having a conversation with the predecessors
+        of One For All.</p>\",\"_links\":{\"self\":{\"href\":\"https://api.tvmaze.com/episodes/2459731\"},\"show\":{\"href\":\"https://api.tvmaze.com/shows/13615\",\"name\":\"My
+        Hero Academia\"}}},{\"id\":2459737,\"url\":\"https://www.tvmaze.com/episodes/2459737/my-hero-academia-6x18-izuku-midoriya-and-tomura-shigaraki\",\"name\":\"Izuku
+        Midoriya and Tomura Shigaraki\",\"season\":6,\"number\":18,\"type\":\"regular\",\"airdate\":\"2023-02-04\",\"airtime\":\"17:30\",\"airstamp\":\"2023-02-04T08:30:00+00:00\",\"runtime\":25,\"rating\":{\"average\":8.9},\"image\":{\"medium\":\"https://static.tvmaze.com/uploads/images/medium_landscape/450/1126435.jpg\",\"original\":\"https://static.tvmaze.com/uploads/images/original_untouched/450/1126435.jpg\"},\"summary\":\"<p>Izuku
+        awakens in the vestige world of One For All, where he encounters all eight
+        predecessors of One For All (with the second and third users facing away from
+        him). The first user reveals that between One For All's increased growth in
+        power and All For One's intervention, they are now freely able to communicate
+        with each other and Izuku. The fourth user and the user of Danger Sense, Hikage
+        Shinomori, introduces himself to Izuku, as they discuss with him about the
+        true nature of One For All. He reveals that he died at the age of 40 due to
+        \\\"old age\\\", after holding One For All for 18 years. Aware that All Might
+        held the power for 40 years, they determine that One For All greatly diminishes
+        the lifespan of those who already possess a Quirk, and because All Might was
+        Quirkless, he was saved from this burden. Due to this revelation, they surmise
+        that due to the increased power in the Quirk and the decreasing Quirkless
+        population, Izuku may be the last wielder of One For All. Nana then confronts
+        Izuku, asking if he is resolved to kill Shigaraki, stating that All For One
+        intends to use his intense rage to overwhelm and finally steal One For All,
+        which he has failed to do in the past. They are aware that Izuku felt like
+        he needed saving, but warn him that he could be beyond saving and turn into
+        an unstoppable monster. Izuku stands firm that he saw a little boy crying
+        within Shigaraki during their encounter, and that All Might showed him One
+        For All is a power meant to save not kill, so while he is resolved to do so
+        if he has to, he wants to try and save him first. The users accept his hand
+        as Nana breaks down in tears, apologizing for testing him. Back outside, Hawks
+        and Best Jeanist confront All Might about One For All and realizing he can't
+        keep the secret anymore, reveals everything to them. Several days later, Endeavor,
+        Hawks, and Best Jeanist put on a press conference to address the public of
+        Dabi's accusations, and their plan to turn U.A. into an evacuation facility
+        to protect the civilians. At the same time, Izuku gives letters to all of
+        his classmates, revealing the truth about One For All and All For One, and
+        leaves the school.</p>\",\"_links\":{\"self\":{\"href\":\"https://api.tvmaze.com/episodes/2459737\"},\"show\":{\"href\":\"https://api.tvmaze.com/shows/13615\",\"name\":\"My
+        Hero Academia\"}}},{\"id\":2477692,\"url\":\"https://www.tvmaze.com/episodes/2477692/my-hero-academia-6x19-full-power\",\"name\":\"Full
+        Power!!\",\"season\":6,\"number\":19,\"type\":\"regular\",\"airdate\":\"2023-02-11\",\"airtime\":\"17:30\",\"airstamp\":\"2023-02-11T08:30:00+00:00\",\"runtime\":25,\"rating\":{\"average\":8.6},\"image\":{\"medium\":\"https://static.tvmaze.com/uploads/images/medium_landscape/451/1129047.jpg\",\"original\":\"https://static.tvmaze.com/uploads/images/original_untouched/451/1129047.jpg\"},\"summary\":\"<p>Ketsubutsu
+        Academy third-years Yo and Tatami enter a nearly abandoned city in order to
+        evacuate the remaining civilians, having received reports of a jailbreaker
+        causing destruction nearby. Yo attempts to convince them, but they refuse,
+        no longer trusting in Heroes and believing they can fend off danger and protect
+        themselves. Shortly after they encounter the aforementioned jailbreaker, Muscular,
+        who Yo attempts to fight off while Tatami goes to protect the civilians. Yo
+        is pinned down, but even after using his Quirk at full power, Muscular has
+        the upper hand and nearly kills him, until a hooded Deku, covered in purple
+        smoke, appears to save him. Muscular recognizes him from their fight in the
+        forest and excitingly prepares to fight him. Deku hands the unconscious Yo
+        to Tatami and re-enters the fight. The sixth user, En, warns him to not overuse
+        his Quirk, Smokescreen, as Deku uses his new arsenal of abilities and experience
+        to get the upper hand on Muscular. He attempts to reason with him, asking
+        him why he causes trouble and even referring to him by his real name, but
+        Muscular declares all he cares for is wanton destruction. Taking advantage
+        of his muscle fibres being damaged by Yo, Deku punches him with a Detroit
+        Smash, knocking him unconscious. While Deku brings Muscular to prison, the
+        civilians agree to evacuate with the Ketsubutsu students, not wanting anyone
+        else to get hurt. Deku temporarily reunites with All Might before heading
+        off to deal with the next threat. Several days prior at the hospital, Izuku
+        awoke to learn the injuries on his body were not as fatal as they initially
+        believed due to his increased in strength in his body. He and All Might then
+        tell Inko the truth behind One For All, with Izuku saying he won't be returning
+        to U.A. in order to protect everyone with Shigaraki targeting him. He comforts
+        his tearful mother telling her he will return to her, with All Might saying
+        he will stay by his side. They decide to team up with Endeavor, Hawks, and
+        Best Jeanist, using Izuku as bait to lure the villains out of hiding. Before
+        leaving the hospital, Izuku visits Gran Torino who tells him killing can be
+        a way to save, and hands him his scarf to wear.</p>\",\"_links\":{\"self\":{\"href\":\"https://api.tvmaze.com/episodes/2477692\"},\"show\":{\"href\":\"https://api.tvmaze.com/shows/13615\",\"name\":\"My
+        Hero Academia\"}}},{\"id\":2477693,\"url\":\"https://www.tvmaze.com/episodes/2477693/my-hero-academia-6x20-hired-gun\",\"name\":\"Hired
+        Gun\",\"season\":6,\"number\":20,\"type\":\"regular\",\"airdate\":\"2023-02-18\",\"airtime\":\"17:30\",\"airstamp\":\"2023-02-18T08:30:00+00:00\",\"runtime\":25,\"rating\":{\"average\":8.2},\"image\":{\"medium\":\"https://static.tvmaze.com/uploads/images/medium_landscape/451/1129046.jpg\",\"original\":\"https://static.tvmaze.com/uploads/images/original_untouched/451/1129046.jpg\"},\"summary\":\"<p>Deku
+        saves a tall mutant woman being attacked by panicking civilians who believe
+        she's a villain, having All Might escort her to safety. While surveying the
+        city with the One For All users, he thinks back to during the conversation
+        with the vestiges when the first user, Yoichi, requests the Second and Third
+        users' help in assisting Deku. They reveal they were from the era when All
+        For One was at the peak of his power and part of a resistance fighting against
+        him, unable to agree with Deku's idealistic beliefs. However, Yoichi reminds
+        them how they had saved him from All For One's capture, rather than killing
+        him like they were originally going to, and that was what allowed One For
+        All to grow in the first place. They eventually are convinced to follow alongside
+        him. Later after taking care of some thieves, Endeavor is lambasted by protesting
+        civilians over his failures and for continuing to keep secrets. Endeavor,
+        Hawks, and Best Jeanist proceed to discuss All For One's plans, believing
+        he intends to completely hijack Shigaraki's body before pursing Deku, and
+        surmising he requires Shigaraki's hatred to steal One For All because he lacks
+        any. Just then, Deku's GPS goes out, while All Might's car is attacked by
+        a smoke bomb. It turns out his phone was sniped by former Public Safety Commission
+        Pro Hero, Lady Nagant, one of the Tartarus escapees sent by All For One to
+        capture Deku. She uses her Quirk, Rifle, to shoot at him from afar, causing
+        him to swing around the city and attempt to evade and defend. Lady Nagant
+        is accompanied by Overhaul, who she had rescued from Tartarus, telling him
+        to hide. A flashback shows that Nagant reluctantly agreed to All For One's
+        request learning about Deku's overt idealism about hero society and accepted
+        payment in the form of a second Quirk, Air Walk.</p>\",\"_links\":{\"self\":{\"href\":\"https://api.tvmaze.com/episodes/2477693\"},\"show\":{\"href\":\"https://api.tvmaze.com/shows/13615\",\"name\":\"My
+        Hero Academia\"}}},{\"id\":2477694,\"url\":\"https://www.tvmaze.com/episodes/2477694/my-hero-academia-6x21-the-lovely-lady-nagant\",\"name\":\"The
+        Lovely Lady Nagant\",\"season\":6,\"number\":21,\"type\":\"regular\",\"airdate\":\"2023-02-25\",\"airtime\":\"17:30\",\"airstamp\":\"2023-02-25T08:30:00+00:00\",\"runtime\":25,\"rating\":{\"average\":9.1},\"image\":{\"medium\":\"https://static.tvmaze.com/uploads/images/medium_landscape/451/1129044.jpg\",\"original\":\"https://static.tvmaze.com/uploads/images/original_untouched/451/1129044.jpg\"},\"summary\":\"<p>All
+        Might is cornered by two thugs, they are scared away by his sheer tenacity
+        refusing to leave Deku behind. Deku swings through the city to reach Lady
+        Nagant's location, only to be caught off guard by more bullets coming from
+        behind him, realizing she was given an extra Quirk by All For One to lure
+        him closer to her. With no other option, Deku unleashes Smokescreen on the
+        ground and begins to build up energy in his legs, which the third user recognizes
+        as him using his Quirk, Fa Jin. He warns him about using it since he has no
+        experience, but he's successfully able to feint out Nagant in the smoke and
+        use the energy boost to blast through a building and grab her. He demands
+        to know why she follows All For One despite originally being a Pro Hero, and
+        as she continues to shoot away at him, she explains her history. She was an
+        assassin sent out by the Commission to kill corrupt heroes taking advantage
+        of the system, as well as villains before they committed any crimes. All of
+        the blood on her hands began to eat away at her mentally, considering everything
+        about their society to be a sham. When she confronted her superior about this,
+        he threatened her with silence, so she killed him in retaliation; this incident
+        was covered up by saying she killed a fellow hero in a dispute. In response,
+        Deku admits that everything isn't as black-and-white as he initially believed,
+        but that's why he still intends to land a hand. To catch him off guard, Nagant
+        suddenly aims her rifle at the nearby Overhaul; he had provided her information
+        on who Deku was in order for her to take him to his Boss. She shoots at Overhaul,
+        but with no hesitation, Deku uses the power of Fa Jin to become faster than
+        a speeding bullet, knocking him out of the way, and uses his remaining strength
+        to defeat Nagant. He saves her from falling, asking her to join their fight,
+        believing she still has the heart of a hero within her. But before she can
+        respond, her body suddenly explodes from within, due to a failsafe All For
+        One left inside her. Hawks arrives just in time to rescue her, and with her
+        last remaining strength, tells the Heroes of All For One's location. Endeavor
+        apprehends Overhaul, and after hearing him rant about apologizing to his Boss,
+        Deku says he will follow Nagant's promise if he shows that same regret to
+        Eri as well. As he sees Nagant's charred body, rage towards All For One begins
+        to swell up within Deku.</p>\",\"_links\":{\"self\":{\"href\":\"https://api.tvmaze.com/episodes/2477694\"},\"show\":{\"href\":\"https://api.tvmaze.com/shows/13615\",\"name\":\"My
+        Hero Academia\"}}},{\"id\":2477695,\"url\":\"https://www.tvmaze.com/episodes/2477695/my-hero-academia-6x22-friend\",\"name\":\"Friend\",\"season\":6,\"number\":22,\"type\":\"regular\",\"airdate\":\"2023-03-04\",\"airtime\":\"17:30\",\"airstamp\":\"2023-03-04T08:30:00+00:00\",\"runtime\":25,\"rating\":{\"average\":8.9},\"image\":{\"medium\":\"https://static.tvmaze.com/uploads/images/medium_landscape/451/1129043.jpg\",\"original\":\"https://static.tvmaze.com/uploads/images/original_untouched/451/1129043.jpg\"},\"summary\":\"<p>Deku
+        and the Top Three Heroes, plus The Lurkers, confront All For One at his hideout
+        in Haibori Woods, only to find it abandoned. A recording left by All For One
+        taunts Deku for his failures, telling him it's \\\"his turn\\\", before setting
+        the mansion to explode. The Heroes escape and reconvene to discuss their options,
+        due to the dwindling amount of Heroes left available. Meanwhile, Deku swiftly
+        deals with the second hitman, while All Might desperately attempts to convince
+        him to rest. Deku believes that since he can use practically use One For All
+        at 100% without backlash, he doesn't have to watch over him anymore, and All
+        Might can only look on devastatingly as Deku flies away, leaving him behind.
+        Over the next several days, Deku proceeds to tirelessly travel through the
+        city, saving whoever he can, ignoring the Heroes and the One For All predecessors'
+        advice to take it easy. Because of this, Deku starts taking on a more monstrous
+        appearance, with civilians scared of him and rumours going around that he
+        is a Nomu, yet he refuses to stop, all so that he and everyone he cares about
+        can smile again. He begins to collapse in Kamino where he confronts another
+        hitman, Dictator, who uses his Quirk to attack Deku using nearby civilians.
+        Due to being too tired, Deku is unable to fight and is swarmed by the mob,
+        until he is saved by Bakugo who knocks Dictator out. After having received
+        Deku's letters, Class 1-A figured out that Deku and All Might were working
+        with Endeavor, and use Nezu to summon him to the school to confirm this. They
+        state their desire to help their classmate in his moment of need and Nezu
+        approves of them going out onto the streets to bring him back. Class 1-A confront
+        Deku, who refuses to give in and demands they get out of his way, preparing
+        to fight.</p>\",\"_links\":{\"self\":{\"href\":\"https://api.tvmaze.com/episodes/2477695\"},\"show\":{\"href\":\"https://api.tvmaze.com/shows/13615\",\"name\":\"My
+        Hero Academia\"}}},{\"id\":2477696,\"url\":\"https://www.tvmaze.com/episodes/2477696/my-hero-academia-6x23-deku-vs-class-a\",\"name\":\"Deku
+        vs. Class A\",\"season\":6,\"number\":23,\"type\":\"regular\",\"airdate\":\"2023-03-11\",\"airtime\":\"17:30\",\"airstamp\":\"2023-03-11T08:30:00+00:00\",\"runtime\":25,\"rating\":{\"average\":9.3},\"image\":{\"medium\":\"https://static.tvmaze.com/uploads/images/medium_landscape/451/1129048.jpg\",\"original\":\"https://static.tvmaze.com/uploads/images/original_untouched/451/1129048.jpg\"},\"summary\":\"<p>Deku
+        attempts to escape from his classmates, so they all try to restrain him. During
+        their struggles, each Class 1-A student reminds Deku of something he had done
+        for or said to them in the past, and how much their friendship means to them,
+        but Deku refuses to listen, not wanting them to be caught up in his battle
+        against All For One and get hurt, as his way of \\\"protecting\\\" them. After
+        almost every one of their attempts to talk or pin him down fail, Deku prepares
+        to execute Faux 100 Percent to blast himself away for good, but Class 1-A
+        combine all of their abilities to create a massive ramp which they use to
+        blast Iida into the sky at blistering speeds, catching up to Deku and grabbing
+        his hand. Iida repeats what Deku had said to him in the past when he saved
+        him, that helping without being asked is the essence of a hero, causing Deku
+        to start to give into his exhaustion. On the ground, he once again tries to
+        keep his distance from everyone, but Bakugo confronts him, admitting the reason
+        behind why he bullied him in the past. He sincerely apologizes for everything
+        he said and done, telling him the class doesn't want to reject who he is,
+        but support him to help save everyone. Deku finally gives in and apologizes
+        himself before passing out. He wakes up in front of the now heavily fortified
+        U.A., only to be met by a mob of angry civilians demanding Deku not enter,
+        aware that he is the boy Shigaraki is after. Deku is about to leave, but is
+        stopped by Ochaco.</p>\",\"_links\":{\"self\":{\"href\":\"https://api.tvmaze.com/episodes/2477696\"},\"show\":{\"href\":\"https://api.tvmaze.com/shows/13615\",\"name\":\"My
+        Hero Academia\"}}},{\"id\":2477697,\"url\":\"https://www.tvmaze.com/episodes/2477697/my-hero-academia-6x24-a-young-womans-declaration\",\"name\":\"A
+        Young Woman's Declaration\",\"season\":6,\"number\":24,\"type\":\"regular\",\"airdate\":\"2023-03-18\",\"airtime\":\"17:30\",\"airstamp\":\"2023-03-18T08:30:00+00:00\",\"runtime\":25,\"rating\":{\"average\":8.7},\"image\":{\"medium\":\"https://static.tvmaze.com/uploads/images/medium_landscape/452/1131849.jpg\",\"original\":\"https://static.tvmaze.com/uploads/images/original_untouched/452/1131849.jpg\"},\"summary\":\"<p>Prior
+        to rescuing Izuku, Nezu explained to Class 1-A the intricacies designed into
+        the U.A. Barrier to keep it fortified from villains and to protect the civilians
+        inside. In the present, the civilians protest Izuku's entry, believing his
+        presence will put everyone in the school in danger. Best Jeanist tries to
+        explain everything to get them to understand, but his words only make the
+        crowd even more anxious over the Heroes' failures, stressing Izuku out. Ochaco
+        then grabs the megaphone and floats on top of U.A., giving a speech pleading
+        to the civilians to let Izuku rest because Heroes deserved to be saved too.
+        As a result, the civilians start to see how battered and tired Izuku is, and
+        by the end of her speech, Izuku breaks down on his knees in tears. He is comforted
+        by Kota and the mutant woman he saved earlier. One of the civilians speaks
+        out to the rest of the crowd, admitting how much like bystanders they have
+        been in their treatment towards the Heroes and that they should be doing their
+        part to help in some way. After Izuku declares he will bring the world back
+        to the way it was, the civilians accept him as he is escorted inside. Meanwhile,
+        Nezu speaks to a recovering Aizawa in the Central Hospital, revealing that
+        they had transferred Kurogiri to the location after the discovery of him being
+        Shirakumo's Nomu, attempting to re-awaken him. Outside U.A., All Might leaves
+        to find more civilians, thinking about his influence Izuku's current state,
+        all the while Stain continues to follow him.</p>\",\"_links\":{\"self\":{\"href\":\"https://api.tvmaze.com/episodes/2477697\"},\"show\":{\"href\":\"https://api.tvmaze.com/shows/13615\",\"name\":\"My
+        Hero Academia\"}}},{\"id\":2477698,\"url\":\"https://www.tvmaze.com/episodes/2477698/my-hero-academia-6x25-no-man-is-an-island\",\"name\":\"No
+        Man Is An Island\",\"season\":6,\"number\":25,\"type\":\"regular\",\"airdate\":\"2023-03-25\",\"airtime\":\"17:30\",\"airstamp\":\"2023-03-25T08:30:00+00:00\",\"runtime\":25,\"rating\":{\"average\":8.4},\"image\":{\"medium\":\"https://static.tvmaze.com/uploads/images/medium_landscape/454/1135032.jpg\",\"original\":\"https://static.tvmaze.com/uploads/images/original_untouched/454/1135032.jpg\"},\"summary\":\"<p>All
+        Might arrives at the site of his final battle in Kamino, lamenting his failure
+        as a teacher and a hero, when he is confronted by Stain. Even after briefly
+        revealing to him his muscle form to confirm his identity, Stain refuses to
+        believe he is the \\\"real All Might\\\", and to take back his criticisms
+        towards the hero. All Might explains his feelings on unable to make a difference
+        due to the state of the world, only for Stain to show him a young girl who
+        has been going out everyday to clean the All Might statue from its vandalism;
+        the last person All Might saved during said battle. Stain tells him it wasn't
+        power that made All Might great but his ability to inspire others and their
+        wills to keep his flame burning, these words which start to move All Might.
+        Stain promptly leaves, handing All Might a data disk he had retrieved from
+        Tartarus, telling him to kill him when the time is right. At U.A., the boys
+        give Izuku a swift soak in the bath, where Bakugo re-declares even after his
+        apology, he still sees everyone has his rivals. After their clean-up, All
+        Might arrives to apologize to Izuku, telling everyone they received information
+        indicating the final battle is soon, heading back out to prepare. Izuku finally
+        falls asleep and the rest of his classmates declare they will do everything
+        to bring the world back. All Might meets up with Tsukauchi and the Police
+        Force where they decode the information from Tartarus. They discover that
+        All For One's consciousness within Shigaraki was able to communicate with
+        his real self through Radio Waves, with the conversation revealing that Shigaraki's
+        body will be complete in just three days. All Might requests immediate aid
+        from the foreign heroes, with the world governments unsure how to respond
+        due to their own issues. Despite this, America's Number 1 Hero, Star and Stripe,
+        heads to Japan on her own with an army of fighter jets, intending to assist
+        her \\\"master\\\". Shortly afterwards, Izuku wakes up from a nightmare, greeted
+        by his classmates, whose presence helps relieve him of his stress, intending
+        to save the day together.</p>\",\"_links\":{\"self\":{\"href\":\"https://api.tvmaze.com/episodes/2477698\"},\"show\":{\"href\":\"https://api.tvmaze.com/shows/13615\",\"name\":\"My
+        Hero Academia\"}}},{\"id\":2715762,\"url\":\"https://www.tvmaze.com/episodes/2715762/my-hero-academia-7x01-in-the-nick-of-time-a-big-time-maverick-from-the-west\",\"name\":\"In
+        the Nick of Time! A Big-Time Maverick from the West!\",\"season\":7,\"number\":1,\"type\":\"regular\",\"airdate\":\"2024-05-04\",\"airtime\":\"17:30\",\"airstamp\":\"2024-05-04T08:30:00+00:00\",\"runtime\":25,\"rating\":{\"average\":9},\"image\":{\"medium\":\"https://static.tvmaze.com/uploads/images/medium_landscape/542/1357050.jpg\",\"original\":\"https://static.tvmaze.com/uploads/images/original_untouched/542/1357050.jpg\"},\"summary\":null,\"_links\":{\"self\":{\"href\":\"https://api.tvmaze.com/episodes/2715762\"},\"show\":{\"href\":\"https://api.tvmaze.com/shows/13615\",\"name\":\"My
+        Hero Academia\"}}},{\"id\":2829237,\"url\":\"https://www.tvmaze.com/episodes/2829237/my-hero-academia-7x02-specter\",\"name\":\"Specter\",\"season\":7,\"number\":2,\"type\":\"regular\",\"airdate\":\"2024-05-11\",\"airtime\":\"17:30\",\"airstamp\":\"2024-05-11T08:30:00+00:00\",\"runtime\":25,\"rating\":{\"average\":9.3},\"image\":{\"medium\":\"https://static.tvmaze.com/uploads/images/medium_landscape/542/1357051.jpg\",\"original\":\"https://static.tvmaze.com/uploads/images/original_untouched/542/1357051.jpg\"},\"summary\":null,\"_links\":{\"self\":{\"href\":\"https://api.tvmaze.com/episodes/2829237\"},\"show\":{\"href\":\"https://api.tvmaze.com/shows/13615\",\"name\":\"My
+        Hero Academia\"}}},{\"id\":2862671,\"url\":\"https://www.tvmaze.com/episodes/2862671/my-hero-academia-7x03-villain\",\"name\":\"Villain\",\"season\":7,\"number\":3,\"type\":\"regular\",\"airdate\":\"2024-05-18\",\"airtime\":\"17:30\",\"airstamp\":\"2024-05-18T08:30:00+00:00\",\"runtime\":25,\"rating\":{\"average\":9},\"image\":{\"medium\":\"https://static.tvmaze.com/uploads/images/medium_landscape/542/1357052.jpg\",\"original\":\"https://static.tvmaze.com/uploads/images/original_untouched/542/1357052.jpg\"},\"summary\":null,\"_links\":{\"self\":{\"href\":\"https://api.tvmaze.com/episodes/2862671\"},\"show\":{\"href\":\"https://api.tvmaze.com/shows/13615\",\"name\":\"My
+        Hero Academia\"}}},{\"id\":2873908,\"url\":\"https://www.tvmaze.com/episodes/2873908/my-hero-academia-7x04-the-story-of-how-we-all-became-heroes\",\"name\":\"The
+        Story of How We All Became Heroes\",\"season\":7,\"number\":4,\"type\":\"regular\",\"airdate\":\"2024-05-25\",\"airtime\":\"17:30\",\"airstamp\":\"2024-05-25T08:30:00+00:00\",\"runtime\":25,\"rating\":{\"average\":8},\"image\":{\"medium\":\"https://static.tvmaze.com/uploads/images/medium_landscape/542/1357053.jpg\",\"original\":\"https://static.tvmaze.com/uploads/images/original_untouched/542/1357053.jpg\"},\"summary\":null,\"_links\":{\"self\":{\"href\":\"https://api.tvmaze.com/episodes/2873908\"},\"show\":{\"href\":\"https://api.tvmaze.com/shows/13615\",\"name\":\"My
+        Hero Academia\"}}},{\"id\":2881876,\"url\":\"https://www.tvmaze.com/episodes/2881876/my-hero-academia-7x05-let-you-down\",\"name\":\"Let
+        You Down\",\"season\":7,\"number\":5,\"type\":\"regular\",\"airdate\":\"2024-06-01\",\"airtime\":\"17:30\",\"airstamp\":\"2024-06-01T08:30:00+00:00\",\"runtime\":25,\"rating\":{\"average\":8.3},\"image\":{\"medium\":\"https://static.tvmaze.com/uploads/images/medium_landscape/542/1357054.jpg\",\"original\":\"https://static.tvmaze.com/uploads/images/original_untouched/542/1357054.jpg\"},\"summary\":null,\"_links\":{\"self\":{\"href\":\"https://api.tvmaze.com/episodes/2881876\"},\"show\":{\"href\":\"https://api.tvmaze.com/shows/13615\",\"name\":\"My
+        Hero Academia\"}}},{\"id\":2897276,\"url\":\"https://www.tvmaze.com/episodes/2897276/my-hero-academia-7x06-division\",\"name\":\"Division\",\"season\":7,\"number\":6,\"type\":\"regular\",\"airdate\":\"2024-06-08\",\"airtime\":\"17:30\",\"airstamp\":\"2024-06-08T08:30:00+00:00\",\"runtime\":25,\"rating\":{\"average\":8.4},\"image\":{\"medium\":\"https://static.tvmaze.com/uploads/images/medium_landscape/542/1357055.jpg\",\"original\":\"https://static.tvmaze.com/uploads/images/original_untouched/542/1357055.jpg\"},\"summary\":null,\"_links\":{\"self\":{\"href\":\"https://api.tvmaze.com/episodes/2897276\"},\"show\":{\"href\":\"https://api.tvmaze.com/shows/13615\",\"name\":\"My
+        Hero Academia\"}}},{\"id\":2906947,\"url\":\"https://www.tvmaze.com/episodes/2906947/my-hero-academia-7x07-inflation\",\"name\":\"Inflation\",\"season\":7,\"number\":7,\"type\":\"regular\",\"airdate\":\"2024-06-15\",\"airtime\":\"17:30\",\"airstamp\":\"2024-06-15T08:30:00+00:00\",\"runtime\":25,\"rating\":{\"average\":8},\"image\":{\"medium\":\"https://static.tvmaze.com/uploads/images/medium_landscape/542/1357056.jpg\",\"original\":\"https://static.tvmaze.com/uploads/images/original_untouched/542/1357056.jpg\"},\"summary\":null,\"_links\":{\"self\":{\"href\":\"https://api.tvmaze.com/episodes/2906947\"},\"show\":{\"href\":\"https://api.tvmaze.com/shows/13615\",\"name\":\"My
+        Hero Academia\"}}},{\"id\":2916794,\"url\":\"https://www.tvmaze.com/episodes/2916794/my-hero-academia-7x08-two-flashfires\",\"name\":\"Two
+        Flashfires\",\"season\":7,\"number\":8,\"type\":\"regular\",\"airdate\":\"2024-06-22\",\"airtime\":\"17:30\",\"airstamp\":\"2024-06-22T08:30:00+00:00\",\"runtime\":25,\"rating\":{\"average\":8.6},\"image\":{\"medium\":\"https://static.tvmaze.com/uploads/images/medium_landscape/542/1357057.jpg\",\"original\":\"https://static.tvmaze.com/uploads/images/original_untouched/542/1357057.jpg\"},\"summary\":null,\"_links\":{\"self\":{\"href\":\"https://api.tvmaze.com/episodes/2916794\"},\"show\":{\"href\":\"https://api.tvmaze.com/shows/13615\",\"name\":\"My
+        Hero Academia\"}}},{\"id\":2917688,\"url\":\"https://www.tvmaze.com/episodes/2917688/my-hero-academia-7x09-extras\",\"name\":\"Extras\",\"season\":7,\"number\":9,\"type\":\"regular\",\"airdate\":\"2024-06-29\",\"airtime\":\"17:30\",\"airstamp\":\"2024-06-29T08:30:00+00:00\",\"runtime\":25,\"rating\":{\"average\":8.4},\"image\":{\"medium\":\"https://static.tvmaze.com/uploads/images/medium_landscape/542/1357058.jpg\",\"original\":\"https://static.tvmaze.com/uploads/images/original_untouched/542/1357058.jpg\"},\"summary\":null,\"_links\":{\"self\":{\"href\":\"https://api.tvmaze.com/episodes/2917688\"},\"show\":{\"href\":\"https://api.tvmaze.com/shows/13615\",\"name\":\"My
+        Hero Academia\"}}},{\"id\":2931809,\"url\":\"https://www.tvmaze.com/episodes/2931809/my-hero-academia-7x10-wounded-hero-burning-bright-and-true\",\"name\":\"Wounded
+        Hero, Burning Bright and True!!\",\"season\":7,\"number\":10,\"type\":\"regular\",\"airdate\":\"2024-07-13\",\"airtime\":\"17:30\",\"airstamp\":\"2024-07-13T08:30:00+00:00\",\"runtime\":25,\"rating\":{\"average\":9},\"image\":{\"medium\":\"https://static.tvmaze.com/uploads/images/medium_landscape/542/1357059.jpg\",\"original\":\"https://static.tvmaze.com/uploads/images/original_untouched/542/1357059.jpg\"},\"summary\":null,\"_links\":{\"self\":{\"href\":\"https://api.tvmaze.com/episodes/2931809\"},\"show\":{\"href\":\"https://api.tvmaze.com/shows/13615\",\"name\":\"My
+        Hero Academia\"}}},{\"id\":2941333,\"url\":\"https://www.tvmaze.com/episodes/2941333/my-hero-academia-7x11-light-fades-to-rain\",\"name\":\"Light
+        Fades To Rain\",\"season\":7,\"number\":11,\"type\":\"regular\",\"airdate\":\"2024-07-20\",\"airtime\":\"17:30\",\"airstamp\":\"2024-07-20T08:30:00+00:00\",\"runtime\":25,\"rating\":{\"average\":9},\"image\":{\"medium\":\"https://static.tvmaze.com/uploads/images/medium_landscape/542/1357060.jpg\",\"original\":\"https://static.tvmaze.com/uploads/images/original_untouched/542/1357060.jpg\"},\"summary\":null,\"_links\":{\"self\":{\"href\":\"https://api.tvmaze.com/episodes/2941333\"},\"show\":{\"href\":\"https://api.tvmaze.com/shows/13615\",\"name\":\"My
+        Hero Academia\"}}},{\"id\":2941334,\"url\":\"https://www.tvmaze.com/episodes/2941334/my-hero-academia-7x12-those-who-defend-those-who-violate\",\"name\":\"Those
+        Who Defend, Those Who Violate\",\"season\":7,\"number\":12,\"type\":\"regular\",\"airdate\":\"2024-08-03\",\"airtime\":\"17:30\",\"airstamp\":\"2024-08-03T08:30:00+00:00\",\"runtime\":25,\"rating\":{\"average\":8.7},\"image\":{\"medium\":\"https://static.tvmaze.com/uploads/images/medium_landscape/542/1357064.jpg\",\"original\":\"https://static.tvmaze.com/uploads/images/original_untouched/542/1357064.jpg\"},\"summary\":null,\"_links\":{\"self\":{\"href\":\"https://api.tvmaze.com/episodes/2941334\"},\"show\":{\"href\":\"https://api.tvmaze.com/shows/13615\",\"name\":\"My
+        Hero Academia\"}}},{\"id\":2967537,\"url\":\"https://www.tvmaze.com/episodes/2967537/my-hero-academia-7x13-a-chain-of-events-across-the-ages\",\"name\":\"A
+        Chain of Events, Across the Ages\",\"season\":7,\"number\":13,\"type\":\"regular\",\"airdate\":\"2024-08-17\",\"airtime\":\"17:30\",\"airstamp\":\"2024-08-17T08:30:00+00:00\",\"runtime\":25,\"rating\":{\"average\":9.1},\"image\":{\"medium\":\"https://static.tvmaze.com/uploads/images/medium_landscape/542/1357065.jpg\",\"original\":\"https://static.tvmaze.com/uploads/images/original_untouched/542/1357065.jpg\"},\"summary\":null,\"_links\":{\"self\":{\"href\":\"https://api.tvmaze.com/episodes/2967537\"},\"show\":{\"href\":\"https://api.tvmaze.com/shows/13615\",\"name\":\"My
+        Hero Academia\"}}},{\"id\":2981714,\"url\":\"https://www.tvmaze.com/episodes/2981714/my-hero-academia-7x14-together-with-shoji\",\"name\":\"Together
+        with Shoji\",\"season\":7,\"number\":14,\"type\":\"regular\",\"airdate\":\"2024-08-24\",\"airtime\":\"17:30\",\"airstamp\":\"2024-08-24T08:30:00+00:00\",\"runtime\":25,\"rating\":{\"average\":8.7},\"image\":{\"medium\":\"https://static.tvmaze.com/uploads/images/medium_landscape/542/1357066.jpg\",\"original\":\"https://static.tvmaze.com/uploads/images/original_untouched/542/1357066.jpg\"},\"summary\":null,\"_links\":{\"self\":{\"href\":\"https://api.tvmaze.com/episodes/2981714\"},\"show\":{\"href\":\"https://api.tvmaze.com/shows/13615\",\"name\":\"My
+        Hero Academia\"}}},{\"id\":2985453,\"url\":\"https://www.tvmaze.com/episodes/2985453/my-hero-academia-7x15-butterfly-effect\",\"name\":\"Butterfly
+        Effect\",\"season\":7,\"number\":15,\"type\":\"regular\",\"airdate\":\"2024-08-31\",\"airtime\":\"17:30\",\"airstamp\":\"2024-08-31T08:30:00+00:00\",\"runtime\":25,\"rating\":{\"average\":8.1},\"image\":{\"medium\":\"https://static.tvmaze.com/uploads/images/medium_landscape/542/1357067.jpg\",\"original\":\"https://static.tvmaze.com/uploads/images/original_untouched/542/1357067.jpg\"},\"summary\":null,\"_links\":{\"self\":{\"href\":\"https://api.tvmaze.com/episodes/2985453\"},\"show\":{\"href\":\"https://api.tvmaze.com/shows/13615\",\"name\":\"My
+        Hero Academia\"}}},{\"id\":2991551,\"url\":\"https://www.tvmaze.com/episodes/2991551/my-hero-academia-7x16-the-chain-thus-far\",\"name\":\"The
+        Chain Thus Far\",\"season\":7,\"number\":16,\"type\":\"regular\",\"airdate\":\"2024-09-07\",\"airtime\":\"17:30\",\"airstamp\":\"2024-09-07T08:30:00+00:00\",\"runtime\":25,\"rating\":{\"average\":8.1},\"image\":{\"medium\":\"https://static.tvmaze.com/uploads/images/medium_landscape/542/1357069.jpg\",\"original\":\"https://static.tvmaze.com/uploads/images/original_untouched/542/1357069.jpg\"},\"summary\":null,\"_links\":{\"self\":{\"href\":\"https://api.tvmaze.com/episodes/2991551\"},\"show\":{\"href\":\"https://api.tvmaze.com/shows/13615\",\"name\":\"My
+        Hero Academia\"}}},{\"id\":2997836,\"url\":\"https://www.tvmaze.com/episodes/2997836/my-hero-academia-7x17-hopes\",\"name\":\"Hopes\",\"season\":7,\"number\":17,\"type\":\"regular\",\"airdate\":\"2024-09-14\",\"airtime\":\"17:30\",\"airstamp\":\"2024-09-14T08:30:00+00:00\",\"runtime\":25,\"rating\":{\"average\":8.4},\"image\":{\"medium\":\"https://static.tvmaze.com/uploads/images/medium_landscape/542/1357070.jpg\",\"original\":\"https://static.tvmaze.com/uploads/images/original_untouched/542/1357070.jpg\"},\"summary\":null,\"_links\":{\"self\":{\"href\":\"https://api.tvmaze.com/episodes/2997836\"},\"show\":{\"href\":\"https://api.tvmaze.com/shows/13615\",\"name\":\"My
+        Hero Academia\"}}},{\"id\":3005061,\"url\":\"https://www.tvmaze.com/episodes/3005061/my-hero-academia-7x18-its-a-small-world\",\"name\":\"It's
+        a Small World\",\"season\":7,\"number\":18,\"type\":\"regular\",\"airdate\":\"2024-09-21\",\"airtime\":\"17:30\",\"airstamp\":\"2024-09-21T08:30:00+00:00\",\"runtime\":25,\"rating\":{\"average\":8.6},\"image\":{\"medium\":\"https://static.tvmaze.com/uploads/images/medium_landscape/542/1357071.jpg\",\"original\":\"https://static.tvmaze.com/uploads/images/original_untouched/542/1357071.jpg\"},\"summary\":null,\"_links\":{\"self\":{\"href\":\"https://api.tvmaze.com/episodes/3005061\"},\"show\":{\"href\":\"https://api.tvmaze.com/shows/13615\",\"name\":\"My
+        Hero Academia\"}}},{\"id\":3010470,\"url\":\"https://www.tvmaze.com/episodes/3010470/my-hero-academia-7x19-i-am-here\",\"name\":\"I
+        Am Here\",\"season\":7,\"number\":19,\"type\":\"regular\",\"airdate\":\"2024-09-28\",\"airtime\":\"17:30\",\"airstamp\":\"2024-09-28T08:30:00+00:00\",\"runtime\":25,\"rating\":{\"average\":9.4},\"image\":{\"medium\":\"https://static.tvmaze.com/uploads/images/medium_landscape/542/1357072.jpg\",\"original\":\"https://static.tvmaze.com/uploads/images/original_untouched/542/1357072.jpg\"},\"summary\":null,\"_links\":{\"self\":{\"href\":\"https://api.tvmaze.com/episodes/3010470\"},\"show\":{\"href\":\"https://api.tvmaze.com/shows/13615\",\"name\":\"My
+        Hero Academia\"}}},{\"id\":3015060,\"url\":\"https://www.tvmaze.com/episodes/3015060/my-hero-academia-7x20-a-girls-ego\",\"name\":\"A
+        Girl's Ego\",\"season\":7,\"number\":20,\"type\":\"regular\",\"airdate\":\"2024-10-05\",\"airtime\":\"17:30\",\"airstamp\":\"2024-10-05T08:30:00+00:00\",\"runtime\":25,\"rating\":{\"average\":8.1},\"image\":{\"medium\":\"https://static.tvmaze.com/uploads/images/medium_landscape/542/1357073.jpg\",\"original\":\"https://static.tvmaze.com/uploads/images/original_untouched/542/1357073.jpg\"},\"summary\":null,\"_links\":{\"self\":{\"href\":\"https://api.tvmaze.com/episodes/3015060\"},\"show\":{\"href\":\"https://api.tvmaze.com/shows/13615\",\"name\":\"My
+        Hero Academia\"}}},{\"id\":3020633,\"url\":\"https://www.tvmaze.com/episodes/3020633/my-hero-academia-7x21-battle-without-a-quirk\",\"name\":\"Battle
+        Without a Quirk\",\"season\":7,\"number\":21,\"type\":\"regular\",\"airdate\":\"2024-10-12\",\"airtime\":\"17:30\",\"airstamp\":\"2024-10-12T08:30:00+00:00\",\"runtime\":25,\"rating\":{\"average\":8.9},\"image\":{\"medium\":\"https://static.tvmaze.com/uploads/images/medium_landscape/542/1357074.jpg\",\"original\":\"https://static.tvmaze.com/uploads/images/original_untouched/542/1357074.jpg\"},\"summary\":null,\"_links\":{\"self\":{\"href\":\"https://api.tvmaze.com/episodes/3020633\"},\"show\":{\"href\":\"https://api.tvmaze.com/shows/13615\",\"name\":\"My
+        Hero Academia\"}}},{\"id\":3334572,\"url\":\"https://www.tvmaze.com/episodes/3334572/my-hero-academia-8x01-toshinori-yagi-rising-origin\",\"name\":\"Toshinori
+        Yagi: Rising Origin\",\"season\":8,\"number\":1,\"type\":\"regular\",\"airdate\":\"2025-10-04\",\"airtime\":\"17:30\",\"airstamp\":\"2025-10-04T08:30:00+00:00\",\"runtime\":25,\"rating\":{\"average\":9.3},\"image\":{\"medium\":\"https://static.tvmaze.com/uploads/images/medium_landscape/590/1476988.jpg\",\"original\":\"https://static.tvmaze.com/uploads/images/original_untouched/590/1476988.jpg\"},\"summary\":\"<p>The
+        fierce battle continues between Armored All Might and All For One. Can All
+        Might possibly win?</p>\",\"_links\":{\"self\":{\"href\":\"https://api.tvmaze.com/episodes/3334572\"},\"show\":{\"href\":\"https://api.tvmaze.com/shows/13615\",\"name\":\"My
+        Hero Academia\"}}},{\"id\":3388328,\"url\":\"https://www.tvmaze.com/episodes/3388328/my-hero-academia-8x02-the-end-of-an-era-and-the-beginning\",\"name\":\"The
+        End of an Era, and the Beginning\",\"season\":8,\"number\":2,\"type\":\"regular\",\"airdate\":\"2025-10-11\",\"airtime\":\"17:30\",\"airstamp\":\"2025-10-11T08:30:00+00:00\",\"runtime\":25,\"rating\":{\"average\":9.3},\"image\":{\"medium\":\"https://static.tvmaze.com/uploads/images/medium_landscape/591/1479737.jpg\",\"original\":\"https://static.tvmaze.com/uploads/images/original_untouched/591/1479737.jpg\"},\"summary\":\"<p>All
+        Might receives help from an unexpected source when Stain joins him in the
+        battle against All For One.</p>\",\"_links\":{\"self\":{\"href\":\"https://api.tvmaze.com/episodes/3388328\"},\"show\":{\"href\":\"https://api.tvmaze.com/shows/13615\",\"name\":\"My
+        Hero Academia\"}}},{\"id\":3394815,\"url\":\"https://www.tvmaze.com/episodes/3394815/my-hero-academia-8x03-the-final-boss\",\"name\":\"The
+        Final Boss\",\"season\":8,\"number\":3,\"type\":\"regular\",\"airdate\":\"2025-10-18\",\"airtime\":\"17:30\",\"airstamp\":\"2025-10-18T08:30:00+00:00\",\"runtime\":25,\"rating\":{\"average\":9.8},\"image\":{\"medium\":\"https://static.tvmaze.com/uploads/images/medium_landscape/593/1483437.jpg\",\"original\":\"https://static.tvmaze.com/uploads/images/original_untouched/593/1483437.jpg\"},\"summary\":\"<p>Bakugo
+        is back on his feet! Can he rescue All Might from All For One, and defeat
+        the villain in battle?</p>\",\"_links\":{\"self\":{\"href\":\"https://api.tvmaze.com/episodes/3394815\"},\"show\":{\"href\":\"https://api.tvmaze.com/shows/13615\",\"name\":\"My
+        Hero Academia\"}}},{\"id\":3394816,\"url\":\"https://www.tvmaze.com/episodes/3394816/my-hero-academia-8x04-quirk-explosion\",\"name\":\"Quirk:
+        Explosion!!\",\"season\":8,\"number\":4,\"type\":\"regular\",\"airdate\":\"2025-10-25\",\"airtime\":\"17:30\",\"airstamp\":\"2025-10-25T08:30:00+00:00\",\"runtime\":25,\"rating\":{\"average\":9.3},\"image\":{\"medium\":\"https://static.tvmaze.com/uploads/images/medium_landscape/594/1486400.jpg\",\"original\":\"https://static.tvmaze.com/uploads/images/original_untouched/594/1486400.jpg\"},\"summary\":\"<p>The
+        fierce battle with Bakugo reminds All For One of his and his brother Yoichi's
+        origins.</p>\",\"_links\":{\"self\":{\"href\":\"https://api.tvmaze.com/episodes/3394816\"},\"show\":{\"href\":\"https://api.tvmaze.com/shows/13615\",\"name\":\"My
+        Hero Academia\"}}},{\"id\":3394817,\"url\":\"https://www.tvmaze.com/episodes/3394817/my-hero-academia-8x05-historys-greatest-villain\",\"name\":\"History's
+        Greatest Villain\",\"season\":8,\"number\":5,\"type\":\"regular\",\"airdate\":\"2025-11-01\",\"airtime\":\"17:30\",\"airstamp\":\"2025-11-01T08:30:00+00:00\",\"runtime\":25,\"rating\":{\"average\":9.5},\"image\":{\"medium\":\"https://static.tvmaze.com/uploads/images/medium_landscape/595/1489367.jpg\",\"original\":\"https://static.tvmaze.com/uploads/images/original_untouched/595/1489367.jpg\"},\"summary\":\"<p>The
+        balance of power shifts between Izuku and Shigaraki when the latter steals
+        a Quirk from One For All.</p>\",\"_links\":{\"self\":{\"href\":\"https://api.tvmaze.com/episodes/3394817\"},\"show\":{\"href\":\"https://api.tvmaze.com/shows/13615\",\"name\":\"My
+        Hero Academia\"}}},{\"id\":3394818,\"url\":\"https://www.tvmaze.com/episodes/3394818/my-hero-academia-8x06-wrench-it-open-izuku-midoriya\",\"name\":\"Wrench
+        It Open, Izuku Midoriya!\",\"season\":8,\"number\":6,\"type\":\"regular\",\"airdate\":\"2025-11-08\",\"airtime\":\"17:30\",\"airstamp\":\"2025-11-08T08:30:00+00:00\",\"runtime\":25,\"rating\":{\"average\":9.7},\"image\":{\"medium\":\"https://static.tvmaze.com/uploads/images/medium_landscape/597/1492591.jpg\",\"original\":\"https://static.tvmaze.com/uploads/images/original_untouched/597/1492591.jpg\"},\"summary\":\"<p>Izuku
+        attempts to forcefully transfer One For All to Shigaraki, as this might prove
+        to be the key to victory.</p>\",\"_links\":{\"self\":{\"href\":\"https://api.tvmaze.com/episodes/3394818\"},\"show\":{\"href\":\"https://api.tvmaze.com/shows/13615\",\"name\":\"My
+        Hero Academia\"}}},{\"id\":3394819,\"url\":\"https://www.tvmaze.com/episodes/3394819/my-hero-academia-8x07-from-aizawa\",\"name\":\"From
+        Aizawa\",\"season\":8,\"number\":7,\"type\":\"regular\",\"airdate\":\"2025-11-15\",\"airtime\":\"17:30\",\"airstamp\":\"2025-11-15T08:30:00+00:00\",\"runtime\":25,\"rating\":{\"average\":9},\"image\":{\"medium\":\"https://static.tvmaze.com/uploads/images/medium_landscape/598/1495892.jpg\",\"original\":\"https://static.tvmaze.com/uploads/images/original_untouched/598/1495892.jpg\"},\"summary\":\"<p>Izuku
+        dives deep into Shigaraki's mind, in search of the villain's origin: the tragic
+        Tenko Shimura.</p>\",\"_links\":{\"self\":{\"href\":\"https://api.tvmaze.com/episodes/3394819\"},\"show\":{\"href\":\"https://api.tvmaze.com/shows/13615\",\"name\":\"My
+        Hero Academia\"}}},{\"id\":3394820,\"url\":\"https://www.tvmaze.com/episodes/3394820/my-hero-academia-8x08-izuku-midoriya-rising\",\"name\":\"Izuku
+        Midoriya: Rising\",\"season\":8,\"number\":8,\"type\":\"regular\",\"airdate\":\"2025-11-22\",\"airtime\":\"17:30\",\"airstamp\":\"2025-11-22T08:30:00+00:00\",\"runtime\":25,\"rating\":{\"average\":9.5},\"image\":{\"medium\":\"https://static.tvmaze.com/uploads/images/medium_landscape/599/1499197.jpg\",\"original\":\"https://static.tvmaze.com/uploads/images/original_untouched/599/1499197.jpg\"},\"summary\":\"<p>After
+        All For One takes over Shigaraki's body, the heroes must fight as one big
+        team to defeat him.</p>\",\"_links\":{\"self\":{\"href\":\"https://api.tvmaze.com/episodes/3394820\"},\"show\":{\"href\":\"https://api.tvmaze.com/shows/13615\",\"name\":\"My
+        Hero Academia\"}}},{\"id\":3394821,\"url\":\"https://www.tvmaze.com/episodes/3394821/my-hero-academia-8x09-epilogue-the-hellish-todoroki-family-final\",\"name\":\"Epilogue
+        / The Hellish Todoroki Family: Final\",\"season\":8,\"number\":9,\"type\":\"regular\",\"airdate\":\"2025-11-29\",\"airtime\":\"17:30\",\"airstamp\":\"2025-11-29T08:30:00+00:00\",\"runtime\":25,\"rating\":{\"average\":9.8},\"image\":{\"medium\":\"https://static.tvmaze.com/uploads/images/medium_landscape/600/1502189.jpg\",\"original\":\"https://static.tvmaze.com/uploads/images/original_untouched/600/1502189.jpg\"},\"summary\":\"<p>With
+        the long conflict over at last, the time has come to rebuild. Both on a societal
+        and personal level.</p>\",\"_links\":{\"self\":{\"href\":\"https://api.tvmaze.com/episodes/3394821\"},\"show\":{\"href\":\"https://api.tvmaze.com/shows/13615\",\"name\":\"My
+        Hero Academia\"}}},{\"id\":3394822,\"url\":\"https://www.tvmaze.com/episodes/3394822/my-hero-academia-8x10-the-girl-who-loves-smiles\",\"name\":\"The
+        Girl Who Loves Smiles\",\"season\":8,\"number\":10,\"type\":\"regular\",\"airdate\":\"2025-12-06\",\"airtime\":\"17:30\",\"airstamp\":\"2025-12-06T08:30:00+00:00\",\"runtime\":25,\"rating\":{\"average\":9.5},\"image\":{\"medium\":\"https://static.tvmaze.com/uploads/images/medium_landscape/602/1505570.jpg\",\"original\":\"https://static.tvmaze.com/uploads/images/original_untouched/602/1505570.jpg\"},\"summary\":\"<p>The
+        struggle against the villains may be over, but Izuku and Ochaco both still
+        have internal demons to face.</p>\",\"_links\":{\"self\":{\"href\":\"https://api.tvmaze.com/episodes/3394822\"},\"show\":{\"href\":\"https://api.tvmaze.com/shows/13615\",\"name\":\"My
+        Hero Academia\"}}},{\"id\":3394823,\"url\":\"https://www.tvmaze.com/episodes/3394823/my-hero-academia-8x11-my-hero-academia\",\"name\":\"My
+        Hero Academia\",\"season\":8,\"number\":11,\"type\":\"regular\",\"airdate\":\"2025-12-13\",\"airtime\":\"17:30\",\"airstamp\":\"2025-12-13T08:30:00+00:00\",\"runtime\":25,\"rating\":{\"average\":9.8},\"image\":{\"medium\":\"https://static.tvmaze.com/uploads/images/medium_landscape/603/1508465.jpg\",\"original\":\"https://static.tvmaze.com/uploads/images/original_untouched/603/1508465.jpg\"},\"summary\":\"<p>How
+        has the world changed in the eight years since Izuku and the heroes defeated
+        All For One and Shigaraki?</p>\",\"_links\":{\"self\":{\"href\":\"https://api.tvmaze.com/episodes/3394823\"},\"show\":{\"href\":\"https://api.tvmaze.com/shows/13615\",\"name\":\"My
+        Hero Academia\"}}}]}}"
+    headers:
+      Access-Control-Allow-Origin:
+      - '*'
+      Cache-Control:
+      - public, max-age=3600
+      Connection:
+      - keep-alive
+      Content-Type:
+      - application/json; charset=UTF-8
+      Date:
+      - Wed, 30 Sep 2026 22:32:38 GMT
+      Server:
+      - nginx/1.24.0 (Ubuntu)
+      Transfer-Encoding:
+      - chunked
+      Vary:
+      - Accept-Encoding
+      content-length:
+      - '164791'
+    status:
+      code: 200
+      message: OK
+version: 1

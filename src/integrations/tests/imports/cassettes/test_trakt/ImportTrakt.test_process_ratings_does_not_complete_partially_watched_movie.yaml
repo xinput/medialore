@@ -1,0 +1,198 @@
+interactions:
+- request:
+    body: null
+    headers:
+      Accept:
+      - '*/*'
+      Accept-Encoding:
+      - gzip, deflate
+      Connection:
+      - keep-alive
+      User-Agent:
+      - python-requests/2.33.1
+    method: GET
+    uri: https://api.themoviedb.org/3/movie/555?api_key=REDACTED&append_to_response=recommendations%2Cexternal_ids%2Ccredits%2Cwatch%2Fproviders%2Ctranslations&language=en
+  response:
+    body:
+      string: "{\"adult\":false,\"backdrop_path\":\"/qmeFQVVx7qBBW8NE1ZNVh5PSwLS.jpg\",\"belongs_to_collection\":null,\"budget\":0,\"genres\":[{\"id\":53,\"name\":\"Thriller\"}],\"homepage\":\"https://paradigmafilms.ch/en/absolut-3/\",\"id\":555,\"imdb_id\":\"tt0442896\",\"origin_country\":[\"CH\"],\"original_language\":\"en\",\"original_title\":\"Absolut\",\"overview\":\"Two
+        guys against globalization want to plant a virus in the network of a finance
+        corporation. On the day of the attack Alex has an accident and cannot remember
+        anything. Visions and reality are thrown together in a confusing maze. Alex
+        tries to escape from this muddle but what he discovers turns out to be rather
+        frightening\u2026\",\"popularity\":1.5323,\"poster_path\":\"/17tI2vsEoMZFnzfkg5RCrtcG59s.jpg\",\"production_companies\":[{\"id\":82040,\"logo_path\":null,\"name\":\"Paradigma
+        Films\",\"origin_country\":\"CH\"}],\"production_countries\":[{\"iso_3166_1\":\"CH\",\"name\":\"Switzerland\"}],\"release_date\":\"2005-04-20\",\"revenue\":0,\"runtime\":94,\"softcore\":false,\"spoken_languages\":[{\"english_name\":\"French\",\"iso_639_1\":\"fr\",\"name\":\"Fran\xE7ais\"}],\"status\":\"Released\",\"tagline\":\"\",\"title\":\"Absolut\",\"video\":false,\"vote_average\":7.8,\"vote_count\":31,\"recommendations\":{\"page\":1,\"results\":[{\"adult\":false,\"backdrop_path\":\"/9SSPezaZ3VrilgXmSvYuuTnzF8R.jpg\",\"id\":34028,\"title\":\"Warning
+        Sign\",\"original_title\":\"Warning Sign\",\"overview\":\"An accident occurs
+        in an ultra-secret government biological weapons laboratory spreading a sinister
+        bacteria.\",\"poster_path\":\"/1hNKDdvLNajsesSZhUx35pX3jm4.jpg\",\"media_type\":\"movie\",\"original_language\":\"en\",\"genre_ids\":[18,878,53],\"popularity\":3.6484,\"release_date\":\"1985-08-23\",\"softcore\":false,\"video\":false,\"vote_average\":6.0,\"vote_count\":80},{\"adult\":false,\"backdrop_path\":\"/gRd7O8TRijlJK81ONZSEZfV4Ubn.jpg\",\"id\":285923,\"title\":\"Grindhouse\",\"original_title\":\"Grindhouse\",\"overview\":\"Grindhouse
+        combines Robert Rodriguez's Planet Terror, a horror comedy about a group of
+        survivors who battle zombie-like creatures, and Quentin Tarantino's Death
+        Proof, an action thriller about a murderous stuntman who kills young women
+        with modified vehicles. It is presented as a double feature with fictitious
+        exploitation trailers preceding each segment.\",\"poster_path\":\"/tvMBwJlmQTIQf5EBjHzzyE9tjcN.jpg\",\"media_type\":\"movie\",\"original_language\":\"en\",\"genre_ids\":[53,28,27],\"popularity\":5.4911,\"release_date\":\"2007-04-06\",\"softcore\":false,\"video\":true,\"vote_average\":7.0,\"vote_count\":1949},{\"adult\":false,\"backdrop_path\":\"/ymLLxJEm3HSM63A8lZ3oZAxiHR1.jpg\",\"id\":29142,\"title\":\"Executive
+        Action\",\"original_title\":\"Executive Action\",\"overview\":\"Rogue intelligence
+        agents, right-wing politicians, greedy capitalists, and free-lance assassins
+        plot and carry out the JFK assassination in this speculative agitprop.\",\"poster_path\":\"/mdULVfaVkGVJZ0XRjqgqtoPVWgW.jpg\",\"media_type\":\"movie\",\"original_language\":\"en\",\"genre_ids\":[53],\"popularity\":2.8927,\"release_date\":\"1973-11-07\",\"softcore\":false,\"video\":false,\"vote_average\":6.5,\"vote_count\":53},{\"adult\":false,\"backdrop_path\":\"/jpS4Hg1MjXgmIXYZhJwNPVGJaTG.jpg\",\"id\":1371151,\"title\":\"Off
+        the Grid\",\"original_title\":\"Off the Grid\",\"overview\":\"After a morally-bankrupt
+        company tries to weaponize a brilliant scientist's revolutionary technology,
+        he goes off the grid to safeguard humanity. When the company sends a strike
+        force to find him, they make their biggest mistake of all \u2013 they weaponize
+        the man they are trying to catch.\",\"poster_path\":\"/mMUVnkcx2VawTBJYnnnRN8fxJpb.jpg\",\"media_type\":\"movie\",\"original_language\":\"en\",\"genre_ids\":[28,53],\"popularity\":6.8185,\"release_date\":\"2025-06-27\",\"softcore\":false,\"video\":false,\"vote_average\":6.4,\"vote_count\":140},{\"adult\":false,\"backdrop_path\":\"/rdlXnumaarKFHQ4rB8YBWINEeuE.jpg\",\"id\":9620,\"title\":\"Paycheck\",\"original_title\":\"Paycheck\",\"overview\":\"Michael
+        Jennings is a genius who's hired \u2013 and paid handsomely \u2013 by high-tech
+        firms to work on highly sensitive projects, after which his short-term memory
+        is erased so he's incapable of breaching security. But at the end of a three-year
+        job, he's told he isn't getting a paycheck and instead receives a mysterious
+        envelope. In it are clues he must piece together to find out why he wasn't
+        paid \u2013 and why he's now in hot water.\",\"poster_path\":\"/h0BWaPnWYXwbCXF69DxS0YWcVy2.jpg\",\"media_type\":\"movie\",\"original_language\":\"en\",\"genre_ids\":[28,878,53],\"popularity\":7.0701,\"release_date\":\"2003-12-25\",\"softcore\":false,\"video\":false,\"vote_average\":6.226,\"vote_count\":2126},{\"adult\":false,\"backdrop_path\":\"/2GmnhciVW262POiTCx43TTSvys3.jpg\",\"id\":13460,\"title\":\"Doomsday\",\"original_title\":\"Doomsday\",\"overview\":\"The
+        lethal Reaper virus spreads throughout Britain\u2014infecting millions and
+        killing hundreds of thousands. Authorities brutally and successfully quarantine
+        the country but, three decades later, the virus resurfaces in a major city.
+        An elite group of specialists is urgently dispatched into the still-quarantined
+        country to retrieve a cure by any means necessary. Shut off from the rest
+        of the world, the unit must battle through a landscape that has become a waking
+        nightmare.\",\"poster_path\":\"/cKUmTyXgmhv8cMRCY9RYTKcAeTn.jpg\",\"media_type\":\"movie\",\"original_language\":\"en\",\"genre_ids\":[28,53,878],\"popularity\":7.2056,\"release_date\":\"2008-03-14\",\"softcore\":false,\"video\":false,\"vote_average\":5.9,\"vote_count\":1455},{\"adult\":false,\"backdrop_path\":\"/eSxvC0Qw0A9AfI355MF9dSItrfR.jpg\",\"id\":9705,\"title\":\"Swordfish\",\"original_title\":\"Swordfish\",\"overview\":\"Rogue
+        agent Gabriel Shear is determined to get his mitts on $9 billion stashed in
+        a secret Drug Enforcement Administration account. He wants the cash to fight
+        terrorism, but lacks the computer skills necessary to hack into the government
+        mainframe. Enter Stanley Jobson, a n'er-do-well encryption expert who can
+        log into anything.\",\"poster_path\":\"/mM6h4jMqC4q5IaFgBIGKQDLnRU.jpg\",\"media_type\":\"movie\",\"original_language\":\"en\",\"genre_ids\":[28,80,53],\"popularity\":10.174,\"release_date\":\"2001-06-08\",\"softcore\":false,\"video\":false,\"vote_average\":6.268,\"vote_count\":3069},{\"adult\":false,\"backdrop_path\":\"/w7N0Xkwhcz3oGHfSG3X5kPCSQjg.jpg\",\"id\":9754,\"title\":\"Firewall\",\"original_title\":\"Firewall\",\"overview\":\"State-of-the-art
+        security system creator Jack Stanfield has cemented his reputation as a man
+        who's thought of everything. But when a criminal finds a way into his personal
+        life, everything Jack holds dear is suddenly at stake.\",\"poster_path\":\"/v4HHAWJthAGxnvefLGSyeSInZZx.jpg\",\"media_type\":\"movie\",\"original_language\":\"en\",\"genre_ids\":[28,80,53],\"popularity\":4.7251,\"release_date\":\"2006-02-08\",\"softcore\":false,\"video\":false,\"vote_average\":5.8,\"vote_count\":1065},{\"adult\":false,\"backdrop_path\":\"/ypuD6ZsupyVV1ElNSIPz2BooIlX.jpg\",\"id\":157353,\"title\":\"Transcendence\",\"original_title\":\"Transcendence\",\"overview\":\"Two
+        leading computer scientists work toward their goal of Technological Singularity,
+        \ as a radical anti-technology organization fights to prevent them from creating
+        a world where computers can transcend the abilities of the human brain.\",\"poster_path\":\"/i3JqPtiJWnidaif3UA2K2Eng0hp.jpg\",\"media_type\":\"movie\",\"original_language\":\"en\",\"genre_ids\":[53,878,18,9648],\"popularity\":8.6497,\"release_date\":\"2014-04-16\",\"softcore\":false,\"video\":false,\"vote_average\":6.082,\"vote_count\":5959},{\"adult\":false,\"backdrop_path\":\"/kq99sRIMHlgIPHV8U4SHdWBZMRx.jpg\",\"id\":87499,\"title\":\"The
+        East\",\"original_title\":\"The East\",\"overview\":\"An operative for an
+        elite private intelligence firm finds her priorities irrevocably changed after
+        she is tasked with infiltrating an anarchist group known for executing covert
+        attacks upon major corporations.\",\"poster_path\":\"/qTJPT1jFz94vSkmiHMUxQTfQsL7.jpg\",\"media_type\":\"movie\",\"original_language\":\"en\",\"genre_ids\":[18,53],\"popularity\":6.0342,\"release_date\":\"2013-05-31\",\"softcore\":false,\"video\":false,\"vote_average\":6.6,\"vote_count\":891},{\"adult\":false,\"backdrop_path\":\"/dDE6EIaFsPFJPLXHG1ghuPQc7ST.jpg\",\"id\":1642,\"title\":\"The
+        Net\",\"original_title\":\"The Net\",\"overview\":\"Angela Bennett is a freelance
+        computer systems analyst who tracks down software viruses. At night, she hooks
+        up to the internet and chats to others 'surfing the net'. While de-bugging
+        a new high-tech game for a cyber friend, she comes across a top secret program
+        and becomes the target of a mysterious organization, who will stop at nothing
+        to erase her identity and her existence in order to protect the project.\",\"poster_path\":\"/dtupntUFMD5iXBo8HLfALt2ET4R.jpg\",\"media_type\":\"movie\",\"original_language\":\"en\",\"genre_ids\":[80,18,9648,53,28],\"popularity\":6.677,\"release_date\":\"1995-07-28\",\"softcore\":false,\"video\":false,\"vote_average\":6.1,\"vote_count\":1589},{\"adult\":false,\"backdrop_path\":\"/iOjnDSrGvimvk4jpPLZSzDWSP47.jpg\",\"id\":162903,\"title\":\"The
+        Fifth Estate\",\"original_title\":\"The Fifth Estate\",\"overview\":\"A look
+        at the relationship between WikiLeaks founder Julian Assange and his early
+        supporter and eventual colleague Daniel Domscheit-Berg, and how the website's
+        growth and influence led to an irreparable rift between the two friends.\",\"poster_path\":\"/pUrL2eacUjAxkOS403DaOyXpgAG.jpg\",\"media_type\":\"movie\",\"original_language\":\"en\",\"genre_ids\":[18,53],\"popularity\":6.2771,\"release_date\":\"2013-10-11\",\"softcore\":false,\"video\":false,\"vote_average\":6.0,\"vote_count\":1130},{\"adult\":false,\"backdrop_path\":\"/7mHeyU0a538bgguOeF57I8ZroSk.jpg\",\"id\":324668,\"title\":\"Jason
+        Bourne\",\"original_title\":\"Jason Bourne\",\"overview\":\"The most dangerous
+        former operative of the CIA is drawn out of hiding to uncover hidden truths
+        about his past.\",\"poster_path\":\"/xA7N41glw17MBQtcWSm2eBlBRuG.jpg\",\"media_type\":\"movie\",\"original_language\":\"en\",\"genre_ids\":[28,12,53],\"popularity\":16.6372,\"release_date\":\"2016-07-27\",\"softcore\":false,\"video\":false,\"vote_average\":6.385,\"vote_count\":6382},{\"adult\":false,\"backdrop_path\":\"/srnI5CdeydB9E8WNOqblj0jRfSn.jpg\",\"id\":399035,\"title\":\"The
+        Commuter\",\"original_title\":\"The Commuter\",\"overview\":\"A businessman,
+        on his daily commute home, gets unwittingly caught up in a criminal conspiracy
+        that threatens not only his life but the lives of those around him.\",\"poster_path\":\"/rDeGK6FIUfVcXmuBdEORPAGPMNg.jpg\",\"media_type\":\"movie\",\"original_language\":\"en\",\"genre_ids\":[28,53,9648],\"popularity\":13.3425,\"release_date\":\"2018-01-11\",\"softcore\":false,\"video\":false,\"vote_average\":6.4,\"vote_count\":4760},{\"adult\":false,\"backdrop_path\":\"/lSd6nEnlaeQkswLLUgHC5gyuXyU.jpg\",\"id\":1514682,\"title\":\"Above
+        & Below\",\"original_title\":\"Above & Below\",\"overview\":\"A group of friends
+        set off for an unforgettable vacation. What begins as an adventure of partying
+        and diving quickly turns into a nightmare when they are attacked by criminals
+        in open waters.\",\"poster_path\":\"/7bOuu1SRALGwsG2fLCTvRkCmQBj.jpg\",\"media_type\":\"movie\",\"original_language\":\"en\",\"genre_ids\":[53,80],\"popularity\":43.9464,\"release_date\":\"2026-07-29\",\"softcore\":false,\"video\":false,\"vote_average\":6.1,\"vote_count\":40},{\"adult\":false,\"backdrop_path\":\"/eqnUZhmCilXLNmDIxQJoN91pTtx.jpg\",\"id\":20681,\"title\":\"The
+        Dogs of War\",\"original_title\":\"The Dogs of War\",\"overview\":\"Mercenary
+        soldiers Jamie and Drew are hired by a large corporation to liberate Zangaro,
+        a small African nation, from an despot. Havoc ensues.\",\"poster_path\":\"/zAVFOLcjqYoEDYBF7UPNY4DIV2I.jpg\",\"media_type\":\"movie\",\"original_language\":\"en\",\"genre_ids\":[53,28,12],\"popularity\":4.5401,\"release_date\":\"1980-12-17\",\"softcore\":false,\"video\":false,\"vote_average\":5.8,\"vote_count\":185},{\"adult\":false,\"backdrop_path\":\"/fcNno43tiFnaycu1mO9TqfbPL45.jpg\",\"id\":938150,\"title\":\"Wardriver\",\"original_title\":\"Wardriver\",\"overview\":\"He\u2019s
+        a Wardriver: a hacker who steals from banks, not people\u2014until he\u2019s
+        noticed. Now the money turns violent, and the woman caught in it could save
+        him or kill them both.\",\"poster_path\":\"/rBZA12Hf4yZZgud6iPuFU49L7zk.jpg\",\"media_type\":\"movie\",\"original_language\":\"en\",\"genre_ids\":[53,80],\"popularity\":7.2894,\"release_date\":\"2026-03-04\",\"softcore\":false,\"video\":false,\"vote_average\":7.432,\"vote_count\":111},{\"adult\":false,\"backdrop_path\":\"/9zXPnbVpaDfTniLBuc5vgXGfzAP.jpg\",\"id\":818397,\"title\":\"Memory\",\"original_title\":\"Memory\",\"overview\":\"Alex,
+        an assassin-for-hire, finds that he's become a target after he refuses to
+        complete a job for a dangerous criminal organization. With the crime syndicate
+        and FBI in hot pursuit, Alex has the skills to stay ahead, except for one
+        thing: he is struggling with severe memory loss, affecting his every move.
+        Alex must question his every action and whom he can ultimately trust.\",\"poster_path\":\"/4Q1n3TwieoULnuaztu9aFjqHDTI.jpg\",\"media_type\":\"movie\",\"original_language\":\"en\",\"genre_ids\":[28,53,80],\"popularity\":9.3068,\"release_date\":\"2022-04-28\",\"softcore\":false,\"video\":false,\"vote_average\":6.716,\"vote_count\":1720},{\"adult\":false,\"backdrop_path\":\"/tN3pTxkQoP96wtaEahYuRVdUWb2.jpg\",\"id\":701387,\"title\":\"Bugonia\",\"original_title\":\"Bugonia\",\"overview\":\"Two
+        conspiracy obsessed young men kidnap the high-powered CEO of a major company,
+        convinced that she is an alien intent on destroying planet Earth.\",\"poster_path\":\"/rSdOua3wKMEaFWDcKAYWRjXQWOt.jpg\",\"media_type\":\"movie\",\"original_language\":\"en\",\"genre_ids\":[878,53,35],\"popularity\":18.0629,\"release_date\":\"2025-10-23\",\"softcore\":false,\"video\":false,\"vote_average\":7.293,\"vote_count\":2452},{\"adult\":false,\"backdrop_path\":\"/3f5rBEc6ioRBO2CATDt4sKjEJnY.jpg\",\"id\":278924,\"title\":\"Mechanic:
+        Resurrection\",\"original_title\":\"Mechanic: Resurrection\",\"overview\":\"Arthur
+        Bishop thought he had put his murderous past behind him when his most formidable
+        foe kidnaps the love of his life. Now he is forced to travel the globe to
+        complete three impossible assassinations, and do what he does best, make them
+        look like accidents.\",\"poster_path\":\"/bG3Q6EFcngpPn7uPuQTzTuq9DgV.jpg\",\"media_type\":\"movie\",\"original_language\":\"en\",\"genre_ids\":[28,80,53,12],\"popularity\":11.8105,\"release_date\":\"2016-08-25\",\"softcore\":false,\"video\":false,\"vote_average\":6.072,\"vote_count\":3766}],\"total_pages\":36,\"total_results\":711},\"external_ids\":{\"imdb_id\":\"tt0442896\",\"wikidata_id\":\"Q58207779\",\"facebook_id\":null,\"instagram_id\":null,\"twitter_id\":null},\"credits\":{\"cast\":[{\"adult\":false,\"gender\":0,\"id\":7604,\"known_for_department\":\"Acting\",\"name\":\"Vincent
+        Bonillo\",\"original_name\":\"Vincent Bonillo\",\"popularity\":0.8059,\"profile_path\":null,\"cast_id\":5,\"character\":\"Alex
+        Buler\",\"credit_id\":\"52fe4251c3a36847f8014e1d\",\"order\":0},{\"adult\":false,\"gender\":0,\"id\":7605,\"known_for_department\":\"Acting\",\"name\":\"Ir\xE9ne
+        Godel\",\"original_name\":\"Ir\xE9ne Godel\",\"popularity\":0.5037,\"profile_path\":null,\"cast_id\":6,\"character\":\"Dr.
+        Sacha Tarkova\",\"credit_id\":\"52fe4251c3a36847f8014e21\",\"order\":1},{\"adult\":false,\"gender\":0,\"id\":7606,\"known_for_department\":\"Acting\",\"name\":\"Fran\xE7ois
+        Nadin\",\"original_name\":\"Fran\xE7ois Nadin\",\"popularity\":0.6883,\"profile_path\":null,\"cast_id\":7,\"character\":\"Fred\",\"credit_id\":\"52fe4251c3a36847f8014e25\",\"order\":2},{\"adult\":false,\"gender\":1,\"id\":7607,\"known_for_department\":\"Acting\",\"name\":\"Delphine
+        Lanza\",\"original_name\":\"Delphine Lanza\",\"popularity\":0.6649,\"profile_path\":\"/8r0er3DM6m5KVZbDVzwifcVRQF1.jpg\",\"cast_id\":8,\"character\":\"Lucie\",\"credit_id\":\"52fe4251c3a36847f8014e29\",\"order\":3},{\"adult\":false,\"gender\":0,\"id\":7608,\"known_for_department\":\"Acting\",\"name\":\"V\xE9ronique
+        Mermoud\",\"original_name\":\"V\xE9ronique Mermoud\",\"popularity\":0.6125,\"profile_path\":null,\"cast_id\":9,\"character\":\"Dr.
+        K\xF6nig\",\"credit_id\":\"52fe4251c3a36847f8014e2d\",\"order\":4},{\"adult\":false,\"gender\":0,\"id\":7609,\"known_for_department\":\"Acting\",\"name\":\"Ulysse
+        Pr\xE9vost\",\"original_name\":\"Ulysse Pr\xE9vost\",\"popularity\":0.3087,\"profile_path\":null,\"cast_id\":10,\"character\":\"Luca\",\"credit_id\":\"52fe4251c3a36847f8014e31\",\"order\":5}],\"crew\":[{\"adult\":false,\"gender\":2,\"id\":7619,\"known_for_department\":\"Production\",\"name\":\"Xavier
+        Grin\",\"original_name\":\"Xavier Grin\",\"popularity\":0.4746,\"profile_path\":\"/uYhyB03wz1LfL66orEAFAabeUoM.jpg\",\"credit_id\":\"52fe4251c3a36847f8014e73\",\"department\":\"Production\",\"job\":\"Executive
+        Producer\"},{\"adult\":false,\"gender\":0,\"id\":7601,\"known_for_department\":\"Directing\",\"name\":\"Romed
+        Wyder\",\"original_name\":\"Romed Wyder\",\"popularity\":0.7209,\"profile_path\":\"/toRNhLRMRUnzJRTWKOsBq7RlhxB.jpg\",\"credit_id\":\"52fe4251c3a36847f8014e07\",\"department\":\"Directing\",\"job\":\"Director\"},{\"adult\":false,\"gender\":0,\"id\":7610,\"known_for_department\":\"Sound\",\"name\":\"Bernard
+        Trontin\",\"original_name\":\"Bernard Trontin\",\"popularity\":0.6146,\"profile_path\":null,\"credit_id\":\"52fe4251c3a36847f8014e3d\",\"department\":\"Sound\",\"job\":\"Original
+        Music Composer\"},{\"adult\":false,\"gender\":1,\"id\":7612,\"known_for_department\":\"Editing\",\"name\":\"Orsola
+        Valenti\",\"original_name\":\"Orsola Valenti\",\"popularity\":0.4008,\"profile_path\":null,\"credit_id\":\"52fe4251c3a36847f8014e49\",\"department\":\"Editing\",\"job\":\"Editor\"},{\"adult\":false,\"gender\":0,\"id\":7601,\"known_for_department\":\"Directing\",\"name\":\"Romed
+        Wyder\",\"original_name\":\"Romed Wyder\",\"popularity\":0.7209,\"profile_path\":\"/toRNhLRMRUnzJRTWKOsBq7RlhxB.jpg\",\"credit_id\":\"52fe4251c3a36847f8014e37\",\"department\":\"Production\",\"job\":\"Producer\"},{\"adult\":false,\"gender\":0,\"id\":7601,\"known_for_department\":\"Directing\",\"name\":\"Romed
+        Wyder\",\"original_name\":\"Romed Wyder\",\"popularity\":0.7209,\"profile_path\":\"/toRNhLRMRUnzJRTWKOsBq7RlhxB.jpg\",\"credit_id\":\"52fe4251c3a36847f8014e19\",\"department\":\"Writing\",\"job\":\"Screenplay\"},{\"adult\":false,\"gender\":2,\"id\":7611,\"known_for_department\":\"Camera\",\"name\":\"Denis
+        Jutzeler\",\"original_name\":\"Denis Jutzeler\",\"popularity\":0.4257,\"profile_path\":null,\"credit_id\":\"52fe4251c3a36847f8014e43\",\"department\":\"Camera\",\"job\":\"Director
+        of Photography\"},{\"adult\":false,\"gender\":0,\"id\":7613,\"known_for_department\":\"Art\",\"name\":\"Yannis
+        Borel\",\"original_name\":\"Yannis Borel\",\"popularity\":0.3568,\"profile_path\":null,\"credit_id\":\"52fe4251c3a36847f8014e4f\",\"department\":\"Art\",\"job\":\"Production
+        Design\"},{\"adult\":false,\"gender\":0,\"id\":7603,\"known_for_department\":\"Writing\",\"name\":\"Maria
+        Watzlawick\",\"original_name\":\"Maria Watzlawick\",\"popularity\":0.3226,\"profile_path\":null,\"credit_id\":\"52fe4251c3a36847f8014e13\",\"department\":\"Writing\",\"job\":\"Screenplay\"},{\"adult\":false,\"gender\":0,\"id\":7614,\"known_for_department\":\"Costume
+        & Make-Up\",\"name\":\"Carole Favre\",\"original_name\":\"Carole Favre\",\"popularity\":0.2941,\"profile_path\":null,\"credit_id\":\"52fe4251c3a36847f8014e55\",\"department\":\"Costume
+        & Make-Up\",\"job\":\"Costume Design\"},{\"adult\":false,\"gender\":0,\"id\":7618,\"known_for_department\":\"Production\",\"name\":\"Philippe
+        Berthet\",\"original_name\":\"Philippe Berthet\",\"popularity\":0.4885,\"profile_path\":null,\"credit_id\":\"52fe4251c3a36847f8014e6d\",\"department\":\"Production\",\"job\":\"Producer\"},{\"adult\":false,\"gender\":0,\"id\":7615,\"known_for_department\":\"Production\",\"name\":\"Gilles
+        Rieder\",\"original_name\":\"Gilles Rieder\",\"popularity\":0.3008,\"profile_path\":null,\"credit_id\":\"52fe4251c3a36847f8014e5b\",\"department\":\"Production\",\"job\":\"Production
+        Manager\"},{\"adult\":false,\"gender\":2,\"id\":7620,\"known_for_department\":\"Production\",\"name\":\"G\xE9rald
+        Morin\",\"original_name\":\"G\xE9rald Morin\",\"popularity\":0.4631,\"profile_path\":null,\"credit_id\":\"52fe4251c3a36847f8014e79\",\"department\":\"Production\",\"job\":\"Producer\"},{\"adult\":false,\"gender\":0,\"id\":7602,\"known_for_department\":\"Writing\",\"name\":\"Yves
+        Mugny\",\"original_name\":\"Yves Mugny\",\"popularity\":0.2888,\"profile_path\":null,\"credit_id\":\"52fe4251c3a36847f8014e0d\",\"department\":\"Writing\",\"job\":\"Screenplay\"},{\"adult\":false,\"gender\":1,\"id\":7616,\"known_for_department\":\"Writing\",\"name\":\"Nicole
+        Borgeat\",\"original_name\":\"Nicole Borgeat\",\"popularity\":0.6432,\"profile_path\":null,\"credit_id\":\"644fe5182fccee02e4ceab43\",\"department\":\"Directing\",\"job\":\"First
+        Assistant Director\"},{\"adult\":false,\"gender\":2,\"id\":6220739,\"known_for_department\":\"Sound\",\"name\":\"Martin
+        Stricker\",\"original_name\":\"Martin Stricker\",\"popularity\":0.5466,\"profile_path\":null,\"credit_id\":\"6a0a0c052ca55e6e171e72cf\",\"department\":\"Sound\",\"job\":\"Sound\"},{\"adult\":false,\"gender\":2,\"id\":6220739,\"known_for_department\":\"Sound\",\"name\":\"Martin
+        Stricker\",\"original_name\":\"Martin Stricker\",\"popularity\":0.5466,\"profile_path\":null,\"credit_id\":\"6a0a0c0c10c9dec2cdf9edd0\",\"department\":\"Sound\",\"job\":\"Sound
+        Mixer\"},{\"adult\":false,\"gender\":2,\"id\":6220739,\"known_for_department\":\"Sound\",\"name\":\"Martin
+        Stricker\",\"original_name\":\"Martin Stricker\",\"popularity\":0.5466,\"profile_path\":null,\"credit_id\":\"6a0a0c12f036850fe0db2e98\",\"department\":\"Sound\",\"job\":\"Sound
+        Editor\"},{\"adult\":false,\"gender\":0,\"id\":3527636,\"known_for_department\":\"Sound\",\"name\":\"Pierre
+        Collodin\",\"original_name\":\"Pierre Collodin\",\"popularity\":0.363,\"profile_path\":null,\"credit_id\":\"6a0a0c190537981afa1e70ec\",\"department\":\"Sound\",\"job\":\"Sound\"}]},\"watch/providers\":{\"results\":{\"CH\":{\"link\":\"https://www.themoviedb.org/movie/555-absolut/watch?locale=CH\",\"free\":[{\"logo_path\":\"/creLkhmK3MfjfaY1xY4Q73fe1p5.png\",\"provider_id\":691,\"provider_name\":\"Play
+        Suisse\",\"display_priority\":13}]}}},\"translations\":{\"translations\":[{\"iso_3166_1\":\"US\",\"iso_639_1\":\"en\",\"name\":\"English\",\"english_name\":\"English\",\"data\":{\"homepage\":\"https://paradigmafilms.ch/en/absolut-3/\",\"overview\":\"Two
+        guys against globalization want to plant a virus in the network of a finance
+        corporation. On the day of the attack Alex has an accident and cannot remember
+        anything. Visions and reality are thrown together in a confusing maze. Alex
+        tries to escape from this muddle but what he discovers turns out to be rather
+        frightening\u2026\",\"runtime\":94,\"tagline\":\"\",\"title\":\"\"}},{\"iso_3166_1\":\"DE\",\"iso_639_1\":\"de\",\"name\":\"Deutsch\",\"english_name\":\"German\",\"data\":{\"homepage\":\"http://www.luecke-im-system.de/\",\"overview\":\"Zwei
+        Globalisierungsgegner wollen einen Virus in die Netzwerke eines gro\xDFen
+        Finanzierungsunternehmens einschleusen. Am Tag des Geschehens hat Alex einen
+        Unfall und kann sich danach an nichts mehr erinnern.\",\"runtime\":94,\"tagline\":\"\",\"title\":\"L\xFCcke
+        im System\"}},{\"iso_3166_1\":\"FR\",\"iso_639_1\":\"fr\",\"name\":\"Fran\xE7ais\",\"english_name\":\"French\",\"data\":{\"homepage\":\"\",\"overview\":\"Le
+        jour o\xF9 Alex tente de poser un virus informatique dans une banque, un accident
+        de voiture lui fait perdre la m\xE9moire \xE0 court terme. En se r\xE9veillant
+        \xE0 l'h\xF4pital, il apprend qu'il est rest\xE9 deux jours dans le coma.
+        Que s'est-il pass\xE9 ?\",\"runtime\":0,\"tagline\":\"\",\"title\":\"\"}}]}}"
+    headers:
+      Age:
+      - '11210'
+      Alt-Svc:
+      - h3=":443"; ma=86400
+      Cache-Control:
+      - public, max-age=25696
+      Connection:
+      - keep-alive
+      Content-Type:
+      - application/json;charset=utf-8
+      Date:
+      - Wed, 30 Sep 2026 19:30:21 GMT
+      ETag:
+      - W/"2261fa86f6dd38c7d3acf6cc4c6027ea"
+      Server:
+      - openresty
+      Transfer-Encoding:
+      - chunked
+      Vary:
+      - accept-encoding
+      - Origin
+      Via:
+      - 1.1 c9ca35e5541827c5873bfdb59f015b20.cloudfront.net (CloudFront)
+      X-Amz-Cf-Id:
+      - z4jHnZ4_4KeLroh7rWCK9C-gqZiIOzAvUCY9iLMcyC6thYMCAGuwKw==
+      X-Amz-Cf-Pop:
+      - DUS51-P2
+      X-Cache:
+      - Hit from cloudfront
+      X-Gateway-Cache-Status:
+      - MISS
+      content-length:
+      - '22039'
+      x-az:
+      - us-east-1b
+      x-task-id:
+      - 68c948105ab34ec8b97f344c93b0480d
+    status:
+      code: 200
+      message: OK
+version: 1

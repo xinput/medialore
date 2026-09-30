@@ -1,0 +1,755 @@
+interactions:
+- request:
+    body: null
+    headers:
+      Accept:
+      - '*/*'
+      Accept-Encoding:
+      - gzip, deflate
+      Connection:
+      - keep-alive
+      User-Agent:
+      - python-requests/2.33.1
+    method: GET
+    uri: https://api.mangaupdates.com/v1/series/72274276213
+  response:
+    body:
+      string: '{"series_id":72274276213,"title":"Monster","url":"https:\/\/www.mangaupdates.com\/series\/x7a8kfp\/monster","associated":[{"title":"Monsutaa"},{"title":"Naoki
+        Urasawa''s Monster"},{"title":"\u041c\u043e\u043d\u0441\u0442\u0440"},{"title":"\u092e\u0949\u0928\u094d\u0938\u094d\u091f\u0930"},{"title":"\u092e\u094b\u0902\u0938\u094d\u091f\u0930"},{"title":"\u0e04\u0e19\u0e1b\u0e35\u0e28\u0e32\u0e08"},{"title":"\u30e2\u30f3\u30b9\u30bf\u30fc"},{"title":"\u602a\u7269"},{"title":"\ubaac\uc2a4\ud130"}],"description":"From
+        Viz:  \nEveryone faces uncertainty at some point in their lives. Even a brilliant
+        surgeon like Kenzo Tenma is no exception. But there\u2019s no way he could
+        have known that his decision to stop chasing professional success and instead
+        concentrate on his oath to save peoples\u2019 lives would result in the birth
+        of an abomination. The questions of good and evil now take on a terrifyingly
+        real dimension. Years later, in Germany during the tumultuous post-reunification
+        period, middle-aged childless couples are being killed one after another.
+        The serial killer\u2019s identity is known. The reasons why he kills are not.
+        Dr. Tenma sets out on a journey to find the killer\u2019s twin sister, who
+        may hold some clues to solving the enigma of the \u201cMonster.\u201d\n\n\n[Official
+        English](https:\/\/www.viz.com\/manga-books\/monster\/section\/128962\/more)\n\nNote:
+        Won the 46th Shogakukan Manga Award in the general category.\n\n","image":{"url":{"original":"https:\/\/cdn.mangaupdates.com\/image\/i216517.png","thumb":"https:\/\/cdn.mangaupdates.com\/image\/thumb\/i216517.png"},"height":229,"width":160},"type":"Manga","year":"1994","bayesian_rating":8.76,"rating_votes":2032,"genres":[{"genre":"Drama"},{"genre":"Horror"},{"genre":"Mature"},{"genre":"Mystery"},{"genre":"Psychological"},{"genre":"Seinen"},{"genre":"Tragedy"}],"categories":[{"series_id":72274276213,"category":"20th
+        Century","votes":13,"votes_plus":13,"votes_minus":0,"added_by":2095673730},{"series_id":72274276213,"category":"Abusive
+        Sibling\/s","votes":1,"votes_plus":0,"votes_minus":1,"added_by":54014590785},{"series_id":72274276213,"category":"Adapted
+        to Anime","votes":45,"votes_plus":45,"votes_minus":0,"added_by":70424420959},{"series_id":72274276213,"category":"Adopted
+        Child\/ren","votes":9,"votes_plus":8,"votes_minus":1,"added_by":30749525902},{"series_id":72274276213,"category":"Adult
+        Protagonist","votes":7,"votes_plus":7,"votes_minus":0,"added_by":42696169499},{"series_id":72274276213,"category":"Alternating
+        POV","votes":11,"votes_plus":11,"votes_minus":0,"added_by":30749525902},{"series_id":72274276213,"category":"Ambiguous
+        \/ Inconclusive Ending","votes":8,"votes_plus":9,"votes_minus":1,"added_by":30749525902},{"series_id":72274276213,"category":"Ambiguous
+        Relationship\/s","votes":5,"votes_plus":7,"votes_minus":2,"added_by":2095673730},{"series_id":72274276213,"category":"Amnesia","votes":33,"votes_plus":34,"votes_minus":1,"added_by":49772972295},{"series_id":72274276213,"category":"Assassin\/s","votes":12,"votes_plus":12,"votes_minus":0,"added_by":2095673730},{"series_id":72274276213,"category":"Atonement","votes":7,"votes_plus":7,"votes_minus":0,"added_by":30749525902},{"series_id":72274276213,"category":"Award-Winning
+        Work","votes":39,"votes_plus":39,"votes_minus":0,"added_by":49675064980},{"series_id":72274276213,"category":"Beautiful
+        Female Lead","votes":9,"votes_plus":8,"votes_minus":1,"added_by":30749525902},{"series_id":72274276213,"category":"Betrayal","votes":9,"votes_plus":10,"votes_minus":1,"added_by":30749525902},{"series_id":72274276213,"category":"Blood
+        and Gore","votes":7,"votes_plus":7,"votes_minus":0,"added_by":2095673730},{"series_id":72274276213,"category":"Character
+        Growth","votes":39,"votes_plus":39,"votes_minus":0,"added_by":70424420959},{"series_id":72274276213,"category":"Charismatic
+        Character\/s","votes":9,"votes_plus":9,"votes_minus":0,"added_by":30749525902},{"series_id":72274276213,"category":"Charismatic
+        Protagonist","votes":4,"votes_plus":4,"votes_minus":0,"added_by":30749525902},{"series_id":72274276213,"category":"Childhood
+        Trauma","votes":13,"votes_plus":13,"votes_minus":0,"added_by":30749525902},{"series_id":72274276213,"category":"Classic
+        Manga","votes":5,"votes_plus":8,"votes_minus":3,"added_by":2095673730},{"series_id":72274276213,"category":"Communism","votes":5,"votes_plus":7,"votes_minus":2,"added_by":30749525902},{"series_id":72274276213,"category":"Conspiracy\/ies","votes":30,"votes_plus":29,"votes_minus":1,"added_by":30749525902},{"series_id":72274276213,"category":"Cover
+        Up","votes":9,"votes_plus":9,"votes_minus":0,"added_by":30749525902},{"series_id":72274276213,"category":"Crime\/s","votes":49,"votes_plus":49,"votes_minus":0,"added_by":12623664443},{"series_id":72274276213,"category":"Criminal\/s","votes":9,"votes_plus":9,"votes_minus":0,"added_by":30749525902},{"series_id":72274276213,"category":"Cross-dressing","votes":6,"votes_plus":11,"votes_minus":5,"added_by":70020080814},{"series_id":72274276213,"category":"Cruelty","votes":9,"votes_plus":9,"votes_minus":0,"added_by":30749525902},{"series_id":72274276213,"category":"Czechoslovakia","votes":12,"votes_plus":12,"votes_minus":0,"added_by":30749525902},{"series_id":72274276213,"category":"Dark
+        Ambience","votes":12,"votes_plus":12,"votes_minus":0,"added_by":2095673730},{"series_id":72274276213,"category":"Dark
+        Past","votes":11,"votes_plus":11,"votes_minus":0,"added_by":2095673730},{"series_id":72274276213,"category":"Death
+        of Loved One\/s","votes":6,"votes_plus":6,"votes_minus":0,"added_by":68575879671},{"series_id":72274276213,"category":"Death
+        Wish","votes":6,"votes_plus":6,"votes_minus":0,"added_by":68575879671},{"series_id":72274276213,"category":"Detective\/s","votes":10,"votes_plus":10,"votes_minus":0,"added_by":30749525902},{"series_id":72274276213,"category":"Determined
+        Protagonist","votes":9,"votes_plus":9,"votes_minus":0,"added_by":30749525902},{"series_id":72274276213,"category":"Difficult
+        Childhood","votes":11,"votes_plus":10,"votes_minus":1,"added_by":30749525902},{"series_id":72274276213,"category":"Doctor
+        Male Lead","votes":0,"votes_plus":0,"votes_minus":0,"added_by":54014590785},{"series_id":72274276213,"category":"Doctor\/s","votes":36,"votes_plus":35,"votes_minus":1,"added_by":30749525902},{"series_id":72274276213,"category":"Epic","votes":0,"votes_plus":0,"votes_minus":0,"added_by":54014590785},{"series_id":72274276213,"category":"Europe","votes":12,"votes_plus":12,"votes_minus":0,"added_by":2095673730},{"series_id":72274276213,"category":"Experiment\/s","votes":45,"votes_plus":45,"votes_minus":0,"added_by":12623664443},{"series_id":72274276213,"category":"Extended
+        Flashbacks","votes":37,"votes_plus":39,"votes_minus":2,"added_by":12623664443},{"series_id":72274276213,"category":"Flashback\/s","votes":11,"votes_plus":11,"votes_minus":0,"added_by":2095673730},{"series_id":72274276213,"category":"Friendship","votes":7,"votes_plus":8,"votes_minus":1,"added_by":30749525902},{"series_id":72274276213,"category":"Fugitive\/s","votes":7,"votes_plus":7,"votes_minus":0,"added_by":30749525902},{"series_id":72274276213,"category":"Genius\/es","votes":10,"votes_plus":10,"votes_minus":0,"added_by":30749525902},{"series_id":72274276213,"category":"Germany","votes":50,"votes_plus":50,"votes_minus":0,"added_by":12623664443},{"series_id":72274276213,"category":"Guilt","votes":8,"votes_plus":9,"votes_minus":1,"added_by":30749525902},{"series_id":72274276213,"category":"Hard-Working
+        Male Lead","votes":0,"votes_plus":0,"votes_minus":0,"added_by":54014590785},{"series_id":72274276213,"category":"Hard-Working
+        Protagonist","votes":0,"votes_plus":0,"votes_minus":0,"added_by":54014590785},{"series_id":72274276213,"category":"Helpful
+        Protagonist","votes":8,"votes_plus":9,"votes_minus":1,"added_by":30749525902},{"series_id":72274276213,"category":"Historical
+        References","votes":4,"votes_plus":5,"votes_minus":1,"added_by":68575879671},{"series_id":72274276213,"category":"Hostility","votes":0,"votes_plus":0,"votes_minus":0,"added_by":54014590785},{"series_id":72274276213,"category":"Huge
+        Cast of Characters","votes":9,"votes_plus":10,"votes_minus":1,"added_by":30749525902},{"series_id":72274276213,"category":"Human
+        Experiment\/s","votes":35,"votes_plus":35,"votes_minus":0,"added_by":30035778127},{"series_id":72274276213,"category":"Hunted
+        Protagonist","votes":33,"votes_plus":33,"votes_minus":0,"added_by":30749525902},{"series_id":72274276213,"category":"Important
+        Non-Romantic Relationship\/s","votes":26,"votes_plus":26,"votes_minus":0,"added_by":30749525902},{"series_id":72274276213,"category":"Influential
+        Character\/s","votes":10,"votes_plus":10,"votes_minus":0,"added_by":30749525902},{"series_id":72274276213,"category":"Investigation","votes":10,"votes_plus":10,"votes_minus":0,"added_by":2095673730},{"series_id":72274276213,"category":"Investigator\/s","votes":0,"votes_plus":0,"votes_minus":0,"added_by":54014590785},{"series_id":72274276213,"category":"Kind
+        Female Lead","votes":8,"votes_plus":9,"votes_minus":1,"added_by":30749525902},{"series_id":72274276213,"category":"Kind
+        Male Lead","votes":8,"votes_plus":9,"votes_minus":1,"added_by":30749525902},{"series_id":72274276213,"category":"Liar\/s","votes":11,"votes_plus":10,"votes_minus":1,"added_by":30749525902},{"series_id":72274276213,"category":"Lost
+        Family","votes":2,"votes_plus":2,"votes_minus":0,"added_by":54014590785},{"series_id":72274276213,"category":"Lost
+        Memories","votes":2,"votes_plus":2,"votes_minus":0,"added_by":54014590785},{"series_id":72274276213,"category":"Makeshift
+        Family","votes":8,"votes_plus":8,"votes_minus":0,"added_by":30749525902},{"series_id":72274276213,"category":"Male
+        Author","votes":4,"votes_plus":4,"votes_minus":0,"added_by":1770072780},{"series_id":72274276213,"category":"Male
+        Protagonist","votes":2,"votes_plus":2,"votes_minus":0,"added_by":1770072780},{"series_id":72274276213,"category":"Manipulation","votes":11,"votes_plus":11,"votes_minus":0,"added_by":30749525902},{"series_id":72274276213,"category":"Manipulative
+        Antagonist\/s","votes":33,"votes_plus":33,"votes_minus":0,"added_by":30749525902},{"series_id":72274276213,"category":"Mass
+        Murder\/s","votes":11,"votes_plus":11,"votes_minus":0,"added_by":2095673730},{"series_id":72274276213,"category":"Mental
+        Breakdown","votes":6,"votes_plus":6,"votes_minus":0,"added_by":68575879671},{"series_id":72274276213,"category":"Middle-Aged
+        Protagonist","votes":13,"votes_plus":13,"votes_minus":0,"added_by":30749525902},{"series_id":72274276213,"category":"Mind
+        Break","votes":6,"votes_plus":6,"votes_minus":0,"added_by":68575879671},{"series_id":72274276213,"category":"Mistaken
+        Identity","votes":9,"votes_plus":10,"votes_minus":1,"added_by":2095673730},{"series_id":72274276213,"category":"Moral
+        Dilemma","votes":32,"votes_plus":33,"votes_minus":1,"added_by":62831995376},{"series_id":72274276213,"category":"Multiple
+        POVs","votes":9,"votes_plus":9,"votes_minus":0,"added_by":30749525902},{"series_id":72274276213,"category":"Murder\/s","votes":12,"votes_plus":12,"votes_minus":0,"added_by":2095673730},{"series_id":72274276213,"category":"Nazi","votes":10,"votes_plus":9,"votes_minus":1,"added_by":2095673730},{"series_id":72274276213,"category":"Nihilism","votes":5,"votes_plus":5,"votes_minus":0,"added_by":68575879671},{"series_id":72274276213,"category":"Noir
+        Fiction","votes":7,"votes_plus":7,"votes_minus":0,"added_by":54014590785},{"series_id":72274276213,"category":"Non-Linear
+        Storytelling","votes":8,"votes_plus":8,"votes_minus":0,"added_by":30749525902},{"series_id":72274276213,"category":"Nudity","votes":8,"votes_plus":8,"votes_minus":0,"added_by":2095673730},{"series_id":72274276213,"category":"Observant
+        Protagonist","votes":1,"votes_plus":1,"votes_minus":0,"added_by":14356439938},{"series_id":72274276213,"category":"Obsession","votes":8,"votes_plus":8,"votes_minus":0,"added_by":30749525902},{"series_id":72274276213,"category":"Older
+        Protagonist","votes":8,"votes_plus":8,"votes_minus":0,"added_by":30749525902},{"series_id":72274276213,"category":"On
+        the Run","votes":11,"votes_plus":11,"votes_minus":0,"added_by":30749525902},{"series_id":72274276213,"category":"Orphan\/s","votes":15,"votes_plus":15,"votes_minus":0,"added_by":70020080814},{"series_id":72274276213,"category":"Orphanage","votes":13,"votes_plus":13,"votes_minus":0,"added_by":70020080814},{"series_id":72274276213,"category":"Parental
+        Abandonment","votes":9,"votes_plus":8,"votes_minus":1,"added_by":30749525902},{"series_id":72274276213,"category":"Past
+        Plays a Big Role","votes":30,"votes_plus":30,"votes_minus":0,"added_by":50478727920},{"series_id":72274276213,"category":"Platonic
+        Love","votes":6,"votes_plus":6,"votes_minus":0,"added_by":30749525902},{"series_id":72274276213,"category":"Plot
+        Twist","votes":9,"votes_plus":9,"votes_minus":0,"added_by":30749525902},{"series_id":72274276213,"category":"Police","votes":11,"votes_plus":11,"votes_minus":0,"added_by":2095673730},{"series_id":72274276213,"category":"Police
+        Investigation","votes":0,"votes_plus":0,"votes_minus":0,"added_by":54014590785},{"series_id":72274276213,"category":"Political
+        Crime\/s","votes":9,"votes_plus":9,"votes_minus":0,"added_by":30749525902},{"series_id":72274276213,"category":"Post-War","votes":7,"votes_plus":7,"votes_minus":0,"added_by":30749525902},{"series_id":72274276213,"category":"Prodigy\/ies","votes":8,"votes_plus":8,"votes_minus":0,"added_by":30749525902},{"series_id":72274276213,"category":"Psychopath\/s","votes":8,"votes_plus":8,"votes_minus":0,"added_by":30749525902},{"series_id":72274276213,"category":"Racism","votes":8,"votes_plus":8,"votes_minus":0,"added_by":30749525902},{"series_id":72274276213,"category":"Real
+        Life Facts","votes":5,"votes_plus":6,"votes_minus":1,"added_by":68575879671},{"series_id":72274276213,"category":"Realistic
+        Art Style","votes":0,"votes_plus":0,"votes_minus":0,"added_by":54014590785},{"series_id":72274276213,"category":"Repressed
+        Memories","votes":8,"votes_plus":8,"votes_minus":0,"added_by":30749525902},{"series_id":72274276213,"category":"Rich
+        Character\/s","votes":9,"votes_plus":10,"votes_minus":1,"added_by":2095673730},{"series_id":72274276213,"category":"Ruthless
+        Character\/s","votes":0,"votes_plus":0,"votes_minus":0,"added_by":54014590785},{"series_id":72274276213,"category":"Sadistic
+        Character\/s","votes":9,"votes_plus":9,"votes_minus":0,"added_by":30749525902},{"series_id":72274276213,"category":"Searching
+        for Answers","votes":7,"votes_plus":7,"votes_minus":0,"added_by":30749525902},{"series_id":72274276213,"category":"Searching
+        for Someone","votes":8,"votes_plus":9,"votes_minus":1,"added_by":30749525902},{"series_id":72274276213,"category":"Secret
+        Organization\/s","votes":28,"votes_plus":28,"votes_minus":0,"added_by":30749525902},{"series_id":72274276213,"category":"Serial
+        Killer\/s","votes":51,"votes_plus":53,"votes_minus":2,"added_by":12623664443},{"series_id":72274276213,"category":"Smart
+        Protagonist","votes":10,"votes_plus":10,"votes_minus":0,"added_by":2095673730},{"series_id":72274276213,"category":"Sociopath\/s","votes":9,"votes_plus":8,"votes_minus":1,"added_by":30749525902},{"series_id":72274276213,"category":"Story
+        within Story","votes":5,"votes_plus":5,"votes_minus":0,"added_by":68575879671},{"series_id":72274276213,"category":"Strategic
+        Minds","votes":32,"votes_plus":32,"votes_minus":0,"added_by":16657405474},{"series_id":72274276213,"category":"Strong
+        Female Lead","votes":7,"votes_plus":8,"votes_minus":1,"added_by":2095673730},{"series_id":72274276213,"category":"Strong
+        Male Lead","votes":8,"votes_plus":9,"votes_minus":1,"added_by":2095673730},{"series_id":72274276213,"category":"Strong-Willed
+        Female Lead","votes":10,"votes_plus":9,"votes_minus":1,"added_by":30749525902},{"series_id":72274276213,"category":"Strong-Willed
+        Male Lead","votes":10,"votes_plus":10,"votes_minus":0,"added_by":30749525902},{"series_id":72274276213,"category":"Thriller","votes":13,"votes_plus":13,"votes_minus":0,"added_by":21935363335},{"series_id":72274276213,"category":"Time
+        Skip","votes":23,"votes_plus":26,"votes_minus":3,"added_by":62831995376},{"series_id":72274276213,"category":"Torture","votes":11,"votes_plus":11,"votes_minus":0,"added_by":2095673730},{"series_id":72274276213,"category":"Tragic
+        Past","votes":28,"votes_plus":28,"votes_minus":0,"added_by":50478727920},{"series_id":72274276213,"category":"Traumatic
+        Past","votes":10,"votes_plus":10,"votes_minus":0,"added_by":30749525902},{"series_id":72274276213,"category":"Travel\/Journey","votes":10,"votes_plus":10,"votes_minus":0,"added_by":2095673730},{"series_id":72274276213,"category":"Twin\/s","votes":50,"votes_plus":50,"votes_minus":0,"added_by":0},{"series_id":72274276213,"category":"Ulterior
+        Motive\/s","votes":0,"votes_plus":0,"votes_minus":0,"added_by":54014590785},{"series_id":72274276213,"category":"Underworld","votes":8,"votes_plus":8,"votes_minus":0,"added_by":30749525902},{"series_id":72274276213,"category":"Village\/s","votes":9,"votes_plus":10,"votes_minus":1,"added_by":2095673730},{"series_id":72274276213,"category":"Violence","votes":13,"votes_plus":13,"votes_minus":0,"added_by":2095673730},{"series_id":72274276213,"category":"Workaholic","votes":10,"votes_plus":10,"votes_minus":0,"added_by":30749525902}],"latest_chapter":0,"forum_id":35081849548,"status":"18
+        Volumes (Complete)  \n9 Volumes (Kanzenban, Complete)","licensed":true,"completed":true,"anime":{"start":"Vol
+        1, Chap 1","end":"Vol 18, Chap 162"},"related_series":[{"relation_id":54853,"relation_type":"Side
+        Story","related_series_id":77011590548,"related_series_name":"Mou Hitotsu
+        no Monster: The Investigative Report (Novel)","related_series_url":"https:\/\/www.mangaupdates.com\/series\/zdmpnkk\/mou-hitotsu-no-monster-the-investigative-report-novel","triggered_by_relation_id":0}],"authors":[{"name":"URASAWA
+        Naoki","author_id":44744005507,"url":"https:\/\/www.mangaupdates.com\/author\/kjzfblv\/urasawa-naoki","type":"Author"},{"name":"URASAWA
+        Naoki","author_id":44744005507,"url":"https:\/\/www.mangaupdates.com\/author\/kjzfblv\/urasawa-naoki","type":"Artist"}],"publishers":[{"publisher_name":"Shogakukan","publisher_id":60125126388,"url":"https:\/\/www.mangaupdates.com\/publisher\/rmcy4fo\/shogakukan","type":"Original","notes":"1995,
+        2008"},{"publisher_name":"Viz","publisher_id":19696828225,"url":"https:\/\/www.mangaupdates.com\/publisher\/91qzdxd\/viz","type":"English","notes":"18
+        Physical Volumes; Complete | 9 Physical Perfect Edition Omnibuses; Complete"}],"publications":[{"publication_name":"Big
+        Comic Original","publisher_name":"Shogakukan","publisher_id":60125126388}],"recommendations":[{"series_name":"20
+        Seiki Shounen","series_url":"https:\/\/www.mangaupdates.com\/series\/ktr1ti2\/20-seiki-shounen","series_id":45334600346,"series_image":{"url":{"original":"https:\/\/cdn.mangaupdates.com\/image\/i508562.jpg","thumb":"https:\/\/cdn.mangaupdates.com\/image\/thumb\/i508562.jpg"},"height":400,"width":282},"weight":143},{"series_name":"VINLAND
+        SAGA","series_url":"https:\/\/www.mangaupdates.com\/series\/cql4c43\/vinland-saga","series_id":27728982867,"series_image":{"url":{"original":"https:\/\/cdn.mangaupdates.com\/image\/i502447.jpg","thumb":"https:\/\/cdn.mangaupdates.com\/image\/thumb\/i502447.jpg"},"height":400,"width":281},"weight":109},{"series_name":"Pluto","series_url":"https:\/\/www.mangaupdates.com\/series\/gs4piok\/pluto","series_id":36529479380,"series_image":{"url":{"original":"https:\/\/cdn.mangaupdates.com\/image\/i425031.jpg","thumb":"https:\/\/cdn.mangaupdates.com\/image\/thumb\/i425031.jpg"},"height":225,"width":160},"weight":104},{"series_name":"Historie","series_url":"https:\/\/www.mangaupdates.com\/series\/ms9keg9\/historie","series_id":49598332713,"series_image":{"url":{"original":"https:\/\/cdn.mangaupdates.com\/image\/i454654.png","thumb":"https:\/\/cdn.mangaupdates.com\/image\/thumb\/i454654.png"},"height":228,"width":160},"weight":101},{"series_name":"Shin
+        Angyo Onshi","series_url":"https:\/\/www.mangaupdates.com\/series\/g05ej4n\/shin-angyo-onshi","series_id":34837593431,"series_image":{"url":{"original":"https:\/\/cdn.mangaupdates.com\/image\/i231290.jpg","thumb":"https:\/\/cdn.mangaupdates.com\/image\/thumb\/i231290.jpg"},"height":223,"width":160},"weight":100}],"category_recommendations":[{"series_name":"Boku
+        Dake ga Inai Machi","series_url":"https:\/\/www.mangaupdates.com\/series\/rz5pjxl\/boku-dake-ga-inai-machi","series_id":60899029545,"series_image":{"url":{"original":"https:\/\/cdn.mangaupdates.com\/image\/i525627.jpg","thumb":"https:\/\/cdn.mangaupdates.com\/image\/thumb\/i525627.jpg"},"height":400,"width":283},"weight":25430},{"series_name":"Mou
+        Hitotsu no Monster: The Investigative Report (Novel)","series_url":"https:\/\/www.mangaupdates.com\/series\/zdmpnkk\/mou-hitotsu-no-monster-the-investigative-report-novel","series_id":77011590548,"series_image":{"url":{"original":"https:\/\/cdn.mangaupdates.com\/image\/i243657.jpg","thumb":"https:\/\/cdn.mangaupdates.com\/image\/thumb\/i243657.jpg"},"height":231,"width":160},"weight":24290},{"series_name":"Incubus
+        Banishment ~I Was Banished From the Capital. But the More I Get Along With
+        the Girls, the Stronger I Get~ (Novel)","series_url":"https:\/\/www.mangaupdates.com\/series\/zt1oyci\/incubus-banishment-i-was-banished-from-the-capital-but-the-more-i-get-along-with-the-girls-the-stronger-i-get-novel","series_id":77943744738,"series_image":{"url":{"original":"https:\/\/cdn.mangaupdates.com\/image\/i512854.jpg","thumb":"https:\/\/cdn.mangaupdates.com\/image\/thumb\/i512854.jpg"},"height":400,"width":280},"weight":24104},{"series_name":"Kusuriya
+        no Hitorigoto (Novel)","series_url":"https:\/\/www.mangaupdates.com\/series\/zw7k3xp\/kusuriya-no-hitorigoto-novel","series_id":78134994925,"series_image":{"url":{"original":"https:\/\/cdn.mangaupdates.com\/image\/i447823.png","thumb":"https:\/\/cdn.mangaupdates.com\/image\/thumb\/i447823.png"},"height":231,"width":160},"weight":24002},{"series_name":"Grasping
+        the Evil (Novel)","series_url":"https:\/\/www.mangaupdates.com\/series\/zty44va\/grasping-the-evil-novel","series_id":77998200742,"series_image":{"url":{"original":"https:\/\/cdn.mangaupdates.com\/image\/i496060.jpg","thumb":"https:\/\/cdn.mangaupdates.com\/image\/thumb\/i496060.jpg"},"height":400,"width":300},"weight":21378}],"rank":{"position":{"week":77,"month":78,"three_months":91,"six_months":239,"year":380},"old_position":{"week":76,"month":77,"three_months":84,"six_months":502,"year":905},"lists":{"reading":1321,"wish":2068,"complete":4016,"unfinished":119,"custom":728}},"last_updated":{"timestamp":1789939930,"as_rfc3339":"2026-09-20T14:32:10-07:00","as_string":"September
+        20th, 2026 2:32pm PDT"},"admin":{"approved":true}}'
+    headers:
+      content-length:
+      - '22703'
+      content-type:
+      - application/json
+      date:
+      - Wed, 30 Sep 2026 22:24:51 GMT
+      server:
+      - envoy
+      strict-transport-security:
+      - max-age=16000000; includeSubDomains; preload;
+      transfer-encoding:
+      - chunked
+      x-envoy-upstream-service-time:
+      - '70'
+      x-frame-options:
+      - SAMEORIGIN
+    status:
+      code: 200
+      message: OK
+- request:
+    body: null
+    headers: {}
+    method: GET
+    uri: https://api.mangaupdates.com/v1/series/36529479380
+  response:
+    body:
+      string: '{"series_id":36529479380,"title":"Pluto","url":"https:\/\/www.mangaupdates.com\/series\/gs4piok\/pluto","associated":[{"title":"Pluto
+        \u0e15\u0e32\u0e21\u0e25\u0e48\u0e32\u0e19\u0e31\u0e01\u0e06\u0e48\u0e32\u0e41\u0e2d\u0e19\u0e14\u0e23\u0e2d\u0e22\u0e14\u0e4c"},{"title":"Pluto:
+        Urasawa x Tezuka"},{"title":"PLUTO\u51a5\u738b"},{"title":"\u041f\u043b\u0443\u0442\u043e\u043d"},{"title":"\u0628\u0644\u0648\u062a\u0648"},{"title":"\u092a\u094d\u0932\u0941\u091f\u094b
+        - \u0928\u093e\u0913\u0915\u0940 \u0909\u0930\u093e\u0938\u093e\u0935\u093e
+        \u00d7 \u0913\u0938\u093e\u092e\u0941 \u0924\u0947\u091c\u0941\u0915\u093e"},{"title":"\u30d7\u30eb\u30fc\u30c8\u30a6"},{"title":"\ud50c\ub8e8\ud1a0"}],"description":"From
+        Viz:  \nIn an ideal world where man and robots coexist, someone or something
+        has destroyed the powerful Swiss robot Mont Blanc. Elsewhere a key figure
+        in a robot rights group is murdered. The two incidents appear to be unrelated
+        except for one very conspicuous clue - the bodies of both victims have been
+        fashioned into some sort of bizarre collage complete with makeshift horns
+        placed by the victims'' heads. Interpol assigns robot detective Gesicht to
+        this most strange and complex case - and he eventually discovers that he too,
+        as one of the seven great robots of the world, is one of the targets.\n\nA
+        remake of the *The Greatest Robot on Earth* arc from [Astro Boy](https:\/\/www.mangaupdates.com\/series.html?id=65844543890).
+        \n\nNote: Won the Tezuka Osamu Cultural Prize and the Excellence Prize at
+        Japan Media Arts Festival in 2005, the Seiun Award for Best Comic, the Best
+        Series at Italy''s Lucca Comics Awards and the Prix Asie-ACBD in 2010 and
+        the Intergenerational Award at the Angoul\u00eame International Comics Festival
+        in 2011. Nominated for the Harvey Award in the Best American Edition of Foreign
+        Material category and for Best Limited Series or Story Arc and Best U.S. Edition
+        of International Material - Asia at the Eisner Awards and Urasawa was nominated
+        for the Best Writer\/Artist award for both Pluto and 20th Century Boys in
+        2010.","image":{"url":{"original":"https:\/\/cdn.mangaupdates.com\/image\/i425031.jpg","thumb":"https:\/\/cdn.mangaupdates.com\/image\/thumb\/i425031.jpg"},"height":225,"width":160},"type":"Manga","year":"2003","bayesian_rating":8.65,"rating_votes":1282,"genres":[{"genre":"Action"},{"genre":"Drama"},{"genre":"Mystery"},{"genre":"Psychological"},{"genre":"Sci-fi"},{"genre":"Seinen"},{"genre":"Tragedy"}],"categories":[{"series_id":36529479380,"category":"Adapted
+        to Anime","votes":1,"votes_plus":1,"votes_minus":0,"added_by":68735649884},{"series_id":36529479380,"category":"Adapted
+        to Stage Play","votes":1,"votes_plus":1,"votes_minus":0,"added_by":67743880265},{"series_id":36529479380,"category":"Adult
+        Protagonist","votes":0,"votes_plus":0,"votes_minus":0,"added_by":42696169499},{"series_id":36529479380,"category":"Alternative
+        Future","votes":10,"votes_plus":10,"votes_minus":0,"added_by":30749525902},{"series_id":36529479380,"category":"Android\/s","votes":2,"votes_plus":2,"votes_minus":0,"added_by":42696169499},{"series_id":36529479380,"category":"Artificial
+        Intelligence","votes":14,"votes_plus":14,"votes_minus":0,"added_by":30749525902},{"series_id":36529479380,"category":"Attempted
+        Suicide","votes":1,"votes_plus":1,"votes_minus":0,"added_by":2095673730},{"series_id":36529479380,"category":"Award-Winning
+        Work","votes":20,"votes_plus":21,"votes_minus":1,"added_by":49675064980},{"series_id":36529479380,"category":"Based
+        on a Classic","votes":29,"votes_plus":29,"votes_minus":0,"added_by":12623664443},{"series_id":36529479380,"category":"Character
+        Growth","votes":17,"votes_plus":18,"votes_minus":1,"added_by":70424420959},{"series_id":36529479380,"category":"Conspiracy\/ies","votes":29,"votes_plus":29,"votes_minus":0,"added_by":12623664443},{"series_id":36529479380,"category":"Crime\/s","votes":15,"votes_plus":15,"votes_minus":0,"added_by":64985117458},{"series_id":36529479380,"category":"Dark
+        Ambience","votes":6,"votes_plus":6,"votes_minus":0,"added_by":2095673730},{"series_id":36529479380,"category":"Dark
+        Past","votes":5,"votes_plus":5,"votes_minus":0,"added_by":2095673730},{"series_id":36529479380,"category":"Death","votes":4,"votes_plus":4,"votes_minus":0,"added_by":2095673730},{"series_id":36529479380,"category":"Death
+        of Loved One\/s","votes":5,"votes_plus":5,"votes_minus":0,"added_by":2095673730},{"series_id":36529479380,"category":"Detective\/s","votes":19,"votes_plus":19,"votes_minus":0,"added_by":64985117458},{"series_id":36529479380,"category":"Europe","votes":13,"votes_plus":13,"votes_minus":0,"added_by":30749525902},{"series_id":36529479380,"category":"Existential","votes":14,"votes_plus":14,"votes_minus":0,"added_by":64985117458},{"series_id":36529479380,"category":"False
+        Memories","votes":1,"votes_plus":1,"votes_minus":0,"added_by":42696169499},{"series_id":36529479380,"category":"Flashback\/s","votes":5,"votes_plus":5,"votes_minus":0,"added_by":2095673730},{"series_id":36529479380,"category":"Future","votes":6,"votes_plus":6,"votes_minus":0,"added_by":2095673730},{"series_id":36529479380,"category":"Futuristic
+        City","votes":0,"votes_plus":0,"votes_minus":0,"added_by":42696169499},{"series_id":36529479380,"category":"Futuristic
+        Technology","votes":0,"votes_plus":0,"votes_minus":0,"added_by":54014590785},{"series_id":36529479380,"category":"Germany","votes":1,"votes_plus":1,"votes_minus":0,"added_by":2095673730},{"series_id":36529479380,"category":"Hidden
+        Past","votes":5,"votes_plus":5,"votes_minus":0,"added_by":2095673730},{"series_id":36529479380,"category":"Human-Nonhuman
+        Friendship","votes":0,"votes_plus":0,"votes_minus":0,"added_by":8380938937},{"series_id":36529479380,"category":"Inventor\/s","votes":5,"votes_plus":5,"votes_minus":0,"added_by":2095673730},{"series_id":36529479380,"category":"Investigation","votes":1,"votes_plus":1,"votes_minus":0,"added_by":42696169499},{"series_id":36529479380,"category":"Japan","votes":1,"votes_plus":1,"votes_minus":0,"added_by":42696169499},{"series_id":36529479380,"category":"Male
+        Author","votes":0,"votes_plus":0,"votes_minus":0,"added_by":1770072780},{"series_id":36529479380,"category":"Marriage","votes":4,"votes_plus":4,"votes_minus":0,"added_by":2095673730},{"series_id":36529479380,"category":"Married
+        Couple","votes":5,"votes_plus":5,"votes_minus":0,"added_by":2095673730},{"series_id":36529479380,"category":"Middle-Aged
+        Protagonist","votes":6,"votes_plus":6,"votes_minus":0,"added_by":2095673730},{"series_id":36529479380,"category":"Military
+        Background","votes":5,"votes_plus":5,"votes_minus":0,"added_by":2095673730},{"series_id":36529479380,"category":"Murder\/s","votes":5,"votes_plus":5,"votes_minus":0,"added_by":2095673730},{"series_id":36529479380,"category":"Nonhuman
+        Protagonist","votes":1,"votes_plus":1,"votes_minus":0,"added_by":42696169499},{"series_id":36529479380,"category":"Nonhuman\/s","votes":0,"votes_plus":0,"votes_minus":0,"added_by":8380938937},{"series_id":36529479380,"category":"Observant
+        Male Lead","votes":0,"votes_plus":0,"votes_minus":0,"added_by":14356439938},{"series_id":36529479380,"category":"Older
+        Male Lead","votes":5,"votes_plus":5,"votes_minus":0,"added_by":2095673730},{"series_id":36529479380,"category":"Optimist\/s","votes":9,"votes_plus":10,"votes_minus":1,"added_by":64985117458},{"series_id":36529479380,"category":"Philosophical","votes":12,"votes_plus":12,"votes_minus":0,"added_by":30749525902},{"series_id":36529479380,"category":"Police","votes":17,"votes_plus":17,"votes_minus":0,"added_by":64985117458},{"series_id":36529479380,"category":"Police
+        Investigation","votes":0,"votes_plus":0,"votes_minus":0,"added_by":54014590785},{"series_id":36529479380,"category":"Politician\/s","votes":15,"votes_plus":15,"votes_minus":0,"added_by":64985117458},{"series_id":36529479380,"category":"Racism","votes":11,"votes_plus":15,"votes_minus":4,"added_by":64985117458},{"series_id":36529479380,"category":"Realistic
+        Art Style","votes":6,"votes_plus":6,"votes_minus":0,"added_by":2095673730},{"series_id":36529479380,"category":"Reflections
+        on Human Existence","votes":16,"votes_plus":16,"votes_minus":0,"added_by":53632714273},{"series_id":36529479380,"category":"Revenge","votes":1,"votes_plus":1,"votes_minus":0,"added_by":2095673730},{"series_id":36529479380,"category":"Robot\/s","votes":33,"votes_plus":33,"votes_minus":0,"added_by":12623664443},{"series_id":36529479380,"category":"Scientist\/s","votes":1,"votes_plus":1,"votes_minus":0,"added_by":42696169499},{"series_id":36529479380,"category":"Serial
+        Killer\/s","votes":1,"votes_plus":1,"votes_minus":0,"added_by":2095673730},{"series_id":36529479380,"category":"Serious\/Studious
+        Character\/s","votes":1,"votes_plus":1,"votes_minus":0,"added_by":2095673730},{"series_id":36529479380,"category":"Smart
+        Male Lead","votes":14,"votes_plus":14,"votes_minus":0,"added_by":64985117458},{"series_id":36529479380,"category":"Social
+        Commentary","votes":1,"votes_plus":1,"votes_minus":0,"added_by":2095673730},{"series_id":36529479380,"category":"Social
+        Hierarchy","votes":9,"votes_plus":10,"votes_minus":1,"added_by":53632714273},{"series_id":36529479380,"category":"Strong
+        Male Lead","votes":10,"votes_plus":10,"votes_minus":0,"added_by":30749525902},{"series_id":36529479380,"category":"Terrorist\/s","votes":1,"votes_plus":1,"votes_minus":0,"added_by":2095673730},{"series_id":36529479380,"category":"Violence","votes":4,"votes_plus":4,"votes_minus":0,"added_by":2095673730},{"series_id":36529479380,"category":"War\/s","votes":1,"votes_plus":1,"votes_minus":0,"added_by":2095673730},{"series_id":36529479380,"category":"World
+        Travel","votes":1,"votes_plus":1,"votes_minus":0,"added_by":2095673730}],"latest_chapter":65,"forum_id":21694485102,"status":"8
+        Volumes (Complete)","licensed":true,"completed":true,"anime":{"start":"Vol
+        1, Chap 1","end":"Vol 8, Chap 65"},"related_series":[{"relation_id":103758,"relation_type":"Alternate
+        Version","related_series_id":65844543890,"related_series_name":"Tetsuwan Atom","related_series_url":"https:\/\/www.mangaupdates.com\/series\/u8y5382\/tetsuwan-atom","triggered_by_relation_id":103743}],"authors":[{"name":"NAGASAKI
+        Takashi","author_id":13508651501,"url":"https:\/\/www.mangaupdates.com\/author\/67epa7h\/nagasaki-takashi","type":"Author"},{"name":"TEZUKA
+        Osamu","author_id":62946077196,"url":"https:\/\/www.mangaupdates.com\/author\/sx0gw0c\/tezuka-osamu","type":"Author"},{"name":"URASAWA
+        Naoki","author_id":44744005507,"url":"https:\/\/www.mangaupdates.com\/author\/kjzfblv\/urasawa-naoki","type":"Author"},{"name":"URASAWA
+        Naoki","author_id":44744005507,"url":"https:\/\/www.mangaupdates.com\/author\/kjzfblv\/urasawa-naoki","type":"Artist"}],"publishers":[{"publisher_name":"Shogakukan","publisher_id":60125126388,"url":"https:\/\/www.mangaupdates.com\/publisher\/rmcy4fo\/shogakukan","type":"Original","notes":""},{"publisher_name":"Viz","publisher_id":19696828225,"url":"https:\/\/www.mangaupdates.com\/publisher\/91qzdxd\/viz","type":"English","notes":"8
+        Volumes - Complete; print"}],"publications":[{"publication_name":"Big Comic
+        Original","publisher_name":"Shogakukan","publisher_id":60125126388}],"recommendations":[{"series_name":"Monster","series_url":"https:\/\/www.mangaupdates.com\/series\/x7a8kfp\/monster","series_id":72274276213,"series_image":{"url":{"original":"https:\/\/cdn.mangaupdates.com\/image\/i216517.png","thumb":"https:\/\/cdn.mangaupdates.com\/image\/thumb\/i216517.png"},"height":229,"width":160},"weight":104},{"series_name":"20
+        Seiki Shounen","series_url":"https:\/\/www.mangaupdates.com\/series\/ktr1ti2\/20-seiki-shounen","series_id":45334600346,"series_image":{"url":{"original":"https:\/\/cdn.mangaupdates.com\/image\/i508562.jpg","thumb":"https:\/\/cdn.mangaupdates.com\/image\/thumb\/i508562.jpg"},"height":400,"width":282},"weight":71},{"series_name":"Hagane
+        no Renkinjutsushi","series_url":"https:\/\/www.mangaupdates.com\/series\/8q91xb4\/hagane-no-renkinjutsushi","series_id":19001585632,"series_image":{"url":{"original":"https:\/\/cdn.mangaupdates.com\/image\/i513279.jpg","thumb":"https:\/\/cdn.mangaupdates.com\/image\/thumb\/i513279.jpg"},"height":400,"width":254},"weight":53},{"series_name":"Bokurano","series_url":"https:\/\/www.mangaupdates.com\/series\/a9q15my\/bokurano","series_id":22355742922,"series_image":{"url":{"original":"https:\/\/cdn.mangaupdates.com\/image\/i229327.jpg","thumb":"https:\/\/cdn.mangaupdates.com\/image\/thumb\/i229327.jpg"},"height":228,"width":160},"weight":48},{"series_name":"Vampire
+        Juujikai","series_url":"https:\/\/www.mangaupdates.com\/series\/3sukxlr\/vampire-juujikai","series_id":8274765087,"series_image":{"url":{"original":"https:\/\/cdn.mangaupdates.com\/image\/i335158.jpg","thumb":"https:\/\/cdn.mangaupdates.com\/image\/thumb\/i335158.jpg"},"height":250,"width":159},"weight":48}],"category_recommendations":[{"series_name":"Kidou
+        Senshi Gundam Gyakushuu no Char - Beltorchika Children","series_url":"https:\/\/www.mangaupdates.com\/series\/hpob6sg\/kidou-senshi-gundam-gyakushuu-no-char-beltorchika-children","series_id":38557786912,"series_image":{"url":{"original":"https:\/\/cdn.mangaupdates.com\/image\/i285082.jpg","thumb":"https:\/\/cdn.mangaupdates.com\/image\/thumb\/i285082.jpg"},"height":227,"width":160},"weight":18493},{"series_name":"Psycho-Pass
+        3: First Inspector","series_url":"https:\/\/www.mangaupdates.com\/series\/tlp1l16\/psycho-pass-3-first-inspector","series_id":64438541754,"series_image":{"url":{"original":"https:\/\/cdn.mangaupdates.com\/image\/i419111.jpg","thumb":"https:\/\/cdn.mangaupdates.com\/image\/thumb\/i419111.jpg"},"height":228,"width":160},"weight":18221},{"series_name":"Liu
+        Yao: The Revitalization of Fuyao Sect (Novel)","series_url":"https:\/\/www.mangaupdates.com\/series\/n35jtaz\/liu-yao-the-revitalization-of-fuyao-sect-novel","series_id":50256714779,"series_image":{"url":{"original":"https:\/\/cdn.mangaupdates.com\/image\/i266240.jpg","thumb":"https:\/\/cdn.mangaupdates.com\/image\/thumb\/i266240.jpg"},"height":224,"width":160},"weight":17833},{"series_name":"Dinghai
+        Fusheng Records (Novel)","series_url":"https:\/\/www.mangaupdates.com\/series\/iydo2ky\/dinghai-fusheng-records-novel","series_id":41260890130,"series_image":{"url":{"original":"https:\/\/cdn.mangaupdates.com\/image\/i474593.jpg","thumb":"https:\/\/cdn.mangaupdates.com\/image\/thumb\/i474593.jpg"},"height":400,"width":285},"weight":17720},{"series_name":"The
+        Defectives (Novel)","series_url":"https:\/\/www.mangaupdates.com\/series\/psmvy47\/the-defectives-novel","series_id":56151053431,"series_image":{"url":{"original":"https:\/\/cdn.mangaupdates.com\/image\/i503241.jpg","thumb":"https:\/\/cdn.mangaupdates.com\/image\/thumb\/i503241.jpg"},"height":400,"width":291},"weight":17664}],"rank":{"position":{"week":488,"month":1203,"three_months":625,"six_months":1424,"year":1639},"old_position":{"week":460,"month":995,"three_months":103,"six_months":1511,"year":2338},"lists":{"reading":1001,"wish":1599,"complete":2640,"unfinished":79,"custom":460}},"last_updated":{"timestamp":1789939970,"as_rfc3339":"2026-09-20T14:32:50-07:00","as_string":"September
+        20th, 2026 2:32pm PDT"},"admin":{"approved":true}}'
+    headers:
+      Content-Type:
+      - application/json
+      Date:
+      - Wed, 30 Sep 2026 22:24:51 GMT
+      Server:
+      - envoy
+      Transfer-Encoding:
+      - chunked
+      content-length:
+      - '15170'
+      strict-transport-security:
+      - max-age=16000000; includeSubDomains; preload;
+      x-envoy-upstream-service-time:
+      - '33'
+      x-frame-options:
+      - SAMEORIGIN
+    status:
+      code: 200
+      message: OK
+- request:
+    body: null
+    headers: {}
+    method: GET
+    uri: https://api.mangaupdates.com/v1/series/27728982867
+  response:
+    body:
+      string: '{"series_id":27728982867,"title":"VINLAND SAGA","url":"https:\/\/www.mangaupdates.com\/series\/cql4c43\/vinland-saga","associated":[{"title":"Saga
+        Winlandzka"},{"title":"Vinland Destan\u0131"},{"title":"Vinrando Saga"},{"title":"\u0421\u0430\u0433\u0430
+        \u043f\u0440\u043e \u0412\u0456\u043d\u043b\u0430\u043d\u0434"},{"title":"\u30f4\u30a3\u30f3\u30e9\u30f3\u30c9
+        \u30b5\u30ac"},{"title":"\u30f4\u30a3\u30f3\u30e9\u30f3\u30c9\u30fb\u30b5\u30ac"},{"title":"\u6d77\u76dc\u6230\u8a18"}],"description":"From
+        Kodansha:   \nAs a child, Thorfinn sat at the feet of the great Leif Ericson
+        and thrilled to wild tales of a land far to the west. But his youthful fantasies
+        were shattered by a mercenary raid. Raised by the Vikings who murdered his
+        family, Thorfinn became a terrifying warrior, forever seeking to kill the
+        band\u2019s leader, Askeladd, and avenge his father. Sustaining Thorfinn through
+        his ordeal are his pride in his family and his dreams of a fertile westward
+        land, a land without war or slavery. The land Leif called Vinland.\n\n**Official
+        Japanese:**  \n[Comic Days](https:\/\/comic-days.com\/episode\/13932016480029466292),
+        [Pocket Shonen Magazine](https:\/\/pocket.shonenmagazine.com\/title\/00876\/episode\/276558),
+        [Shuukan Shounen Magazine](https:\/\/www.kodansha.co.jp\/comic\/products\/0000011954)
+        \n\n**Official Translations:**  \nChinese ([Bilibili](https:\/\/manga.bilibili.com\/detail\/mc25983),
+        [Tongli](https:\/\/ebook.tongli.com.tw\/book?id=c5d9a730-4498-4c12-40a8-08def2c2c072&isGroup=false&isSerials=false)),
+        English ([Coolmic](https:\/\/coolmic.me\/titles\/5591), [INKR](https:\/\/comics.inkr.com\/title\/2107-vinland-saga-1-11?ref=creator_details_ik-creator-405),
+        [KManga](https:\/\/kmanga.kodansha.com\/title\/10215\/episode\/323180), [Kodansha](https:\/\/kodansha.us\/series\/vinland-saga\/),
+        [Manga Plaza](https:\/\/mangaplaza.com\/title\/0303008189\/), [Omoi](https:\/\/www.omoi.com\/series\/vinland-saga)),
+        Korean ([MrBlue](https:\/\/www.mrblue.com\/comic\/C000046724), [Naver Series](https:\/\/series.naver.com\/comic\/detail.series?productNo=5849261),
+        [RIDI](https:\/\/ridibooks.com\/books\/505069310))\n\n\nNote: Nominated for
+        the Manga Taisho award in 2008. Won the Grand Prize in the manga division
+        of the Japan Media Arts awards in 2009 and the 36th Kodansha Manga Award for
+        Best General Manga in 2012.","image":{"url":{"original":"https:\/\/cdn.mangaupdates.com\/image\/i502447.jpg","thumb":"https:\/\/cdn.mangaupdates.com\/image\/thumb\/i502447.jpg"},"height":400,"width":281},"type":"Manga","year":"2005","bayesian_rating":8.77,"rating_votes":2106,"genres":[{"genre":"Action"},{"genre":"Adventure"},{"genre":"Drama"},{"genre":"Historical"},{"genre":"Mature"},{"genre":"Psychological"},{"genre":"Seinen"},{"genre":"Tragedy"}],"categories":[{"series_id":27728982867,"category":"11th
+        Century","votes":22,"votes_plus":22,"votes_minus":0,"added_by":2095673730},{"series_id":27728982867,"category":"Abuse","votes":0,"votes_plus":0,"votes_minus":0,"added_by":54014590785},{"series_id":27728982867,"category":"Abusive
+        Character\/s","votes":0,"votes_plus":0,"votes_minus":0,"added_by":54014590785},{"series_id":27728982867,"category":"Adapted
+        to Anime","votes":10,"votes_plus":10,"votes_minus":0,"added_by":2095673730},{"series_id":27728982867,"category":"Age
+        Progression","votes":0,"votes_plus":0,"votes_minus":0,"added_by":14356439938},{"series_id":27728982867,"category":"Appearance
+        Changes","votes":0,"votes_plus":0,"votes_minus":0,"added_by":54014590785},{"series_id":27728982867,"category":"Armed
+        Combat","votes":89,"votes_plus":91,"votes_minus":2,"added_by":16657405474},{"series_id":27728982867,"category":"Arthurian
+        Legend","votes":16,"votes_plus":19,"votes_minus":5,"added_by":74028121077},{"series_id":27728982867,"category":"Award-Nominated
+        Work","votes":38,"votes_plus":39,"votes_minus":1,"added_by":49675064980},{"series_id":27728982867,"category":"Award-Winning
+        Work","votes":65,"votes_plus":66,"votes_minus":1,"added_by":33770682266},{"series_id":27728982867,"category":"Based
+        on a True Story","votes":0,"votes_plus":0,"votes_minus":0,"added_by":54014590785},{"series_id":27728982867,"category":"Based
+        on Real Life","votes":0,"votes_plus":0,"votes_minus":0,"added_by":54014590785},{"series_id":27728982867,"category":"Battle\/s","votes":0,"votes_plus":0,"votes_minus":0,"added_by":14356439938},{"series_id":27728982867,"category":"Biography
+        \/ Autobiography","votes":1,"votes_plus":1,"votes_minus":0,"added_by":54014590785},{"series_id":27728982867,"category":"Blood
+        and Gore","votes":22,"votes_plus":22,"votes_minus":0,"added_by":19370929917},{"series_id":27728982867,"category":"Brother
+        and Sister","votes":11,"votes_plus":12,"votes_minus":1,"added_by":2095673730},{"series_id":27728982867,"category":"Brutality","votes":0,"votes_plus":0,"votes_minus":0,"added_by":54014590785},{"series_id":27728982867,"category":"Character
+        Death\/s","votes":0,"votes_plus":0,"votes_minus":0,"added_by":54014590785},{"series_id":27728982867,"category":"Character
+        Growth","votes":93,"votes_plus":96,"votes_minus":3,"added_by":35610791902},{"series_id":27728982867,"category":"Child
+        Abuse","votes":6,"votes_plus":7,"votes_minus":1,"added_by":10313515933},{"series_id":27728982867,"category":"Child
+        of a Concubine","votes":0,"votes_plus":0,"votes_minus":0,"added_by":14356439938},{"series_id":27728982867,"category":"Child
+        Soldier\/s","votes":0,"votes_plus":0,"votes_minus":0,"added_by":54014590785},{"series_id":27728982867,"category":"Classic
+        Manga","votes":0,"votes_plus":0,"votes_minus":0,"added_by":54014590785},{"series_id":27728982867,"category":"Commoner\/s","votes":0,"votes_plus":0,"votes_minus":0,"added_by":54014590785},{"series_id":27728982867,"category":"Dark
+        Ambience","votes":0,"votes_plus":0,"votes_minus":0,"added_by":54014590785},{"series_id":27728982867,"category":"Dead
+        Family Member\/s","votes":73,"votes_plus":74,"votes_minus":1,"added_by":53365016519},{"series_id":27728982867,"category":"Dead
+        Father","votes":0,"votes_plus":0,"votes_minus":0,"added_by":54014590785},{"series_id":27728982867,"category":"Dead
+        Parent\/s","votes":31,"votes_plus":31,"votes_minus":0,"added_by":74028121077},{"series_id":27728982867,"category":"Death
+        of Loved One\/s","votes":19,"votes_plus":19,"votes_minus":0,"added_by":2095673730},{"series_id":27728982867,"category":"Dream\/s","votes":6,"votes_plus":6,"votes_minus":0,"added_by":10313515933},{"series_id":27728982867,"category":"Emancipation","votes":12,"votes_plus":12,"votes_minus":0,"added_by":2095673730},{"series_id":27728982867,"category":"England","votes":26,"votes_plus":26,"votes_minus":0,"added_by":74028121077},{"series_id":27728982867,"category":"Enslaved
+        Character\/s","votes":0,"votes_plus":0,"votes_minus":0,"added_by":54014590785},{"series_id":27728982867,"category":"Enslaved
+        Male Lead","votes":0,"votes_plus":0,"votes_minus":0,"added_by":66778626127},{"series_id":27728982867,"category":"Enslaved
+        Protagonist","votes":0,"votes_plus":0,"votes_minus":0,"added_by":54014590785},{"series_id":27728982867,"category":"Epic","votes":0,"votes_plus":0,"votes_minus":0,"added_by":54014590785},{"series_id":27728982867,"category":"Extended
+        Flashbacks","votes":54,"votes_plus":56,"votes_minus":2,"added_by":53365016519},{"series_id":27728982867,"category":"Farmer\/s","votes":58,"votes_plus":62,"votes_minus":4,"added_by":53365016519},{"series_id":27728982867,"category":"Fight
+        for the Throne","votes":0,"votes_plus":0,"votes_minus":0,"added_by":54014590785},{"series_id":27728982867,"category":"Grudge\/s","votes":0,"votes_plus":0,"votes_minus":0,"added_by":54014590785},{"series_id":27728982867,"category":"Hair
+        Style Change","votes":0,"votes_plus":0,"votes_minus":0,"added_by":14356439938},{"series_id":27728982867,"category":"Hated
+        Character\/s","votes":0,"votes_plus":0,"votes_minus":0,"added_by":54014590785},{"series_id":27728982867,"category":"Hatred","votes":37,"votes_plus":38,"votes_minus":1,"added_by":62831995376},{"series_id":27728982867,"category":"Historical
+        Fiction","votes":0,"votes_plus":0,"votes_minus":0,"added_by":54014590785},{"series_id":27728982867,"category":"Historical
+        Persons","votes":32,"votes_plus":32,"votes_minus":0,"added_by":2509172172},{"series_id":27728982867,"category":"Historical
+        References","votes":20,"votes_plus":20,"votes_minus":0,"added_by":2095673730},{"series_id":27728982867,"category":"Historical
+        Setting","votes":0,"votes_plus":0,"votes_minus":0,"added_by":54014590785},{"series_id":27728982867,"category":"Human
+        Trafficking","votes":0,"votes_plus":0,"votes_minus":0,"added_by":54014590785},{"series_id":27728982867,"category":"Hunted
+        Protagonist","votes":13,"votes_plus":13,"votes_minus":0,"added_by":2095673730},{"series_id":27728982867,"category":"Iceland","votes":19,"votes_plus":19,"votes_minus":0,"added_by":2095673730},{"series_id":27728982867,"category":"Illegitimate
+        Child\/ren","votes":0,"votes_plus":0,"votes_minus":0,"added_by":54014590785},{"series_id":27728982867,"category":"Influential
+        Character\/s","votes":0,"votes_plus":0,"votes_minus":0,"added_by":54014590785},{"series_id":27728982867,"category":"International
+        Conflict\/s","votes":0,"votes_plus":0,"votes_minus":0,"added_by":14356439938},{"series_id":27728982867,"category":"Introspection","votes":0,"votes_plus":0,"votes_minus":0,"added_by":14356439938},{"series_id":27728982867,"category":"King\/s","votes":25,"votes_plus":25,"votes_minus":0,"added_by":74028121077},{"series_id":27728982867,"category":"Kingdom
+        Building","votes":0,"votes_plus":0,"votes_minus":0,"added_by":54014590785},{"series_id":27728982867,"category":"Kingdom\/s","votes":0,"votes_plus":0,"votes_minus":0,"added_by":54014590785},{"series_id":27728982867,"category":"Language
+        Barrier","votes":0,"votes_plus":0,"votes_minus":0,"added_by":54014590785},{"series_id":27728982867,"category":"Large
+        Scale Battle\/s","votes":16,"votes_plus":17,"votes_minus":1,"added_by":2509172172},{"series_id":27728982867,"category":"Leaving
+        Home","votes":0,"votes_plus":0,"votes_minus":0,"added_by":14356439938},{"series_id":27728982867,"category":"Long-Running
+        Story","votes":0,"votes_plus":0,"votes_minus":0,"added_by":14356439938},{"series_id":27728982867,"category":"Male
+        Author","votes":0,"votes_plus":0,"votes_minus":0,"added_by":1770072780},{"series_id":27728982867,"category":"Male
+        Lead with Child\/ren","votes":0,"votes_plus":0,"votes_minus":0,"added_by":14356439938},{"series_id":27728982867,"category":"Male
+        Protagonist","votes":0,"votes_plus":0,"votes_minus":0,"added_by":1770072780},{"series_id":27728982867,"category":"Mass
+        Murder\/s","votes":16,"votes_plus":16,"votes_minus":0,"added_by":2095673730},{"series_id":27728982867,"category":"Massacre","votes":0,"votes_plus":0,"votes_minus":0,"added_by":54014590785},{"series_id":27728982867,"category":"Medieval
+        Europe","votes":0,"votes_plus":0,"votes_minus":0,"added_by":54014590785},{"series_id":27728982867,"category":"Monk\/s","votes":18,"votes_plus":19,"votes_minus":1,"added_by":74028121077},{"series_id":27728982867,"category":"Murder\/s","votes":13,"votes_plus":13,"votes_minus":0,"added_by":2095673730},{"series_id":27728982867,"category":"Murderer\/s","votes":0,"votes_plus":0,"votes_minus":0,"added_by":54014590785},{"series_id":27728982867,"category":"Muscular
+        Character\/s","votes":0,"votes_plus":0,"votes_minus":0,"added_by":54014590785},{"series_id":27728982867,"category":"Native
+        American","votes":1,"votes_plus":1,"votes_minus":0,"added_by":14356439938},{"series_id":27728982867,"category":"Norse
+        Mythology","votes":26,"votes_plus":28,"votes_minus":2,"added_by":2509172172},{"series_id":27728982867,"category":"Nudity","votes":12,"votes_plus":12,"votes_minus":0,"added_by":2095673730},{"series_id":27728982867,"category":"Ocean","votes":0,"votes_plus":0,"votes_minus":0,"added_by":54014590785},{"series_id":27728982867,"category":"Path
+        to King","votes":30,"votes_plus":32,"votes_minus":2,"added_by":12623664443},{"series_id":27728982867,"category":"Personality
+        Change\/s","votes":11,"votes_plus":13,"votes_minus":2,"added_by":32731332914},{"series_id":27728982867,"category":"Philosophical","votes":25,"votes_plus":25,"votes_minus":0,"added_by":4146036920},{"series_id":27728982867,"category":"Pirate\/s","votes":20,"votes_plus":20,"votes_minus":0,"added_by":74028121077},{"series_id":27728982867,"category":"Politician\/s","votes":31,"votes_plus":31,"votes_minus":0,"added_by":12623664443},{"series_id":27728982867,"category":"Politics
+        Involving Royalty","votes":24,"votes_plus":24,"votes_minus":0,"added_by":74028121077},{"series_id":27728982867,"category":"Polyglot\/s","votes":0,"votes_plus":0,"votes_minus":0,"added_by":54014590785},{"series_id":27728982867,"category":"Power
+        Dynamics","votes":0,"votes_plus":0,"votes_minus":0,"added_by":54014590785},{"series_id":27728982867,"category":"Power
+        Struggle","votes":0,"votes_plus":0,"votes_minus":0,"added_by":54014590785},{"series_id":27728982867,"category":"Prince\/s","votes":21,"votes_plus":21,"votes_minus":0,"added_by":74028121077},{"series_id":27728982867,"category":"Promiscuous
+        Character\/s","votes":0,"votes_plus":0,"votes_minus":0,"added_by":54014590785},{"series_id":27728982867,"category":"Protagonist
+        Strong from the Start","votes":4,"votes_plus":13,"votes_minus":9,"added_by":27409011628},{"series_id":27728982867,"category":"Pursuing
+        One''s Dream","votes":0,"votes_plus":0,"votes_minus":0,"added_by":54014590785},{"series_id":27728982867,"category":"Rape","votes":10,"votes_plus":13,"votes_minus":3,"added_by":3063782589},{"series_id":27728982867,"category":"Real
+        Life Facts","votes":12,"votes_plus":12,"votes_minus":0,"added_by":2095673730},{"series_id":27728982867,"category":"Redemption","votes":32,"votes_plus":34,"votes_minus":0,"added_by":60441276272},{"series_id":27728982867,"category":"Reflections
+        on Human Existence","votes":15,"votes_plus":15,"votes_minus":0,"added_by":2095673730},{"series_id":27728982867,"category":"Religion","votes":21,"votes_plus":21,"votes_minus":0,"added_by":74028121077},{"series_id":27728982867,"category":"Revenge","votes":113,"votes_plus":115,"votes_minus":2,"added_by":12623664443},{"series_id":27728982867,"category":"Royalty","votes":51,"votes_plus":52,"votes_minus":1,"added_by":34716102167},{"series_id":27728982867,"category":"Rude
+        Character\/s","votes":0,"votes_plus":0,"votes_minus":0,"added_by":14356439938},{"series_id":27728982867,"category":"Sailing","votes":0,"votes_plus":0,"votes_minus":0,"added_by":54014590785},{"series_id":27728982867,"category":"Scandinavia","votes":27,"votes_plus":27,"votes_minus":0,"added_by":2509172172},{"series_id":27728982867,"category":"Scar\/s","votes":0,"votes_plus":0,"votes_minus":0,"added_by":14356439938},{"series_id":27728982867,"category":"Scarred
+        Character\/s","votes":0,"votes_plus":0,"votes_minus":0,"added_by":54014590785},{"series_id":27728982867,"category":"Scarred
+        Male Lead","votes":0,"votes_plus":0,"votes_minus":0,"added_by":54014590785},{"series_id":27728982867,"category":"Scarred
+        Protagonist","votes":0,"votes_plus":0,"votes_minus":0,"added_by":14356439938},{"series_id":27728982867,"category":"Sea","votes":0,"votes_plus":0,"votes_minus":0,"added_by":54014590785},{"series_id":27728982867,"category":"Search
+        for Oneself","votes":17,"votes_plus":17,"votes_minus":0,"added_by":2095673730},{"series_id":27728982867,"category":"Ship\/s","votes":0,"votes_plus":0,"votes_minus":0,"added_by":54014590785},{"series_id":27728982867,"category":"Short
+        Male Lead","votes":6,"votes_plus":7,"votes_minus":1,"added_by":62696006443},{"series_id":27728982867,"category":"Slavery","votes":74,"votes_plus":76,"votes_minus":2,"added_by":10313515933},{"series_id":27728982867,"category":"Social
+        Class Discrimination","votes":0,"votes_plus":0,"votes_minus":0,"added_by":54014590785},{"series_id":27728982867,"category":"Social
+        Gap","votes":0,"votes_plus":0,"votes_minus":0,"added_by":54014590785},{"series_id":27728982867,"category":"Social
+        Hierarchy","votes":47,"votes_plus":47,"votes_minus":0,"added_by":34716102167},{"series_id":27728982867,"category":"Strong
+        Female Lead","votes":7,"votes_plus":8,"votes_minus":1,"added_by":2095673730},{"series_id":27728982867,"category":"Strong
+        Male Lead","votes":66,"votes_plus":68,"votes_minus":2,"added_by":53365016519},{"series_id":27728982867,"category":"Sword\/s","votes":89,"votes_plus":92,"votes_minus":3,"added_by":16326937558},{"series_id":27728982867,"category":"Time
+        Progression","votes":0,"votes_plus":0,"votes_minus":0,"added_by":14356439938},{"series_id":27728982867,"category":"Time
+        Skip","votes":57,"votes_plus":58,"votes_minus":1,"added_by":53365016519},{"series_id":27728982867,"category":"Translator","votes":0,"votes_plus":0,"votes_minus":0,"added_by":54014590785},{"series_id":27728982867,"category":"Travel\/Journey","votes":18,"votes_plus":18,"votes_minus":0,"added_by":2095673730},{"series_id":27728982867,"category":"Tribal","votes":11,"votes_plus":12,"votes_minus":1,"added_by":2509172172},{"series_id":27728982867,"category":"Uncertainty","votes":0,"votes_plus":0,"votes_minus":0,"added_by":54014590785},{"series_id":27728982867,"category":"Viking\/s","votes":125,"votes_plus":128,"votes_minus":3,"added_by":0},{"series_id":27728982867,"category":"Violence","votes":23,"votes_plus":23,"votes_minus":0,"added_by":19370929917},{"series_id":27728982867,"category":"Violent
+        Character\/s","votes":19,"votes_plus":19,"votes_minus":0,"added_by":19370929917},{"series_id":27728982867,"category":"War\/s","votes":112,"votes_plus":114,"votes_minus":2,"added_by":12623664443},{"series_id":27728982867,"category":"Warrior\/s","votes":103,"votes_plus":105,"votes_minus":2,"added_by":5934094130},{"series_id":27728982867,"category":"World
+        Travel","votes":15,"votes_plus":15,"votes_minus":0,"added_by":2095673730}],"latest_chapter":220,"forum_id":14101660423,"status":"29
+        Volumes (Complete)","licensed":true,"completed":true,"anime":{"start":"Vol
+        1, Chap 1 (S1) Chap 1-2 adapted in EP 7-8 \/ Vol 8, Chap 55 (S2)","end":"Vol
+        8, Chap 54 (S1) \/ Vol 14, Chap 100 (S2)"},"related_series":[{"relation_id":101963,"relation_type":"Spin-Off","related_series_id":36813031019,"related_series_name":"Ganso
+        Ylva-chan","related_series_url":"https:\/\/www.mangaupdates.com\/series\/gwtj0iz\/ganso-ylva-chan","triggered_by_relation_id":0},{"relation_id":101964,"relation_type":"Spin-Off","related_series_id":16520492571,"related_series_name":"Animal
+        Land Saga","related_series_url":"https:\/\/www.mangaupdates.com\/series\/7l7vhnf\/animal-land-saga","triggered_by_relation_id":0}],"authors":[{"name":"YUKIMURA
+        Makoto","author_id":4236097190,"url":"https:\/\/www.mangaupdates.com\/author\/1y229ie\/yukimura-makoto","type":"Author"},{"name":"YUKIMURA
+        Makoto","author_id":4236097190,"url":"https:\/\/www.mangaupdates.com\/author\/1y229ie\/yukimura-makoto","type":"Artist"}],"publishers":[{"publisher_name":"Kodansha","publisher_id":52396899975,"url":"https:\/\/www.mangaupdates.com\/publisher\/o2jrerr\/kodansha","type":"Original","notes":""},{"publisher_name":"Kodansha
+        Comics","publisher_id":68330060825,"url":"https:\/\/www.mangaupdates.com\/publisher\/ve1ycd5\/kodansha-comics","type":"English","notes":"14
+        2-in-1 Omnibuses - Ongoing | Premium Collector Hardcover 2 3-in-1 Vols - Ongoing"}],"publications":[{"publication_name":"Afternoon","publisher_name":"Kodansha","publisher_id":52396899975},{"publication_name":"Shuukan
+        Shounen Magazine","publisher_name":"Kodansha","publisher_id":52396899975}],"recommendations":[{"series_name":"Historie","series_url":"https:\/\/www.mangaupdates.com\/series\/ms9keg9\/historie","series_id":49598332713,"series_image":{"url":{"original":"https:\/\/cdn.mangaupdates.com\/image\/i454654.png","thumb":"https:\/\/cdn.mangaupdates.com\/image\/thumb\/i454654.png"},"height":228,"width":160},"weight":156},{"series_name":"Berserk","series_url":"https:\/\/www.mangaupdates.com\/series\/njeqwry\/berserk","series_id":51239621230,"series_image":{"url":{"original":"https:\/\/cdn.mangaupdates.com\/image\/i501230.png","thumb":"https:\/\/cdn.mangaupdates.com\/image\/thumb\/i501230.png"},"height":400,"width":284},"weight":141},{"series_name":"Shin
+        Angyo Onshi","series_url":"https:\/\/www.mangaupdates.com\/series\/g05ej4n\/shin-angyo-onshi","series_id":34837593431,"series_image":{"url":{"original":"https:\/\/cdn.mangaupdates.com\/image\/i231290.jpg","thumb":"https:\/\/cdn.mangaupdates.com\/image\/thumb\/i231290.jpg"},"height":223,"width":160},"weight":136},{"series_name":"Vagabond","series_url":"https:\/\/www.mangaupdates.com\/series\/su6blie\/vagabond","series_id":62774509478,"series_image":{"url":{"original":"https:\/\/cdn.mangaupdates.com\/image\/i426098.png","thumb":"https:\/\/cdn.mangaupdates.com\/image\/thumb\/i426098.png"},"height":228,"width":160},"weight":127},{"series_name":"Monster","series_url":"https:\/\/www.mangaupdates.com\/series\/x7a8kfp\/monster","series_id":72274276213,"series_image":{"url":{"original":"https:\/\/cdn.mangaupdates.com\/image\/i216517.png","thumb":"https:\/\/cdn.mangaupdates.com\/image\/thumb\/i216517.png"},"height":229,"width":160},"weight":109}],"category_recommendations":[{"series_name":"Dinghai
+        Fusheng Records (Novel)","series_url":"https:\/\/www.mangaupdates.com\/series\/iydo2ky\/dinghai-fusheng-records-novel","series_id":41260890130,"series_image":{"url":{"original":"https:\/\/cdn.mangaupdates.com\/image\/i474593.jpg","thumb":"https:\/\/cdn.mangaupdates.com\/image\/thumb\/i474593.jpg"},"height":400,"width":285},"weight":26038},{"series_name":"Legend
+        of Exorcism: Tianbao Fuyao Lu (Novel)","series_url":"https:\/\/www.mangaupdates.com\/series\/glka5ls\/legend-of-exorcism-tianbao-fuyao-lu-novel","series_id":36132373216,"series_image":{"url":{"original":"https:\/\/cdn.mangaupdates.com\/image\/i466148.jpg","thumb":"https:\/\/cdn.mangaupdates.com\/image\/thumb\/i466148.jpg"},"height":226,"width":160},"weight":25593},{"series_name":"Ballad
+        of Sword and Wine (Novel)","series_url":"https:\/\/www.mangaupdates.com\/series\/fp8fobf\/ballad-of-sword-and-wine-novel","series_id":34177557723,"series_image":{"url":{"original":"https:\/\/cdn.mangaupdates.com\/image\/i452779.jpg","thumb":"https:\/\/cdn.mangaupdates.com\/image\/thumb\/i452779.jpg"},"height":224,"width":160},"weight":25397},{"series_name":"To
+        Rule in a Turbulent World (Novel)","series_url":"https:\/\/www.mangaupdates.com\/series\/xdnf649\/to-rule-in-a-turbulent-world-novel","series_id":72659216313,"series_image":{"url":{"original":"https:\/\/cdn.mangaupdates.com\/image\/i503676.jpg","thumb":"https:\/\/cdn.mangaupdates.com\/image\/thumb\/i503676.jpg"},"height":400,"width":250},"weight":24249},{"series_name":"Itihasa","series_url":"https:\/\/www.mangaupdates.com\/series\/o1dyxaz\/itihasa","series_id":52326706715,"series_image":{"url":{"original":"https:\/\/cdn.mangaupdates.com\/image\/i453292.jpg","thumb":"https:\/\/cdn.mangaupdates.com\/image\/thumb\/i453292.jpg"},"height":250,"width":156},"weight":23664}],"rank":{"position":{"week":81,"month":82,"three_months":106,"six_months":132,"year":170},"old_position":{"week":80,"month":81,"three_months":86,"six_months":196,"year":266},"lists":{"reading":7542,"wish":2560,"complete":660,"unfinished":195,"custom":887}},"last_updated":{"timestamp":1789940202,"as_rfc3339":"2026-09-20T14:36:42-07:00","as_string":"September
+        20th, 2026 2:36pm PDT"},"admin":{"approved":true}}'
+    headers:
+      Content-Type:
+      - application/json
+      Date:
+      - Wed, 30 Sep 2026 22:24:52 GMT
+      Server:
+      - envoy
+      Transfer-Encoding:
+      - chunked
+      content-length:
+      - '23215'
+      strict-transport-security:
+      - max-age=16000000; includeSubDomains; preload;
+      x-envoy-upstream-service-time:
+      - '88'
+      x-frame-options:
+      - SAMEORIGIN
+    status:
+      code: 200
+      message: OK
+- request:
+    body: null
+    headers: {}
+    method: GET
+    uri: https://api.mangaupdates.com/v1/series/77011590548
+  response:
+    body:
+      string: '{"series_id":77011590548,"title":"Mou Hitotsu no Monster: The Investigative
+        Report (Novel)","url":"https:\/\/www.mangaupdates.com\/series\/zdmpnkk\/mou-hitotsu-no-monster-the-investigative-report-novel","associated":[{"title":"Another
+        Monster: The Investigative Report (Novel)"},{"title":"\u0905\u0930\u094d\u0915\u094b
+        \u092e\u094b\u0902\u0938\u094d\u091f\u0930 - \u0916\u094b\u091c \u0930\u093f\u092a\u094b\u0930\u094d\u091f
+        -"},{"title":"\u0926\u0942\u0938\u0930\u093e \u092e\u0949\u0928\u094d\u0938\u094d\u091f\u0930
+        - \u0916\u094b\u091c \u0930\u093f\u092a\u094b\u0930\u094d\u091f -"},{"title":"\u3082\u3046\u3072\u3068\u3064\u306eMONSTER
+        -The investigative report-"}],"description":"The \"Johan incident\" once spooked
+        Germany. But the truth of the incident is still left undisclosed. This document
+        is a vivid report of the \"Johan incident\" put together by an Austrian journalist,
+        who found similarities between the \"Johan incident\" and a murder case that
+        happened in the suburbs of Salzburg for which the writer was in the field.
+        Are you ready to accept the striking reality that emerged out of the report!?","image":{"url":{"original":"https:\/\/cdn.mangaupdates.com\/image\/i243657.jpg","thumb":"https:\/\/cdn.mangaupdates.com\/image\/thumb\/i243657.jpg"},"height":231,"width":160},"type":"Novel","year":"2002","bayesian_rating":6.47,"rating_votes":9,"genres":[{"genre":"Horror"},{"genre":"Mystery"},{"genre":"Psychological"},{"genre":"Seinen"},{"genre":"Tragedy"}],"categories":[{"series_id":77011590548,"category":"Austria","votes":1,"votes_plus":1,"votes_minus":0,"added_by":68575879671},{"series_id":77011590548,"category":"Crime\/s","votes":1,"votes_plus":1,"votes_minus":0,"added_by":68575879671},{"series_id":77011590548,"category":"Czechoslovakia","votes":1,"votes_plus":1,"votes_minus":0,"added_by":68575879671},{"series_id":77011590548,"category":"Determined
+        Protagonist","votes":1,"votes_plus":1,"votes_minus":0,"added_by":68575879671},{"series_id":77011590548,"category":"First-Person
+        Narrative","votes":1,"votes_plus":1,"votes_minus":0,"added_by":68575879671},{"series_id":77011590548,"category":"Germany","votes":1,"votes_plus":1,"votes_minus":0,"added_by":68575879671},{"series_id":77011590548,"category":"Historical
+        References","votes":1,"votes_plus":1,"votes_minus":0,"added_by":68575879671},{"series_id":77011590548,"category":"Human
+        Experiment\/s","votes":1,"votes_plus":1,"votes_minus":0,"added_by":68575879671},{"series_id":77011590548,"category":"Interview\/s","votes":1,"votes_plus":1,"votes_minus":0,"added_by":68575879671},{"series_id":77011590548,"category":"Investigation","votes":1,"votes_plus":1,"votes_minus":0,"added_by":68575879671},{"series_id":77011590548,"category":"Journalist\/s","votes":1,"votes_plus":1,"votes_minus":0,"added_by":68575879671},{"series_id":77011590548,"category":"Lawyer\/s","votes":1,"votes_plus":1,"votes_minus":0,"added_by":68575879671},{"series_id":77011590548,"category":"Meta","votes":1,"votes_plus":1,"votes_minus":0,"added_by":6196747482},{"series_id":77011590548,"category":"Mistaken
+        Identity","votes":1,"votes_plus":1,"votes_minus":0,"added_by":68575879671},{"series_id":77011590548,"category":"Monster\/s","votes":1,"votes_plus":1,"votes_minus":0,"added_by":68575879671},{"series_id":77011590548,"category":"Murder\/s","votes":1,"votes_plus":1,"votes_minus":0,"added_by":68575879671},{"series_id":77011590548,"category":"Noir
+        Fiction","votes":1,"votes_plus":1,"votes_minus":0,"added_by":68575879671},{"series_id":77011590548,"category":"Past
+        Plays a Big Role","votes":1,"votes_plus":1,"votes_minus":0,"added_by":68575879671},{"series_id":77011590548,"category":"Plot
+        Twist","votes":1,"votes_plus":1,"votes_minus":0,"added_by":68575879671},{"series_id":77011590548,"category":"Police","votes":1,"votes_plus":1,"votes_minus":0,"added_by":68575879671},{"series_id":77011590548,"category":"Real
+        Life Facts","votes":1,"votes_plus":1,"votes_minus":0,"added_by":68575879671},{"series_id":77011590548,"category":"Searching
+        for Answers","votes":1,"votes_plus":1,"votes_minus":0,"added_by":68575879671},{"series_id":77011590548,"category":"Smart
+        Protagonist","votes":1,"votes_plus":1,"votes_minus":0,"added_by":68575879671},{"series_id":77011590548,"category":"Story
+        within Story","votes":1,"votes_plus":1,"votes_minus":0,"added_by":68575879671},{"series_id":77011590548,"category":"Sudden
+        Disappearance\/s","votes":1,"votes_plus":1,"votes_minus":0,"added_by":68575879671},{"series_id":77011590548,"category":"Thriller","votes":0,"votes_plus":0,"votes_minus":0,"added_by":54014590785},{"series_id":77011590548,"category":"Travel\/Journey","votes":1,"votes_plus":1,"votes_minus":0,"added_by":68575879671}],"latest_chapter":19,"forum_id":2411795886,"status":"1
+        Volume (Complete)","licensed":false,"completed":true,"anime":{"start":null,"end":null},"related_series":[{"relation_id":54854,"relation_type":"Main
+        Story","related_series_id":72274276213,"related_series_name":"Monster","related_series_url":"https:\/\/www.mangaupdates.com\/series\/x7a8kfp\/monster","triggered_by_relation_id":54853}],"authors":[{"name":"URASAWA
+        Naoki","author_id":44744005507,"url":"https:\/\/www.mangaupdates.com\/author\/kjzfblv\/urasawa-naoki","type":"Author"},{"name":"URASAWA
+        Naoki","author_id":44744005507,"url":"https:\/\/www.mangaupdates.com\/author\/kjzfblv\/urasawa-naoki","type":"Artist"}],"publishers":[{"publisher_name":"Shogakukan","publisher_id":60125126388,"url":"https:\/\/www.mangaupdates.com\/publisher\/rmcy4fo\/shogakukan","type":"Original","notes":""}],"publications":[{"publication_name":"Big
+        Comic Special","publisher_name":"Shogakukan","publisher_id":60125126388}],"recommendations":[],"category_recommendations":[{"series_name":"Monster","series_url":"https:\/\/www.mangaupdates.com\/series\/x7a8kfp\/monster","series_id":72274276213,"series_image":{"url":{"original":"https:\/\/cdn.mangaupdates.com\/image\/i216517.png","thumb":"https:\/\/cdn.mangaupdates.com\/image\/thumb\/i216517.png"},"height":229,"width":160},"weight":24290},{"series_name":"Kanzen
+        datsugoku + marakotto shinkai","series_url":"https:\/\/www.mangaupdates.com\/series\/jhwn17f\/kanzen-datsugoku-marakotto-shinkai","series_id":42441611739,"series_image":{"url":{"original":"https:\/\/cdn.mangaupdates.com\/image\/i509025.jpg","thumb":"https:\/\/cdn.mangaupdates.com\/image\/thumb\/i509025.jpg"},"height":400,"width":285},"weight":20000},{"series_name":"Kusuriya
+        no Hitorigoto (Novel)","series_url":"https:\/\/www.mangaupdates.com\/series\/zw7k3xp\/kusuriya-no-hitorigoto-novel","series_id":78134994925,"series_image":{"url":{"original":"https:\/\/cdn.mangaupdates.com\/image\/i447823.png","thumb":"https:\/\/cdn.mangaupdates.com\/image\/thumb\/i447823.png"},"height":231,"width":160},"weight":19647},{"series_name":"Killer
+        Killer","series_url":"https:\/\/www.mangaupdates.com\/series\/wp96alw\/killer-killer","series_id":71184099380,"series_image":{"url":{"original":"https:\/\/cdn.mangaupdates.com\/image\/i257373.png","thumb":"https:\/\/cdn.mangaupdates.com\/image\/thumb\/i257373.png"},"height":227,"width":160},"weight":19157},{"series_name":"Grasping
+        the Evil (Novel)","series_url":"https:\/\/www.mangaupdates.com\/series\/zty44va\/grasping-the-evil-novel","series_id":77998200742,"series_image":{"url":{"original":"https:\/\/cdn.mangaupdates.com\/image\/i496060.jpg","thumb":"https:\/\/cdn.mangaupdates.com\/image\/thumb\/i496060.jpg"},"height":400,"width":300},"weight":18708}],"rank":{"position":{"week":806,"month":1961,"three_months":2773,"six_months":3465,"year":4420},"old_position":{"week":117,"month":1513,"three_months":114,"six_months":3550,"year":6013},"lists":{"reading":17,"wish":36,"complete":23,"unfinished":3,"custom":28}},"last_updated":{"timestamp":1771768893,"as_rfc3339":"2026-02-22T06:01:33-08:00","as_string":"February
+        22nd, 2026 6:01am PST"},"admin":{"approved":true}}'
+    headers:
+      Content-Type:
+      - application/json
+      Date:
+      - Wed, 30 Sep 2026 22:24:52 GMT
+      Server:
+      - envoy
+      Transfer-Encoding:
+      - chunked
+      content-length:
+      - '7837'
+      strict-transport-security:
+      - max-age=16000000; includeSubDomains; preload;
+      x-envoy-upstream-service-time:
+      - '131'
+      x-frame-options:
+      - SAMEORIGIN
+    status:
+      code: 200
+      message: OK
+- request:
+    body: null
+    headers: {}
+    method: GET
+    uri: https://api.mangaupdates.com/v1/series/49598332713
+  response:
+    body:
+      string: '{"series_id":49598332713,"title":"Historie","url":"https:\/\/www.mangaupdates.com\/series\/ms9keg9\/historie","associated":[{"title":"Histori\u00e9"},{"title":"\u0412\u0435\u0445\u0438
+        \u0438\u0441\u0442\u043e\u0440\u0438\u0438"},{"title":"\u0939\u093f\u0938\u094d\u091f\u094b\u0930\u0940"},{"title":"\u0e22\u0e39\u0e40\u0e21\u0e40\u0e19\u0e2a
+        \u0e08\u0e2d\u0e21\u0e04\u0e19\u0e1e\u0e25\u0e34\u0e01\u0e42\u0e25\u0e01 (SIC)"},{"title":"\u30d2\u30b9\u30c8\u30ea\u30a8"},{"title":"\u5386\u53f2\u4e4b\u773c"},{"title":"\ud788\uc2a4\ud1a0\ub9ac\uc5d0"}],"description":"Alexander
+        the Great is a name known around the world as belonging to one of the greatest
+        military commanders in history. But due to the grandeur of his name and enormity
+        of his achievements, his right-hand man Eumenes remains a lesser-known historical
+        figure. Eumenes led a turbulent life, overcoming numerous struggles and traveling
+        great distances to meet and befriend many of the most influential names of
+        his time.\n\nOne does not become the right hand of Alexander the Great by
+        mere birth. Eumenes fought for his position with fierce talent, intellect,
+        and confidence. This is his story.\n\nNote: Won the 16th Tezuka Osamu Cultural
+        Prize''s Grand Prize in 2012. Won the 14th Japan Media Arts Festival Grand
+        Prize for Manga.","image":{"url":{"original":"https:\/\/cdn.mangaupdates.com\/image\/i454654.png","thumb":"https:\/\/cdn.mangaupdates.com\/image\/thumb\/i454654.png"},"height":228,"width":160},"type":"Manga","year":"2004","bayesian_rating":8.63,"rating_votes":1028,"genres":[{"genre":"Adventure"},{"genre":"Drama"},{"genre":"Historical"},{"genre":"Mature"},{"genre":"Psychological"},{"genre":"Seinen"},{"genre":"Tragedy"}],"categories":[{"series_id":49598332713,"category":"Adapted
+        to Anime","votes":2,"votes_plus":2,"votes_minus":0,"added_by":2095673730},{"series_id":49598332713,"category":"Age
+        Progression","votes":2,"votes_plus":2,"votes_minus":0,"added_by":14356439938},{"series_id":49598332713,"category":"Alexander
+        the Great","votes":2,"votes_plus":2,"votes_minus":0,"added_by":66241806562},{"series_id":49598332713,"category":"Ancient
+        Civilization","votes":1,"votes_plus":1,"votes_minus":0,"added_by":54014590785},{"series_id":49598332713,"category":"Ancient
+        Era","votes":1,"votes_plus":1,"votes_minus":0,"added_by":54014590785},{"series_id":49598332713,"category":"Ancient
+        Rome\/Greece","votes":1,"votes_plus":1,"votes_minus":0,"added_by":54014590785},{"series_id":49598332713,"category":"Armed
+        Combat","votes":5,"votes_plus":5,"votes_minus":0,"added_by":2095673730},{"series_id":49598332713,"category":"Arranged
+        Marriage","votes":4,"votes_plus":4,"votes_minus":0,"added_by":2095673730},{"series_id":49598332713,"category":"Award-Nominated
+        Work","votes":38,"votes_plus":40,"votes_minus":2,"added_by":49675064980},{"series_id":49598332713,"category":"Award-Winning
+        Work","votes":31,"votes_plus":31,"votes_minus":0,"added_by":29565209641},{"series_id":49598332713,"category":"Blood
+        and Gore","votes":5,"votes_plus":5,"votes_minus":0,"added_by":2095673730},{"series_id":49598332713,"category":"Body
+        Horror","votes":2,"votes_plus":2,"votes_minus":0,"added_by":2095673730},{"series_id":49598332713,"category":"Calm
+        Protagonist","votes":16,"votes_plus":16,"votes_minus":0,"added_by":12623664443},{"series_id":49598332713,"category":"Character
+        Growth","votes":39,"votes_plus":41,"votes_minus":2,"added_by":64985117458},{"series_id":49598332713,"category":"Child
+        of a Concubine","votes":1,"votes_plus":1,"votes_minus":0,"added_by":14356439938},{"series_id":49598332713,"category":"Classic
+        Manga","votes":1,"votes_plus":1,"votes_minus":0,"added_by":14356439938},{"series_id":49598332713,"category":"Dead
+        Family Member\/s","votes":6,"votes_plus":6,"votes_minus":0,"added_by":2095673730},{"series_id":49598332713,"category":"Europe","votes":4,"votes_plus":4,"votes_minus":0,"added_by":2095673730},{"series_id":49598332713,"category":"Extended
+        Flashbacks","votes":43,"votes_plus":46,"votes_minus":3,"added_by":12623664443},{"series_id":49598332713,"category":"General\/s","votes":1,"votes_plus":1,"votes_minus":0,"added_by":54014590785},{"series_id":49598332713,"category":"Genius
+        Protagonist","votes":1,"votes_plus":1,"votes_minus":0,"added_by":54014590785},{"series_id":49598332713,"category":"Genius\/es","votes":34,"votes_plus":34,"votes_minus":0,"added_by":64985117458},{"series_id":49598332713,"category":"Greece","votes":48,"votes_plus":49,"votes_minus":1,"added_by":74608409215},{"series_id":49598332713,"category":"Greece
+        Ambience","votes":1,"votes_plus":1,"votes_minus":0,"added_by":54014590785},{"series_id":49598332713,"category":"Historical
+        Fiction","votes":1,"votes_plus":1,"votes_minus":0,"added_by":54014590785},{"series_id":49598332713,"category":"Historical
+        Persons","votes":6,"votes_plus":7,"votes_minus":1,"added_by":2095673730},{"series_id":49598332713,"category":"Historical
+        References","votes":7,"votes_plus":7,"votes_minus":0,"added_by":2095673730},{"series_id":49598332713,"category":"Historical
+        Setting","votes":1,"votes_plus":1,"votes_minus":0,"added_by":54014590785},{"series_id":49598332713,"category":"Influential
+        Character\/s","votes":1,"votes_plus":1,"votes_minus":0,"added_by":54014590785},{"series_id":49598332713,"category":"Influential
+        Male Lead","votes":1,"votes_plus":1,"votes_minus":0,"added_by":54014590785},{"series_id":49598332713,"category":"Influential
+        Protagonist","votes":1,"votes_plus":1,"votes_minus":0,"added_by":54014590785},{"series_id":49598332713,"category":"King\/s","votes":5,"votes_plus":5,"votes_minus":0,"added_by":2095673730},{"series_id":49598332713,"category":"Large
+        Scale Battle\/s","votes":5,"votes_plus":5,"votes_minus":0,"added_by":2095673730},{"series_id":49598332713,"category":"Long-Running
+        Story","votes":1,"votes_plus":1,"votes_minus":0,"added_by":14356439938},{"series_id":49598332713,"category":"Loyal
+        Character\/s","votes":1,"votes_plus":1,"votes_minus":0,"added_by":54014590785},{"series_id":49598332713,"category":"Mediterranean","votes":45,"votes_plus":48,"votes_minus":3,"added_by":36478430256},{"series_id":49598332713,"category":"Military","votes":5,"votes_plus":5,"votes_minus":0,"added_by":2095673730},{"series_id":49598332713,"category":"Murder\/s","votes":4,"votes_plus":4,"votes_minus":0,"added_by":2095673730},{"series_id":49598332713,"category":"Nudity","votes":5,"votes_plus":5,"votes_minus":0,"added_by":2095673730},{"series_id":49598332713,"category":"Outsider","votes":11,"votes_plus":11,"votes_minus":0,"added_by":12623664443},{"series_id":49598332713,"category":"Polite
+        Male Lead","votes":12,"votes_plus":13,"votes_minus":1,"added_by":12623664443},{"series_id":49598332713,"category":"Political
+        Intrigue","votes":1,"votes_plus":1,"votes_minus":0,"added_by":54014590785},{"series_id":49598332713,"category":"Politician\/s","votes":59,"votes_plus":59,"votes_minus":0,"added_by":0},{"series_id":49598332713,"category":"Politics
+        Involving Royalty","votes":4,"votes_plus":4,"votes_minus":0,"added_by":2095673730},{"series_id":49598332713,"category":"Power
+        Dynamics","votes":1,"votes_plus":1,"votes_minus":0,"added_by":54014590785},{"series_id":49598332713,"category":"Prince\/s","votes":3,"votes_plus":3,"votes_minus":0,"added_by":2095673730},{"series_id":49598332713,"category":"Prodigy\/ies","votes":46,"votes_plus":48,"votes_minus":2,"added_by":12623664443},{"series_id":49598332713,"category":"Queen\/s","votes":1,"votes_plus":1,"votes_minus":0,"added_by":54014590785},{"series_id":49598332713,"category":"Rape","votes":4,"votes_plus":4,"votes_minus":0,"added_by":2095673730},{"series_id":49598332713,"category":"Realistic
+        Art Style","votes":3,"votes_plus":3,"votes_minus":0,"added_by":2095673730},{"series_id":49598332713,"category":"Realistic
+        Characters","votes":1,"votes_plus":1,"votes_minus":0,"added_by":14356439938},{"series_id":49598332713,"category":"Revenge","votes":1,"votes_plus":1,"votes_minus":0,"added_by":14356439938},{"series_id":49598332713,"category":"Rich
+        Character\/s","votes":3,"votes_plus":3,"votes_minus":0,"added_by":2095673730},{"series_id":49598332713,"category":"Romantic
+        Subplot","votes":2,"votes_plus":10,"votes_minus":8,"added_by":30749525902},{"series_id":49598332713,"category":"Royalty","votes":3,"votes_plus":3,"votes_minus":0,"added_by":2095673730},{"series_id":49598332713,"category":"Serial
+        Killer\/s","votes":25,"votes_plus":33,"votes_minus":8,"added_by":12623664443},{"series_id":49598332713,"category":"Slavery","votes":4,"votes_plus":4,"votes_minus":0,"added_by":54014590785},{"series_id":49598332713,"category":"Smart
+        Male Lead","votes":34,"votes_plus":34,"votes_minus":0,"added_by":5524972492},{"series_id":49598332713,"category":"Smart
+        Protagonist","votes":39,"votes_plus":39,"votes_minus":0,"added_by":54014590785},{"series_id":49598332713,"category":"Social
+        Hierarchy","votes":36,"votes_plus":36,"votes_minus":0,"added_by":34716102167},{"series_id":49598332713,"category":"Sociopath\/s","votes":2,"votes_plus":2,"votes_minus":0,"added_by":2095673730},{"series_id":49598332713,"category":"Strategic
+        Battles","votes":23,"votes_plus":23,"votes_minus":0,"added_by":30749525902},{"series_id":49598332713,"category":"Strategic
+        Male Lead","votes":1,"votes_plus":1,"votes_minus":0,"added_by":54014590785},{"series_id":49598332713,"category":"Strategic
+        Minds","votes":38,"votes_plus":38,"votes_minus":0,"added_by":64985117458},{"series_id":49598332713,"category":"Strategic
+        Protagonist","votes":1,"votes_plus":1,"votes_minus":0,"added_by":54014590785},{"series_id":49598332713,"category":"Strong
+        Male Lead","votes":32,"votes_plus":32,"votes_minus":0,"added_by":5524972492},{"series_id":49598332713,"category":"Sword\/s","votes":3,"votes_plus":3,"votes_minus":0,"added_by":2095673730},{"series_id":49598332713,"category":"Swordsman\/men","votes":1,"votes_plus":1,"votes_minus":0,"added_by":14356439938},{"series_id":49598332713,"category":"Time
+        Progression","votes":1,"votes_plus":1,"votes_minus":0,"added_by":54014590785},{"series_id":49598332713,"category":"Time
+        Skip","votes":3,"votes_plus":3,"votes_minus":0,"added_by":2095673730},{"series_id":49598332713,"category":"Torture","votes":2,"votes_plus":3,"votes_minus":1,"added_by":2095673730},{"series_id":49598332713,"category":"Travel\/Journey","votes":1,"votes_plus":1,"votes_minus":0,"added_by":14356439938},{"series_id":49598332713,"category":"Tribe\/s","votes":3,"votes_plus":4,"votes_minus":1,"added_by":2095673730},{"series_id":49598332713,"category":"Turkey","votes":1,"votes_plus":1,"votes_minus":0,"added_by":36657097639},{"series_id":49598332713,"category":"Unrequited
+        Love","votes":0,"votes_plus":0,"votes_minus":0,"added_by":36657097639},{"series_id":49598332713,"category":"Unrequited
+        Love Stays Unrequited","votes":0,"votes_plus":0,"votes_minus":0,"added_by":36657097639},{"series_id":49598332713,"category":"Violence","votes":4,"votes_plus":4,"votes_minus":0,"added_by":2095673730},{"series_id":49598332713,"category":"War\/s","votes":51,"votes_plus":53,"votes_minus":2,"added_by":12623664443},{"series_id":49598332713,"category":"Warrior\/s","votes":4,"votes_plus":4,"votes_minus":0,"added_by":2095673730}],"latest_chapter":124,"forum_id":6809863310,"status":"12
+        Volumes (Hiatus)","licensed":true,"completed":false,"anime":{"start":null,"end":null},"related_series":[],"authors":[{"name":"IWAAKI
+        Hitoshi","author_id":5598910263,"url":"https:\/\/www.mangaupdates.com\/author\/2klg2t3\/iwaaki-hitoshi","type":"Author"},{"name":"IWAAKI
+        Hitoshi","author_id":5598910263,"url":"https:\/\/www.mangaupdates.com\/author\/2klg2t3\/iwaaki-hitoshi","type":"Artist"}],"publishers":[{"publisher_name":"K
+        Manga","publisher_id":77915197366,"url":"https:\/\/www.mangaupdates.com\/publisher\/zskp31y\/k-manga","type":"English","notes":null},{"publisher_name":"Kodansha","publisher_id":52396899975,"url":"https:\/\/www.mangaupdates.com\/publisher\/o2jrerr\/kodansha","type":"Original","notes":""},{"publisher_name":"Kodansha
+        USA","publisher_id":68330060825,"url":"https:\/\/www.mangaupdates.com\/publisher\/ve1ycd5\/kodansha-usa","type":"English","notes":"Spring
+        2027 - Print"}],"publications":[{"publication_name":"Afternoon","publisher_name":"Kodansha","publisher_id":52396899975}],"recommendations":[{"series_name":"VINLAND
+        SAGA","series_url":"https:\/\/www.mangaupdates.com\/series\/cql4c43\/vinland-saga","series_id":27728982867,"series_image":{"url":{"original":"https:\/\/cdn.mangaupdates.com\/image\/i502447.jpg","thumb":"https:\/\/cdn.mangaupdates.com\/image\/thumb\/i502447.jpg"},"height":400,"width":281},"weight":156},{"series_name":"Shin
+        Angyo Onshi","series_url":"https:\/\/www.mangaupdates.com\/series\/g05ej4n\/shin-angyo-onshi","series_id":34837593431,"series_image":{"url":{"original":"https:\/\/cdn.mangaupdates.com\/image\/i231290.jpg","thumb":"https:\/\/cdn.mangaupdates.com\/image\/thumb\/i231290.jpg"},"height":223,"width":160},"weight":106},{"series_name":"Monster","series_url":"https:\/\/www.mangaupdates.com\/series\/x7a8kfp\/monster","series_id":72274276213,"series_image":{"url":{"original":"https:\/\/cdn.mangaupdates.com\/image\/i216517.png","thumb":"https:\/\/cdn.mangaupdates.com\/image\/thumb\/i216517.png"},"height":229,"width":160},"weight":101},{"series_name":"Ares","series_url":"https:\/\/www.mangaupdates.com\/series\/svna798\/ares","series_id":62863463996,"series_image":{"url":{"original":"https:\/\/cdn.mangaupdates.com\/image\/i113116.jpg","thumb":"https:\/\/cdn.mangaupdates.com\/image\/thumb\/i113116.jpg"},"height":244,"width":160},"weight":90},{"series_name":"Vagabond","series_url":"https:\/\/www.mangaupdates.com\/series\/su6blie\/vagabond","series_id":62774509478,"series_image":{"url":{"original":"https:\/\/cdn.mangaupdates.com\/image\/i426098.png","thumb":"https:\/\/cdn.mangaupdates.com\/image\/thumb\/i426098.png"},"height":228,"width":160},"weight":85}],"category_recommendations":[{"series_name":"To
+        Rule in a Turbulent World (Novel)","series_url":"https:\/\/www.mangaupdates.com\/series\/xdnf649\/to-rule-in-a-turbulent-world-novel","series_id":72659216313,"series_image":{"url":{"original":"https:\/\/cdn.mangaupdates.com\/image\/i503676.jpg","thumb":"https:\/\/cdn.mangaupdates.com\/image\/thumb\/i503676.jpg"},"height":400,"width":250},"weight":24960},{"series_name":"Liu
+        Yao: The Revitalization of Fuyao Sect (Novel)","series_url":"https:\/\/www.mangaupdates.com\/series\/n35jtaz\/liu-yao-the-revitalization-of-fuyao-sect-novel","series_id":50256714779,"series_image":{"url":{"original":"https:\/\/cdn.mangaupdates.com\/image\/i266240.jpg","thumb":"https:\/\/cdn.mangaupdates.com\/image\/thumb\/i266240.jpg"},"height":224,"width":160},"weight":21977},{"series_name":"Chang
+        Ge Xing","series_url":"https:\/\/www.mangaupdates.com\/series\/tkrf8sc\/chang-ge-xing","series_id":64382072124,"series_image":{"url":{"original":"https:\/\/cdn.mangaupdates.com\/image\/i348208.png","thumb":"https:\/\/cdn.mangaupdates.com\/image\/thumb\/i348208.png"},"height":235,"width":160},"weight":21024},{"series_name":"Glau
+        Standear Koukoku Monogatari (Novel)","series_url":"https:\/\/www.mangaupdates.com\/series\/u0dvp0z\/glau-standear-koukoku-monogatari-novel","series_id":65326783859,"series_image":{"url":{"original":"https:\/\/cdn.mangaupdates.com\/image\/i265145.jpg","thumb":"https:\/\/cdn.mangaupdates.com\/image\/thumb\/i265145.jpg"},"height":223,"width":160},"weight":21000},{"series_name":"Usagi
+        Yojimbo","series_url":"https:\/\/www.mangaupdates.com\/series\/ugs5k9n\/usagi-yojimbo","series_id":66318217691,"series_image":{"url":{"original":"https:\/\/cdn.mangaupdates.com\/image\/i491760.jpg","thumb":"https:\/\/cdn.mangaupdates.com\/image\/thumb\/i491760.jpg"},"height":400,"width":260},"weight":20408}],"rank":{"position":{"week":412,"month":713,"three_months":494,"six_months":758,"year":760},"old_position":{"week":129,"month":636,"three_months":96,"six_months":874,"year":1031},"lists":{"reading":3589,"wish":1800,"complete":94,"unfinished":124,"custom":571}},"last_updated":{"timestamp":1788075920,"as_rfc3339":"2026-08-30T00:45:20-07:00","as_string":"August
+        30th, 2026 12:45am PDT"},"admin":{"approved":true}}'
+    headers:
+      Content-Type:
+      - application/json
+      Date:
+      - Wed, 30 Sep 2026 22:24:52 GMT
+      Server:
+      - envoy
+      Transfer-Encoding:
+      - chunked
+      content-length:
+      - '16021'
+      strict-transport-security:
+      - max-age=16000000; includeSubDomains; preload;
+      x-envoy-upstream-service-time:
+      - '145'
+      x-frame-options:
+      - SAMEORIGIN
+    status:
+      code: 200
+      message: OK
+- request:
+    body: null
+    headers: {}
+    method: GET
+    uri: https://api.mangaupdates.com/v1/series/34837593431
+  response:
+    body:
+      string: '{"series_id":34837593431,"title":"Shin Angyo Onshi","url":"https:\/\/www.mangaupdates.com\/series\/g05ej4n\/shin-angyo-onshi","associated":[{"title":"Angyo
+        Onshi"},{"title":"Blade of the Phantom Master"},{"title":"Le Nouvel Angyo
+        Onshi"},{"title":"Phantom Master: Dark Hero from Ruined Empire"},{"title":"The
+        New Secret Royal Inspector"},{"title":"T\u00e2n \u00c1m H\u00e0nh Ng\u1ef1
+        S\u1eed"},{"title":"\u00c1rnyb\u00edr\u00f3"},{"title":"\u041d\u043e\u0432\u044b\u0439
+        \u0410\u043c\u0445\u044d\u043d \u041e\u0441\u0430"},{"title":"\u30b7\u30f3\u30a2\u30e1\u30f3\u30aa\u30b5"},{"title":"\u65b0\u6697\u884c\u5fa1\u53f2
+        (\u3057\u3093\u3042\u3093\u304e\u3087\u3046\u304a\u3093\u3057)"},{"title":"\uc2e0\uc554\ud589\uc5b4\uc0ac"}],"description":"From
+        Etc:  \nBased on the historical setting of Korea during the Joseon Age. Long
+        ago, in Jushin, secret royal inspectors named \"Angyo Onshi\" wandered the
+        country and restored order. But now that Jushin is destroyed, only one is
+        still wandering.","image":{"url":{"original":"https:\/\/cdn.mangaupdates.com\/image\/i231290.jpg","thumb":"https:\/\/cdn.mangaupdates.com\/image\/thumb\/i231290.jpg"},"height":223,"width":160},"type":"Manga","year":"2001","bayesian_rating":8.46,"rating_votes":1686,"genres":[{"genre":"Action"},{"genre":"Adventure"},{"genre":"Drama"},{"genre":"Fantasy"},{"genre":"Historical"},{"genre":"Mature"},{"genre":"Seinen"},{"genre":"Tragedy"}],"categories":[{"series_id":34837593431,"category":"Adapted
+        to Anime","votes":13,"votes_plus":14,"votes_minus":1,"added_by":38740722579},{"series_id":34837593431,"category":"Adapted
+        to Manhwa","votes":0,"votes_plus":0,"votes_minus":0,"added_by":35679746746},{"series_id":34837593431,"category":"Adapted
+        to Webtoon","votes":0,"votes_plus":0,"votes_minus":0,"added_by":39505547571},{"series_id":34837593431,"category":"Antihero
+        \/ Antiheroine","votes":40,"votes_plus":47,"votes_minus":7,"added_by":12623664443},{"series_id":34837593431,"category":"Betrayal","votes":48,"votes_plus":50,"votes_minus":2,"added_by":12623664443},{"series_id":34837593431,"category":"Bodyguard\/s","votes":46,"votes_plus":48,"votes_minus":2,"added_by":12623664443},{"series_id":34837593431,"category":"Brutality","votes":0,"votes_plus":0,"votes_minus":0,"added_by":54014590785},{"series_id":34837593431,"category":"Classic
+        Manhwa","votes":0,"votes_plus":0,"votes_minus":0,"added_by":14356439938},{"series_id":34837593431,"category":"Dark
+        Fantasy","votes":1,"votes_plus":1,"votes_minus":0,"added_by":28741622159},{"series_id":34837593431,"category":"Dead
+        Friend\/s","votes":7,"votes_plus":7,"votes_minus":0,"added_by":39617612202},{"series_id":34837593431,"category":"Dead
+        Lover\/s","votes":42,"votes_plus":47,"votes_minus":5,"added_by":12623664443},{"series_id":34837593431,"category":"Dragon
+        Girl\/s","votes":-1,"votes_plus":1,"votes_minus":2,"added_by":2095673730},{"series_id":34837593431,"category":"Epic","votes":0,"votes_plus":0,"votes_minus":0,"added_by":54014590785},{"series_id":34837593431,"category":"Extended
+        Flashbacks","votes":49,"votes_plus":51,"votes_minus":2,"added_by":12623664443},{"series_id":34837593431,"category":"Female
+        Fighter\/s","votes":54,"votes_plus":56,"votes_minus":2,"added_by":12623664443},{"series_id":34837593431,"category":"Friends
+        Become Enemies","votes":5,"votes_plus":5,"votes_minus":0,"added_by":44469342448},{"series_id":34837593431,"category":"Gaijin
+        Mangaka","votes":-1,"votes_plus":0,"votes_minus":1,"added_by":64220918514},{"series_id":34837593431,"category":"Important
+        Non-Romantic Relationship\/s","votes":13,"votes_plus":15,"votes_minus":2,"added_by":30749525902},{"series_id":34837593431,"category":"Influential
+        Character\/s","votes":0,"votes_plus":0,"votes_minus":0,"added_by":54014590785},{"series_id":34837593431,"category":"Joseon
+        Era","votes":2,"votes_plus":2,"votes_minus":0,"added_by":28741622159},{"series_id":34837593431,"category":"Korea","votes":3,"votes_plus":3,"votes_minus":0,"added_by":28741622159},{"series_id":34837593431,"category":"Korean
+        Ambience","votes":0,"votes_plus":0,"votes_minus":0,"added_by":28741622159},{"series_id":34837593431,"category":"Large
+        Scale Battle\/s","votes":7,"votes_plus":7,"votes_minus":0,"added_by":36896887404},{"series_id":34837593431,"category":"Magic","votes":46,"votes_plus":50,"votes_minus":4,"added_by":0},{"series_id":34837593431,"category":"Manipulative
+        Protagonist","votes":0,"votes_plus":0,"votes_minus":0,"added_by":4395},{"series_id":34837593431,"category":"Military","votes":3,"votes_plus":3,"votes_minus":0,"added_by":2095673730},{"series_id":34837593431,"category":"Monster\/s","votes":52,"votes_plus":55,"votes_minus":3,"added_by":12623664443},{"series_id":34837593431,"category":"Rape","votes":4,"votes_plus":4,"votes_minus":0,"added_by":2095673730},{"series_id":34837593431,"category":"Regret","votes":29,"votes_plus":35,"votes_minus":6,"added_by":12623664443},{"series_id":34837593431,"category":"Secret
+        Identity","votes":26,"votes_plus":33,"votes_minus":7,"added_by":12623664443},{"series_id":34837593431,"category":"Sister\/s","votes":4,"votes_plus":4,"votes_minus":0,"added_by":44469342448},{"series_id":34837593431,"category":"Travelling
+        Female and Male Pair","votes":5,"votes_plus":5,"votes_minus":0,"added_by":16366373596},{"series_id":34837593431,"category":"Twin\/s","votes":-1,"votes_plus":1,"votes_minus":2,"added_by":44469342448},{"series_id":34837593431,"category":"Violence","votes":0,"votes_plus":0,"votes_minus":0,"added_by":54014590785},{"series_id":34837593431,"category":"War\/s","votes":50,"votes_plus":53,"votes_minus":3,"added_by":12623664443},{"series_id":34837593431,"category":"World
+        Travel","votes":4,"votes_plus":4,"votes_minus":0,"added_by":2095673730}],"latest_chapter":21,"forum_id":20481205315,"status":"17
+        Volumes (Complete)","licensed":false,"completed":true,"anime":{"start":"Vol
+        1, Chap 1","end":"Vol 2, Chap 5 (includes differences)"},"related_series":[{"relation_id":6216,"relation_type":"Side
+        Story","related_series_id":61663111020,"related_series_name":"Shin Angyo Onshi
+        Gaiden","related_series_url":"https:\/\/www.mangaupdates.com\/series\/sbsmgz0\/shin-angyo-onshi-gaiden","triggered_by_relation_id":0},{"relation_id":70103,"relation_type":"Alternate
+        Version","related_series_id":40571030529,"related_series_name":"Blade of the
+        Phantom Master (2017)","related_series_url":"https:\/\/www.mangaupdates.com\/series\/imyxzi9\/blade-of-the-phantom-master-2017","triggered_by_relation_id":70102}],"authors":[{"name":"Youn
+        In-Wan","author_id":4537674031,"url":"https:\/\/www.mangaupdates.com\/author\/231m3ov\/youn-in-wan","type":"Author"},{"name":"Yang
+        Kyung-Il","author_id":44426927127,"url":"https:\/\/www.mangaupdates.com\/author\/keqn8d3\/yang-kyung-il","type":"Artist"}],"publishers":[{"publisher_name":"Daiwon","publisher_id":14263278361,"url":"https:\/\/www.mangaupdates.com\/publisher\/6jvzk0p\/daiwon","type":"Original","notes":""},{"publisher_name":"Shogakukan","publisher_id":60125126388,"url":"https:\/\/www.mangaupdates.com\/publisher\/rmcy4fo\/shogakukan","type":"Original","notes":""}],"publications":[{"publication_name":"Sunday
+        GX","publisher_name":"Shogakukan","publisher_id":60125126388},{"publication_name":"Young
+        Champ","publisher_name":"Daiwon","publisher_id":14263278361}],"recommendations":[{"series_name":"Berserk","series_url":"https:\/\/www.mangaupdates.com\/series\/njeqwry\/berserk","series_id":51239621230,"series_image":{"url":{"original":"https:\/\/cdn.mangaupdates.com\/image\/i501230.png","thumb":"https:\/\/cdn.mangaupdates.com\/image\/thumb\/i501230.png"},"height":400,"width":284},"weight":163},{"series_name":"Vampire
+        Juujikai","series_url":"https:\/\/www.mangaupdates.com\/series\/3sukxlr\/vampire-juujikai","series_id":8274765087,"series_image":{"url":{"original":"https:\/\/cdn.mangaupdates.com\/image\/i335158.jpg","thumb":"https:\/\/cdn.mangaupdates.com\/image\/thumb\/i335158.jpg"},"height":250,"width":159},"weight":153},{"series_name":"VINLAND
+        SAGA","series_url":"https:\/\/www.mangaupdates.com\/series\/cql4c43\/vinland-saga","series_id":27728982867,"series_image":{"url":{"original":"https:\/\/cdn.mangaupdates.com\/image\/i502447.jpg","thumb":"https:\/\/cdn.mangaupdates.com\/image\/thumb\/i502447.jpg"},"height":400,"width":281},"weight":136},{"series_name":"Ares","series_url":"https:\/\/www.mangaupdates.com\/series\/svna798\/ares","series_id":62863463996,"series_image":{"url":{"original":"https:\/\/cdn.mangaupdates.com\/image\/i113116.jpg","thumb":"https:\/\/cdn.mangaupdates.com\/image\/thumb\/i113116.jpg"},"height":244,"width":160},"weight":130},{"series_name":"\u00dcbel
+        Blatt","series_url":"https:\/\/www.mangaupdates.com\/series\/4991q0k\/uebel-blatt","series_id":9266521844,"series_image":{"url":{"original":"https:\/\/cdn.mangaupdates.com\/image\/i293154.png","thumb":"https:\/\/cdn.mangaupdates.com\/image\/thumb\/i293154.png"},"height":227,"width":160},"weight":111}],"category_recommendations":[{"series_name":"Blade
+        of the Phantom Master (2017)","series_url":"https:\/\/www.mangaupdates.com\/series\/imyxzi9\/blade-of-the-phantom-master-2017","series_id":40571030529,"series_image":{"url":{"original":"https:\/\/cdn.mangaupdates.com\/image\/i369721.jpg","thumb":"https:\/\/cdn.mangaupdates.com\/image\/thumb\/i369721.jpg"},"height":231,"width":160},"weight":32249},{"series_name":"Berserk","series_url":"https:\/\/www.mangaupdates.com\/series\/njeqwry\/berserk","series_id":51239621230,"series_image":{"url":{"original":"https:\/\/cdn.mangaupdates.com\/image\/i501230.png","thumb":"https:\/\/cdn.mangaupdates.com\/image\/thumb\/i501230.png"},"height":400,"width":284},"weight":22935},{"series_name":"Incubus
+        Banishment ~I Was Banished From the Capital. But the More I Get Along With
+        the Girls, the Stronger I Get~ (Novel)","series_url":"https:\/\/www.mangaupdates.com\/series\/zt1oyci\/incubus-banishment-i-was-banished-from-the-capital-but-the-more-i-get-along-with-the-girls-the-stronger-i-get-novel","series_id":77943744738,"series_image":{"url":{"original":"https:\/\/cdn.mangaupdates.com\/image\/i512854.jpg","thumb":"https:\/\/cdn.mangaupdates.com\/image\/thumb\/i512854.jpg"},"height":400,"width":280},"weight":21954},{"series_name":"Liu
+        Yao: The Revitalization of Fuyao Sect (Novel)","series_url":"https:\/\/www.mangaupdates.com\/series\/n35jtaz\/liu-yao-the-revitalization-of-fuyao-sect-novel","series_id":50256714779,"series_image":{"url":{"original":"https:\/\/cdn.mangaupdates.com\/image\/i266240.jpg","thumb":"https:\/\/cdn.mangaupdates.com\/image\/thumb\/i266240.jpg"},"height":224,"width":160},"weight":21633},{"series_name":"Legend
+        of Exorcism: Tianbao Fuyao Lu (Novel)","series_url":"https:\/\/www.mangaupdates.com\/series\/glka5ls\/legend-of-exorcism-tianbao-fuyao-lu-novel","series_id":36132373216,"series_image":{"url":{"original":"https:\/\/cdn.mangaupdates.com\/image\/i466148.jpg","thumb":"https:\/\/cdn.mangaupdates.com\/image\/thumb\/i466148.jpg"},"height":226,"width":160},"weight":21448}],"rank":{"position":{"week":122,"month":123,"three_months":322,"six_months":544,"year":679},"old_position":{"week":121,"month":122,"three_months":121,"six_months":761,"year":1233},"lists":{"reading":1821,"wish":2302,"complete":3270,"unfinished":177,"custom":629}},"last_updated":{"timestamp":1772550299,"as_rfc3339":"2026-03-03T07:04:59-08:00","as_string":"March
+        3rd, 2026 7:04am PST"},"admin":{"approved":true}}'
+    headers:
+      Content-Type:
+      - application/json
+      Date:
+      - Wed, 30 Sep 2026 22:24:52 GMT
+      Server:
+      - envoy
+      Transfer-Encoding:
+      - chunked
+      content-length:
+      - '11328'
+      strict-transport-security:
+      - max-age=16000000; includeSubDomains; preload;
+      x-envoy-upstream-service-time:
+      - '163'
+      x-frame-options:
+      - SAMEORIGIN
+    status:
+      code: 200
+      message: OK
+- request:
+    body: null
+    headers: {}
+    method: GET
+    uri: https://api.mangaupdates.com/v1/series/45334600346
+  response:
+    body:
+      string: '{"series_id":45334600346,"title":"20 Seiki Shounen","url":"https:\/\/www.mangaupdates.com\/series\/ktr1ti2\/20-seiki-shounen","associated":[{"title":"20
+        Seiki Sh\u014dnen"},{"title":"20. Y\u00fczy\u0131l \u00c7ocuklar\u0131"},{"title":"20th
+        Century Boys"},{"title":"20th S\u00e9culo Meninos"},{"title":"20thCB"},{"title":"20\u4e16\u7d00\u5c11\u5e74"},{"title":"20\uc138\uae30
+        \uc18c\ub144"},{"title":"Abad ke-20 Anak Laki-laki"},{"title":"amigo s\u00edmbolo
+        chicos del siglo XX"},{"title":"Anak Laki-Laki Abad 20"},{"title":"Ch\u0142opaki
+        z dwudziestego wieku"},{"title":"Gar\u00e7ons du 20\u00e8me si\u00e8cle"},{"title":"I
+        ragazzi del XX secolo"},{"title":"Jungen des 20. Jahrhunderts"},{"title":"Nh\u1eefng
+        Ch\u00e0ng Trai Th\u1ebf K\u1ec9 20"},{"title":"Nijuu Seiki Shounen"},{"title":"Twentieth
+        Century Boys"},{"title":"\u041c\u0430\u043b\u044c\u0447\u0438\u0448\u043a\u0438
+        \u0434\u0432\u0430\u0434\u0446\u0430\u0442\u043e\u0433\u043e \u0432\u0435\u043a\u0430"},{"title":"\u0641\u062a\u064a\u0627\u0646
+        \u0627\u0644\u0642\u0631\u0646 \u0627\u0644\u0639\u0634\u0631\u064a\u0646"}],"description":"From
+        Viz:\n\nHumanity, having faced extinction at the end of the 20th century,
+        would not have entered the new millennium if it weren\u2019t for them. In
+        1969, during their youth, they created a symbol. In 1997, as the coming disaster
+        slowly starts to unfold, that symbol returns. This is the story of a group
+        of boys who try to save the world.\n\n**Original Manga:** [Big Comics](https:\/\/bigcomics.jp\/series\/dc11df7f310c4),
+        [Shogakukan Comic](https:\/\/shogakukan-comic.jp\/book?isbn=9784091855312)\n\n**[Official
+        English Translation](https:\/\/www.viz.com\/naoki-urasawa-s-20th-century-boys)**\n\n\n#####
+        #### Note: Won the Kodansha Manga Award in the category \"Best General Manga\"
+        in 2001, the Excellence Prize at the 2002 Japan Media Arts Festival, the Shogakukan
+        Manga Award in the \"General Category\" in 2003 and the first ever Angoul\u00eame
+        International Comics Festival Prize for a Series in 2004. It also won the
+        the Grand Prize at the 37th Japan Cartoonists Association Awards, and the
+        Seiun Award in the Comic category at the 46th Japan Science Fiction Convention,
+        both in 2008 and Best U.S. Edition of International Material at the Eisner
+        Awards in 2011 and 2013.","image":{"url":{"original":"https:\/\/cdn.mangaupdates.com\/image\/i508562.jpg","thumb":"https:\/\/cdn.mangaupdates.com\/image\/thumb\/i508562.jpg"},"height":400,"width":282},"type":"Manga","year":"1999","bayesian_rating":8.76,"rating_votes":1856,"genres":[{"genre":"Drama"},{"genre":"Mature"},{"genre":"Mystery"},{"genre":"Psychological"},{"genre":"Seinen"},{"genre":"Tragedy"}],"categories":[{"series_id":45334600346,"category":"20th
+        Century","votes":8,"votes_plus":8,"votes_minus":0,"added_by":2095673730},{"series_id":45334600346,"category":"21st
+        Century","votes":7,"votes_plus":7,"votes_minus":0,"added_by":2095673730},{"series_id":45334600346,"category":"Adapted
+        to Live Action","votes":15,"votes_plus":15,"votes_minus":0,"added_by":44469342448},{"series_id":45334600346,"category":"Adapted
+        to Movie","votes":2,"votes_plus":2,"votes_minus":0,"added_by":23251242835},{"series_id":45334600346,"category":"Apocalypse","votes":10,"votes_plus":10,"votes_minus":0,"added_by":2095673730},{"series_id":45334600346,"category":"Attempted
+        Murder","votes":6,"votes_plus":6,"votes_minus":0,"added_by":2095673730},{"series_id":45334600346,"category":"Award-Winning
+        Work","votes":34,"votes_plus":35,"votes_minus":1,"added_by":49675064980},{"series_id":45334600346,"category":"Betrayal","votes":42,"votes_plus":43,"votes_minus":1,"added_by":12623664443},{"series_id":45334600346,"category":"Bowling","votes":12,"votes_plus":13,"votes_minus":1,"added_by":44469342448},{"series_id":45334600346,"category":"Brainwashing","votes":29,"votes_plus":29,"votes_minus":0,"added_by":50381318704},{"series_id":45334600346,"category":"Change
+        of Protagonist","votes":2,"votes_plus":2,"votes_minus":0,"added_by":49295336257},{"series_id":45334600346,"category":"Character
+        Growth","votes":49,"votes_plus":49,"votes_minus":0,"added_by":70424420959},{"series_id":45334600346,"category":"Character\/s
+        Trying to Live a Normal Life","votes":14,"votes_plus":14,"votes_minus":0,"added_by":44469342448},{"series_id":45334600346,"category":"Child\/ren","votes":37,"votes_plus":39,"votes_minus":2,"added_by":70424420959},{"series_id":45334600346,"category":"Childhood","votes":21,"votes_plus":21,"votes_minus":0,"added_by":44469342448},{"series_id":45334600346,"category":"Childhood
+        Friend\/s","votes":22,"votes_plus":22,"votes_minus":0,"added_by":44469342448},{"series_id":45334600346,"category":"Classic
+        Manga","votes":1,"votes_plus":1,"votes_minus":0,"added_by":6196747482},{"series_id":45334600346,"category":"Conspiracy\/ies","votes":58,"votes_plus":58,"votes_minus":0,"added_by":12623664443},{"series_id":45334600346,"category":"Cult","votes":12,"votes_plus":12,"votes_minus":0,"added_by":2095673730},{"series_id":45334600346,"category":"Dead
+        Family Member\/s","votes":13,"votes_plus":13,"votes_minus":0,"added_by":44469342448},{"series_id":45334600346,"category":"Dead
+        Friend\/s","votes":16,"votes_plus":16,"votes_minus":0,"added_by":44469342448},{"series_id":45334600346,"category":"Detective\/s","votes":17,"votes_plus":17,"votes_minus":0,"added_by":44469342448},{"series_id":45334600346,"category":"Doctor\/s","votes":12,"votes_plus":12,"votes_minus":0,"added_by":44469342448},{"series_id":45334600346,"category":"Dream
+        World","votes":13,"votes_plus":13,"votes_minus":0,"added_by":44469342448},{"series_id":45334600346,"category":"Dreamer\/s","votes":12,"votes_plus":12,"votes_minus":0,"added_by":44469342448},{"series_id":45334600346,"category":"Epidemic
+        \/ Pandemic","votes":7,"votes_plus":7,"votes_minus":0,"added_by":2095673730},{"series_id":45334600346,"category":"ESP","votes":15,"votes_plus":15,"votes_minus":0,"added_by":44469342448},{"series_id":45334600346,"category":"Ex-Classmate\/s","votes":1,"votes_plus":1,"votes_minus":0,"added_by":15249254197},{"series_id":45334600346,"category":"Experiment\/s","votes":14,"votes_plus":14,"votes_minus":0,"added_by":44469342448},{"series_id":45334600346,"category":"False
+        Memories","votes":11,"votes_plus":11,"votes_minus":0,"added_by":44469342448},{"series_id":45334600346,"category":"Friendship","votes":18,"votes_plus":18,"votes_minus":0,"added_by":44469342448},{"series_id":45334600346,"category":"Important
+        Non-Romantic Relationship\/s","votes":23,"votes_plus":23,"votes_minus":0,"added_by":30749525902},{"series_id":45334600346,"category":"Influential
+        Character\/s","votes":0,"votes_plus":0,"votes_minus":0,"added_by":54014590785},{"series_id":45334600346,"category":"Japan","votes":5,"votes_plus":5,"votes_minus":0,"added_by":2095673730},{"series_id":45334600346,"category":"Male
+        Author","votes":1,"votes_plus":1,"votes_minus":0,"added_by":1770072780},{"series_id":45334600346,"category":"Masked
+        Character\/s","votes":19,"votes_plus":19,"votes_minus":0,"added_by":44469342448},{"series_id":45334600346,"category":"Mass
+        Murder\/s","votes":8,"votes_plus":8,"votes_minus":0,"added_by":2095673730},{"series_id":45334600346,"category":"Mobster\/Mafia","votes":13,"votes_plus":13,"votes_minus":0,"added_by":44469342448},{"series_id":45334600346,"category":"Mother
+        and Daughter","votes":12,"votes_plus":12,"votes_minus":0,"added_by":44469342448},{"series_id":45334600346,"category":"Multiple
+        Protagonists","votes":7,"votes_plus":7,"votes_minus":0,"added_by":2095673730},{"series_id":45334600346,"category":"Murder\/s","votes":15,"votes_plus":15,"votes_minus":0,"added_by":44469342448},{"series_id":45334600346,"category":"Music
+        Band\/s","votes":12,"votes_plus":12,"votes_minus":0,"added_by":44469342448},{"series_id":45334600346,"category":"Mysterious
+        Elements","votes":6,"votes_plus":6,"votes_minus":0,"added_by":2095673730},{"series_id":45334600346,"category":"Older
+        Male Lead","votes":8,"votes_plus":8,"votes_minus":0,"added_by":2095673730},{"series_id":45334600346,"category":"Older
+        Sister","votes":15,"votes_plus":15,"votes_minus":0,"added_by":44469342448},{"series_id":45334600346,"category":"Past
+        Plays a Big Role","votes":18,"votes_plus":18,"votes_minus":0,"added_by":44469342448},{"series_id":45334600346,"category":"Pastor\/s","votes":14,"votes_plus":14,"votes_minus":0,"added_by":44469342448},{"series_id":45334600346,"category":"Police","votes":14,"votes_plus":14,"votes_minus":0,"added_by":44469342448},{"series_id":45334600346,"category":"Politician\/s","votes":43,"votes_plus":45,"votes_minus":2,"added_by":12623664443},{"series_id":45334600346,"category":"Pop
+        Culture References","votes":22,"votes_plus":22,"votes_minus":0,"added_by":5739020556},{"series_id":45334600346,"category":"Prostitution","votes":2,"votes_plus":6,"votes_minus":4,"added_by":44469342448},{"series_id":45334600346,"category":"Realistic
+        Art Style","votes":5,"votes_plus":5,"votes_minus":0,"added_by":2095673730},{"series_id":45334600346,"category":"Rebellion\/s","votes":13,"votes_plus":13,"votes_minus":0,"added_by":44469342448},{"series_id":45334600346,"category":"Reflections
+        on Human Existence","votes":6,"votes_plus":7,"votes_minus":1,"added_by":2095673730},{"series_id":45334600346,"category":"Reunited
+        Friends","votes":3,"votes_plus":3,"votes_minus":0,"added_by":15249254197},{"series_id":45334600346,"category":"Robot\/s","votes":14,"votes_plus":14,"votes_minus":0,"added_by":44469342448},{"series_id":45334600346,"category":"Romantic
+        Subplot","votes":0,"votes_plus":2,"votes_minus":2,"added_by":2095673730},{"series_id":45334600346,"category":"Secret
+        Identity","votes":18,"votes_plus":18,"votes_minus":0,"added_by":44469342448},{"series_id":45334600346,"category":"Secret
+        Organization\/s","votes":21,"votes_plus":21,"votes_minus":0,"added_by":44469342448},{"series_id":45334600346,"category":"Time
+        Capsule","votes":14,"votes_plus":16,"votes_minus":2,"added_by":77798545367},{"series_id":45334600346,"category":"Time
+        Progression","votes":8,"votes_plus":8,"votes_minus":0,"added_by":2095673730},{"series_id":45334600346,"category":"Time
+        Skip","votes":41,"votes_plus":43,"votes_minus":2,"added_by":3693583381},{"series_id":45334600346,"category":"Tomboy\/s","votes":22,"votes_plus":27,"votes_minus":5,"added_by":70424420959},{"series_id":45334600346,"category":"Uncle-Niece
+        Relationship","votes":16,"votes_plus":17,"votes_minus":1,"added_by":44469342448},{"series_id":45334600346,"category":"Virus\/es","votes":18,"votes_plus":18,"votes_minus":0,"added_by":44469342448}],"latest_chapter":13,"forum_id":53326537522,"status":"22
+        Volumes (2000 - Complete)  \n11 Kanzenban (2016 - Complete)","licensed":true,"completed":true,"anime":{"start":null,"end":null},"related_series":[{"relation_id":84,"relation_type":"Sequel","related_series_id":64832756793,"related_series_name":"21
+        Seiki Shounen","related_series_url":"https:\/\/www.mangaupdates.com\/series\/ts7qzax\/21-seiki-shounen","triggered_by_relation_id":83},{"relation_id":39618,"relation_type":"Side
+        Story","related_series_id":5588513396,"related_series_name":"20 Seiki Shounen
+        no Wakiyaku","related_series_url":"https:\/\/www.mangaupdates.com\/series\/2kf98j8\/20-seiki-shounen-no-wakiyaku","triggered_by_relation_id":0},{"relation_id":42287,"relation_type":"Spin-Off","related_series_id":15829710487,"related_series_name":"20
+        Seiki Shounen Tanteidan","related_series_url":"https:\/\/www.mangaupdates.com\/series\/79slms7\/20-seiki-shounen-tanteidan","triggered_by_relation_id":0}],"authors":[{"name":"URASAWA
+        Naoki","author_id":44744005507,"url":"https:\/\/www.mangaupdates.com\/author\/kjzfblv\/urasawa-naoki","type":"Author"},{"name":"URASAWA
+        Naoki","author_id":44744005507,"url":"https:\/\/www.mangaupdates.com\/author\/kjzfblv\/urasawa-naoki","type":"Artist"}],"publishers":[{"publisher_name":"Shogakukan","publisher_id":60125126388,"url":"https:\/\/www.mangaupdates.com\/publisher\/rmcy4fo\/shogakukan","type":"Original","notes":""},{"publisher_name":"Viz","publisher_id":19696828225,"url":"https:\/\/www.mangaupdates.com\/publisher\/91qzdxd\/viz","type":"English","notes":"22
+        Vols - Complete; print | 11 Perfect Eds - Completed; print"}],"publications":[{"publication_name":"Big
+        Comic Spirits","publisher_name":"Shogakukan","publisher_id":60125126388}],"recommendations":[{"series_name":"Monster","series_url":"https:\/\/www.mangaupdates.com\/series\/x7a8kfp\/monster","series_id":72274276213,"series_image":{"url":{"original":"https:\/\/cdn.mangaupdates.com\/image\/i216517.png","thumb":"https:\/\/cdn.mangaupdates.com\/image\/thumb\/i216517.png"},"height":229,"width":160},"weight":143},{"series_name":"Pluto","series_url":"https:\/\/www.mangaupdates.com\/series\/gs4piok\/pluto","series_id":36529479380,"series_image":{"url":{"original":"https:\/\/cdn.mangaupdates.com\/image\/i425031.jpg","thumb":"https:\/\/cdn.mangaupdates.com\/image\/thumb\/i425031.jpg"},"height":225,"width":160},"weight":71},{"series_name":"Shin
+        Angyo Onshi","series_url":"https:\/\/www.mangaupdates.com\/series\/g05ej4n\/shin-angyo-onshi","series_id":34837593431,"series_image":{"url":{"original":"https:\/\/cdn.mangaupdates.com\/image\/i231290.jpg","thumb":"https:\/\/cdn.mangaupdates.com\/image\/thumb\/i231290.jpg"},"height":223,"width":160},"weight":66},{"series_name":"Vampire
+        Juujikai","series_url":"https:\/\/www.mangaupdates.com\/series\/3sukxlr\/vampire-juujikai","series_id":8274765087,"series_image":{"url":{"original":"https:\/\/cdn.mangaupdates.com\/image\/i335158.jpg","thumb":"https:\/\/cdn.mangaupdates.com\/image\/thumb\/i335158.jpg"},"height":250,"width":159},"weight":61},{"series_name":"Hagane
+        no Renkinjutsushi","series_url":"https:\/\/www.mangaupdates.com\/series\/8q91xb4\/hagane-no-renkinjutsushi","series_id":19001585632,"series_image":{"url":{"original":"https:\/\/cdn.mangaupdates.com\/image\/i513279.jpg","thumb":"https:\/\/cdn.mangaupdates.com\/image\/thumb\/i513279.jpg"},"height":400,"width":254},"weight":61}],"category_recommendations":[{"series_name":"Liu
+        Yao: The Revitalization of Fuyao Sect (Novel)","series_url":"https:\/\/www.mangaupdates.com\/series\/n35jtaz\/liu-yao-the-revitalization-of-fuyao-sect-novel","series_id":50256714779,"series_image":{"url":{"original":"https:\/\/cdn.mangaupdates.com\/image\/i266240.jpg","thumb":"https:\/\/cdn.mangaupdates.com\/image\/thumb\/i266240.jpg"},"height":224,"width":160},"weight":24310},{"series_name":"Clear
+        and Muddy Loss of Love (Novel)","series_url":"https:\/\/www.mangaupdates.com\/series\/me9os1d\/clear-and-muddy-loss-of-love-novel","series_id":48752010481,"series_image":{"url":{"original":"https:\/\/cdn.mangaupdates.com\/image\/i504413.jpg","thumb":"https:\/\/cdn.mangaupdates.com\/image\/thumb\/i504413.jpg"},"height":400,"width":285},"weight":21401},{"series_name":"The
+        King of Hell Is Unhappy","series_url":"https:\/\/www.mangaupdates.com\/series\/vuocglf\/the-king-of-hell-is-unhappy","series_id":69335129859,"series_image":{"url":{"original":"https:\/\/cdn.mangaupdates.com\/image\/i343502.jpg","thumb":"https:\/\/cdn.mangaupdates.com\/image\/thumb\/i343502.jpg"},"height":213,"width":160},"weight":21378},{"series_name":"The
+        Powerful Eunuch (Novel)","series_url":"https:\/\/www.mangaupdates.com\/series\/tsk6358\/the-powerful-eunuch-novel","series_id":64853617004,"series_image":{"url":{"original":"https:\/\/cdn.mangaupdates.com\/image\/i536517.jpg","thumb":"https:\/\/cdn.mangaupdates.com\/image\/thumb\/i536517.jpg"},"height":400,"width":225},"weight":21000},{"series_name":"Shinohara
+        Chie the Best Selection","series_url":"https:\/\/www.mangaupdates.com\/series\/mnae8rq\/shinohara-chie-the-best-selection","series_id":49297394150,"series_image":{"url":{"original":"https:\/\/cdn.mangaupdates.com\/image\/i40194.jpg","thumb":"https:\/\/cdn.mangaupdates.com\/image\/thumb\/i40194.jpg"},"height":236,"width":150},"weight":20421}],"rank":{"position":{"week":132,"month":133,"three_months":483,"six_months":717,"year":835},"old_position":{"week":131,"month":132,"three_months":132,"six_months":843,"year":1252},"lists":{"reading":1164,"wish":1925,"complete":3705,"unfinished":132,"custom":593}},"last_updated":{"timestamp":1786578151,"as_rfc3339":"2026-08-12T16:42:31-07:00","as_string":"August
+        12th, 2026 4:42pm PDT"},"admin":{"approved":true}}'
+    headers:
+      Content-Type:
+      - application/json
+      Date:
+      - Wed, 30 Sep 2026 22:24:52 GMT
+      Server:
+      - envoy
+      Transfer-Encoding:
+      - chunked
+      content-length:
+      - '16185'
+      strict-transport-security:
+      - max-age=16000000; includeSubDomains; preload;
+      x-envoy-upstream-service-time:
+      - '191'
+      x-frame-options:
+      - SAMEORIGIN
+    status:
+      code: 200
+      message: OK
+version: 1

@@ -1,0 +1,170 @@
+interactions:
+- request:
+    body: '{"grant_type": "client_credentials", "client_id": "REDACTED", "client_secret":
+      "REDACTED"}'
+    headers:
+      Accept:
+      - '*/*'
+      Accept-Encoding:
+      - gzip, deflate
+      Connection:
+      - keep-alive
+      Content-Length:
+      - '134'
+      Content-Type:
+      - application/json
+      User-Agent:
+      - python-requests/2.33.1
+    method: POST
+    uri: https://id.twitch.tv/oauth2/token
+  response:
+    body:
+      string: '{"access_token": "REDACTED", "expires_in": 4750620, "token_type": "bearer"}'
+    headers:
+      Access-Control-Allow-Origin:
+      - '*'
+      Alt-Svc:
+      - h3=":443"; ma=86400
+      Connection:
+      - keep-alive
+      Content-Length:
+      - '93'
+      Content-Type:
+      - application/json
+      Date:
+      - Wed, 30 Sep 2026 22:24:55 GMT
+      Strict-Transport-Security:
+      - max-age=300; includeSubDomains
+      Timing-Allow-Origin:
+      - https://www.twitch.tv
+      Vary:
+      - Accept-Encoding
+      - Origin
+      Via:
+      - 1.1 c0a0cdf5d61bf70d0fe50ab875ea5822.cloudfront.net (CloudFront)
+      X-Amz-Cf-Id:
+      - nln0o9Yw4xXh0NatDv2EtJQZ2pMsQoShgBHK9MFIFCIXhYceREqA7A==
+      X-Amz-Cf-Pop:
+      - DUS51-P6
+      X-Cache:
+      - Miss from cloudfront
+    status:
+      code: 200
+      message: OK
+- request:
+    body: query games "SearchResults" {fields name,cover.image_id;sort name asc;limit
+      24;offset 0;where name ~ *"Batman"* & game_type = (0,1,2,3,4,5,6,7,8,9,10) &
+      themes != (42);};query games/count "TotalCount" {where name ~ *"Batman"* & game_type
+      = (0,1,2,3,4,5,6,7,8,9,10) & themes != (42);};
+    headers:
+      Accept:
+      - '*/*'
+      Accept-Encoding:
+      - gzip, deflate
+      Connection:
+      - keep-alive
+      Content-Length:
+      - '284'
+      User-Agent:
+      - python-requests/2.33.1
+      authorization:
+      - REDACTED
+      client-id:
+      - REDACTED
+    method: POST
+    uri: https://api.igdb.com/v4/multiquery
+  response:
+    body:
+      string: "[\n  {\n    \"name\": \"SearchResults\",\n    \"result\": [\n      {\n
+        \       \"id\": 14288,\n        \"cover\": {\n          \"id\": 120439,\n
+        \         \"image_id\": \"co2kxj\"\n        },\n        \"name\": \"Batman\"\n
+        \     },\n      {\n        \"id\": 26457,\n        \"cover\": {\n          \"id\":
+        122812,\n          \"image_id\": \"co2mrg\"\n        },\n        \"name\":
+        \"Batman\"\n      },\n      {\n        \"id\": 131462,\n        \"cover\":
+        {\n          \"id\": 185776,\n          \"image_id\": \"co3zcg\"\n        },\n
+        \       \"name\": \"Batman\"\n      },\n      {\n        \"id\": 131964,\n
+        \       \"cover\": {\n          \"id\": 400210,\n          \"image_id\": \"co8ksy\"\n
+        \       },\n        \"name\": \"Batman\"\n      },\n      {\n        \"id\":
+        164313,\n        \"cover\": {\n          \"id\": 307380,\n          \"image_id\":
+        \"co6l6c\"\n        },\n        \"name\": \"Batman\"\n      },\n      {\n
+        \       \"id\": 198672,\n        \"cover\": {\n          \"id\": 370077,\n
+        \         \"image_id\": \"co7xjx\"\n        },\n        \"name\": \"Batman\"\n
+        \     },\n      {\n        \"id\": 198676,\n        \"cover\": {\n          \"id\":
+        229158,\n          \"image_id\": \"co4wti\"\n        },\n        \"name\":
+        \"Batman\"\n      },\n      {\n        \"id\": 200135,\n        \"cover\":
+        {\n          \"id\": 370059,\n          \"image_id\": \"co7xjf\"\n        },\n
+        \       \"name\": \"Batman\"\n      },\n      {\n        \"id\": 214896,\n
+        \       \"cover\": {\n          \"id\": 278464,\n          \"image_id\": \"co5yv4\"\n
+        \       },\n        \"name\": \"Batman\"\n      },\n      {\n        \"id\":
+        304097,\n        \"cover\": {\n          \"id\": 386742,\n          \"image_id\":
+        \"co8aeu\"\n        },\n        \"name\": \"Batman\"\n      },\n      {\n
+        \       \"id\": 500,\n        \"cover\": {\n          \"id\": 87715,\n          \"image_id\":
+        \"co1voj\"\n        },\n        \"name\": \"Batman: Arkham Asylum\"\n      },\n
+        \     {\n        \"id\": 43018,\n        \"cover\": {\n          \"id\": 185939,\n
+        \         \"image_id\": \"co3zgz\"\n        },\n        \"name\": \"Batman:
+        Arkham Asylum - Collector\\u0027s Edition\"\n      },\n      {\n        \"id\":
+        27862,\n        \"cover\": {\n          \"id\": 87716,\n          \"image_id\":
+        \"co1vok\"\n        },\n        \"name\": \"Batman: Arkham Asylum - Game of
+        the Year Edition\"\n      },\n      {\n        \"id\": 501,\n        \"cover\":
+        {\n          \"id\": 87713,\n          \"image_id\": \"co1voh\"\n        },\n
+        \       \"name\": \"Batman: Arkham City\"\n      },\n      {\n        \"id\":
+        26116,\n        \"cover\": {\n          \"id\": 44255,\n          \"image_id\":
+        \"o2mlouwyfpx3etbhduyd\"\n        },\n        \"name\": \"Batman: Arkham City
+        - Catwoman Bundle\"\n      },\n      {\n        \"id\": 43019,\n        \"cover\":
+        {\n          \"id\": 119889,\n          \"image_id\": \"co2ki9\"\n        },\n
+        \       \"name\": \"Batman: Arkham City - Collector\\u0027s Edition\"\n      },\n
+        \     {\n        \"id\": 21704,\n        \"cover\": {\n          \"id\": 119890,\n
+        \         \"image_id\": \"co2kia\"\n        },\n        \"name\": \"Batman:
+        Arkham City - Game of the Year Edition\"\n      },\n      {\n        \"id\":
+        18442,\n        \"cover\": {\n          \"id\": 507871,\n          \"image_id\":
+        \"coavvj\"\n        },\n        \"name\": \"Batman: Arkham City - Harley Quinn\\u0027s
+        Revenge\"\n      },\n      {\n        \"id\": 77258,\n        \"cover\": {\n
+        \         \"id\": 185782,\n          \"image_id\": \"co3zcm\"\n        },\n
+        \       \"name\": \"Batman: Arkham City Lockdown\"\n      },\n      {\n        \"id\":
+        138112,\n        \"cover\": {\n          \"id\": 185938,\n          \"image_id\":
+        \"co3zgy\"\n        },\n        \"name\": \"Batman: Arkham City - The Arkham
+        Bundle\"\n      },\n      {\n        \"id\": 138185,\n        \"cover\": {\n
+        \         \"id\": 113721,\n          \"image_id\": \"co2fqx\"\n        },\n
+        \       \"name\": \"Batman: Arkham City - Ultimate Edition\"\n      },\n      {\n
+        \       \"id\": 112659,\n        \"cover\": {\n          \"id\": 415318,\n
+        \         \"image_id\": \"co8wgm\"\n        },\n        \"name\": \"Batman:
+        Arkham Collection\"\n      },\n      {\n        \"id\": 5503,\n        \"cover\":
+        {\n          \"id\": 487955,\n          \"image_id\": \"coagib\"\n        },\n
+        \       \"name\": \"Batman: Arkham Knight\"\n      },\n      {\n        \"id\":
+        15530,\n        \"cover\": {\n          \"id\": 220499,\n          \"image_id\":
+        \"co4q4z\"\n        },\n        \"name\": \"Batman: Arkham Knight - A Flip
+        of a Coin\"\n      }\n    ]\n  },\n  {\n    \"name\": \"TotalCount\",\n    \"count\":
+        162\n  }\n]"
+    headers:
+      Connection:
+      - keep-alive
+      Content-Type:
+      - application/json
+      Date:
+      - Wed, 30 Sep 2026 22:24:56 GMT
+      Via:
+      - 1.1 3e8231224892d72567446c12b6d2ab8a.cloudfront.net (CloudFront)
+      X-Amz-Cf-Id:
+      - vAIpaBcPDE-kCo0pXlDPVAxXi7qTcx79WPz31UEtW7PvBZT7ChNbaA==
+      X-Amz-Cf-Pop:
+      - DUS51-P6
+      X-Amzn-Trace-Id:
+      - Root=1-6abd8c37-79ed2c3c6359299a22194fe7
+      X-Cache:
+      - Miss from cloudfront
+      X-Pool:
+      - slow
+      content-length:
+      - '4102'
+      x-amz-apigw-id:
+      - EiLY0EDzPHcEoyw=
+      x-amzn-Remapped-Content-Length:
+      - '699'
+      x-amzn-Remapped-Date:
+      - Wed, 30 Sep 2026 22:24:56 GMT
+      x-amzn-RequestId:
+      - 44ecea69-0b16-4c50-9341-b04f57b7dfd3
+    status:
+      code: 200
+      message: OK
+version: 1

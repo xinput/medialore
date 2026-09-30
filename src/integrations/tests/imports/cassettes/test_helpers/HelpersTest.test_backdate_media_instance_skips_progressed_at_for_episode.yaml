@@ -1,0 +1,191 @@
+interactions:
+- request:
+    body: null
+    headers:
+      Accept:
+      - '*/*'
+      Accept-Encoding:
+      - gzip, deflate
+      Connection:
+      - keep-alive
+      User-Agent:
+      - python-requests/2.33.1
+    method: GET
+    uri: https://api.themoviedb.org/3/tv/2?api_key=REDACTED&append_to_response=recommendations%2Cexternal_ids%2Cwatch%2Fproviders%2Ctranslations&language=en
+  response:
+    body:
+      string: "{\"adult\":false,\"backdrop_path\":\"/7M0huD4pLqe15c3VSxBMCqzFMSW.jpg\",\"created_by\":[{\"id\":19303,\"credit_id\":\"52532e3219c29579400013ab\",\"name\":\"Kevin
+        Smith\",\"original_name\":\"Kevin Smith\",\"gender\":2,\"profile_path\":\"/g8sC36zUTkSTh7y9HjWa4Rbr0JP.jpg\"},{\"id\":57407,\"credit_id\":\"52532e3219c295794000136f\",\"name\":\"David
+        Mandel\",\"original_name\":\"David Mandel\",\"gender\":2,\"profile_path\":\"/beom0HmSu1sP5YWo6JHETDFtTj0.jpg\"},{\"id\":20503,\"credit_id\":\"52532e3219c29579400013a5\",\"name\":\"Scott
+        Mosier\",\"original_name\":\"Scott Mosier\",\"gender\":2,\"profile_path\":\"/tuRQwgHYG4iAQXxU3R1CLPnto0w.jpg\"}],\"episode_run_time\":[22],\"first_air_date\":\"2000-05-31\",\"genres\":[{\"id\":16,\"name\":\"Animation\"},{\"id\":35,\"name\":\"Comedy\"}],\"homepage\":\"\",\"id\":2,\"in_production\":false,\"languages\":[\"en\"],\"last_air_date\":\"2002-12-22\",\"last_episode_to_air\":{\"id\":1130478,\"name\":\"The
+        Last Episode Ever!\",\"overview\":\"The guys' day slacking off at the Quick
+        Stop is derailed by a spoof of \\\"The Matrix,\\\" a carnival riot and a trip
+        through the minds of their illustrators.\",\"vote_average\":6.222,\"vote_count\":9,\"air_date\":\"2002-12-22\",\"episode_number\":6,\"episode_type\":\"finale\",\"production_code\":\"\",\"runtime\":22,\"season_number\":1,\"show_id\":2,\"still_path\":\"/xhbjqZWbMaHKGdvm9M46JN0crRV.jpg\"},\"name\":\"Clerks\",\"next_episode_to_air\":null,\"networks\":[{\"id\":2,\"logo_path\":\"/2uy2ZWcplrSObIyt4x0Y9rkG6qO.png\",\"name\":\"ABC\",\"origin_country\":\"US\"},{\"id\":47,\"logo_path\":\"/6ooPjtXufjsoskdJqj6pxuvHEno.png\",\"name\":\"Comedy
+        Central\",\"origin_country\":\"US\"}],\"number_of_episodes\":6,\"number_of_seasons\":1,\"origin_country\":[\"US\"],\"original_language\":\"en\",\"original_name\":\"Clerks\",\"overview\":\"The
+        continuing adventures of store clerks Dante and Randal, who try to make the
+        best of their menial labor, with no help from Jay and Silent Bob.\",\"popularity\":13.1429,\"poster_path\":\"/xunXvzFlkf1GGgMkCySA9CCFumB.jpg\",\"production_companies\":[{\"id\":1558,\"logo_path\":\"/wwaKUcOENHix2jxLfFBfNkCtOEQ.png\",\"name\":\"Touchstone
+        Television\",\"origin_country\":\"US\"},{\"id\":16934,\"logo_path\":\"/avyTgdxs372vSnOAPt7isdnzIWQ.png\",\"name\":\"View
+        Askew Productions\",\"origin_country\":\"US\"},{\"id\":90044,\"logo_path\":null,\"name\":\"Woltz
+        International Pictures Corporation\",\"origin_country\":\"\"},{\"id\":14,\"logo_path\":\"/m6AHu84oZQxvq7n1rsvMNJIAsMu.png\",\"name\":\"Miramax\",\"origin_country\":\"US\"}],\"production_countries\":[{\"iso_3166_1\":\"US\",\"name\":\"United
+        States of America\"}],\"seasons\":[{\"air_date\":null,\"episode_count\":7,\"id\":2328128,\"name\":\"Specials\",\"overview\":\"\",\"poster_path\":null,\"season_number\":0,\"vote_average\":0.0},{\"air_date\":\"2000-05-31\",\"episode_count\":6,\"id\":2328127,\"name\":\"Season
+        1\",\"overview\":\"\",\"poster_path\":\"/qhKzJcAz9AhxZstTAsLu2lulbVY.jpg\",\"season_number\":1,\"vote_average\":6.3}],\"softcore\":false,\"spoken_languages\":[{\"english_name\":\"English\",\"iso_639_1\":\"en\",\"name\":\"English\"}],\"status\":\"Canceled\",\"tagline\":\"The
+        costumer is always wrong.\",\"type\":\"Scripted\",\"vote_average\":7.2,\"vote_count\":131,\"recommendations\":{\"page\":1,\"results\":[{\"adult\":false,\"backdrop_path\":\"/f1w0WaBPDVXL1U6rH5TwHll7C8Z.jpg\",\"id\":42370,\"name\":\"Unsupervised\",\"original_name\":\"Unsupervised\",\"overview\":\"15-year-old
+        best friends Gary and Joel try to navigate teenage life while also trying
+        to do the right thing without the help of any parental supervision.\",\"poster_path\":\"/i8m1BIJCoDi0WUAncm9PkYJbTqY.jpg\",\"media_type\":\"tv\",\"original_language\":\"en\",\"genre_ids\":[16,35],\"popularity\":10.4231,\"first_air_date\":\"2012-01-19\",\"softcore\":false,\"vote_average\":6.6,\"vote_count\":27,\"origin_country\":[\"US\"]},{\"adult\":false,\"backdrop_path\":\"/8yF2AzMBDYQpCFgaZrSftDdy8Dw.jpg\",\"id\":39680,\"name\":\"China,
+        IL\",\"original_name\":\"China, IL\",\"overview\":\"The absurdist legacy of
+        the worst college in America is set to unfold, as the Professor Brothers,
+        Steve and Frank Smith, alongside their colleagues, deal with life, each other,
+        and the nagging responsibility of their collegiate duties, whether slamming
+        drinks during lectures or finding any possible excuse not to teach.\",\"poster_path\":\"/gxzKGspzftXVmhIquL2tYdt9ZU5.jpg\",\"media_type\":\"tv\",\"original_language\":\"en\",\"genre_ids\":[16,35],\"popularity\":21.6875,\"first_air_date\":\"2011-10-02\",\"softcore\":false,\"vote_average\":6.9,\"vote_count\":31,\"origin_country\":[\"US\"]},{\"adult\":false,\"backdrop_path\":\"/tX06AmOp8ahhLbsBk7a1OtmlcQg.jpg\",\"id\":133808,\"name\":\"Ten
+        Year Old Tom\",\"original_name\":\"Ten Year Old Tom\",\"overview\":\"The misadventures
+        of an average kid as he contends with questionable guidance from the well-meaning
+        grownups around him.\",\"poster_path\":\"/mayaOgDJUn6c5ZbVPpH6OnCZGYX.jpg\",\"media_type\":\"tv\",\"original_language\":\"en\",\"genre_ids\":[16,35],\"popularity\":9.0431,\"first_air_date\":\"2021-09-30\",\"softcore\":false,\"vote_average\":6.9,\"vote_count\":26,\"origin_country\":[\"US\"]},{\"adult\":false,\"backdrop_path\":\"/auIUbmEfsYp1IrsKpP3a6x4QKti.jpg\",\"id\":32351,\"name\":\"Ugly
+        Americans\",\"original_name\":\"Ugly Americans\",\"overview\":\"Social worker
+        Mark Lilly helps new citizens\u2014both human and \\\"other\\\"\u2014begin
+        the process of adapting to life in the Big Apple, but his coworkers, demonic
+        bureaucrat Twayne, drunken wizard Leonard Powers, surly law enforcement head
+        Frank Grimes & his girlfriend, Callie, don't make it easy.\",\"poster_path\":\"/lGwH9KWYhU16ZYyNX7mz30M0J1U.jpg\",\"media_type\":\"tv\",\"original_language\":\"en\",\"genre_ids\":[16,35],\"popularity\":14.2254,\"first_air_date\":\"2010-03-17\",\"softcore\":false,\"vote_average\":8.191,\"vote_count\":682,\"origin_country\":[\"US\"]},{\"adult\":false,\"backdrop_path\":\"/5QWdGKrPWJQ3WcafuYA2PXL6uQG.jpg\",\"id\":251,\"name\":\"Aqua
+        Teen Hunger Force\",\"original_name\":\"Aqua Teen Hunger Force\",\"overview\":\"The
+        surreal adventures of three anthropomorphic fast food items: Master Shake,
+        Frylock and Meatwad, and their human nextdoor neighbor, Carl Brutananadilewski.\",\"poster_path\":\"/jCWOkfMLsT2sGHadCkmR65MWtJu.jpg\",\"media_type\":\"tv\",\"original_language\":\"en\",\"genre_ids\":[16,35],\"popularity\":47.7563,\"first_air_date\":\"2000-12-30\",\"softcore\":false,\"vote_average\":7.556,\"vote_count\":266,\"origin_country\":[\"US\"]},{\"adult\":false,\"backdrop_path\":\"/kWAOFPCUIN4AOagMHUZgvpN9ngx.jpg\",\"id\":7985,\"name\":\"Seth
+        MacFarlane's Cavalcade of Cartoon Comedy\",\"original_name\":\"Seth MacFarlane's
+        Cavalcade of Cartoon Comedy\",\"overview\":\"Seth MacFarlane's Cavalcade of
+        Cartoon Comedy is an American cartoon web series created by Seth MacFarlane.
+        The series is based on the cutaway jokes on Family Guy.\",\"poster_path\":\"/fqF6s89GdSyHTwuI4seqBrvapHR.jpg\",\"media_type\":\"tv\",\"original_language\":\"en\",\"genre_ids\":[16,35],\"popularity\":13.1089,\"first_air_date\":\"2008-09-10\",\"softcore\":false,\"vote_average\":5.9,\"vote_count\":36,\"origin_country\":[\"US\"]},{\"adult\":false,\"backdrop_path\":\"/lupHqKwfIY4J1D5RuePwmimypvO.jpg\",\"id\":1542,\"name\":\"Frisky
+        Dingo\",\"original_name\":\"Frisky Dingo\",\"overview\":\"Alien supervillain
+        Killface wants to destroy Earth. Billionaire playboy Xander Crews realizes
+        he can make more money if he stops him. Who will win?\",\"poster_path\":\"/htOTzAqXEuf5rmqmmcHJG6avqde.jpg\",\"media_type\":\"tv\",\"original_language\":\"en\",\"genre_ids\":[16,35],\"popularity\":7.1558,\"first_air_date\":\"2006-10-16\",\"softcore\":false,\"vote_average\":7.5,\"vote_count\":75,\"origin_country\":[\"US\"]},{\"adult\":false,\"backdrop_path\":\"/3gTIwbdGPE5d448o0dqOtYeDXBx.jpg\",\"id\":539,\"name\":\"Squidbillies\",\"original_name\":\"Squidbillies\",\"overview\":\"Squidbillies
+        is an animated television series about the Cuylers, an impoverished family
+        of anthropomorphic hillbilly mud squids living in the Appalachian region of
+        Georgia's mountains. The show is produced by Williams Street Studios for the
+        Adult Swim programming block of Cartoon Network and premiered on October 16,
+        2005. It is written by Dave Willis, co-creator of Aqua Teen Hunger Force,
+        and Jim Fortier, previously of The Brak Show, both of whom worked on the Adult
+        Swim series Space Ghost Coast to Coast. The animation is done by Awesome Incorporated,
+        with background design by Ben Prisk.\",\"poster_path\":\"/ffXx3qq4eopQMof6M26tZ2yiiT3.jpg\",\"media_type\":\"tv\",\"original_language\":\"en\",\"genre_ids\":[35,16],\"popularity\":24.555,\"first_air_date\":\"2005-10-16\",\"softcore\":false,\"vote_average\":6.9,\"vote_count\":88,\"origin_country\":[\"US\"]},{\"adult\":false,\"backdrop_path\":\"/w4UW17diTNFMui2yHR3SaH0Bqld.jpg\",\"id\":5921,\"name\":\"The
+        Life & Times of Tim\",\"original_name\":\"The Life & Times of Tim\",\"overview\":\"This
+        show is about a hapless man in his mid-20's named Tim who lives in New York
+        City with his girlfriend Amy. Throughout the series, Tim constantly finds
+        himself in increasingly awkward situations in both his work and personal life.\",\"poster_path\":\"/rbMgK2e5HuOMqHFqBMDMahU7h4S.jpg\",\"media_type\":\"tv\",\"original_language\":\"en\",\"genre_ids\":[16,35],\"popularity\":13.6048,\"first_air_date\":\"2008-09-28\",\"softcore\":false,\"vote_average\":7.3,\"vote_count\":43,\"origin_country\":[\"US\"]},{\"adult\":false,\"backdrop_path\":\"/mofoDq8K1tvhSKE00NrlLkS7Mrg.jpg\",\"id\":709,\"name\":\"Robot
+        Chicken\",\"original_name\":\"Robot Chicken\",\"overview\":\"A series of pop-culture
+        parodies using stop-motion animation of toys, action figures and dolls. The
+        title character was an ordinary chicken until he was run down by a car and
+        subsequently brought back to life in cyborg form by mad scientist Fritz Huhnmorder,
+        who tortures Robot Chicken by forcing him to watch a random selection of TV
+        shows, the sketches that make up the body of each episode.\",\"poster_path\":\"/x5O2W1JulF0TM16HEITgVNML3KS.jpg\",\"media_type\":\"tv\",\"original_language\":\"en\",\"genre_ids\":[35,16],\"popularity\":92.856,\"first_air_date\":\"2005-02-20\",\"softcore\":false,\"vote_average\":7.6,\"vote_count\":594,\"origin_country\":[\"US\"]},{\"adult\":false,\"backdrop_path\":\"/nLaF4UJbjotJzXhTZWUJgD7FeFI.jpg\",\"id\":653,\"name\":\"Metalocalypse\",\"original_name\":\"Metalocalypse\",\"overview\":\"Part-American,
+        part-Scandinavian death-metal band Dethklok has a lingering effect on its
+        fans, who take the words seriously and do anything Dethklok lyrics say. The
+        government fears the band's influence and sets out to destroy it by covert
+        means; for example, by sending military pharmaceutical psychotropic drug manufacturers.
+        Deemed sociopaths for tossing hot coffee at their concert attendees, two of
+        the band members are alcoholics, and they all have self-esteem issues.\",\"poster_path\":\"/aJ8e3EjggpnnGOPjLRUka6lt1Ly.jpg\",\"media_type\":\"tv\",\"original_language\":\"en\",\"genre_ids\":[16,35],\"popularity\":20.4622,\"first_air_date\":\"2006-08-06\",\"softcore\":false,\"vote_average\":7.6,\"vote_count\":228,\"origin_country\":[\"US\"]},{\"adult\":false,\"backdrop_path\":\"/auLT0EPtqtt5MwryoC2MoAG595F.jpg\",\"id\":300480,\"name\":\"Ricky
+        Gervais Alley Cats\",\"original_name\":\"Ricky Gervais Alley Cats\",\"overview\":\"Outrageous
+        misadventures run wild as feral cats cause chaos on the streets in this no-holds-barred
+        animated comedy from Ricky Gervais.\",\"poster_path\":\"/jhee1jS4AGZ7C5mZoN2czLt4BKk.jpg\",\"media_type\":\"tv\",\"original_language\":\"en\",\"genre_ids\":[16,35],\"popularity\":12.3963,\"first_air_date\":\"2026-08-07\",\"softcore\":false,\"vote_average\":7.9,\"vote_count\":65,\"origin_country\":[\"GB\"]},{\"adult\":false,\"backdrop_path\":\"/63DQweR1Z8ZPVil0R72wAV836Vm.jpg\",\"id\":4590,\"name\":\"The
+        PJs\",\"original_name\":\"The PJs\",\"overview\":\"Thurgood Stubbs lives with
+        his wife, Muriel, in the Lawrence Hilton-Jacobs housing project, where he
+        is the superintendent. This animated comedy follows the adventures of the
+        Subbs and their friends, while taking a satirical view of the ups and downs
+        of life in a big-city housing project.\",\"poster_path\":\"/ktWIazs5psPUysf73v4UsbuSblv.jpg\",\"media_type\":\"tv\",\"original_language\":\"en\",\"genre_ids\":[16,35],\"popularity\":20.316,\"first_air_date\":\"1999-01-10\",\"softcore\":false,\"vote_average\":6.9,\"vote_count\":50,\"origin_country\":[\"US\"]},{\"adult\":false,\"backdrop_path\":\"/ldInzmy1Z7MfQ4kB36aymBVde8e.jpg\",\"id\":104127,\"name\":\"Crossing
+        Swords\",\"original_name\":\"Crossing Swords\",\"overview\":\"Goodhearted
+        hero wannabe Patrick lands his dream job as a squire, only to learn the royal
+        castle is a corrupt hornet\u2019s nest of horny monarchs, crooks and charlatans.
+        War, murder, full frontal nudity\u2014who knew brightly colored peg people
+        led such exciting lives?\",\"poster_path\":\"/l3jSJcrXTcXK1ibq7vM4GPDGSrk.jpg\",\"media_type\":\"tv\",\"original_language\":\"en\",\"genre_ids\":[35,16],\"popularity\":9.4413,\"first_air_date\":\"2020-06-12\",\"softcore\":false,\"vote_average\":6.2,\"vote_count\":45,\"origin_country\":[\"US\"]},{\"adult\":false,\"backdrop_path\":\"/64j3QBLDvPE5VXU8yUboVmuy9Sn.jpg\",\"id\":121567,\"name\":\"Koala
+        Man\",\"original_name\":\"Koala Man\",\"overview\":\"A powerless superhero
+        and family patriarch in an Australian suburb lives a not-so-secret identity
+        as Koala Man while possessing a burning passion to snuff out petty crime and
+        bring order the community.\",\"poster_path\":\"/omhNXYjGpx0d3ovdTSLh27XjXCa.jpg\",\"media_type\":\"tv\",\"original_language\":\"en\",\"genre_ids\":[16,35],\"popularity\":7.6873,\"first_air_date\":\"2023-01-09\",\"softcore\":false,\"vote_average\":6.6,\"vote_count\":50,\"origin_country\":[\"US\"]},{\"adult\":false,\"backdrop_path\":\"/1RdheGaykWq2q8W95vkb8dK24mG.jpg\",\"id\":79478,\"name\":\"Gary
+        and His Demons\",\"original_name\":\"Gary and His Demons\",\"overview\":\"Gary
+        is a cantankerous, aging demon slayer who has nothing left to lose. Burdened
+        by his \u201Cchosen one\u201D status and backed by a team of specialists he
+        can\u2019t relate to, Gary struggles to keep interest in the Earth-saving
+        duty he never asked for and doesn\u2019t want.\",\"poster_path\":\"/wN6EU9KJ2K8fwFASuwDPWrAXkTn.jpg\",\"media_type\":\"tv\",\"original_language\":\"en\",\"genre_ids\":[16,35],\"popularity\":6.1814,\"first_air_date\":\"2018-04-15\",\"softcore\":false,\"vote_average\":7.6,\"vote_count\":32,\"origin_country\":[\"CA\",\"US\"]},{\"adult\":false,\"backdrop_path\":\"/7wNAI5XptD8t9JNP6i9qfbtRS8J.jpg\",\"id\":35305,\"name\":\"The
+        Ricky Gervais Show\",\"original_name\":\"The Ricky Gervais Show\",\"overview\":\"The
+        Ricky Gervais Show is an American cartoon series produced for and broadcast
+        by HBO and Channel 4. The series is an animated version of the popular British
+        audio podcasts and audiobooks of the same name, which feature Ricky Gervais
+        and Stephen Merchant, along with colleague and friend Karl Pilkington, talking
+        about various subjects behind the microphone. The TV show consists of past
+        audio recordings of these unscripted \\\"pointless conversations,\\\" with
+        animation drawn in a style similar to classic era Hanna-Barbera cartoons,
+        presenting jokes and situations in a literal context.\\n\\nThe animated Ricky
+        Gervais Show has aired 39 episodes across three seasons since it premiered
+        in 2010. There were some plans for a possible fourth season which would have
+        used newly recorded audio, but this was shelved in June 2012. Series 3 of
+        The Ricky Gervais Show premiered on 20 April 2012 on HBO, and on 8 May 2012
+        on E4.\",\"poster_path\":\"/17pjo5C1TO6PxfEtMAZX31byHRN.jpg\",\"media_type\":\"tv\",\"original_language\":\"en\",\"genre_ids\":[35,16],\"popularity\":6.5802,\"first_air_date\":\"2010-02-19\",\"softcore\":false,\"vote_average\":7.2,\"vote_count\":125,\"origin_country\":[\"US\"]},{\"adult\":false,\"backdrop_path\":\"/eqZjZGHa1mZYBPHUHOX2LSzzCsS.jpg\",\"id\":262375,\"name\":\"Long
+        Story Short\",\"original_name\":\"Long Story Short\",\"overview\":\"From the
+        creator of \\\"BoJack Horseman\\\" comes this animated comedy about a family
+        over time, following siblings from childhood to adulthood and back again.\",\"poster_path\":\"/22nh2kTuFpitrqTxxixhWjxEqFa.jpg\",\"media_type\":\"tv\",\"original_language\":\"en\",\"genre_ids\":[35,16],\"popularity\":12.1235,\"first_air_date\":\"2025-08-22\",\"softcore\":false,\"vote_average\":7.5,\"vote_count\":41,\"origin_country\":[\"US\"]},{\"adult\":false,\"backdrop_path\":\"/8cyWBLWZDJIypCwyW4IszhKIEJE.jpg\",\"id\":133903,\"name\":\"Marvel's
+        Hit-Monkey\",\"original_name\":\"Marvel's Hit-Monkey\",\"overview\":\"After
+        a high-profile political assassination goes sideways, an injured hitman hides
+        out amongst a tribe of snow monkeys in the mountains of Japan.\",\"poster_path\":\"/1aK7hApRSDUv8xxDQXyQil7qBjN.jpg\",\"media_type\":\"tv\",\"original_language\":\"en\",\"genre_ids\":[16,10759],\"popularity\":14.041,\"first_air_date\":\"2021-11-17\",\"softcore\":false,\"vote_average\":7.8,\"vote_count\":206,\"origin_country\":[\"US\"]},{\"adult\":false,\"backdrop_path\":\"/zc0mxafWd2q99E5UCXcyXNn6U7M.jpg\",\"id\":122486,\"name\":\"Birdgirl\",\"original_name\":\"Birdgirl\",\"overview\":\"After
+        being named CEO of the world's largest and most non-sensical corporation,
+        Sebben & Sebben, Judy Ken Sebben aka Birdgirl has to find a way to maintain
+        her work/superhero life balance.\",\"poster_path\":\"/vL4O0WQG4P4O8MpbmIRrVUFNMGC.jpg\",\"media_type\":\"tv\",\"original_language\":\"en\",\"genre_ids\":[16,35],\"popularity\":5.0547,\"first_air_date\":\"2021-04-05\",\"softcore\":false,\"vote_average\":5.9,\"vote_count\":27,\"origin_country\":[\"US\"]}],\"total_pages\":24,\"total_results\":463},\"external_ids\":{\"imdb_id\":\"tt0210413\",\"freebase_mid\":\"/m/07gwr6\",\"freebase_id\":\"/en/clerks_the_animated_series\",\"tvdb_id\":71745,\"tvrage_id\":null,\"wikidata_id\":\"Q5131898\",\"facebook_id\":null,\"instagram_id\":null,\"twitter_id\":null},\"watch/providers\":{\"results\":{\"US\":{\"link\":\"https://www.themoviedb.org/tv/2-clerks/watch?locale=US\",\"buy\":[{\"logo_path\":\"/qdEGArH3lKfFnAtYXMkSYk5wxuG.png\",\"provider_id\":2,\"provider_name\":\"Apple
+        TV Store\",\"display_priority\":9}]}}},\"translations\":{\"translations\":[{\"iso_3166_1\":\"US\",\"iso_639_1\":\"en\",\"name\":\"English\",\"english_name\":\"English\",\"data\":{\"name\":\"\",\"overview\":\"The
+        continuing adventures of store clerks Dante and Randal, who try to make the
+        best of their menial labor, with no help from Jay and Silent Bob.\",\"homepage\":\"\",\"tagline\":\"The
+        costumer is always wrong.\"}},{\"iso_3166_1\":\"CN\",\"iso_639_1\":\"zh\",\"name\":\"\u666E\u901A\u8BDD\",\"english_name\":\"Mandarin\",\"data\":{\"name\":\"\",\"overview\":\"\",\"homepage\":\"\",\"tagline\":\"\"}},{\"iso_3166_1\":\"FR\",\"iso_639_1\":\"fr\",\"name\":\"Fran\xE7ais\",\"english_name\":\"French\",\"data\":{\"name\":\"\",\"overview\":\"Clerks
+        est une sitcom anim\xE9e am\xE9ricaine bas\xE9e sur la com\xE9die du m\xEAme
+        nom de 1994 de Kevin Smith. Il a \xE9t\xE9 d\xE9velopp\xE9 pour la t\xE9l\xE9vision
+        par Smith, le producteur partenaire de Smith, Scott Mosier, et l'ancien \xE9crivain
+        de Seinfeld, David Mandel, avec des conceptions de personnages de Stephen
+        Silver.\",\"homepage\":\"\",\"tagline\":\"\"}},{\"iso_3166_1\":\"RU\",\"iso_639_1\":\"ru\",\"name\":\"P\u0443\u0441\u0441\u043A\u0438\u0439\",\"english_name\":\"Russian\",\"data\":{\"name\":\"\u041A\u043B\u0435\u0440\u043A\u0438\",\"overview\":\"\",\"homepage\":\"\",\"tagline\":\"\"}},{\"iso_3166_1\":\"UA\",\"iso_639_1\":\"uk\",\"name\":\"\u0423\u043A\u0440\u0430\u0457\u043D\u0441\u044C\u043A\u0438\u0439\",\"english_name\":\"Ukrainian\",\"data\":{\"name\":\"\",\"overview\":\"\u041F\u0440\u043E\u0434\u043E\u0432\u0436\u0435\u043D\u043D\u044F
+        \u043F\u0440\u0438\u0433\u043E\u0434 \u043F\u0440\u043E\u0434\u0430\u0432\u0446\u0456\u0432
+        \u0414\u0430\u043D\u0442\u0435 \u0456 \u0420\u0435\u043D\u0434\u0435\u043B\u0430,
+        \u044F\u043A\u0456 \u043D\u0430\u043C\u0430\u0433\u0430\u044E\u0442\u044C\u0441\u044F
+        \u044F\u043A\u043D\u0430\u0439\u043A\u0440\u0430\u0449\u0435 \u0432\u0438\u043A\u043E\u043D\u0443\u0432\u0430\u0442\u0438
+        \u0441\u0432\u043E\u044E \u0447\u043E\u0440\u043D\u0443 \u0440\u043E\u0431\u043E\u0442\u0443
+        \u0431\u0435\u0437 \u0434\u043E\u043F\u043E\u043C\u043E\u0433\u0438 \u0414\u0436\u0435\u044F
+        \u0456 \u041C\u043E\u0432\u0447\u0430\u0437\u043D\u043E\u0433\u043E \u0411\u043E\u0431\u0430.\",\"homepage\":\"\",\"tagline\":\"\"}},{\"iso_3166_1\":\"NL\",\"iso_639_1\":\"nl\",\"name\":\"Nederlands\",\"english_name\":\"Dutch\",\"data\":{\"name\":\"\",\"overview\":\"Vervolg
+        van de avonturen van verkopers Dante en Rendel, die zonder de hulp van Jay
+        en Silent Bob hun vuile werk zo goed mogelijk proberen op te knappen.\",\"homepage\":\"\",\"tagline\":\"\"}},{\"iso_3166_1\":\"DE\",\"iso_639_1\":\"de\",\"name\":\"Deutsch\",\"english_name\":\"German\",\"data\":{\"name\":\"\",\"overview\":\"Die
+        fortlaufenden Abenteuer der Ladenangestellten Dante und Randal, die versuchen,
+        das Beste aus ihrer einfachen Arbeit zu machen\",\"homepage\":\"\",\"tagline\":\"\"}},{\"iso_3166_1\":\"BR\",\"iso_639_1\":\"pt\",\"name\":\"Portugu\xEAs\",\"english_name\":\"Portuguese\",\"data\":{\"name\":\"Clerks\",\"overview\":\"As
+        aventuras continuam para os balconistas Dante e Randal, que tentam tirar o
+        melhor proveito de seu trabalho bra\xE7al, sem nenhuma ajuda de Jay e Silent
+        Bob.\",\"homepage\":\"\",\"tagline\":\"\"}}]}}"
+    headers:
+      Age:
+      - '3717'
+      Alt-Svc:
+      - h3=":443"; ma=86400
+      Cache-Control:
+      - public, max-age=19464
+      Connection:
+      - keep-alive
+      Content-Type:
+      - application/json;charset=utf-8
+      Date:
+      - Wed, 30 Sep 2026 21:33:55 GMT
+      ETag:
+      - W/"f06dd52eb0f7d4f1dad198108d8a2481"
+      Server:
+      - openresty
+      Transfer-Encoding:
+      - chunked
+      Vary:
+      - accept-encoding
+      - Origin
+      Via:
+      - 1.1 268679e7d17267a1a7a03722822fb800.cloudfront.net (CloudFront)
+      X-Amz-Cf-Id:
+      - u0nAMiEGC80Qc9l0ZM4cS32gzhBb-EE78gCDlY5q0-xXmp3UAUa2cA==
+      X-Amz-Cf-Pop:
+      - DUS51-P2
+      X-Cache:
+      - Hit from cloudfront
+      X-Gateway-Cache-Status:
+      - MISS
+      content-length:
+      - '19282'
+      x-az:
+      - us-east-1b
+      x-task-id:
+      - d24935f9beb1483491264cfbe642dd53
+    status:
+      code: 200
+      message: OK
+version: 1

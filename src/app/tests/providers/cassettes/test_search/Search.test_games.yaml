@@ -1,0 +1,173 @@
+interactions:
+- request:
+    body: '{"grant_type": "client_credentials", "client_id": "REDACTED", "client_secret":
+      "REDACTED"}'
+    headers:
+      Accept:
+      - '*/*'
+      Accept-Encoding:
+      - gzip, deflate
+      Connection:
+      - keep-alive
+      Content-Length:
+      - '134'
+      Content-Type:
+      - application/json
+      User-Agent:
+      - python-requests/2.33.1
+    method: POST
+    uri: https://id.twitch.tv/oauth2/token
+  response:
+    body:
+      string: '{"access_token": "REDACTED", "expires_in": 5138988, "token_type": "bearer"}'
+    headers:
+      Access-Control-Allow-Origin:
+      - '*'
+      Alt-Svc:
+      - h3=":443"; ma=86400
+      Connection:
+      - keep-alive
+      Content-Length:
+      - '93'
+      Content-Type:
+      - application/json
+      Date:
+      - Wed, 30 Sep 2026 22:24:56 GMT
+      Strict-Transport-Security:
+      - max-age=300; includeSubDomains
+      Timing-Allow-Origin:
+      - https://www.twitch.tv
+      Vary:
+      - Accept-Encoding
+      - Origin
+      Via:
+      - 1.1 502abcdcf72d6817a760274edcc18c7c.cloudfront.net (CloudFront)
+      X-Amz-Cf-Id:
+      - H_Vo9v48PR6kgVGdKZLEgu3p-wzbU9YzEJlkzAZWNC-AOl3cWLuLZA==
+      X-Amz-Cf-Pop:
+      - DUS51-P6
+      X-Cache:
+      - Miss from cloudfront
+    status:
+      code: 200
+      message: OK
+- request:
+    body: query games "SearchResults" {fields name,cover.image_id;sort name asc;limit
+      24;offset 0;where name ~ *"Persona 5"* & game_type = (0,1,2,3,4,5,6,7,8,9,10)
+      & themes != (42);};query games/count "TotalCount" {where name ~ *"Persona 5"*
+      & game_type = (0,1,2,3,4,5,6,7,8,9,10) & themes != (42);};
+    headers:
+      Accept:
+      - '*/*'
+      Accept-Encoding:
+      - gzip, deflate
+      Connection:
+      - keep-alive
+      Content-Length:
+      - '290'
+      User-Agent:
+      - python-requests/2.33.1
+      authorization:
+      - REDACTED
+      client-id:
+      - REDACTED
+    method: POST
+    uri: https://api.igdb.com/v4/multiquery
+  response:
+    body:
+      string: "[\n  {\n    \"name\": \"SearchResults\",\n    \"result\": [\n      {\n
+        \       \"id\": 9927,\n        \"cover\": {\n          \"id\": 81906,\n          \"image_id\":
+        \"co1r76\"\n        },\n        \"name\": \"Persona 5\"\n      },\n      {\n
+        \       \"id\": 136749,\n        \"cover\": {\n          \"id\": 125522,\n
+        \         \"image_id\": \"co2ouq\"\n        },\n        \"name\": \"Persona
+        5: 20th Anniversary Edition\"\n      },\n      {\n        \"id\": 54218,\n
+        \       \"cover\": {\n          \"id\": 249246,\n          \"image_id\": \"co5cbi\"\n
+        \       },\n        \"name\": \"Persona 5: Dancing in Starlight\"\n      },\n
+        \     {\n        \"id\": 362256,\n        \"cover\": {\n          \"id\":
+        481334,\n          \"image_id\": \"coabee\"\n        },\n        \"name\":
+        \"Persona 5: Dancing in Starlight - Costume Season Pass\"\n      },\n      {\n
+        \       \"id\": 324704,\n        \"cover\": {\n          \"id\": 481329,\n
+        \         \"image_id\": \"coabe9\"\n        },\n        \"name\": \"Persona
+        5: Dancing in starlight - Dance! (OP ver.)\"\n      },\n      {\n        \"id\":
+        324705,\n        \"cover\": {\n          \"id\": 481326,\n          \"image_id\":
+        \"coabe6\"\n        },\n        \"name\": \"Persona 5: Dancing in Starlight
+        - Groovy\"\n      },\n      {\n        \"id\": 324707,\n        \"cover\":
+        {\n          \"id\": 481330,\n          \"image_id\": \"coabea\"\n        },\n
+        \       \"name\": \"Persona 5: Dancing in Starlight - Tanaka\\u0027s Amazing
+        Commodities (Atlus Kozuka Remix)\"\n      },\n      {\n        \"id\": 324708,\n
+        \       \"cover\": {\n          \"id\": 481327,\n          \"image_id\": \"coabe7\"\n
+        \       },\n        \"name\": \"Persona 5: Dancing In Starlight - Wake Up,
+        Get Up, Get Out There (OP ver.)\"\n      },\n      {\n        \"id\": 327858,\n
+        \       \"cover\": {\n          \"id\": 432267,\n          \"image_id\": \"co99jf\"\n
+        \       },\n        \"name\": \"Persona 5: Funkin\\u0027 in Starlight\"\n
+        \     },\n      {\n        \"id\": 179107,\n        \"cover\": {\n          \"id\":
+        216925,\n          \"image_id\": \"co4ndp\"\n        },\n        \"name\":
+        \"Persona 5: Goro Akechi Dating Simulator\"\n      },\n      {\n        \"id\":
+        321602,\n        \"cover\": {\n          \"id\": 443249,\n          \"image_id\":
+        \"co9i0h\"\n        },\n        \"name\": \"Persona 5 Pocket Edition\"\n      },\n
+        \     {\n        \"id\": 114283,\n        \"cover\": {\n          \"id\":
+        587629,\n          \"image_id\": \"coclf1\"\n        },\n        \"name\":
+        \"Persona 5 Royal\"\n      },\n      {\n        \"id\": 261539,\n        \"cover\":
+        {\n          \"id\": 337625,\n          \"image_id\": \"co78ih\"\n        },\n
+        \       \"name\": \"Persona 5 Royal: 1 More Edition\"\n      },\n      {\n
+        \       \"id\": 381650,\n        \"cover\": {\n          \"id\": 515292,\n
+        \         \"image_id\": \"cob1lo\"\n        },\n        \"name\": \"Persona
+        5 Royal: Kasumi as Protagonist\"\n      },\n      {\n        \"id\": 134222,\n
+        \       \"cover\": {\n          \"id\": 395287,\n          \"image_id\": \"co8h07\"\n
+        \       },\n        \"name\": \"Persona 5 Royal: Launch Edition\"\n      },\n
+        \     {\n        \"id\": 116559,\n        \"cover\": {\n          \"id\":
+        82270,\n          \"image_id\": \"co1rha\"\n        },\n        \"name\":
+        \"Persona 5 Royal: Limited Edition\"\n      },\n      {\n        \"id\": 134220,\n
+        \       \"cover\": {\n          \"id\": 125524,\n          \"image_id\": \"co2ous\"\n
+        \       },\n        \"name\": \"Persona 5 Royal: Phantom Thieves Edition\"\n
+        \     },\n      {\n        \"id\": 134241,\n        \"cover\": {\n          \"id\":
+        605901,\n          \"image_id\": \"coczil\"\n        },\n        \"name\":
+        \"Persona 5 Royal: Straight Flush Edition\"\n      },\n      {\n        \"id\":
+        142606,\n        \"cover\": {\n          \"id\": 125403,\n          \"image_id\":
+        \"co2orf\"\n        },\n        \"name\": \"Persona 5 Scramble: The Phantom
+        Strikers - Limited Edition\"\n      },\n      {\n        \"id\": 134245,\n
+        \       \"name\": \"Persona 5 Scramble: The Phantom Strikers - Otakara BOX\"\n
+        \     },\n      {\n        \"id\": 167115,\n        \"cover\": {\n          \"id\":
+        337815,\n          \"image_id\": \"co78nr\"\n        },\n        \"name\":
+        \"Persona 5: Steelbook Edition\"\n      },\n      {\n        \"id\": 117731,\n
+        \       \"cover\": {\n          \"id\": 139562,\n          \"image_id\": \"co2zoq\"\n
+        \       },\n        \"name\": \"Persona 5 Strikers\"\n      },\n      {\n
+        \       \"id\": 237861,\n        \"cover\": {\n          \"id\": 404029,\n
+        \         \"image_id\": \"co8nr1\"\n        },\n        \"name\": \"Persona
+        5 Strikers: Digital Deluxe Edition\"\n      },\n      {\n        \"id\": 252729,\n
+        \       \"cover\": {\n          \"id\": 352083,\n          \"image_id\": \"co7jo3\"\n
+        \       },\n        \"name\": \"Persona 5 Tactica\"\n      }\n    ]\n  },\n
+        \ {\n    \"name\": \"TotalCount\",\n    \"count\": 29\n  }\n]"
+    headers:
+      Connection:
+      - keep-alive
+      Content-Type:
+      - application/json
+      Date:
+      - Wed, 30 Sep 2026 22:24:57 GMT
+      Via:
+      - 1.1 5619f51558181cd3779e0e94a3028202.cloudfront.net (CloudFront)
+      X-Amz-Cf-Id:
+      - ZY2ie2ohc9UaIjblgCPv_uzRO0vatIcpK9ua1CWlw8adr7mpNxfazw==
+      X-Amz-Cf-Pop:
+      - DUS51-P6
+      X-Amzn-Trace-Id:
+      - Root=1-6abd8c39-63f23cf56a9571a205174f77
+      X-Cache:
+      - Miss from cloudfront
+      X-Pool:
+      - slow
+      content-length:
+      - '4376'
+      x-amz-apigw-id:
+      - EiLZCHbuPHcEKqg=
+      x-amzn-Remapped-Content-Length:
+      - '854'
+      x-amzn-Remapped-Date:
+      - Wed, 30 Sep 2026 22:24:57 GMT
+      x-amzn-RequestId:
+      - 26bb99c1-c2de-4299-9df8-2d0684b57dce
+    status:
+      code: 200
+      message: OK
+version: 1

@@ -1,0 +1,162 @@
+interactions:
+- request:
+    body: null
+    headers:
+      Accept:
+      - '*/*'
+      Accept-Encoding:
+      - gzip, deflate
+      Connection:
+      - keep-alive
+      User-Agent:
+      - python-requests/2.33.1
+    method: GET
+    uri: https://api.themoviedb.org/3/tv/123?api_key=REDACTED&append_to_response=recommendations%2Cexternal_ids%2Cwatch%2Fproviders%2Ctranslations&language=en
+  response:
+    body:
+      string: "{\"adult\":false,\"backdrop_path\":\"/vNDmspYMfwfPJ6tauchiwRkPJCZ.jpg\",\"created_by\":[{\"id\":1016448,\"credit_id\":\"52533ba819c295794006f3af\",\"name\":\"Mary-Ellis
+        Bunim\",\"original_name\":\"Mary-Ellis Bunim\",\"gender\":1,\"profile_path\":null},{\"id\":587827,\"credit_id\":\"52533ba819c295794006f3a9\",\"name\":\"Jonathan
+        Murray\",\"original_name\":\"Jonathan Murray\",\"gender\":2,\"profile_path\":null}],\"episode_run_time\":[60],\"first_air_date\":\"2003-09-09\",\"genres\":[{\"id\":18,\"name\":\"Drama\"},{\"id\":10764,\"name\":\"Reality\"}],\"homepage\":\"\",\"id\":123,\"in_production\":false,\"languages\":[],\"last_air_date\":\"2004-11-05\",\"last_episode_to_air\":{\"id\":5920,\"name\":\"Boot
+        Camp\",\"overview\":\"\",\"vote_average\":0.0,\"vote_count\":0,\"air_date\":\"2004-11-05\",\"episode_number\":40,\"episode_type\":\"finale\",\"production_code\":\"\",\"runtime\":60,\"season_number\":2,\"show_id\":123,\"still_path\":null},\"name\":\"Starting
+        Over\",\"next_episode_to_air\":null,\"networks\":[],\"number_of_episodes\":235,\"number_of_seasons\":2,\"origin_country\":[\"US\"],\"original_language\":\"en\",\"original_name\":\"Starting
+        Over\",\"overview\":\"Starting Over is an American reality TV show that follows
+        the lives of women who are experiencing difficulty in their lives and want
+        to make changes, with the help of life coaches. It was the first reality TV
+        show to be nominated for a Daytime Emmy Award. Six women at a time work to
+        overcome obstacles and meet personal goals. When it is determined that a woman
+        has met all her goals, she \\\"graduates\\\" from the house and is replaced
+        by a new roommate. On the other hand, if it's determined that she's not met
+        her goals, she could be put on probation, or even asked to leave.\",\"popularity\":6.8706,\"poster_path\":\"/dfoTgMdVKF08Sqp4AeLlMcLaVV7.jpg\",\"production_companies\":[],\"production_countries\":[],\"seasons\":[{\"air_date\":\"2003-09-08\",\"episode_count\":195,\"id\":358,\"name\":\"Season
+        1\",\"overview\":\"\",\"poster_path\":null,\"season_number\":1,\"vote_average\":8.8},{\"air_date\":\"2004-09-13\",\"episode_count\":40,\"id\":359,\"name\":\"Season
+        2\",\"overview\":\"\",\"poster_path\":null,\"season_number\":2,\"vote_average\":0.0}],\"softcore\":false,\"spoken_languages\":[],\"status\":\"Ended\",\"tagline\":\"\",\"type\":\"Scripted\",\"vote_average\":7.0,\"vote_count\":4,\"recommendations\":{\"page\":1,\"results\":[{\"adult\":false,\"backdrop_path\":\"/xERVzVXsTYL52o1RkZjUUGVWb6D.jpg\",\"id\":46910,\"name\":\"Catfish:
+        The TV Show\",\"original_name\":\"Catfish: The TV Show\",\"overview\":\"Nev
+        and his co-hosts -- from Max to Kamie to celebrity guests -- help people in
+        dubious online relationships track down their baes IRL so they can sort out
+        what's fact and what's fiction.\",\"poster_path\":\"/vSBWIh0Bz8SjU7MUDLOErMqK6Dd.jpg\",\"media_type\":\"tv\",\"original_language\":\"en\",\"genre_ids\":[10764,18],\"popularity\":33.9661,\"first_air_date\":\"2012-11-12\",\"softcore\":false,\"vote_average\":6.7,\"vote_count\":146,\"origin_country\":[\"US\"]},{\"adult\":false,\"backdrop_path\":\"/bAfVWU5A2ZWEc6fnbDKZnLtY4SO.jpg\",\"id\":988,\"name\":\"The
+        Rookies\",\"original_name\":\"The Rookies\",\"overview\":\"The Rookies is
+        an American crime drama series that aired on ABC from 1972 until 1976. It
+        follows the exploits of three rookie police officers working in an unidentified
+        city for the fictitious Southern California Police Department.\",\"poster_path\":\"/Aprq6E5NO2GiBwKwjFop7kOGiO1.jpg\",\"media_type\":\"tv\",\"original_language\":\"en\",\"genre_ids\":[18,80],\"popularity\":44.7643,\"first_air_date\":\"1972-09-11\",\"softcore\":false,\"vote_average\":6.9,\"vote_count\":22,\"origin_country\":[\"US\"]},{\"adult\":false,\"backdrop_path\":\"/oZ2ST23FHaAWgN2A04oTBQU9lqE.jpg\",\"id\":133908,\"name\":\"SkyMed\",\"original_name\":\"SkyMed\",\"overview\":\"Life,
+        death and drama at 20,000 feet. The series weaves together intense character
+        journeys and high-stakes medical rescues, as we follow the triumphs, heartbreaks
+        and tribulations of budding nurses and pilots flying air ambulances in remote
+        Northern Canada. They\u2019re all in over their heads, and on their own, with
+        no one to rely on but each other.\",\"poster_path\":\"/tOKUKERvfaOf7Dy2IAKT5HYYXJJ.jpg\",\"media_type\":\"tv\",\"original_language\":\"en\",\"genre_ids\":[18],\"popularity\":19.5736,\"first_air_date\":\"2022-07-10\",\"softcore\":false,\"vote_average\":6.7,\"vote_count\":95,\"origin_country\":[\"CA\"]},{\"adult\":false,\"backdrop_path\":\"/kL3LnCNpALi0InjELsxkd7Do7Yi.jpg\",\"id\":76818,\"name\":\"Chicken
+        Girls\",\"original_name\":\"Chicken Girls\",\"overview\":\"Rhyme and her friends
+        - known by their 'ship name, \\\"The Chicken Girls\\\" - have been dancing
+        together forever. But this year, everything's changing.\",\"poster_path\":\"/kr2VHCPjn4JHE5GDfdvep5iQzLF.jpg\",\"media_type\":\"tv\",\"original_language\":\"en\",\"genre_ids\":[18,10751],\"popularity\":13.2729,\"first_air_date\":\"2017-09-05\",\"softcore\":false,\"vote_average\":7.0,\"vote_count\":30,\"origin_country\":[\"US\"]},{\"adult\":false,\"backdrop_path\":\"/LdcSeybOK0xoWTkDjyy1P49KvA.jpg\",\"id\":95004,\"name\":\"Tyler
+        Perry's The Oval\",\"original_name\":\"Tyler Perry's The Oval\",\"overview\":\"A
+        seemingly perfect interracial first family becomes the White House's newest
+        residents. But behind closed doors they unleash a torrent of lies, cheating
+        and corruption.\",\"poster_path\":\"/vtYuACIAniAyr33HpyfkXFNmgFe.jpg\",\"media_type\":\"tv\",\"original_language\":\"en\",\"genre_ids\":[18,10751],\"popularity\":27.8997,\"first_air_date\":\"2019-10-23\",\"softcore\":false,\"vote_average\":8.2,\"vote_count\":98,\"origin_country\":[\"US\"]},{\"adult\":false,\"backdrop_path\":\"/umiteWJE7qUkPO3vNxuISjiZVQk.jpg\",\"id\":2595,\"name\":\"Knots
+        Landing\",\"original_name\":\"Knots Landing\",\"overview\":\"The domestic
+        adventures, misdeeds and everyday interactions of five families living on
+        a cul-de-sac in a small California community.\",\"poster_path\":\"/ohcRf8CyVpQiUw2ZTmGQ2I4fH8D.jpg\",\"media_type\":\"tv\",\"original_language\":\"en\",\"genre_ids\":[18,10766],\"popularity\":105.2215,\"first_air_date\":\"1979-12-27\",\"softcore\":false,\"vote_average\":6.9,\"vote_count\":47,\"origin_country\":[\"US\"]},{\"adult\":false,\"backdrop_path\":\"/6VR8b4e2XsPeIz4HWCLafi8PNAW.jpg\",\"id\":1028,\"name\":\"Holby
+        City\",\"original_name\":\"Holby City\",\"overview\":\"Drama series about
+        life on the wards of Holby City Hospital, following the highs and lows of
+        the staff and patients.\",\"poster_path\":\"/rDlIwW4NEUDNyrlaxrJeO63VrRO.jpg\",\"media_type\":\"tv\",\"original_language\":\"en\",\"genre_ids\":[10766,18],\"popularity\":144.4306,\"first_air_date\":\"1999-01-12\",\"softcore\":false,\"vote_average\":5.8,\"vote_count\":48,\"origin_country\":[\"GB\"]},{\"adult\":false,\"backdrop_path\":\"/amYND1mIdCYEGVqKEH764W4HBtb.jpg\",\"id\":226174,\"name\":\"Matlock\",\"original_name\":\"Matlock\",\"overview\":\"After
+        achieving success in her younger years, the brilliant septuagenarian Madeline
+        Matlock rejoins the workforce at a prestigious law firm where she uses her
+        unassuming demeanor and wily tactics to win cases and expose corruption from
+        within. Inspired by the classic television series of the same name.\",\"poster_path\":\"/6kEAVyhalzv4HCAfnLfXUcF3nQZ.jpg\",\"media_type\":\"tv\",\"original_language\":\"en\",\"genre_ids\":[18,80],\"popularity\":39.1892,\"first_air_date\":\"2024-09-22\",\"softcore\":false,\"vote_average\":7.0,\"vote_count\":153,\"origin_country\":[\"US\"]},{\"adult\":false,\"backdrop_path\":\"/nC5gyHQB5zrWOkKMquBueGW7gb5.jpg\",\"id\":262469,\"name\":\"Dating
+        Naked UK\",\"original_name\":\"Dating Naked UK\",\"overview\":\"In the pursuit
+        of love, 10 singles take the brave steps of stripping off before entering
+        a daring, dating experience. Unclothed they must begin to get to know each
+        other, before their connections are put at risk.\",\"poster_path\":\"/tWHl9QaUaz4sKEUk1qCaGqQDARq.jpg\",\"media_type\":\"tv\",\"original_language\":\"en\",\"genre_ids\":[10764],\"popularity\":38.0824,\"first_air_date\":\"2024-08-23\",\"softcore\":false,\"vote_average\":8.1,\"vote_count\":52,\"origin_country\":[\"GB\"]},{\"adult\":false,\"backdrop_path\":\"/Am2ZRSkoOQd00kmhUF7QtOFbLWQ.jpg\",\"id\":3828,\"name\":\"Hill
+        Street Blues\",\"original_name\":\"Hill Street Blues\",\"overview\":\"A realistic
+        glimpse into the daily lives of the officers and detectives at an urban police
+        station.\",\"poster_path\":\"/elvCmYxmwVzv2va3rLKponOJOfm.jpg\",\"media_type\":\"tv\",\"original_language\":\"en\",\"genre_ids\":[18,80],\"popularity\":88.1213,\"first_air_date\":\"1981-01-15\",\"softcore\":false,\"vote_average\":7.6,\"vote_count\":130,\"origin_country\":[\"US\"]},{\"adult\":false,\"backdrop_path\":\"/kaolHDM9XOnvTTZi9FBLhPS35s3.jpg\",\"id\":62,\"name\":\"The
+        Challenge\",\"original_name\":\"The Challenge\",\"overview\":\"Each Challenge
+        pits numerous cast members from past seasons of reality shows against each
+        other, dividing them into two separate teams according to different criteria,
+        such as gender, which show they first appeared on, whether or not they're
+        veterans or rookies on the show, etc. The two teams compete in numerous missions
+        in order to win prizes and advance in the overall game.\",\"poster_path\":\"/A8pSOaknOrNCPRssEyRYsHCRLZ3.jpg\",\"media_type\":\"tv\",\"original_language\":\"en\",\"genre_ids\":[10764],\"popularity\":49.3638,\"first_air_date\":\"1998-04-20\",\"softcore\":false,\"vote_average\":7.2,\"vote_count\":79,\"origin_country\":[\"US\"]},{\"adult\":false,\"backdrop_path\":\"/oXQL2ahBekJt3cfUpiXVUnNAQ11.jpg\",\"id\":46441,\"name\":\"Tyler
+        Perry's The Haves and the Have Nots\",\"original_name\":\"Tyler Perry's The
+        Haves and the Have Nots\",\"overview\":\"Follow the complicated dynamic between
+        the rich and powerful Cryer family and the hired help who work in their opulent
+        Savannah, Georgia, mansion.\",\"poster_path\":\"/6BkYldJ3QWe9huaRaqvcM3EzdH3.jpg\",\"media_type\":\"tv\",\"original_language\":\"en\",\"genre_ids\":[10766,18],\"popularity\":24.7708,\"first_air_date\":\"2013-05-28\",\"softcore\":false,\"vote_average\":7.5,\"vote_count\":140,\"origin_country\":[\"US\"]},{\"adult\":false,\"backdrop_path\":\"/n9qvs8UTmht93Y8hZQdiU4Rb6NF.jpg\",\"id\":62618,\"name\":\"Flip
+        or Flop\",\"original_name\":\"Flip or Flop\",\"overview\":\"Tarek and Christina
+        El Moussa buy distressed properties -- foreclosures, short sales and bank-owned
+        homes -- remodel them and sell them at a profit. At least, that's the way
+        it's supposed to work. Track the El Moussas' roller-coaster journey in each
+        episode, beginning with a cash purchase at auction of a home -- often sight
+        unseen -- and the fix-it-up process, to the nail-biting wait to find a buyer.\",\"poster_path\":\"/hgbymM0HJrXZVFHPCSXD6XmKkUo.jpg\",\"media_type\":\"tv\",\"original_language\":\"en\",\"genre_ids\":[10764],\"popularity\":13.6866,\"first_air_date\":\"2013-04-16\",\"softcore\":false,\"vote_average\":6.0,\"vote_count\":29,\"origin_country\":[\"US\"]},{\"adult\":false,\"backdrop_path\":\"/rvlQ6u2ZR8phyOtQSmaOOP9pOPv.jpg\",\"id\":18856,\"name\":\"Hawthorne\",\"original_name\":\"Hawthorne\",\"overview\":\"Christina
+        Hawthorne is a compassionate and headstrong Chief Nursing Officer heading
+        up a group of dedicated nurses at Richmond Trinity Hospital on the hospital's
+        front lines. She does everything in her power to help her patients. When necessary,
+        she takes on doctors and administrators who are overworked, distracted or
+        just unable to see the human being behind the hospital chart. But the long
+        days at the hospital and Hawthorne\u2019s intense focus on helping others
+        take a toll on her personal life.\",\"poster_path\":\"/bZuFnSA7RtgEQJUBdHqbhtlbpmp.jpg\",\"media_type\":\"tv\",\"original_language\":\"en\",\"genre_ids\":[18],\"popularity\":12.8564,\"first_air_date\":\"2009-06-16\",\"softcore\":false,\"vote_average\":7.0,\"vote_count\":48,\"origin_country\":[\"US\"]},{\"adult\":false,\"backdrop_path\":\"/aRxd1y7mKeQCVg5vhfSswVumMAW.jpg\",\"id\":62595,\"name\":\"Guy's
+        Grocery Games\",\"original_name\":\"Guy's Grocery Games\",\"overview\":\"Guy
+        Fieri sends four talented chefs running through the aisles in a high stakes,
+        high skills, grocery store cooking competition. The chefs are hit by real-world
+        challenges like finding workarounds when all the essential ingredients are
+        suddenly \\\"out-of-stock\\\" or having to create a masterpiece when you can
+        only cook with \\\"5 items or less\\\" or on a $10 budget. In the end, the
+        food does the talking, as the last chef standing has the chance to make some
+        serious dough!\",\"poster_path\":\"/dNg2v7SQLOOYn23rc5dJLgSDgYh.jpg\",\"media_type\":\"tv\",\"original_language\":\"en\",\"genre_ids\":[10764],\"popularity\":23.8131,\"first_air_date\":\"2013-10-20\",\"softcore\":false,\"vote_average\":5.8,\"vote_count\":52,\"origin_country\":[\"US\"]},{\"adult\":false,\"backdrop_path\":\"/ahyiECSHWcZi0lrSiVS4V9QydwP.jpg\",\"id\":1526,\"name\":\"Brookside\",\"original_name\":\"Brookside\",\"overview\":\"The
+        ground-breaking soap set in a housing estate on the outskirts of Liverpool.\",\"poster_path\":\"/17NsCtMBMKmzaKLDCfPp8gpSOr3.jpg\",\"media_type\":\"tv\",\"original_language\":\"en\",\"genre_ids\":[10766,18],\"popularity\":63.7128,\"first_air_date\":\"1982-11-02\",\"softcore\":false,\"vote_average\":6.4,\"vote_count\":21,\"origin_country\":[\"GB\"]},{\"adult\":false,\"backdrop_path\":\"/tMZZ8W30TtGRcydsxrtXcL3j7YT.jpg\",\"id\":341,\"name\":\"Brothers
+        and Sisters\",\"original_name\":\"Brothers and Sisters\",\"overview\":\"The
+        close-knit Walker family deals with struggles and triumphs.\",\"poster_path\":\"/u49srJvTHKlgdakN4SQzFysfBlu.jpg\",\"media_type\":\"tv\",\"original_language\":\"en\",\"genre_ids\":[18],\"popularity\":70.9315,\"first_air_date\":\"2006-09-24\",\"softcore\":false,\"vote_average\":7.1,\"vote_count\":202,\"origin_country\":[\"US\"]},{\"adult\":false,\"backdrop_path\":\"/wnyMAP1Xep5BUwTqMq2KBHjRHws.jpg\",\"id\":1021,\"name\":\"Casualty\",\"original_name\":\"Casualty\",\"overview\":\"Drama
+        series about the staff and patients at Holby City Hospital's emergency department,
+        charting the ups and downs in their personal and professional lives.\",\"poster_path\":\"/ahqMUNIUeGIBQSkShEV32085IFZ.jpg\",\"media_type\":\"tv\",\"original_language\":\"en\",\"genre_ids\":[18,10766],\"popularity\":103.1293,\"first_air_date\":\"1986-09-06\",\"softcore\":false,\"vote_average\":6.2,\"vote_count\":88,\"origin_country\":[\"GB\"]},{\"adult\":false,\"backdrop_path\":\"/e7MSbwYRVqd4rZQQWcNuJvOSHLC.jpg\",\"id\":881,\"name\":\"Days
+        of Our Lives\",\"original_name\":\"Days of Our Lives\",\"overview\":\"The
+        Horton and Brady broods endure the romantic trials of life in Salem, a Midwestern
+        hamlet filled with evil geniuses, star-crossed lovers and a rich family history.\",\"poster_path\":\"/7Zm7epVFEovMEVLpM6FvrjhaNXn.jpg\",\"media_type\":\"tv\",\"original_language\":\"en\",\"genre_ids\":[10766,18],\"popularity\":22.1162,\"first_air_date\":\"1965-11-08\",\"softcore\":false,\"vote_average\":6.2,\"vote_count\":159,\"origin_country\":[\"US\"]},{\"adult\":false,\"backdrop_path\":\"/fM7OxNnULTgN19JChMPIv2OSiNx.jpg\",\"id\":10860,\"name\":\"Road
+        to Avonlea\",\"original_name\":\"Road to Avonlea\",\"overview\":\"In the fictional
+        small town of Avonlea, Prince Edward Island, in the early 20th century, 10-year-old
+        Montreal heiress Sara Stanley is sent by her wealthy father to live with her
+        two maiden aunts, Hetty and Olivia King, to be near her late mother's side
+        of the family.\",\"poster_path\":\"/2392PwVEfsMOMgYD5q0KaRWbjhP.jpg\",\"media_type\":\"tv\",\"original_language\":\"en\",\"genre_ids\":[18,10751],\"popularity\":20.353,\"first_air_date\":\"1990-01-07\",\"softcore\":false,\"vote_average\":8.1,\"vote_count\":42,\"origin_country\":[\"US\",\"CA\"]}],\"total_pages\":42,\"total_results\":829},\"external_ids\":{\"imdb_id\":\"tt0398571\",\"freebase_mid\":\"/m/07bg8y\",\"freebase_id\":null,\"tvdb_id\":73792,\"tvrage_id\":5332,\"wikidata_id\":\"Q7602579\",\"facebook_id\":null,\"instagram_id\":null,\"twitter_id\":null},\"watch/providers\":{\"results\":{}},\"translations\":{\"translations\":[{\"iso_3166_1\":\"US\",\"iso_639_1\":\"en\",\"name\":\"English\",\"english_name\":\"English\",\"data\":{\"name\":\"\",\"overview\":\"Starting
+        Over is an American reality TV show that follows the lives of women who are
+        experiencing difficulty in their lives and want to make changes, with the
+        help of life coaches. It was the first reality TV show to be nominated for
+        a Daytime Emmy Award. Six women at a time work to overcome obstacles and meet
+        personal goals. When it is determined that a woman has met all her goals,
+        she \\\"graduates\\\" from the house and is replaced by a new roommate. On
+        the other hand, if it's determined that she's not met her goals, she could
+        be put on probation, or even asked to leave.\",\"homepage\":\"\",\"tagline\":\"\"}}]}}"
+    headers:
+      Age:
+      - '10927'
+      Alt-Svc:
+      - h3=":443"; ma=86400
+      Cache-Control:
+      - public, max-age=17189
+      Connection:
+      - keep-alive
+      Content-Type:
+      - application/json;charset=utf-8
+      Date:
+      - Wed, 30 Sep 2026 19:21:41 GMT
+      ETag:
+      - W/"9463a4bc0296d1203207d6f0601cc1b6"
+      Server:
+      - openresty
+      Transfer-Encoding:
+      - chunked
+      Vary:
+      - accept-encoding
+      - Origin
+      Via:
+      - 1.1 7d3641d40bf14ff52890e44b9947a454.cloudfront.net (CloudFront)
+      X-Amz-Cf-Id:
+      - PceutjLp8Oea4TagkhwNKJeubx5iXNf1V-MTTesMrSNhlejo9OkX3Q==
+      X-Amz-Cf-Pop:
+      - DUS51-P2
+      X-Cache:
+      - Hit from cloudfront
+      X-Gateway-Cache-Status:
+      - MISS
+      content-length:
+      - '15605'
+      x-az:
+      - us-east-1a
+      x-task-id:
+      - bfd66c02117841bfb26e6259a77e1f1e
+    status:
+      code: 200
+      message: OK
+version: 1

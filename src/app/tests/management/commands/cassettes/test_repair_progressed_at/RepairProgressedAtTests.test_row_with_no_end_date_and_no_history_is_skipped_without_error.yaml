@@ -1,0 +1,615 @@
+interactions:
+- request:
+    body: null
+    headers:
+      Accept:
+      - '*/*'
+      Accept-Encoding:
+      - gzip, deflate
+      Connection:
+      - keep-alive
+      User-Agent:
+      - python-requests/2.33.1
+    method: GET
+    uri: https://api.themoviedb.org/3/movie/6?api_key=REDACTED&append_to_response=recommendations%2Cexternal_ids%2Ccredits%2Cwatch%2Fproviders%2Ctranslations&language=en
+  response:
+    body:
+      string: "{\"adult\":false,\"backdrop_path\":\"/lIuseocAIWrEq8zl4EBCBH96e4z.jpg\",\"belongs_to_collection\":null,\"budget\":21000000,\"genres\":[{\"id\":28,\"name\":\"Action\"},{\"id\":80,\"name\":\"Crime\"},{\"id\":18,\"name\":\"Drama\"},{\"id\":53,\"name\":\"Thriller\"}],\"homepage\":\"\",\"id\":6,\"imdb_id\":\"tt0107286\",\"origin_country\":[\"US\"],\"original_language\":\"en\",\"original_title\":\"Judgment
+        Night\",\"overview\":\"Four young friends, while taking a shortcut en route
+        to a local boxing match, witness a brutal murder which leaves them running
+        for their lives.\",\"popularity\":4.4134,\"poster_path\":\"/3rvvpS9YPM5HB2f4HYiNiJVtdam.jpg\",\"production_companies\":[{\"id\":1644,\"logo_path\":\"/l5JFudbLN3vr1sSkjRoqF7To8Ky.png\",\"name\":\"Largo
+        Entertainment\",\"origin_country\":\"US\"},{\"id\":182,\"logo_path\":\"/1BPbXmwi1DZS1Qp0koK7AuponY6.png\",\"name\":\"JVC\",\"origin_country\":\"JP\"}],\"production_countries\":[{\"iso_3166_1\":\"US\",\"name\":\"United
+        States of America\"},{\"iso_3166_1\":\"JP\",\"name\":\"Japan\"}],\"release_date\":\"1993-10-15\",\"revenue\":12136938,\"runtime\":110,\"softcore\":false,\"spoken_languages\":[{\"english_name\":\"English\",\"iso_639_1\":\"en\",\"name\":\"English\"}],\"status\":\"Released\",\"tagline\":\"Don't
+        move. Don't whisper. Don't even breathe.\",\"title\":\"Judgment Night\",\"video\":false,\"vote_average\":6.4,\"vote_count\":389,\"recommendations\":{\"page\":1,\"results\":[{\"adult\":false,\"backdrop_path\":\"/6FrYiUSViThISdz4dhqePBtLQxu.jpg\",\"id\":6723,\"title\":\"The
+        Rookie\",\"original_title\":\"The Rookie\",\"overview\":\"Veteran cop Nick
+        Pulovski is used to playing musical partners; many of the partners he's had
+        in the past have died on the job, and often as a result of Nick's risky tactics.
+        But the rookie who's been assigned to help Nick bust a carjacking ring is
+        almost as hotheaded as he is \u2026 and when Nick gets kidnapped, his newbie
+        partner is his only hope.\",\"poster_path\":\"/pr37i12Qe1gGxMBf6GTIDZvfFIT.jpg\",\"media_type\":\"movie\",\"original_language\":\"en\",\"genre_ids\":[28,80,18,53],\"popularity\":7.9142,\"release_date\":\"1990-12-07\",\"softcore\":false,\"video\":false,\"vote_average\":5.888,\"vote_count\":644},{\"adult\":false,\"backdrop_path\":\"/7bIWKyWdT04HTY3PqLETT8CH7jo.jpg\",\"id\":974453,\"title\":\"Absolution\",\"original_title\":\"Absolution\",\"overview\":\"An
+        aging ex-boxer gangster working as muscle for a Boston crime boss receives
+        an upsetting diagnosis.  Despite a faltering memory, he attempts to rectify
+        the sins of his past and reconnect with his estranged children. He is determined
+        to leave a positive legacy for his grandson, but the criminal underworld isn\u2019t
+        done with him and won\u2019t loosen their grip willingly.\",\"poster_path\":\"/gt70JOD9xsPlpJnuBJAWdOT4yRg.jpg\",\"media_type\":\"movie\",\"original_language\":\"en\",\"genre_ids\":[28,80,53,9648],\"popularity\":5.705,\"release_date\":\"2024-10-31\",\"softcore\":false,\"video\":false,\"vote_average\":5.9,\"vote_count\":551},{\"adult\":false,\"backdrop_path\":\"/gYtBxbJIeJTOFEIdCzYITSHIB4d.jpg\",\"id\":27418,\"title\":\"Next
+        of Kin\",\"original_title\":\"Next of Kin\",\"overview\":\"Truman Gates, a
+        Chicago cop, sets out to find his brother's killer. Meanwhile, another of
+        his brothers, Briar (a hillbilly) decides to find the killer himself.\",\"poster_path\":\"/ieM9upg9O4agtodEvlZIiuNKZsN.jpg\",\"media_type\":\"movie\",\"original_language\":\"en\",\"genre_ids\":[28,80,18,53],\"popularity\":5.2183,\"release_date\":\"1989-10-20\",\"softcore\":false,\"video\":false,\"vote_average\":5.9,\"vote_count\":260},{\"adult\":false,\"backdrop_path\":\"/eTIZrKfOdE42Y9J9L0yekWLp936.jpg\",\"id\":20721,\"title\":\"Code
+        of Silence\",\"original_title\":\"Code of Silence\",\"overview\":\"A Chicago
+        cop is caught in the middle of a gang war while his own comrades shun him
+        because he wants to take an irresponsible cop down.\",\"poster_path\":\"/yE1Xh7Q7M6uDrm28ib0MMcuhO4L.jpg\",\"media_type\":\"movie\",\"original_language\":\"en\",\"genre_ids\":[28,80,18,53],\"popularity\":4.9391,\"release_date\":\"1985-05-03\",\"softcore\":false,\"video\":false,\"vote_average\":5.9,\"vote_count\":274},{\"adult\":false,\"backdrop_path\":\"/eeYYvPFVhupP2L2BcMoMsSIle3g.jpg\",\"id\":44695,\"title\":\"The
+        Born Losers\",\"original_title\":\"The Born Losers\",\"overview\":\"A biker
+        gang incites a reign of terror in a California coastal town that culminates
+        in four teenage girls being raped. Vietnam veteran Billy Jack has had enough,
+        however, and takes on the depraved bikers single-handedly. He rescues young
+        Vicky Barrington from their clutches, but then has to contend with not only
+        the thugs, but also the ineffectual and racist local lawmen, who have it out
+        for the half-Native American Billy.\",\"poster_path\":\"/mQ3IsmgXIsV8mitbatCG6N2IrRE.jpg\",\"media_type\":\"movie\",\"original_language\":\"en\",\"genre_ids\":[28,80,18,53],\"popularity\":2.5935,\"release_date\":\"1967-07-12\",\"softcore\":false,\"video\":false,\"vote_average\":6.4,\"vote_count\":76},{\"adult\":false,\"backdrop_path\":\"/ioMxoDUyaRtMZPgoOU5wJkErtKS.jpg\",\"id\":1242686,\"title\":\"Salvable\",\"original_title\":\"Salvable\",\"overview\":\"When
+        a battered boxer past his prime finds his dreams and his relationships on
+        the ropes, he falls back in with a dangerous crowd and has to take the biggest
+        swing of his life to reclaim his hope and his family.\",\"poster_path\":\"/cAPIS05UGqsTwiu0Qjs0WlIUW1l.jpg\",\"media_type\":\"movie\",\"original_language\":\"en\",\"genre_ids\":[80,18],\"popularity\":3.1276,\"release_date\":\"2025-05-01\",\"softcore\":false,\"video\":false,\"vote_average\":6.1,\"vote_count\":48},{\"adult\":false,\"backdrop_path\":\"/3zoxrDh1XDr83M1gfb2YII7iUui.jpg\",\"id\":5916,\"title\":\"The
+        Getaway\",\"original_title\":\"The Getaway\",\"overview\":\"A recently released
+        ex-convict and his loyal wife go on the run after a heist goes wrong.\",\"poster_path\":\"/8SvnGUJsr16zUJ2CN7ONX1ZWtZ8.jpg\",\"media_type\":\"movie\",\"original_language\":\"en\",\"genre_ids\":[28,80,18,53],\"popularity\":5.2071,\"release_date\":\"1972-12-13\",\"softcore\":false,\"video\":false,\"vote_average\":7.151,\"vote_count\":694},{\"adult\":false,\"backdrop_path\":\"/9aJUVBiHkEa7a5qx3uU6r8g33ZQ.jpg\",\"id\":1128377,\"title\":\"In
+        Cold Light\",\"original_title\":\"In Cold Light\",\"overview\":\"Fresh out
+        of prison, Ava's attempt to reclaim her drug operation collapses when she
+        witnesses a brutal crime, forcing her to flee into a nightmarish underworld
+        where allies are scarce and enemies multiply by the minute.\",\"poster_path\":\"/rnrrZfFiUIpL00wUh15OBKStnDD.jpg\",\"media_type\":\"movie\",\"original_language\":\"en\",\"genre_ids\":[53,80],\"popularity\":4.8134,\"release_date\":\"2026-01-23\",\"softcore\":false,\"video\":false,\"vote_average\":5.9,\"vote_count\":60},{\"adult\":false,\"backdrop_path\":\"/dJDQp5KVM0AeyiM4IWlkwrYJJma.jpg\",\"id\":436932,\"title\":\"Jawbone\",\"original_title\":\"Jawbone\",\"overview\":\"A
+        former youth boxing champion, Jimmy McCabe is a man in search of hope but
+        looking in all the wrong places. When he hits rock bottom he turns to his
+        childhood boxing club and the only family he has left: gym owner Bill corner
+        man Eddie and promoter Joe. Back in training, years after anyone thought he
+        was a contender, he risks his life, as he tries to stand tall and regain his
+        place in the world.\",\"poster_path\":\"/kvL3CZRILLJ9STxRadGXI0MOeac.jpg\",\"media_type\":\"movie\",\"original_language\":\"en\",\"genre_ids\":[28,18],\"popularity\":2.9898,\"release_date\":\"2017-05-12\",\"softcore\":false,\"video\":false,\"vote_average\":6.1,\"vote_count\":84},{\"adult\":false,\"backdrop_path\":\"/mA9W30ULHSq4EEOaPygxOxBYMy8.jpg\",\"id\":21219,\"title\":\"Mobsters\",\"original_title\":\"Mobsters\",\"overview\":\"The
+        story of a group of friends in turn of the century New York, from their early
+        days as street hoods to their rise in the world of organized crime...\",\"poster_path\":\"/l7GfcGzH4UQzzP0Q3EfBiDbm5yu.jpg\",\"media_type\":\"movie\",\"original_language\":\"en\",\"genre_ids\":[28,80,18,53],\"popularity\":3.1365,\"release_date\":\"1991-07-26\",\"softcore\":false,\"video\":false,\"vote_average\":6.3,\"vote_count\":203},{\"adult\":false,\"backdrop_path\":\"/rtAW7KxJREyVFtnNSXlviU9Wu7w.jpg\",\"id\":484889,\"title\":\"Rise
+        of the Footsoldier 3\",\"original_title\":\"Rise of the Footsoldier 3\",\"overview\":\"In
+        the late 1980s, Pat Tate journeys from peddling pills in Marbella to his time
+        in prison, where he solidifies his power before his release to reclaim his
+        turf.\",\"poster_path\":\"/1LgOIQNpTfWKY3wizRrQ6CvNAXK.jpg\",\"media_type\":\"movie\",\"original_language\":\"en\",\"genre_ids\":[28,80,18,53],\"popularity\":5.7213,\"release_date\":\"2017-11-03\",\"softcore\":false,\"video\":false,\"vote_average\":6.4,\"vote_count\":55},{\"adult\":false,\"backdrop_path\":\"/aTe81qYK2dQW9hUwPIICSNxZtCj.jpg\",\"id\":32678,\"title\":\"Dead
+        Man Running\",\"original_title\":\"Dead Man Running\",\"overview\":\"A loan
+        shark gives ex-con Nick a period of 24 hours in order to pay back the money
+        he owes. Up against it, Nick involves his best mate on a multi-part mission
+        in order to raise the cash before it's too late for them both\",\"poster_path\":\"/kgP6YevcqMzWKFR7FokqtFoO7ZD.jpg\",\"media_type\":\"movie\",\"original_language\":\"en\",\"genre_ids\":[28,80,18,53],\"popularity\":3.1695,\"release_date\":\"2009-01-29\",\"softcore\":false,\"video\":false,\"vote_average\":5.8,\"vote_count\":70},{\"adult\":false,\"backdrop_path\":\"/3FhqdmY25ajBgrGOuIMRe0brOci.jpg\",\"id\":15255,\"title\":\"Undisputed
+        II: Last Man Standing\",\"original_title\":\"Undisputed II: Last Man Standing\",\"overview\":\"Heavyweight
+        Champ George \\\"Iceman\\\" Chambers is sent to a Russian jail on trumped-up
+        drug charges. In order to win his freedom he must fight against the jailhouse
+        fighting champ Uri Boyka in a battle to the death. This time he is not fighting
+        for a title, he is fighting for his life!\",\"poster_path\":\"/2gMCokqpIJoh6u5o06LlOZWsI3k.jpg\",\"media_type\":\"movie\",\"original_language\":\"en\",\"genre_ids\":[28,80,53,18],\"popularity\":9.7608,\"release_date\":\"2006-04-11\",\"softcore\":false,\"video\":false,\"vote_average\":7.406,\"vote_count\":971},{\"adult\":false,\"backdrop_path\":\"/7rKyFSg6SdLoCRCVoWLjL5k658k.jpg\",\"id\":668489,\"title\":\"Havoc\",\"original_title\":\"Havoc\",\"overview\":\"When
+        a drug heist swerves lethally out of control, a jaded cop fights his way through
+        a corrupt city's criminal underworld to save a politician's son.\",\"poster_path\":\"/r46leE6PSzLR3pnVzaxx5Q30yUF.jpg\",\"media_type\":\"movie\",\"original_language\":\"en\",\"genre_ids\":[28,80,53,18],\"popularity\":10.8109,\"release_date\":\"2025-04-25\",\"softcore\":false,\"video\":false,\"vote_average\":6.401,\"vote_count\":1347},{\"adult\":false,\"backdrop_path\":\"/upRYxyYrwL9WRGI2BmDrgL3O2tz.jpg\",\"id\":13369,\"title\":\"Empire\",\"original_title\":\"Empire\",\"overview\":\"Big
+        time drug dealer Victor Rosa is looking to get out of the game and sees his
+        chance with a big deal with a new friend who happens to be a Wall St. stockbroker.
+        Thinking this will be his chance to go out on top, Victor soon finds out that
+        he's been double crossed and his last option is to get revenge.\",\"poster_path\":\"/m6XxaRLltWox4C9pykjUILrlGp9.jpg\",\"media_type\":\"movie\",\"original_language\":\"en\",\"genre_ids\":[80,28,18],\"popularity\":2.3261,\"release_date\":\"2002-12-06\",\"softcore\":false,\"video\":false,\"vote_average\":6.2,\"vote_count\":125},{\"adult\":false,\"backdrop_path\":\"/iVytJHJmbAQ5wnPCbYYAt4xZqR6.jpg\",\"id\":1024627,\"title\":\"The
+        System\",\"original_title\":\"The System\",\"overview\":\"When a young soldier,
+        newly returned from war, gets caught up in a drug bust, he is recruited by
+        the authorities to go undercover in a notoriously dangerous prison in order
+        to figure out what is really going on.\",\"poster_path\":\"/uj6BjK7OXSCDhg0AjC2duL34vwQ.jpg\",\"media_type\":\"movie\",\"original_language\":\"en\",\"genre_ids\":[28,80,53],\"popularity\":3.8948,\"release_date\":\"2022-10-28\",\"softcore\":false,\"video\":false,\"vote_average\":7.3,\"vote_count\":159},{\"adult\":false,\"backdrop_path\":\"/xnGgfaFymvmvqEQ7xSs02jn8IsW.jpg\",\"id\":26378,\"title\":\"They
+        Made Me a Criminal\",\"original_title\":\"They Made Me a Criminal\",\"overview\":\"A
+        boxer flees, believing he has committed a murder while he was drunk.\",\"poster_path\":\"/aNiWJ2C8Amrun55JCvuvGEPIXli.jpg\",\"media_type\":\"movie\",\"original_language\":\"en\",\"genre_ids\":[80,18],\"popularity\":2.6879,\"release_date\":\"1939-01-21\",\"softcore\":false,\"video\":false,\"vote_average\":6.3,\"vote_count\":40},{\"adult\":false,\"backdrop_path\":\"/xpXkdDAw1ilEtkhiCcUSgIwrttX.jpg\",\"id\":15801,\"title\":\"What
+        Doesn't Kill You\",\"original_title\":\"What Doesn't Kill You\",\"overview\":\"Two
+        childhood friends from South Boston turn to crime as a way to get by, ultimately
+        causing a strain in their personal lives and their friendship.\",\"poster_path\":\"/mmQfRKCJ6jDeNiI6Lb3UeYfztPk.jpg\",\"media_type\":\"movie\",\"original_language\":\"en\",\"genre_ids\":[28,80,18],\"popularity\":4.2179,\"release_date\":\"2008-12-12\",\"softcore\":false,\"video\":false,\"vote_average\":6.0,\"vote_count\":233},{\"adult\":false,\"backdrop_path\":\"/Aqldsq65Nj1KAkQD2MzkZsAk5N5.jpg\",\"id\":846433,\"title\":\"The
+        Enforcer\",\"original_title\":\"The Enforcer\",\"overview\":\"A noir thriller
+        set in Miami, the film follows an enforcer who discovers his femme fatale
+        boss has branched out into cyber sex trafficking, putting a young runaway
+        he\u2019s befriended at risk. He sacrifices everything to save the young girl
+        from the deadly organization he\u2019s spent his life building.\",\"poster_path\":\"/72V1r1G8S87ELagVxjqAUdChMCt.jpg\",\"media_type\":\"movie\",\"original_language\":\"en\",\"genre_ids\":[28,80,18],\"popularity\":6.8102,\"release_date\":\"2022-09-22\",\"softcore\":false,\"video\":false,\"vote_average\":7.0,\"vote_count\":531},{\"adult\":false,\"backdrop_path\":\"/ct2r3CqnA0KtMfib4AvfBU1W9M2.jpg\",\"id\":398175,\"title\":\"Brawl
+        in Cell Block 99\",\"original_title\":\"Brawl in Cell Block 99\",\"overview\":\"After
+        working as a drug courier and getting into a brutal shootout with police,
+        a former boxer finds himself at the mercy of his enemies as they force him
+        to instigate violent acts that turn the prison he resides in into a battleground.\",\"poster_path\":\"/39daqfOgnLjz9alwcNkZAGEbUry.jpg\",\"media_type\":\"movie\",\"original_language\":\"en\",\"genre_ids\":[28,80,53],\"popularity\":7.5153,\"release_date\":\"2017-09-23\",\"softcore\":false,\"video\":false,\"vote_average\":6.96,\"vote_count\":1639}],\"total_pages\":30,\"total_results\":587},\"external_ids\":{\"imdb_id\":\"tt0107286\",\"wikidata_id\":\"Q1710973\",\"facebook_id\":null,\"instagram_id\":null,\"twitter_id\":null},\"credits\":{\"cast\":[{\"adult\":false,\"gender\":2,\"id\":2880,\"known_for_department\":\"Acting\",\"name\":\"Emilio
+        Estevez\",\"original_name\":\"Emilio Estevez\",\"popularity\":3.1004,\"profile_path\":\"/6TNIik0wBLo8DTvmJNDkKDqKWme.jpg\",\"cast_id\":7,\"character\":\"Francis
+        \\\"Frank\\\" Wyatt\",\"credit_id\":\"52fe420dc3a36847f8000259\",\"order\":0},{\"adult\":false,\"gender\":2,\"id\":9777,\"known_for_department\":\"Acting\",\"name\":\"Cuba
+        Gooding Jr.\",\"original_name\":\"Cuba Gooding Jr.\",\"popularity\":2.9935,\"profile_path\":\"/2JguzbpOXoTGzSmLbWFlulKyyAe.jpg\",\"cast_id\":8,\"character\":\"Mike
+        Peterson\",\"credit_id\":\"52fe420dc3a36847f800025d\",\"order\":1},{\"adult\":false,\"gender\":2,\"id\":5724,\"known_for_department\":\"Acting\",\"name\":\"Denis
+        Leary\",\"original_name\":\"Denis Leary\",\"popularity\":3.8467,\"profile_path\":\"/tAOziVWQBnrW9eR442M6g9SQkmA.jpg\",\"cast_id\":9,\"character\":\"Fallon\",\"credit_id\":\"52fe420dc3a36847f8000261\",\"order\":2},{\"adult\":false,\"gender\":2,\"id\":10822,\"known_for_department\":\"Acting\",\"name\":\"Stephen
+        Dorff\",\"original_name\":\"Stephen Dorff\",\"popularity\":3.6142,\"profile_path\":\"/bhlM1xNzBvc8jTw42YloUKlGTCL.jpg\",\"cast_id\":22,\"character\":\"John
+        Wyatt\",\"credit_id\":\"52fe420dc3a36847f8000291\",\"order\":3},{\"adult\":false,\"gender\":2,\"id\":12799,\"known_for_department\":\"Acting\",\"name\":\"Jeremy
+        Piven\",\"original_name\":\"Jeremy Piven\",\"popularity\":3.5939,\"profile_path\":\"/pBD1jcAZiDrHWcFpJtBtqLRD4gR.jpg\",\"cast_id\":10,\"character\":\"Ray
+        Cochran\",\"credit_id\":\"52fe420dc3a36847f8000265\",\"order\":4},{\"adult\":false,\"gender\":2,\"id\":11803,\"known_for_department\":\"Acting\",\"name\":\"Peter
+        Greene\",\"original_name\":\"Peter Greene\",\"popularity\":1.9806,\"profile_path\":\"/n49XdJsMwNRdc4qT9XVAGb3fIQW.jpg\",\"cast_id\":11,\"character\":\"Sykes\",\"credit_id\":\"52fe420dc3a36847f8000269\",\"order\":5},{\"adult\":false,\"gender\":2,\"id\":52422,\"known_for_department\":\"Acting\",\"name\":\"Michael
+        DeLorenzo\",\"original_name\":\"Michael DeLorenzo\",\"popularity\":1.491,\"profile_path\":\"/dAYG7AcOYG4ZNEvC8isxBxe5Vjx.jpg\",\"cast_id\":12,\"character\":\"Teddy,
+        the Kid\",\"credit_id\":\"52fe420dc3a36847f800026d\",\"order\":6},{\"adult\":false,\"gender\":2,\"id\":121667,\"known_for_department\":\"Acting\",\"name\":\"Everlast\",\"original_name\":\"Everlast\",\"popularity\":0.7186,\"profile_path\":\"/tco2WUGdMjMduNgVEx4G4H96dlK.jpg\",\"cast_id\":14,\"character\":\"Rhodes\",\"credit_id\":\"52fe420dc3a36847f8000271\",\"order\":7},{\"adult\":false,\"gender\":2,\"id\":102710,\"known_for_department\":\"Acting\",\"name\":\"Michael
+        Wiseman\",\"original_name\":\"Michael Wiseman\",\"popularity\":1.4656,\"profile_path\":\"/hNPX5FGhJVDZIbsMtnoujqGh8Qa.jpg\",\"cast_id\":15,\"character\":\"Travis\",\"credit_id\":\"52fe420dc3a36847f8000275\",\"order\":8},{\"adult\":false,\"gender\":0,\"id\":1077264,\"known_for_department\":\"Acting\",\"name\":\"Relioues
+        Webb\",\"original_name\":\"Relioues Webb\",\"popularity\":0.3197,\"profile_path\":null,\"cast_id\":16,\"character\":\"Dre\",\"credit_id\":\"52fe420dc3a36847f8000279\",\"order\":9},{\"adult\":false,\"gender\":2,\"id\":154124,\"known_for_department\":\"Acting\",\"name\":\"Eugene
+        Williams\",\"original_name\":\"Eugene Williams\",\"popularity\":0.7176,\"profile_path\":null,\"cast_id\":18,\"character\":\"Buck\",\"credit_id\":\"52fe420dc3a36847f8000281\",\"order\":10},{\"adult\":false,\"gender\":1,\"id\":55964,\"known_for_department\":\"Acting\",\"name\":\"Christine
+        Harnos\",\"original_name\":\"Christine Harnos\",\"popularity\":1.0005,\"profile_path\":\"/k3Y82zOyU2Tb5U2KEfz9FW1b17s.jpg\",\"cast_id\":19,\"character\":\"Linda
+        Wyatt\",\"credit_id\":\"52fe420dc3a36847f8000285\",\"order\":11},{\"adult\":false,\"gender\":1,\"id\":105988,\"known_for_department\":\"Acting\",\"name\":\"Galyn
+        G\xF6rg\",\"original_name\":\"Galyn G\xF6rg\",\"popularity\":1.6997,\"profile_path\":\"/g5I2yLs5vgfZ7nkBULfxm7wfEZ8.jpg\",\"cast_id\":20,\"character\":\"Clarissa\",\"credit_id\":\"52fe420dc3a36847f8000289\",\"order\":12},{\"adult\":false,\"gender\":1,\"id\":22621,\"known_for_department\":\"Acting\",\"name\":\"Angela
+        Alvarado\",\"original_name\":\"Angela Alvarado\",\"popularity\":1.1529,\"profile_path\":\"/AhxepIZWMZilICWiTEON7LgtNHg.jpg\",\"cast_id\":21,\"character\":\"Rita\",\"credit_id\":\"52fe420dc3a36847f800028d\",\"order\":13},{\"adult\":false,\"gender\":2,\"id\":1226696,\"known_for_department\":\"Acting\",\"name\":\"Will
+        Zahrn\",\"original_name\":\"Will Zahrn\",\"popularity\":0.7395,\"profile_path\":\"/5JDnuufySepQ1fig7Hga4xL4nio.jpg\",\"cast_id\":34,\"character\":\"Charley\",\"credit_id\":\"560c6b95c3a368681f0064e8\",\"order\":14},{\"adult\":false,\"gender\":0,\"id\":2557638,\"known_for_department\":\"Acting\",\"name\":\"Lauren
+        Robinson\",\"original_name\":\"Lauren Robinson\",\"popularity\":0.6729,\"profile_path\":null,\"cast_id\":37,\"character\":\"Angie\",\"credit_id\":\"662d5c1ac3aa3f0129fce1a0\",\"order\":15},{\"adult\":false,\"gender\":2,\"id\":98171,\"known_for_department\":\"Acting\",\"name\":\"Doug
+        Wert\",\"original_name\":\"Doug Wert\",\"popularity\":0.9991,\"profile_path\":\"/oHHepBik4ByOn3mzEviPNEFhDg.jpg\",\"cast_id\":38,\"character\":\"Freeway
+        Driver\",\"credit_id\":\"662d5c50a199a60128723008\",\"order\":16},{\"adult\":false,\"gender\":1,\"id\":2210277,\"known_for_department\":\"Acting\",\"name\":\"Raichle
+        Watt\",\"original_name\":\"Raichle Watt\",\"popularity\":0.3242,\"profile_path\":null,\"cast_id\":39,\"character\":\"Driver's
+        Girlfriend\",\"credit_id\":\"662d5c5c511d090124c4d858\",\"order\":17},{\"adult\":false,\"gender\":0,\"id\":102572,\"known_for_department\":\"Acting\",\"name\":\"Deirdre
+        Kelly\",\"original_name\":\"Deirdre Kelly\",\"popularity\":0.4223,\"profile_path\":null,\"cast_id\":40,\"character\":\"Neighbor\",\"credit_id\":\"662d5c765b9508012a556d37\",\"order\":18},{\"adult\":false,\"gender\":0,\"id\":3820121,\"known_for_department\":\"Acting\",\"name\":\"Kathleen
+        Perkins\",\"original_name\":\"Kathleen Perkins\",\"popularity\":0.2937,\"profile_path\":null,\"cast_id\":41,\"character\":\"Bus
+        Driver\",\"credit_id\":\"662d5c83e33f8301282120c3\",\"order\":19},{\"adult\":false,\"gender\":2,\"id\":16561,\"known_for_department\":\"Acting\",\"name\":\"David
+        L. Crowley\",\"original_name\":\"David L. Crowley\",\"popularity\":0.7706,\"profile_path\":\"/poHVQfre2a0m54Q4y1cz78RZ2Vs.jpg\",\"cast_id\":42,\"character\":\"Rent-A-Cop
+        #1\",\"credit_id\":\"662d5c8c60c751012364773a\",\"order\":20},{\"adult\":false,\"gender\":2,\"id\":1550240,\"known_for_department\":\"Camera\",\"name\":\"Stuart
+        Abramson\",\"original_name\":\"Stuart Abramson\",\"popularity\":0.6004,\"profile_path\":null,\"cast_id\":43,\"character\":\"Rent-A-Cop
+        #2\",\"credit_id\":\"662d5c9d03bf840125ea6d14\",\"order\":21},{\"adult\":false,\"gender\":2,\"id\":149466,\"known_for_department\":\"Acting\",\"name\":\"Mark
+        Phelan\",\"original_name\":\"Mark Phelan\",\"popularity\":1.0004,\"profile_path\":\"/gHOyEqy7JhTHg2eJ1zDX3g9ZBZv.jpg\",\"cast_id\":44,\"character\":\"Cop
+        #1\",\"credit_id\":\"662d5cb3511d090127c4db66\",\"order\":22},{\"adult\":false,\"gender\":2,\"id\":11915,\"known_for_department\":\"Acting\",\"name\":\"Nigel
+        Gibbs\",\"original_name\":\"Nigel Gibbs\",\"popularity\":1.6846,\"profile_path\":\"/eqDPaZWlBOriugBzUoy9ES4HKdA.jpg\",\"cast_id\":45,\"character\":\"Cop
+        #2\",\"credit_id\":\"662d5cc37d5db5012c3d9614\",\"order\":23},{\"adult\":false,\"gender\":0,\"id\":4293889,\"known_for_department\":\"Acting\",\"name\":\"Sean
+        O'Grady\",\"original_name\":\"Sean O'Grady\",\"popularity\":0.5236,\"profile_path\":null,\"cast_id\":46,\"character\":\"Announcer\",\"credit_id\":\"662d5cd1028f140128688cc5\",\"order\":24},{\"adult\":false,\"gender\":2,\"id\":559485,\"known_for_department\":\"Acting\",\"name\":\"Lydell
+        M. Cheshier\",\"original_name\":\"Lydell M. Cheshier\",\"popularity\":0.6432,\"profile_path\":null,\"cast_id\":47,\"character\":\"Shop
+        Owner\",\"credit_id\":\"662d5cdda199a601227231fb\",\"order\":25},{\"adult\":false,\"gender\":0,\"id\":2251982,\"known_for_department\":\"Acting\",\"name\":\"Michael
+        Scranton\",\"original_name\":\"Michael Scranton\",\"popularity\":0.3189,\"profile_path\":null,\"cast_id\":48,\"character\":\"Policeman\",\"credit_id\":\"662d5ce9d96c3c0125984d51\",\"order\":26},{\"adult\":false,\"gender\":0,\"id\":4679079,\"known_for_department\":\"Acting\",\"name\":\"Robert
+        S. Neville\",\"original_name\":\"Robert S. Neville\",\"popularity\":0.2825,\"profile_path\":null,\"cast_id\":49,\"character\":\"Paramedic
+        #1\",\"credit_id\":\"662d5d055b950801225570fb\",\"order\":27},{\"adult\":false,\"gender\":0,\"id\":2662755,\"known_for_department\":\"Acting\",\"name\":\"Hank
+        McGill\",\"original_name\":\"Hank McGill\",\"popularity\":0.6853,\"profile_path\":null,\"cast_id\":50,\"character\":\"Paramedic
+        #2\",\"credit_id\":\"662d5d18d96c3c012a984bdd\",\"order\":28},{\"adult\":false,\"gender\":0,\"id\":4679080,\"known_for_department\":\"Acting\",\"name\":\"Donovan
+        D. Ross\",\"original_name\":\"Donovan D. Ross\",\"popularity\":0.2685,\"profile_path\":null,\"cast_id\":51,\"character\":\"Kid
+        on Swing\",\"credit_id\":\"662d5d23713ea60125685701\",\"order\":29},{\"adult\":false,\"gender\":0,\"id\":4679083,\"known_for_department\":\"Acting\",\"name\":\"Darin
+        Mangan\",\"original_name\":\"Darin Mangan\",\"popularity\":0.3266,\"profile_path\":null,\"cast_id\":52,\"character\":\"Young
+        Gangster (uncredited)\",\"credit_id\":\"662d5d3103bf840125ea6d39\",\"order\":30}],\"crew\":[{\"adult\":false,\"gender\":2,\"id\":71417,\"known_for_department\":\"Production\",\"name\":\"Gene
+        Levy\",\"original_name\":\"Gene Levy\",\"popularity\":0.5403,\"profile_path\":null,\"credit_id\":\"52fe420dc3a36847f8000249\",\"department\":\"Production\",\"job\":\"Producer\"},{\"adult\":false,\"gender\":0,\"id\":71194,\"known_for_department\":\"Editing\",\"name\":\"Tim
+        Wellburn\",\"original_name\":\"Tim Wellburn\",\"popularity\":0.5284,\"profile_path\":null,\"credit_id\":\"52fe420dc3a36847f8000297\",\"department\":\"Editing\",\"job\":\"Editor\"},{\"adult\":false,\"gender\":2,\"id\":2044,\"known_for_department\":\"Camera\",\"name\":\"Peter
+        Levy\",\"original_name\":\"Peter Levy\",\"popularity\":0.5502,\"profile_path\":\"/yoviKCrhqH2lCnipXopASKvD7RA.jpg\",\"credit_id\":\"52fe420dc3a36847f8000255\",\"department\":\"Camera\",\"job\":\"Director
+        of Photography\"},{\"adult\":false,\"gender\":2,\"id\":52035,\"known_for_department\":\"Writing\",\"name\":\"Lewis
+        Colick\",\"original_name\":\"Lewis Colick\",\"popularity\":0.9896,\"profile_path\":\"/nTbt2WKDgjT6HNE0S9XmHr67LMn.jpg\",\"credit_id\":\"52fe420dc3a36847f8000243\",\"department\":\"Writing\",\"job\":\"Screenplay\"},{\"adult\":false,\"gender\":2,\"id\":37,\"known_for_department\":\"Sound\",\"name\":\"Alan
+        Silvestri\",\"original_name\":\"Alan Silvestri\",\"popularity\":1.5409,\"profile_path\":\"/feUZ0Oc1MGJJbUronBbkHTmJzgy.jpg\",\"credit_id\":\"52fe420dc3a36847f800024f\",\"department\":\"Sound\",\"job\":\"Original
+        Music Composer\"},{\"adult\":false,\"gender\":2,\"id\":2042,\"known_for_department\":\"Directing\",\"name\":\"Stephen
+        Hopkins\",\"original_name\":\"Stephen Hopkins\",\"popularity\":1.5011,\"profile_path\":\"/vaPQMexdI3I33kVWAK3i3OrDxF.jpg\",\"credit_id\":\"52fe420dc3a36847f800023d\",\"department\":\"Directing\",\"job\":\"Director\"},{\"adult\":false,\"gender\":1,\"id\":7719,\"known_for_department\":\"Costume
+        & Make-Up\",\"name\":\"Marilyn Vance\",\"original_name\":\"Marilyn Vance\",\"popularity\":0.837,\"profile_path\":\"/tdNcz7CYAFFKoaYm4EvWec4z3gv.jpg\",\"credit_id\":\"55d5445092514102d50034dd\",\"department\":\"Production\",\"job\":\"Executive
+        Producer\"},{\"adult\":false,\"gender\":2,\"id\":20784,\"known_for_department\":\"Production\",\"name\":\"Lloyd
+        Segan\",\"original_name\":\"Lloyd Segan\",\"popularity\":0.4725,\"profile_path\":null,\"credit_id\":\"55d5443b92514102d200336d\",\"department\":\"Production\",\"job\":\"Executive
+        Producer\"},{\"adult\":false,\"gender\":2,\"id\":14040,\"known_for_department\":\"Art\",\"name\":\"Dan
+        Olexiewicz\",\"original_name\":\"Dan Olexiewicz\",\"popularity\":0.6551,\"profile_path\":null,\"credit_id\":\"55d5448ec3a368508f002e06\",\"department\":\"Art\",\"job\":\"Art
+        Direction\"},{\"adult\":false,\"gender\":2,\"id\":52035,\"known_for_department\":\"Writing\",\"name\":\"Lewis
+        Colick\",\"original_name\":\"Lewis Colick\",\"popularity\":0.9896,\"profile_path\":\"/nTbt2WKDgjT6HNE0S9XmHr67LMn.jpg\",\"credit_id\":\"55d5445fc3a368507f00361c\",\"department\":\"Writing\",\"job\":\"Story\"},{\"adult\":false,\"gender\":0,\"id\":1498452,\"known_for_department\":\"Production\",\"name\":\"Christopher
+        Mollo\",\"original_name\":\"Christopher Mollo\",\"popularity\":0.5487,\"profile_path\":null,\"credit_id\":\"55d5441b92514102cf003479\",\"department\":\"Production\",\"job\":\"Associate
+        Producer\"},{\"adult\":false,\"gender\":0,\"id\":1088307,\"known_for_department\":\"Writing\",\"name\":\"Jere
+        Cunningham\",\"original_name\":\"Jere Cunningham\",\"popularity\":0.7203,\"profile_path\":null,\"credit_id\":\"55d5446c92514102d50034e3\",\"department\":\"Writing\",\"job\":\"Story\"},{\"adult\":false,\"gender\":2,\"id\":796,\"known_for_department\":\"Art\",\"name\":\"John
+        M. Dwyer\",\"original_name\":\"John M. Dwyer\",\"popularity\":0.7782,\"profile_path\":null,\"credit_id\":\"55d5449892514102d50034e7\",\"department\":\"Art\",\"job\":\"Set
+        Decoration\"},{\"adult\":false,\"gender\":1,\"id\":7719,\"known_for_department\":\"Costume
+        & Make-Up\",\"name\":\"Marilyn Vance\",\"original_name\":\"Marilyn Vance\",\"popularity\":0.837,\"profile_path\":\"/tdNcz7CYAFFKoaYm4EvWec4z3gv.jpg\",\"credit_id\":\"55d544a492514102cf003494\",\"department\":\"Costume
+        & Make-Up\",\"job\":\"Costume Design\"},{\"adult\":false,\"gender\":2,\"id\":9990,\"known_for_department\":\"Art\",\"name\":\"Joseph
+        C. Nemec III\",\"original_name\":\"Joseph C. Nemec III\",\"popularity\":0.8513,\"profile_path\":null,\"credit_id\":\"55d5447ec3a3683e7e0001e0\",\"department\":\"Art\",\"job\":\"Production
+        Design\"},{\"adult\":false,\"gender\":0,\"id\":1472642,\"known_for_department\":\"Production\",\"name\":\"Kris
+        Wiseman McIntyre\",\"original_name\":\"Kris Wiseman McIntyre\",\"popularity\":0.3486,\"profile_path\":null,\"credit_id\":\"55d5442ac3a3684d9e000a3b\",\"department\":\"Production\",\"job\":\"Associate
+        Producer\"},{\"adult\":false,\"gender\":2,\"id\":15438,\"known_for_department\":\"Crew\",\"name\":\"Erik
+        Stabenau\",\"original_name\":\"Erik Stabenau\",\"popularity\":0.8915,\"profile_path\":\"/FXAvL8IXyByCAPhXlPLTqXh9kj.jpg\",\"credit_id\":\"649268ab706e5600ad19fbae\",\"department\":\"Crew\",\"job\":\"Stunts\"},{\"adult\":false,\"gender\":2,\"id\":16474,\"known_for_department\":\"Crew\",\"name\":\"Walter
+        Scott\",\"original_name\":\"Walter Scott\",\"popularity\":1.2899,\"profile_path\":null,\"credit_id\":\"648e662ac3c89100cada6386\",\"department\":\"Crew\",\"job\":\"Stunt
+        Coordinator\"},{\"adult\":false,\"gender\":2,\"id\":1497675,\"known_for_department\":\"Crew\",\"name\":\"Bernie
+        Pock\",\"original_name\":\"Bernie Pock\",\"popularity\":0.8535,\"profile_path\":\"/iqadYjsL9jJe0ZxbuU8xawagyAQ.jpg\",\"credit_id\":\"67f17d3b931ce174a2d9a258\",\"department\":\"Crew\",\"job\":\"Stunts\"}]},\"watch/providers\":{\"results\":{\"AR\":{\"link\":\"https://www.themoviedb.org/movie/6-judgment-night/watch?locale=AR\",\"ads\":[{\"logo_path\":\"/1jZnP6bS5nNOqwY7GGJuyLhWEYW.png\",\"provider_id\":2302,\"provider_name\":\"Mercado
+        Play\",\"display_priority\":40}],\"buy\":[{\"logo_path\":\"/qdEGArH3lKfFnAtYXMkSYk5wxuG.png\",\"provider_id\":2,\"provider_name\":\"Apple
+        TV Store\",\"display_priority\":5},{\"logo_path\":\"/aZRENwYILujqs0RVOZutTh0BVGV.png\",\"provider_id\":3,\"provider_name\":\"Google
+        Play Movies\",\"display_priority\":6}],\"rent\":[{\"logo_path\":\"/qdEGArH3lKfFnAtYXMkSYk5wxuG.png\",\"provider_id\":2,\"provider_name\":\"Apple
+        TV Store\",\"display_priority\":5},{\"logo_path\":\"/aZRENwYILujqs0RVOZutTh0BVGV.png\",\"provider_id\":3,\"provider_name\":\"Google
+        Play Movies\",\"display_priority\":6}]},\"AT\":{\"link\":\"https://www.themoviedb.org/movie/6-judgment-night/watch?locale=AT\",\"rent\":[{\"logo_path\":\"/jn6TLbtaTZntTRX9UYucHJvpQx1.png\",\"provider_id\":10,\"provider_name\":\"Amazon
+        Video\",\"display_priority\":5},{\"logo_path\":\"/qdEGArH3lKfFnAtYXMkSYk5wxuG.png\",\"provider_id\":2,\"provider_name\":\"Apple
+        TV Store\",\"display_priority\":6},{\"logo_path\":\"/aZRENwYILujqs0RVOZutTh0BVGV.png\",\"provider_id\":3,\"provider_name\":\"Google
+        Play Movies\",\"display_priority\":8},{\"logo_path\":\"/872dfVu1biZISJ8rO143CZZutPR.png\",\"provider_id\":35,\"provider_name\":\"Rakuten
+        TV\",\"display_priority\":10}],\"buy\":[{\"logo_path\":\"/jn6TLbtaTZntTRX9UYucHJvpQx1.png\",\"provider_id\":10,\"provider_name\":\"Amazon
+        Video\",\"display_priority\":5},{\"logo_path\":\"/qdEGArH3lKfFnAtYXMkSYk5wxuG.png\",\"provider_id\":2,\"provider_name\":\"Apple
+        TV Store\",\"display_priority\":6},{\"logo_path\":\"/aZRENwYILujqs0RVOZutTh0BVGV.png\",\"provider_id\":3,\"provider_name\":\"Google
+        Play Movies\",\"display_priority\":8},{\"logo_path\":\"/872dfVu1biZISJ8rO143CZZutPR.png\",\"provider_id\":35,\"provider_name\":\"Rakuten
+        TV\",\"display_priority\":10}]},\"BO\":{\"link\":\"https://www.themoviedb.org/movie/6-judgment-night/watch?locale=BO\",\"rent\":[{\"logo_path\":\"/qdEGArH3lKfFnAtYXMkSYk5wxuG.png\",\"provider_id\":2,\"provider_name\":\"Apple
+        TV Store\",\"display_priority\":5},{\"logo_path\":\"/aZRENwYILujqs0RVOZutTh0BVGV.png\",\"provider_id\":3,\"provider_name\":\"Google
+        Play Movies\",\"display_priority\":20}],\"buy\":[{\"logo_path\":\"/qdEGArH3lKfFnAtYXMkSYk5wxuG.png\",\"provider_id\":2,\"provider_name\":\"Apple
+        TV Store\",\"display_priority\":5},{\"logo_path\":\"/aZRENwYILujqs0RVOZutTh0BVGV.png\",\"provider_id\":3,\"provider_name\":\"Google
+        Play Movies\",\"display_priority\":20}]},\"BR\":{\"link\":\"https://www.themoviedb.org/movie/6-judgment-night/watch?locale=BR\",\"buy\":[{\"logo_path\":\"/qdEGArH3lKfFnAtYXMkSYk5wxuG.png\",\"provider_id\":2,\"provider_name\":\"Apple
+        TV Store\",\"display_priority\":9},{\"logo_path\":\"/jn6TLbtaTZntTRX9UYucHJvpQx1.png\",\"provider_id\":10,\"provider_name\":\"Amazon
+        Video\",\"display_priority\":13},{\"logo_path\":\"/aZRENwYILujqs0RVOZutTh0BVGV.png\",\"provider_id\":3,\"provider_name\":\"Google
+        Play Movies\",\"display_priority\":14}],\"flatrate\":[{\"logo_path\":\"/jsAseYgBGuHRkl0sJs9AAQHHU8P.png\",\"provider_id\":47,\"provider_name\":\"Looke\",\"display_priority\":6},{\"logo_path\":\"/4DbVjBxOcKdB0v6cofkIgx57uu5.png\",\"provider_id\":2609,\"provider_name\":\"Booh
+        Amazon Channel\",\"display_priority\":87}],\"ads\":[{\"logo_path\":\"/l8qT4DDRBVZWQouiT5OUnkw45m7.png\",\"provider_id\":19,\"provider_name\":\"NetMovies\",\"display_priority\":15},{\"logo_path\":\"/1jZnP6bS5nNOqwY7GGJuyLhWEYW.png\",\"provider_id\":2302,\"provider_name\":\"Mercado
+        Play\",\"display_priority\":78}],\"rent\":[{\"logo_path\":\"/qdEGArH3lKfFnAtYXMkSYk5wxuG.png\",\"provider_id\":2,\"provider_name\":\"Apple
+        TV Store\",\"display_priority\":9},{\"logo_path\":\"/jn6TLbtaTZntTRX9UYucHJvpQx1.png\",\"provider_id\":10,\"provider_name\":\"Amazon
+        Video\",\"display_priority\":13},{\"logo_path\":\"/aZRENwYILujqs0RVOZutTh0BVGV.png\",\"provider_id\":3,\"provider_name\":\"Google
+        Play Movies\",\"display_priority\":14}]},\"CA\":{\"link\":\"https://www.themoviedb.org/movie/6-judgment-night/watch?locale=CA\",\"buy\":[{\"logo_path\":\"/qdEGArH3lKfFnAtYXMkSYk5wxuG.png\",\"provider_id\":2,\"provider_name\":\"Apple
+        TV Store\",\"display_priority\":6},{\"logo_path\":\"/aZRENwYILujqs0RVOZutTh0BVGV.png\",\"provider_id\":3,\"provider_name\":\"Google
+        Play Movies\",\"display_priority\":7},{\"logo_path\":\"/5Maob4o5w8oZnNeYpCDyVFD3M7X.png\",\"provider_id\":192,\"provider_name\":\"YouTube\",\"display_priority\":34}],\"flatrate\":[{\"logo_path\":\"/gMZdpavHmxFNnLpMHwVxfqeux2g.png\",\"provider_id\":119,\"provider_name\":\"Amazon
+        Prime Video\",\"display_priority\":1},{\"logo_path\":\"/a2o4bE63LR71m8jHrkx9BnBucN0.png\",\"provider_id\":230,\"provider_name\":\"Crave\",\"display_priority\":14},{\"logo_path\":\"/tpwTT1FpWqLLhxUfAuDavIXDDfI.png\",\"provider_id\":2100,\"provider_name\":\"Amazon
+        Prime Video with Ads\",\"display_priority\":108},{\"logo_path\":\"/6EuODonAziRYWv90wAtEmUjk78R.png\",\"provider_id\":2604,\"provider_name\":\"Crave
+        Amazon Channel\",\"display_priority\":136}],\"ads\":[{\"logo_path\":\"/9dEuvA8wg5TSeFBZlPxSVxFdimJ.png\",\"provider_id\":73,\"provider_name\":\"Tubi
+        TV\",\"display_priority\":19},{\"logo_path\":\"/blAEhvx3XX8sV0fFVFk88FFjubs.png\",\"provider_id\":538,\"provider_name\":\"Plex\",\"display_priority\":79}],\"rent\":[{\"logo_path\":\"/qdEGArH3lKfFnAtYXMkSYk5wxuG.png\",\"provider_id\":2,\"provider_name\":\"Apple
+        TV Store\",\"display_priority\":6},{\"logo_path\":\"/aZRENwYILujqs0RVOZutTh0BVGV.png\",\"provider_id\":3,\"provider_name\":\"Google
+        Play Movies\",\"display_priority\":7},{\"logo_path\":\"/5Maob4o5w8oZnNeYpCDyVFD3M7X.png\",\"provider_id\":192,\"provider_name\":\"YouTube\",\"display_priority\":34}],\"free\":[{\"logo_path\":\"/gtjNBzAoGgUtYzt0UKXmwG34WWL.png\",\"provider_id\":212,\"provider_name\":\"Hoopla\",\"display_priority\":8},{\"logo_path\":\"/a2o4bE63LR71m8jHrkx9BnBucN0.png\",\"provider_id\":230,\"provider_name\":\"Crave\",\"display_priority\":14}]},\"CH\":{\"link\":\"https://www.themoviedb.org/movie/6-judgment-night/watch?locale=CH\",\"buy\":[{\"logo_path\":\"/qdEGArH3lKfFnAtYXMkSYk5wxuG.png\",\"provider_id\":2,\"provider_name\":\"Apple
+        TV Store\",\"display_priority\":6},{\"logo_path\":\"/aZRENwYILujqs0RVOZutTh0BVGV.png\",\"provider_id\":3,\"provider_name\":\"Google
+        Play Movies\",\"display_priority\":7},{\"logo_path\":\"/jn6TLbtaTZntTRX9UYucHJvpQx1.png\",\"provider_id\":10,\"provider_name\":\"Amazon
+        Video\",\"display_priority\":73}],\"rent\":[{\"logo_path\":\"/qdEGArH3lKfFnAtYXMkSYk5wxuG.png\",\"provider_id\":2,\"provider_name\":\"Apple
+        TV Store\",\"display_priority\":6},{\"logo_path\":\"/aZRENwYILujqs0RVOZutTh0BVGV.png\",\"provider_id\":3,\"provider_name\":\"Google
+        Play Movies\",\"display_priority\":7},{\"logo_path\":\"/jn6TLbtaTZntTRX9UYucHJvpQx1.png\",\"provider_id\":10,\"provider_name\":\"Amazon
+        Video\",\"display_priority\":73}]},\"CL\":{\"link\":\"https://www.themoviedb.org/movie/6-judgment-night/watch?locale=CL\",\"rent\":[{\"logo_path\":\"/qdEGArH3lKfFnAtYXMkSYk5wxuG.png\",\"provider_id\":2,\"provider_name\":\"Apple
+        TV Store\",\"display_priority\":5},{\"logo_path\":\"/aZRENwYILujqs0RVOZutTh0BVGV.png\",\"provider_id\":3,\"provider_name\":\"Google
+        Play Movies\",\"display_priority\":6},{\"logo_path\":\"/jn6TLbtaTZntTRX9UYucHJvpQx1.png\",\"provider_id\":10,\"provider_name\":\"Amazon
+        Video\",\"display_priority\":55}],\"buy\":[{\"logo_path\":\"/qdEGArH3lKfFnAtYXMkSYk5wxuG.png\",\"provider_id\":2,\"provider_name\":\"Apple
+        TV Store\",\"display_priority\":5},{\"logo_path\":\"/aZRENwYILujqs0RVOZutTh0BVGV.png\",\"provider_id\":3,\"provider_name\":\"Google
+        Play Movies\",\"display_priority\":6},{\"logo_path\":\"/jn6TLbtaTZntTRX9UYucHJvpQx1.png\",\"provider_id\":10,\"provider_name\":\"Amazon
+        Video\",\"display_priority\":55}],\"flatrate\":[{\"logo_path\":\"/4DbVjBxOcKdB0v6cofkIgx57uu5.png\",\"provider_id\":2609,\"provider_name\":\"Booh
+        Amazon Channel\",\"display_priority\":62}],\"ads\":[{\"logo_path\":\"/1jZnP6bS5nNOqwY7GGJuyLhWEYW.png\",\"provider_id\":2302,\"provider_name\":\"Mercado
+        Play\",\"display_priority\":50}]},\"CO\":{\"link\":\"https://www.themoviedb.org/movie/6-judgment-night/watch?locale=CO\",\"buy\":[{\"logo_path\":\"/aZRENwYILujqs0RVOZutTh0BVGV.png\",\"provider_id\":3,\"provider_name\":\"Google
+        Play Movies\",\"display_priority\":5},{\"logo_path\":\"/qdEGArH3lKfFnAtYXMkSYk5wxuG.png\",\"provider_id\":2,\"provider_name\":\"Apple
+        TV Store\",\"display_priority\":6},{\"logo_path\":\"/jn6TLbtaTZntTRX9UYucHJvpQx1.png\",\"provider_id\":10,\"provider_name\":\"Amazon
+        Video\",\"display_priority\":56}],\"rent\":[{\"logo_path\":\"/aZRENwYILujqs0RVOZutTh0BVGV.png\",\"provider_id\":3,\"provider_name\":\"Google
+        Play Movies\",\"display_priority\":5},{\"logo_path\":\"/qdEGArH3lKfFnAtYXMkSYk5wxuG.png\",\"provider_id\":2,\"provider_name\":\"Apple
+        TV Store\",\"display_priority\":6},{\"logo_path\":\"/jn6TLbtaTZntTRX9UYucHJvpQx1.png\",\"provider_id\":10,\"provider_name\":\"Amazon
+        Video\",\"display_priority\":56}],\"ads\":[{\"logo_path\":\"/1jZnP6bS5nNOqwY7GGJuyLhWEYW.png\",\"provider_id\":2302,\"provider_name\":\"Mercado
+        Play\",\"display_priority\":51}],\"flatrate\":[{\"logo_path\":\"/4DbVjBxOcKdB0v6cofkIgx57uu5.png\",\"provider_id\":2609,\"provider_name\":\"Booh
+        Amazon Channel\",\"display_priority\":65}]},\"CR\":{\"link\":\"https://www.themoviedb.org/movie/6-judgment-night/watch?locale=CR\",\"buy\":[{\"logo_path\":\"/qdEGArH3lKfFnAtYXMkSYk5wxuG.png\",\"provider_id\":2,\"provider_name\":\"Apple
+        TV Store\",\"display_priority\":6},{\"logo_path\":\"/aZRENwYILujqs0RVOZutTh0BVGV.png\",\"provider_id\":3,\"provider_name\":\"Google
+        Play Movies\",\"display_priority\":21}],\"rent\":[{\"logo_path\":\"/qdEGArH3lKfFnAtYXMkSYk5wxuG.png\",\"provider_id\":2,\"provider_name\":\"Apple
+        TV Store\",\"display_priority\":6},{\"logo_path\":\"/aZRENwYILujqs0RVOZutTh0BVGV.png\",\"provider_id\":3,\"provider_name\":\"Google
+        Play Movies\",\"display_priority\":21}]},\"DE\":{\"link\":\"https://www.themoviedb.org/movie/6-judgment-night/watch?locale=DE\",\"buy\":[{\"logo_path\":\"/qdEGArH3lKfFnAtYXMkSYk5wxuG.png\",\"provider_id\":2,\"provider_name\":\"Apple
+        TV Store\",\"display_priority\":5},{\"logo_path\":\"/jn6TLbtaTZntTRX9UYucHJvpQx1.png\",\"provider_id\":10,\"provider_name\":\"Amazon
+        Video\",\"display_priority\":7},{\"logo_path\":\"/aZRENwYILujqs0RVOZutTh0BVGV.png\",\"provider_id\":3,\"provider_name\":\"Google
+        Play Movies\",\"display_priority\":9},{\"logo_path\":\"/5Maob4o5w8oZnNeYpCDyVFD3M7X.png\",\"provider_id\":192,\"provider_name\":\"YouTube\",\"display_priority\":10}],\"rent\":[{\"logo_path\":\"/qdEGArH3lKfFnAtYXMkSYk5wxuG.png\",\"provider_id\":2,\"provider_name\":\"Apple
+        TV Store\",\"display_priority\":5},{\"logo_path\":\"/jn6TLbtaTZntTRX9UYucHJvpQx1.png\",\"provider_id\":10,\"provider_name\":\"Amazon
+        Video\",\"display_priority\":7},{\"logo_path\":\"/aZRENwYILujqs0RVOZutTh0BVGV.png\",\"provider_id\":3,\"provider_name\":\"Google
+        Play Movies\",\"display_priority\":9},{\"logo_path\":\"/5Maob4o5w8oZnNeYpCDyVFD3M7X.png\",\"provider_id\":192,\"provider_name\":\"YouTube\",\"display_priority\":10}]},\"EC\":{\"link\":\"https://www.themoviedb.org/movie/6-judgment-night/watch?locale=EC\",\"buy\":[{\"logo_path\":\"/qdEGArH3lKfFnAtYXMkSYk5wxuG.png\",\"provider_id\":2,\"provider_name\":\"Apple
+        TV Store\",\"display_priority\":8},{\"logo_path\":\"/aZRENwYILujqs0RVOZutTh0BVGV.png\",\"provider_id\":3,\"provider_name\":\"Google
+        Play Movies\",\"display_priority\":10}],\"rent\":[{\"logo_path\":\"/qdEGArH3lKfFnAtYXMkSYk5wxuG.png\",\"provider_id\":2,\"provider_name\":\"Apple
+        TV Store\",\"display_priority\":8},{\"logo_path\":\"/aZRENwYILujqs0RVOZutTh0BVGV.png\",\"provider_id\":3,\"provider_name\":\"Google
+        Play Movies\",\"display_priority\":10}],\"ads\":[{\"logo_path\":\"/1jZnP6bS5nNOqwY7GGJuyLhWEYW.png\",\"provider_id\":2302,\"provider_name\":\"Mercado
+        Play\",\"display_priority\":33}]},\"ES\":{\"link\":\"https://www.themoviedb.org/movie/6-judgment-night/watch?locale=ES\",\"flatrate\":[{\"logo_path\":\"/pQ3G3Ts5SWjy3Ds4Y6QZWoZFAKJ.png\",\"provider_id\":63,\"provider_name\":\"Filmin\",\"display_priority\":8}]},\"FI\":{\"link\":\"https://www.themoviedb.org/movie/6-judgment-night/watch?locale=FI\",\"rent\":[{\"logo_path\":\"/cNOoXFJAxHhuvFzZD3ozinKYg6V.png\",\"provider_id\":553,\"provider_name\":\"Telia
+        Play\",\"display_priority\":28}]},\"GT\":{\"link\":\"https://www.themoviedb.org/movie/6-judgment-night/watch?locale=GT\",\"rent\":[{\"logo_path\":\"/qdEGArH3lKfFnAtYXMkSYk5wxuG.png\",\"provider_id\":2,\"provider_name\":\"Apple
+        TV Store\",\"display_priority\":7},{\"logo_path\":\"/aZRENwYILujqs0RVOZutTh0BVGV.png\",\"provider_id\":3,\"provider_name\":\"Google
+        Play Movies\",\"display_priority\":21}],\"buy\":[{\"logo_path\":\"/qdEGArH3lKfFnAtYXMkSYk5wxuG.png\",\"provider_id\":2,\"provider_name\":\"Apple
+        TV Store\",\"display_priority\":7},{\"logo_path\":\"/aZRENwYILujqs0RVOZutTh0BVGV.png\",\"provider_id\":3,\"provider_name\":\"Google
+        Play Movies\",\"display_priority\":21}]},\"HN\":{\"link\":\"https://www.themoviedb.org/movie/6-judgment-night/watch?locale=HN\",\"rent\":[{\"logo_path\":\"/qdEGArH3lKfFnAtYXMkSYk5wxuG.png\",\"provider_id\":2,\"provider_name\":\"Apple
+        TV Store\",\"display_priority\":6},{\"logo_path\":\"/aZRENwYILujqs0RVOZutTh0BVGV.png\",\"provider_id\":3,\"provider_name\":\"Google
+        Play Movies\",\"display_priority\":20}],\"buy\":[{\"logo_path\":\"/qdEGArH3lKfFnAtYXMkSYk5wxuG.png\",\"provider_id\":2,\"provider_name\":\"Apple
+        TV Store\",\"display_priority\":6},{\"logo_path\":\"/aZRENwYILujqs0RVOZutTh0BVGV.png\",\"provider_id\":3,\"provider_name\":\"Google
+        Play Movies\",\"display_priority\":20}]},\"IT\":{\"link\":\"https://www.themoviedb.org/movie/6-judgment-night/watch?locale=IT\",\"flatrate\":[{\"logo_path\":\"/gMZdpavHmxFNnLpMHwVxfqeux2g.png\",\"provider_id\":119,\"provider_name\":\"Amazon
+        Prime Video\",\"display_priority\":1},{\"logo_path\":\"/tpwTT1FpWqLLhxUfAuDavIXDDfI.png\",\"provider_id\":2100,\"provider_name\":\"Amazon
+        Prime Video with Ads\",\"display_priority\":86}]},\"MX\":{\"link\":\"https://www.themoviedb.org/movie/6-judgment-night/watch?locale=MX\",\"ads\":[{\"logo_path\":\"/1jZnP6bS5nNOqwY7GGJuyLhWEYW.png\",\"provider_id\":2302,\"provider_name\":\"Mercado
+        Play\",\"display_priority\":69}],\"buy\":[{\"logo_path\":\"/qdEGArH3lKfFnAtYXMkSYk5wxuG.png\",\"provider_id\":2,\"provider_name\":\"Apple
+        TV Store\",\"display_priority\":5},{\"logo_path\":\"/aZRENwYILujqs0RVOZutTh0BVGV.png\",\"provider_id\":3,\"provider_name\":\"Google
+        Play Movies\",\"display_priority\":12}],\"rent\":[{\"logo_path\":\"/qdEGArH3lKfFnAtYXMkSYk5wxuG.png\",\"provider_id\":2,\"provider_name\":\"Apple
+        TV Store\",\"display_priority\":5},{\"logo_path\":\"/aZRENwYILujqs0RVOZutTh0BVGV.png\",\"provider_id\":3,\"provider_name\":\"Google
+        Play Movies\",\"display_priority\":12}],\"flatrate\":[{\"logo_path\":\"/4DbVjBxOcKdB0v6cofkIgx57uu5.png\",\"provider_id\":2609,\"provider_name\":\"Booh
+        Amazon Channel\",\"display_priority\":80}]},\"NI\":{\"link\":\"https://www.themoviedb.org/movie/6-judgment-night/watch?locale=NI\",\"rent\":[{\"logo_path\":\"/aZRENwYILujqs0RVOZutTh0BVGV.png\",\"provider_id\":3,\"provider_name\":\"Google
+        Play Movies\",\"display_priority\":6}],\"buy\":[{\"logo_path\":\"/aZRENwYILujqs0RVOZutTh0BVGV.png\",\"provider_id\":3,\"provider_name\":\"Google
+        Play Movies\",\"display_priority\":6}]},\"PE\":{\"link\":\"https://www.themoviedb.org/movie/6-judgment-night/watch?locale=PE\",\"rent\":[{\"logo_path\":\"/qdEGArH3lKfFnAtYXMkSYk5wxuG.png\",\"provider_id\":2,\"provider_name\":\"Apple
+        TV Store\",\"display_priority\":5},{\"logo_path\":\"/aZRENwYILujqs0RVOZutTh0BVGV.png\",\"provider_id\":3,\"provider_name\":\"Google
+        Play Movies\",\"display_priority\":6}],\"buy\":[{\"logo_path\":\"/qdEGArH3lKfFnAtYXMkSYk5wxuG.png\",\"provider_id\":2,\"provider_name\":\"Apple
+        TV Store\",\"display_priority\":5},{\"logo_path\":\"/aZRENwYILujqs0RVOZutTh0BVGV.png\",\"provider_id\":3,\"provider_name\":\"Google
+        Play Movies\",\"display_priority\":6}]},\"PL\":{\"link\":\"https://www.themoviedb.org/movie/6-judgment-night/watch?locale=PL\",\"flatrate\":[{\"logo_path\":\"/19i0ihHvFzvK0GF5qQ6Wc4UnkOf.png\",\"provider_id\":2214,\"provider_name\":\"CDA
+        Premium\",\"display_priority\":42}]},\"PY\":{\"link\":\"https://www.themoviedb.org/movie/6-judgment-night/watch?locale=PY\",\"buy\":[{\"logo_path\":\"/qdEGArH3lKfFnAtYXMkSYk5wxuG.png\",\"provider_id\":2,\"provider_name\":\"Apple
+        TV Store\",\"display_priority\":6},{\"logo_path\":\"/aZRENwYILujqs0RVOZutTh0BVGV.png\",\"provider_id\":3,\"provider_name\":\"Google
+        Play Movies\",\"display_priority\":20}],\"rent\":[{\"logo_path\":\"/qdEGArH3lKfFnAtYXMkSYk5wxuG.png\",\"provider_id\":2,\"provider_name\":\"Apple
+        TV Store\",\"display_priority\":6},{\"logo_path\":\"/aZRENwYILujqs0RVOZutTh0BVGV.png\",\"provider_id\":3,\"provider_name\":\"Google
+        Play Movies\",\"display_priority\":20}]},\"SM\":{\"link\":\"https://www.themoviedb.org/movie/6-judgment-night/watch?locale=SM\",\"flatrate\":[{\"logo_path\":\"/gMZdpavHmxFNnLpMHwVxfqeux2g.png\",\"provider_id\":119,\"provider_name\":\"Amazon
+        Prime Video\",\"display_priority\":1}]},\"US\":{\"link\":\"https://www.themoviedb.org/movie/6-judgment-night/watch?locale=US\",\"flatrate\":[{\"logo_path\":\"/gMZdpavHmxFNnLpMHwVxfqeux2g.png\",\"provider_id\":9,\"provider_name\":\"Amazon
+        Prime Video\",\"display_priority\":4},{\"logo_path\":\"/3wF8xISfVlcrc8X3jaa3uMUFGAr.png\",\"provider_id\":257,\"provider_name\":\"fuboTV\",\"display_priority\":10},{\"logo_path\":\"/acUxuVlP96MVPbUdxdGu0pUHTht.png\",\"provider_id\":455,\"provider_name\":\"Night
+        Flight Plus\",\"display_priority\":76},{\"logo_path\":\"/tpwTT1FpWqLLhxUfAuDavIXDDfI.png\",\"provider_id\":2100,\"provider_name\":\"Amazon
+        Prime Video with Ads\",\"display_priority\":201},{\"logo_path\":\"/ydhPmamP2uIMipgq8qIEfmcw2hT.png\",\"provider_id\":600,\"provider_name\":\"Shout!
+        Factory Amazon Channel\",\"display_priority\":317}],\"ads\":[{\"logo_path\":\"/b7uhrYJtAe7b1ieJGg705vTbwrX.png\",\"provider_id\":207,\"provider_name\":\"The
+        Roku Channel\",\"display_priority\":29},{\"logo_path\":\"/gqaJWT5oFiJyVDojVLYRSFPbhQ1.png\",\"provider_id\":235,\"provider_name\":\"YouTube
+        Free\",\"display_priority\":95},{\"logo_path\":\"/blAEhvx3XX8sV0fFVFk88FFjubs.png\",\"provider_id\":538,\"provider_name\":\"Plex\",\"display_priority\":124},{\"logo_path\":\"/1gC0K43JMyMtVpqczxvwBp0pkxn.png\",\"provider_id\":2077,\"provider_name\":\"Plex
+        Channel\",\"display_priority\":127},{\"logo_path\":\"/fuVBtr57kxnYzOILZ38xqSmBeyR.png\",\"provider_id\":613,\"provider_name\":\"Amazon
+        Prime Video Free with Ads\",\"display_priority\":140},{\"logo_path\":\"/9dEuvA8wg5TSeFBZlPxSVxFdimJ.png\",\"provider_id\":73,\"provider_name\":\"Tubi
+        TV\",\"display_priority\":346},{\"logo_path\":\"/46U3TOB3PhVDjA7qaFOuYSaGMiq.png\",\"provider_id\":1898,\"provider_name\":\"Amazon
+        MX Player\",\"display_priority\":381}],\"free\":[{\"logo_path\":\"/gtjNBzAoGgUtYzt0UKXmwG34WWL.png\",\"provider_id\":212,\"provider_name\":\"Hoopla\",\"display_priority\":36},{\"logo_path\":\"/dNF4vWhF3TduWvOyfVxEyTqSNRl.png\",\"provider_id\":2409,\"provider_name\":\"Fawesome\",\"display_priority\":143}],\"rent\":[{\"logo_path\":\"/jn6TLbtaTZntTRX9UYucHJvpQx1.png\",\"provider_id\":10,\"provider_name\":\"Amazon
+        Video\",\"display_priority\":8},{\"logo_path\":\"/qdEGArH3lKfFnAtYXMkSYk5wxuG.png\",\"provider_id\":2,\"provider_name\":\"Apple
+        TV Store\",\"display_priority\":9},{\"logo_path\":\"/aZRENwYILujqs0RVOZutTh0BVGV.png\",\"provider_id\":3,\"provider_name\":\"Google
+        Play Movies\",\"display_priority\":20},{\"logo_path\":\"/5Maob4o5w8oZnNeYpCDyVFD3M7X.png\",\"provider_id\":192,\"provider_name\":\"YouTube\",\"display_priority\":21},{\"logo_path\":\"/wpOt6x0dRxTrIzuBosto4LGd7E9.png\",\"provider_id\":7,\"provider_name\":\"Fandango
+        At Home\",\"display_priority\":37}],\"buy\":[{\"logo_path\":\"/jn6TLbtaTZntTRX9UYucHJvpQx1.png\",\"provider_id\":10,\"provider_name\":\"Amazon
+        Video\",\"display_priority\":8},{\"logo_path\":\"/qdEGArH3lKfFnAtYXMkSYk5wxuG.png\",\"provider_id\":2,\"provider_name\":\"Apple
+        TV Store\",\"display_priority\":9},{\"logo_path\":\"/aZRENwYILujqs0RVOZutTh0BVGV.png\",\"provider_id\":3,\"provider_name\":\"Google
+        Play Movies\",\"display_priority\":20},{\"logo_path\":\"/5Maob4o5w8oZnNeYpCDyVFD3M7X.png\",\"provider_id\":192,\"provider_name\":\"YouTube\",\"display_priority\":21},{\"logo_path\":\"/wpOt6x0dRxTrIzuBosto4LGd7E9.png\",\"provider_id\":7,\"provider_name\":\"Fandango
+        At Home\",\"display_priority\":37}]},\"UY\":{\"link\":\"https://www.themoviedb.org/movie/6-judgment-night/watch?locale=UY\",\"ads\":[{\"logo_path\":\"/1jZnP6bS5nNOqwY7GGJuyLhWEYW.png\",\"provider_id\":2302,\"provider_name\":\"Mercado
+        Play\",\"display_priority\":33}]},\"VA\":{\"link\":\"https://www.themoviedb.org/movie/6-judgment-night/watch?locale=VA\",\"flatrate\":[{\"logo_path\":\"/gMZdpavHmxFNnLpMHwVxfqeux2g.png\",\"provider_id\":119,\"provider_name\":\"Amazon
+        Prime Video\",\"display_priority\":0}]},\"VE\":{\"link\":\"https://www.themoviedb.org/movie/6-judgment-night/watch?locale=VE\",\"buy\":[{\"logo_path\":\"/aZRENwYILujqs0RVOZutTh0BVGV.png\",\"provider_id\":3,\"provider_name\":\"Google
+        Play Movies\",\"display_priority\":5},{\"logo_path\":\"/qdEGArH3lKfFnAtYXMkSYk5wxuG.png\",\"provider_id\":2,\"provider_name\":\"Apple
+        TV Store\",\"display_priority\":6}],\"rent\":[{\"logo_path\":\"/aZRENwYILujqs0RVOZutTh0BVGV.png\",\"provider_id\":3,\"provider_name\":\"Google
+        Play Movies\",\"display_priority\":5},{\"logo_path\":\"/qdEGArH3lKfFnAtYXMkSYk5wxuG.png\",\"provider_id\":2,\"provider_name\":\"Apple
+        TV Store\",\"display_priority\":6}]}}},\"translations\":{\"translations\":[{\"iso_3166_1\":\"US\",\"iso_639_1\":\"en\",\"name\":\"English\",\"english_name\":\"English\",\"data\":{\"homepage\":\"\",\"overview\":\"Four
+        young friends, while taking a shortcut en route to a local boxing match, witness
+        a brutal murder which leaves them running for their lives.\",\"runtime\":110,\"tagline\":\"Don't
+        move. Don't whisper. Don't even breathe.\",\"title\":\"\"}},{\"iso_3166_1\":\"DE\",\"iso_639_1\":\"de\",\"name\":\"Deutsch\",\"english_name\":\"German\",\"data\":{\"homepage\":\"\",\"overview\":\"Drei
+        Jungs beobachten, wie ein Drogenboss einen seiner Dealer hinrichtet. Als er
+        dies bemerkt, beginnt eine grausame Hetzjagd, bei der die drei Freunde nicht
+        wissen, ob sie sie \xFCberleben werden.\",\"runtime\":110,\"tagline\":\"\",\"title\":\"Judgment
+        Night - Zum T\xF6ten verurteilt\"}},{\"iso_3166_1\":\"IT\",\"iso_639_1\":\"it\",\"name\":\"Italiano\",\"english_name\":\"Italian\",\"data\":{\"homepage\":\"\",\"overview\":\"Per
+        andare ad assistere a un incontro di boxe, quattro amici che abitano nella
+        periferia di Chicago decidono di fare le cose in grande e prendono in prestito
+        un camper. Il caso vuole che, sbagliando strada, finiscano in un quartiere
+        poco raccomandabile e che, mentre sono l\xEC, siano testimoni di un omicidio.
+        Comincia cos\xEC una caccia all'uomo, da parte dei killer, che dura tutta
+        la notte. L'idea del film \xE8 quella di scoprire un Vietnam, una giungla
+        criminale, che sta alle porte di casa. I nostri protagonisti, neanche tanto
+        eroi, alla fine vincono. Vincono soprattutto Cuba Gooding jr. e Stephen Dorff,
+        ma giusto perch\xE9 son bravi a recitare.\",\"runtime\":105,\"tagline\":\"Arriva
+        il momento della scelta assoluta: o tiri fuori gli artigli o la tua vita se
+        la bevano come un \\\"Cuba Libre\\\"...\",\"title\":\"Cuba Libre - La notte
+        del giudizio\"}},{\"iso_3166_1\":\"FR\",\"iso_639_1\":\"fr\",\"name\":\"Fran\xE7ais\",\"english_name\":\"French\",\"data\":{\"homepage\":\"\",\"overview\":\"Quatre
+        copains, voulant se rendre \xE0 un match de boxe, se retrouvent coinc\xE9s
+        dans des embouteillages sur l'autoroute. Pour arriver plus vite, ils prennent
+        la premi\xE8re sortie et tentent de trouver un autre chemin pour arriver \xE0
+        temps au match. Mais ils se retrouvent coinc\xE9s et sont t\xE9moins d'un
+        meurtre affreux et brutal. Le tueur ne veut laisser aucune trace et d\xE9cide
+        donc de les tuer \xE9galement ...\",\"runtime\":0,\"tagline\":\"\",\"title\":\"La
+        Nuit du jugement\"}},{\"iso_3166_1\":\"RU\",\"iso_639_1\":\"ru\",\"name\":\"P\u0443\u0441\u0441\u043A\u0438\u0439\",\"english_name\":\"Russian\",\"data\":{\"homepage\":\"\",\"overview\":\"\u0418\u043D\u043E\u0433\u0434\u0430
+        \u0441\u0443\u0434\u044C\u0431\u0430 \u043C\u043E\u0436\u0435\u0442 \u0441\u044B\u0433\u0440\u0430\u0442\u044C
+        \u0434\u043E\u0432\u043E\u043B\u044C\u043D\u043E \u0437\u043B\u0443\u044E
+        \u0448\u0443\u0442\u043A\u0443. \u0427\u0435\u0442\u0432\u0435\u0440\u043E
+        \u0434\u0440\u0443\u0437\u0435\u0439, \u043E\u0442\u043F\u0440\u0430\u0432\u043B\u044F\u044F\u0441\u044C
+        \u043D\u0430 \u0431\u043E\u043A\u0441\u0435\u0440\u0441\u043A\u0438\u0439
+        \u043C\u0430\u0442\u0447, \u043D\u0435 \u043C\u043E\u0433\u043B\u0438 \u0434\u0430\u0436\u0435
+        \u043F\u0440\u0435\u0434\u043F\u043E\u043B\u043E\u0436\u0438\u0442\u044C,
+        \u0447\u0442\u043E \u0442\u0430\u043A\u043E\u0435 \u043C\u043E\u0436\u0435\u0442
+        \u0441 \u043D\u0438\u043C\u0438 \u0441\u043B\u0443\u0447\u0438\u0442\u044C\u0441\u044F.
+        \u0412\u0441\u0435\u043C\u0443 \u0432\u0438\u043D\u043E\u0439 \u043F\u0440\u043E\u043A\u043B\u044F\u0442\u0430\u044F
+        \u201E\u043F\u0440\u043E\u0431\u043A\u0430\u201C, \u0432 \u043A\u043E\u0442\u043E\u0440\u043E\u0439
+        \u0437\u0430\u0441\u0442\u0440\u044F\u043B\u0430 \u0438\u0445 \u043C\u0430\u0448\u0438\u043D\u0430.
+        \u0427\u0442\u043E\u0431\u044B \u043D\u0435 \u043E\u043F\u0430\u0437\u0434\u044B\u0432\u0430\u0442\u044C,
+        \u043A\u043E\u043C\u043F\u0430\u043D\u0438\u044F \u0440\u0435\u0448\u0438\u043B\u0430
+        \u201E\u0441\u0440\u0435\u0437\u0430\u0442\u044C\u201C \u0443\u0433\u043E\u043B
+        \u0438 \u043F\u0440\u043E\u0435\u0445\u0430\u0442\u044C \u043A\u0440\u0430\u0442\u0447\u0430\u0439\u0448\u0438\u043C
+        \u043F\u0443\u0442\u0435\u043C \u0447\u0435\u0440\u0435\u0437 \u043E\u043F\u0430\u0441\u043D\u044B\u0439
+        \u043A\u0432\u0430\u0440\u0442\u0430\u043B \u0433\u043E\u0440\u043E\u0434\u0430.
+        \u0418\u2026 \u043E\u043A\u0430\u0437\u0430\u043B\u0430\u0441\u044C \u043D\u0435
+        \u0432 \u0442\u043E\u043C \u043C\u0435\u0441\u0442\u0435 \u0438 \u043D\u0435
+        \u0432 \u0442\u043E \u0432\u0440\u0435\u043C\u044F, \u0441\u0442\u0430\u0432
+        \u0441\u0432\u0438\u0434\u0435\u0442\u0435\u043B\u0435\u043C \u0436\u0435\u0441\u0442\u043E\u043A\u043E\u0433\u043E
+        \u0443\u0431\u0438\u0439\u0441\u0442\u0432\u0430. \u0410 \u0443\u0431\u0438\u0439\u0446\u044B,
+        \u043A\u0430\u043A \u0438\u0437\u0432\u0435\u0441\u0442\u043D\u043E, \u043F\u0440\u0435\u0434\u043F\u043E\u0447\u0438\u0442\u0430\u044E\u0442
+        \u043D\u0435 \u043E\u0441\u0442\u0430\u0432\u043B\u044F\u0442\u044C \u0441\u0432\u0438\u0434\u0435\u0442\u0435\u043B\u0435\u0439.\",\"runtime\":105,\"tagline\":\"\xAB\u0423
+        \u043D\u0438\u0445 \u0431\u044B\u043B \u0432\u044B\u0431\u043E\u0440: \u0443\u0431\u0438\u0442\u044C
+        \u0438\u043B\u0438 \u0431\u044B\u0442\u044C \u0443\u0431\u0438\u0442\u044B\u043C\u0438\xBB\",\"title\":\"\u041D\u043E\u0447\u044C
+        \u0441\u0442\u0440\u0430\u0448\u043D\u043E\u0433\u043E \u0441\u0443\u0434\u0430\"}},{\"iso_3166_1\":\"HU\",\"iso_639_1\":\"hu\",\"name\":\"Magyar\",\"english_name\":\"Hungarian\",\"data\":{\"homepage\":\"\",\"overview\":\"N\xE9gy
+        j\xF3bar\xE1t elhat\xE1rozza, hogy elmennek egy Chicag\xF3ban megrendez\xE9sre
+        ker\xFCl\u0151 bokszmeccsre. \xDAtk\xF6zben dug\xF3ba keverednek, \xE1m hogy
+        id\u0151ben oda\xE9rjenek, let\xE9rnek egy mell\xE9k\xFAtra, ami a v\xE1ros
+        k\xE9tes szegletein vezet \xE1t. J\xE1rm\u0171v\xFCk el\xE9 egy ismeretlen
+        alak esik, akit megl\u0151ttek. Ray \xE9s bar\xE1tai megpr\xF3b\xE1lnak seg\xEDteni
+        neki, azonban hamarosan el\u0151ker\xFClnek az elk\xF6vet\u0151k is, akik
+        viszont nem szeretn\xE9nek szemtan\xFAkat. Kezdet\xE9t veszi h\xE1t a macska-eg\xE9r
+        j\xE1t\xE9k a v\xE1ros sik\xE1toraiban.\",\"runtime\":0,\"tagline\":\"Egy
+        hal\xE1los macska eg\xE9r harcban az \xE9let\xFCk\xE9rt k\xFCzdenek.\",\"title\":\"Az
+        \xEDt\xE9let \xE9jszak\xE1ja\"}},{\"iso_3166_1\":\"ES\",\"iso_639_1\":\"es\",\"name\":\"Espa\xF1ol\",\"english_name\":\"Spanish\",\"data\":{\"homepage\":\"\",\"overview\":\"Mientras
+        que corren para ver un combate de boxeo, Frank, Mike, John y Rey obtienen
+        m\xE1s de lo que esperaban. Un giro equivocado los coloca directamente en
+        el camino de Fallon, un astuto y vicioso se\xF1or de la droga. Despu\xE9s
+        de presenciar accidentalmente como Fallon mata a un esbirro desleal, los cuatro
+        se convierten en su presa, en un juego salvaje del gato y el rat\xF3n, ya
+        que son acechados sin piedad a trav\xE9s de la jungla urbana en este drama
+        de tenso suspense.\",\"runtime\":109,\"tagline\":\"\",\"title\":\"Los jueces
+        de la noche\"}},{\"iso_3166_1\":\"PL\",\"iso_639_1\":\"pl\",\"name\":\"Polski\",\"english_name\":\"Polish\",\"data\":{\"homepage\":\"\",\"overview\":\"Czw\xF3rka
+        przyjaci\xF3\u0142 jedzie na mecz bokserski. Chc\u0105c omin\u0105\u0107 korki
+        skr\u0119caj\u0105 w boczn\u0105 uliczk\u0119. Nagle trafiaj\u0105 w sam \u015Brodek
+        s\u0142ynnego z przest\u0119pczo\u015Bci getta. Tu niespodziewanie staj\u0105
+        si\u0119 \u015Bwiadkami brutalnego morderstwa, kt\xF3rego sprawca nie \u017Cyczy
+        sobie \u017Cadnych \u015Bwiadk\xF3w. Udaje im si\u0119 uciec, ale wkr\xF3tce
+        zab\xF3jca wpada na ich trop. Bandyta ma bro\u0144 i doskonale zna teren,
+        natomiast oni w og\xF3le nie wiedz\u0105, gdzie si\u0119 znajduj\u0105 i w
+        kt\xF3r\u0105 stron\u0119 ucieka\u0107...  [opis dystrybutora dvd]\",\"runtime\":0,\"tagline\":\"W
+        \u015Bmiertelnej grze w kotka i myszk\u0119, musz\u0105 walczy\u0107 o przetrwanie.\",\"title\":\"S\u0105dna
+        Noc\"}},{\"iso_3166_1\":\"IL\",\"iso_639_1\":\"he\",\"name\":\"\u05E2\u05B4\u05D1\u05B0\u05E8\u05B4\u05D9\u05EA\",\"english_name\":\"Hebrew\",\"data\":{\"homepage\":\"\",\"overview\":\"\u05DE\u05D5\u05EA\u05D7\u05DF
+        \u05D0\u05E7\u05E9\u05DF \u05D1\u05DB\u05D9\u05DB\u05D5\u05D1\u05DD \u05E9\u05DC
+        \u05D0\u05DE\u05D9\u05DC\u05D9\u05D5 \u05D0\u05E1\u05D8\u05D1\u05D6 (\u05DE\u05D5\u05E2\u05D3\u05D5\u05DF
+        \u05D0\u05E8\u05D5\u05D7\u05EA \u05D4\u05D1\u05D5\u05E7\u05E8), \u05E7\u05D5\u05D1\u05D4
+        \u05D2\u05D5\u05D3\u05D9\u05E0\u05D2 \u05D2'\u05D5\u05E0\u05D9\u05D5\u05E8
+        (\u05D2'\u05E8\u05D9 \u05DE\u05D2\u05D5\u05D5\u05D9\u05D0\u05E8), \u05E1\u05D8\u05D9\u05D1\u05DF
+        \u05D3\u05D5\u05E8\u05E3 (\u05D1\u05DC\u05D9\u05D9\u05D3) \u05D5\u05D3\u05E0\u05D9\u05E1
+        \u05DC\u05D9\u05E8\u05D9 (\u05E1\u05D5\u05D3\u05D5\u05EA \u05D4\u05D7\u05D9\u05D9\u05DD).
+        \u05D0\u05E8\u05D1\u05E2\u05D4 \u05D9\u05D0\u05E4\u05D9\u05DD \u05E6\u05E2\u05D9\u05E8\u05D9\u05DD
+        \u05D1\u05D3\u05E8\u05DA \u05DC\u05E7\u05E8\u05D1 \u05D0\u05D2\u05E8\u05D5\u05E3,
+        \u05D4\u05D5\u05DC\u05DB\u05D9\u05DD \u05DC\u05D0\u05D9\u05D1\u05D5\u05D3
+        \u05D1\u05E9\u05D9\u05E7\u05D2\u05D5 \u05D5\u05E0\u05E7\u05DC\u05E2\u05D9\u05DD
+        \u05DC\u05E9\u05DB\u05D5\u05E0\u05D4 \u05DE\u05E1\u05D5\u05DB\u05E0\u05EA.
+        \u05DC\u05D0\u05D7\u05E8 \u05E9\u05D4\u05DD \u05E2\u05D3\u05D9\u05DD \u05DC\u05E8\u05E6\u05D7
+        \u05E9\u05DC \u05E1\u05D5\u05D7\u05E8 \u05E1\u05DE\u05D9\u05DD, \u05D4\u05DD
+        \u05DE\u05D5\u05E6\u05D0\u05D9\u05DD \u05E2\u05E6\u05DE\u05DD \u05D1\u05D5\u05E8\u05D7\u05D9\u05DD
+        \u05DE\u05D4\u05D9\u05D5\u05E8\u05D9\u05DD, \u05DB\u05E9\u05D1\u05D0\u05DE\u05EA\u05D7\u05EA\u05DD
+        \u05E8\u05E7 \u05D7\u05E9\u05D9\u05D1\u05D4 \u05DE\u05D4\u05D9\u05E8\u05D4
+        \u05D5\u05D4\u05EA\u05D7\u05DB\u05DE\u05D5\u05D9\u05D5\u05EA \u05DE\u05D9\u05DC\u05D5\u05DC\u05D9\u05D5\u05EA.\",\"runtime\":0,\"tagline\":\"\",\"title\":\"\u05DC\u05D9\u05DC
+        \u05D4\u05D3\u05D9\u05DF\"}},{\"iso_3166_1\":\"CZ\",\"iso_639_1\":\"cs\",\"name\":\"\u010Cesk\xFD\",\"english_name\":\"Czech\",\"data\":{\"homepage\":\"\",\"overview\":\"Americk\xFD
+        thriller o \u010Dtve\u0159ici kamar\xE1d\u016F z p\u0159edm\u011Bst\xED a
+        cest\u011B za z\xE1bavou, kter\xE1 se zm\u011Bnila v drsn\xFD boj o \u017Eivot.
+        Aby si zkr\xE1tili cestu, rozhodli se jet jinudy. Zat\xEDmco bloudili nezn\xE1m\xFDmi
+        ulicemi, stali se sv\u011Bdky vra\u017Edy. Jen\u017Ee vrazi jsou jim brzy
+        v pat\xE1ch.\",\"runtime\":110,\"tagline\":\"\",\"title\":\"Rozsudek noci\"}},{\"iso_3166_1\":\"GR\",\"iso_639_1\":\"el\",\"name\":\"\u03B5\u03BB\u03BB\u03B7\u03BD\u03B9\u03BA\u03AC\",\"english_name\":\"Greek\",\"data\":{\"homepage\":\"\",\"overview\":\"\u03A4\u03AD\u03C3\u03C3\u03B5\u03C1\u03B9\u03C2
+        \u03BA\u03BF\u03BB\u03BB\u03B7\u03C4\u03BF\u03AF \u03C6\u03AF\u03BB\u03BF\u03B9
+        \u03B2\u03C1\u03AF\u03C3\u03BA\u03BF\u03BD\u03C4\u03B1\u03B9 \u03BA\u03B1\u03B8\u03BF\u03B4\u03CC\u03BD
+        \u03B3\u03B9\u03B1 \u03B1\u03B3\u03CE\u03BD\u03B1 \u03C4\u03BF\u03C5 \u03BC\u03C0\u03BF\u03BE,
+        \u03B1\u03BB\u03BB\u03AC \u03BA\u03BF\u03BB\u03AC\u03BD \u03C3\u03C4\u03B7\u03BD
+        \u03BA\u03AF\u03BD\u03B7\u03C3\u03B7. \u0393\u03B9\u03B1 \u03BD\u03B1 \u03BC\u03B7\u03BD
+        \u03B1\u03C1\u03B3\u03AE\u03C3\u03BF\u03C5\u03BD, \u03B1\u03BB\u03BB\u03AC\u03B6\u03BF\u03C5\u03BD
+        \u03B4\u03C1\u03CC\u03BC\u03BF, \u03B1\u03BD\u03B1\u03B6\u03B7\u03C4\u03CE\u03BD\u03C4\u03B1\u03C2
+        \u03BC\u03B9\u03B1 \u03C0\u03B9\u03BF \u03C3\u03CD\u03BD\u03C4\u03BF\u03BC\u03B7
+        \u03BF\u03B4\u03CC. \u03A7\u03C9\u03C1\u03AF\u03C2 \u03BD\u03B1 \u03C4\u03BF
+        \u03BA\u03B1\u03C4\u03B1\u03BB\u03AC\u03B2\u03BF\u03C5\u03BD, \u03AD\u03C7\u03BF\u03C5\u03BD
+        \u03BC\u03C0\u03B5\u03B9 \u03C3\u03B5 \u03C0\u03B5\u03C1\u03B9\u03BF\u03C7\u03AE
+        \u03BA\u03B1\u03BA\u03BF\u03C0\u03BF\u03B9\u03CE\u03BD \u03BA\u03B1\u03B9
+        \u03B3\u03AF\u03BD\u03BF\u03BD\u03C4\u03B1\u03B9 \u03BC\u03AC\u03C1\u03C4\u03C5\u03C1\u03B5\u03C2
+        \u03C6\u03CC\u03BD\u03BF\u03C5. \u039F \u03B4\u03BF\u03BB\u03BF\u03C6\u03CC\u03BD\u03BF\u03C2
+        \u03B4\u03B5\u03BD \u03B8\u03AD\u03BB\u03B5\u03B9 \u03BC\u03AC\u03C1\u03C4\u03C5\u03C1\u03B5\u03C2
+        \u03BA\u03B1\u03B9 \u03BE\u03B5\u03BA\u03B9\u03BD\u03AC\u03B5\u03B9 \u03BC\u03B9\u03B1
+        \u03BF\u03BB\u03BF\u03BD\u03CD\u03C7\u03C4\u03B9\u03B1 \u03BF\u03B4\u03CD\u03C3\u03C3\u03B5\u03B9\u03B1
+        \u03B3\u03B9\u03B1 \u03C4\u03BF\u03C5\u03C2 \u03C4\u03AD\u03C3\u03C3\u03B5\u03C1\u03B9\u03C2
+        \u03C6\u03AF\u03BB\u03BF\u03C5\u03C2, \u03C3\u03C4\u03B7\u03BD \u03BF\u03C0\u03BF\u03AF\u03B1
+        \u03C0\u03C1\u03AD\u03C0\u03B5\u03B9 \u03BD\u03B1 \u03BE\u03B5\u03C0\u03B5\u03C1\u03AC\u03C3\u03BF\u03C5\u03BD
+        \u03C4\u03BF\u03C5\u03C2 \u03BA\u03B1\u03B8\u03C9\u03C3\u03C0\u03C1\u03AD\u03C0\u03B5\u03B9
+        \u03B5\u03B1\u03C5\u03C4\u03BF\u03CD\u03C2 \u03C4\u03BF\u03C5\u03C2, \u03B1\u03BD
+        \u03B8\u03AD\u03BB\u03BF\u03C5\u03BD \u03BD\u03B1 \u03C0\u03B1\u03C1\u03B1\u03BC\u03B5\u03AF\u03BD\u03BF\u03C5\u03BD
+        \u03B6\u03C9\u03BD\u03C4\u03B1\u03BD\u03BF\u03AF.\",\"runtime\":0,\"tagline\":\"\",\"title\":\"\"}},{\"iso_3166_1\":\"NL\",\"iso_639_1\":\"nl\",\"name\":\"Nederlands\",\"english_name\":\"Dutch\",\"data\":{\"homepage\":\"\",\"overview\":\"Vier
+        vrienden komen op weg naar een bokswedstrijd vast te zitten in het drukke
+        verkeer. Om toch nog op tijd te komen voor de wedstrijd nemen ze de eerste
+        de beste afslag om via een ander weg bij de bokswedstrijd te komen. Ze rijden
+        totaal verdwaald rond in een gebied geregeerd door straatbendes. Hier komen
+        ze vast te zitten en zijn getuige van een afschuwelijke moord.\",\"runtime\":110,\"tagline\":\"\",\"title\":\"\"}},{\"iso_3166_1\":\"TR\",\"iso_639_1\":\"tr\",\"name\":\"T\xFCrk\xE7e\",\"english_name\":\"Turkish\",\"data\":{\"homepage\":\"\",\"overview\":\"D\xF6rt
+        gen\xE7 adam (Emilio Estevez, Cuba Gooding Jr., Stephen Dorff, Jeremy Piven),
+        bir boks ma\xE7\u0131na giderken yanl\u0131\u015F bir yola sapar ve ac\u0131mas\u0131z
+        bir uyu\u015Fturucu baronu olan Fallon\u2019\u0131n sadakatsiz bir adam\u0131n\u0131
+        \xF6ld\xFCrd\xFC\u011F\xFCne tesad\xFCfen tan\u0131k olur ve kendilerini \xF6l\xFCmc\xFCl
+        bir kovalamacan\u0131n i\xE7inde bulurlar; gen\xE7ler hayatta kalmak i\xE7in
+        \xF6l\xFCmc\xFCl bir kedi-fare oyununa katlanmak zorunda kal\u0131r.\",\"runtime\":0,\"tagline\":\"\",\"title\":\"H\xFCk\xFCm
+        Gecesi\"}},{\"iso_3166_1\":\"BG\",\"iso_639_1\":\"bg\",\"name\":\"\u0431\u044A\u043B\u0433\u0430\u0440\u0441\u043A\u0438
+        \u0435\u0437\u0438\u043A\",\"english_name\":\"Bulgarian\",\"data\":{\"homepage\":\"\",\"overview\":\"\u0424\u0438\u043B\u043C\u044A\u0442
+        \u0440\u0430\u0437\u043A\u0430\u0437\u0432\u0430 \u0437\u0430 \u0447\u0435\u0442\u0438\u0440\u0438\u043C\u0430
+        \u043C\u043B\u0430\u0434\u0438 \u043C\u044A\u0436\u0435, \u043E\u0437\u043E\u0432\u0430\u043B\u0438
+        \u0441\u0435 \u043D\u0430 \u0432\u0440\u0430\u0436\u0434\u0435\u0431\u043D\u0438\u0442\u0435
+        \u0443\u043B\u0438\u0446\u0438 \u043D\u0430 \u0433\u0440\u0430\u0434\u0430
+        \u0438 \u0438\u0437\u0432\u0440\u0430\u0442\u0435\u043D\u0438\u044F \u0443\u043C
+        \u043D\u0430 \u0435\u0434\u0438\u043D \u0443\u0431\u0438\u0435\u0446. \u0411\u044A\u0440\u0437\u0430\u0439\u043A\u0438
+        \u0437\u0430 \u0431\u043E\u043A\u0441\u043E\u0432 \u043C\u0430\u0447, \u0424\u0440\u0430\u043D\u043A,
+        \u041C\u0430\u0439\u043A, \u0414\u0436\u043E\u043D \u0438 \u0440\u0435\u0439
+        \u0441\u0435 \u0441\u0431\u043B\u044A\u0441\u043A\u0432\u0430\u0442 \u0441
+        \u043D\u0435\u043F\u0440\u0438\u044F\u0442\u043D\u0430 \u0438\u0437\u043D\u0435\u043D\u0430\u0434\u0430.
+        \u041F\u043E\u0433\u0440\u0435\u0448\u0435\u043D \u0437\u0430\u0432\u043E\u0439
+        \u0433\u0438 \u0441\u0440\u0435\u0449\u0430 \u0441 \u0424\u0430\u043B\u044A\u043D,
+        \u0431\u0435\u0437\u043C\u0438\u043B\u043E\u0441\u0442\u0435\u043D \u0442\u044A\u0440\u0433\u043E\u0432\u0435\u0446
+        \u043D\u0430 \u043D\u0430\u0440\u043A\u043E\u0442\u0438\u0446\u0438. \u0421\u043B\u0435\u0434
+        \u043A\u0430\u0442\u043E \u0441\u043B\u0443\u0447\u0430\u0439\u043D\u043E
+        \u0441\u0442\u0430\u0432\u0430\u0442 \u0441\u0432\u0438\u0434\u0435\u0442\u0435\u043B\u0438
+        \u043D\u0430 \u0443\u0431\u0438\u0439\u0441\u0442\u0432\u043E, \u0447\u0435\u0442\u0438\u0440\u0438\u043C\u0430\u0442\u0430
+        \u0441\u0435 \u0437\u0430\u043F\u043B\u0438\u0442\u0430\u0442 \u0432 \u0438\u0433\u0440\u0430
+        \u043D\u0430 \u043A\u043E\u0442\u043A\u0430 \u0438 \u043C\u0438\u0448\u043A\u0430,
+        \u0434\u043E\u043A\u0430\u0442\u043E \u0443\u0431\u0438\u0435\u0446\u044A\u0442
+        \u0433\u0438 \u043F\u0440\u0435\u0441\u043B\u0435\u0434\u0432\u0430 \u0438\u0437
+        \u0433\u0440\u0430\u0434\u0441\u043A\u0430\u0442\u0430 \u0434\u0436\u0443\u043D\u0433\u043B\u0430.\",\"runtime\":115,\"tagline\":\"\u041D\u0435
+        \u043C\u044A\u0440\u0434\u0430\u0439. \u041D\u0435 \u0448\u0435\u043F\u043D\u0438.
+        \u0414\u0430\u0436\u0435 \u043D\u0435 \u0434\u0438\u0448\u0430\u0439.\",\"title\":\"\u041D\u043E\u0449\u0442\u0430
+        \u043D\u0430 \u0441\u0442\u0440\u0430\u0448\u043D\u0438\u044F \u0441\u044A\u0434\"}},{\"iso_3166_1\":\"BR\",\"iso_639_1\":\"pt\",\"name\":\"Portugu\xEAs\",\"english_name\":\"Portuguese\",\"data\":{\"homepage\":\"\",\"overview\":\"Quatro
+        jovens amigos, enquanto pegam um atalho a caminho de uma luta de boxe local,
+        testemunham um assassinato brutal que os faz correr para salvar suas vidas.\",\"runtime\":0,\"tagline\":\"N\xE3o
+        se mova. N\xE3o sussurre. Nem mesmo respire.\",\"title\":\"Uma Jogada do Destino\"}},{\"iso_3166_1\":\"DK\",\"iso_639_1\":\"da\",\"name\":\"Dansk\",\"english_name\":\"Danish\",\"data\":{\"homepage\":\"\",\"overview\":\"En
+        nat i byen med gutterne forvandler sig til en kamp p\xE5 liv og d\xF8d, da
+        fire unge m\xE6nd tager den forkerte frak\xF8rsel p\xE5 motorvejen. De kommer
+        ind i et m\xF8rkt og skr\xE6mmende kvarter, hvor alle fremmede er fjender,
+        og hvor ikke engang politiet t\xF8r komme. Her bliver de vidner til et uhyggeligt
+        bandemord, og den psykopatiske bandeleder p\xE5begynder nu en brutal katten-efter-musen
+        jagt p\xE5 de fire venner, hvis venskab, loyalitet og mod s\xE6ttes p\xE5
+        en pr\xF8ve.\",\"runtime\":0,\"tagline\":\"\",\"title\":\"\"}},{\"iso_3166_1\":\"KR\",\"iso_639_1\":\"ko\",\"name\":\"\uD55C\uAD6D\uC5B4/\uC870\uC120\uB9D0\",\"english_name\":\"Korean\",\"data\":{\"homepage\":\"\",\"overview\":\"\uC5B4\uB290\uB0A0
+        \uD504\uB7AD\uD06C(Frank Wyatt: \uC5D0\uBC00\uB9AC\uC624 \uC5D0\uC2A4\uD14C\uBCA0\uC988
+        \uBD84)\uC640 \uB9C8\uC774\uD06C(Mike Peterson: \uCFE0\uBC14 \uAD6C\uB529
+        \uC8FC\uB2C8\uC5B4 \uBD84), \uADF8\uB9AC\uACE0 \uB808\uC774(Ray Cochran: \uC81C\uB808\uBBF8
+        \uD53C\uBC88 \uBD84)\uC640 \uD504\uB7AD\uD06C\uC758 \uB3D9\uC0DD \uC874(John
+        Wyatt: \uC2A4\uD2F0\uBE10 \uB3C4\uD504 \uBD84)\uC740 \uAD8C\uD22C\uC2DC\uD569\uC744
+        \uAD6C\uACBD\uD558\uAE30 \uC704\uD574 \uB808\uC774\uAC00 \uBE4C\uB9B0 \uC774\uB3D9\uC8FC\uD0DD\uCC28\uB97C
+        \uBAB0\uACE0 \uC2DC\uD569\uC7A5\uC73C\uB85C \uAC04\uB2E4. \uADF8\uB7EC\uB098
+        \uAF49 \uB9C9\uD78C \uAD50\uD1B5\uC5D0 \uC9C0\uCE5C \uB808\uC774\uB294 \uC9C0\uB984\uAE38\uB85C
+        \uAC04\uB2E4\uBA70 \uBE48\uBBFC\uAC00\uB85C \uB4E4\uC5B4\uAC04\uB2E4. \uAE34\uC7A5\uD588\uB358
+        \uD0D3\uC5D0 \uADF8\uB4E4\uC740 \uCC28\uC606\uC5D0 \uC4F0\uB7EC\uC838 \uC788\uB294
+        \uC0AC\uB78C\uC744 \uC790\uC2E0\uB4E4\uC774 \uCE5C\uC904 \uC54C\uACE0 \uCC28\uC548\uC73C\uB85C
+        \uB04C\uC5B4\uB4E4\uC778\uB2E4. \uADF8\uB9AC\uACE0 \uADF8 \uB0A8\uC790\uAC00
+        \uCD1D\uC0C1\uC744 \uC785\uC740 \uAC83\uC744 \uBCF4\uACE0 \uB180\uB780\uB2E4.
+        \uAC11\uC790\uAE30 \uB098\uD0C0\uB09C \uD544\uB860(Fallon: \uB370\uB2C8\uC2A4
+        \uB808\uB9AC \uBD84)\uC774\uB780 \uC545\uB2F9\uB4E4\uC740 \uCD1D\uC0C1\uC744
+        \uC785\uC740 \uC0AC\uB78C\uC774 \uD544\uB860\uC73C\uB85C\uBD80\uD130 \uB3C8\uC744
+        \uD6D4\uCCE4\uB2E4\uBA70 \uADF8 \uC790\uB9AC\uC5D0\uC11C \uADF8\uB97C \uC8FD\uC778\uB2E4.
+        \uC774\uB97C \uBAA9\uACA9\uD55C \uD504\uB7AD\uD06C\uC640 \uCE5C\uAD6C\uB4E4\uC740
+        \uC99D\uC778\uB9C8\uC800 \uC5C6\uC560\uB824 \uB4DC\uB294 \uADF8\uB4E4\uC5D0\uAC8C\uC11C
+        \uB3C4\uB9DD\uCE5C\uB2E4. \uADF8\uB7EC\uB098 \uC804\uD654\uC870\uCC28 \uC5C6\uACE0
+        \uB3C4\uC640\uC8FC\uB294 \uC774 \uC870\uCC28 \uC5C6\uB294 \uADF8\uB4E4\uC5D0\uAC8C
+        \uC0C1\uD669\uC740 \uC810\uC810 \uC545\uD654\uB418\uC5B4 \uAC04\uB2E4. \uAC00\uAE4C\uC2A4\uB85C
+        \uB3C4\uC6C0\uC744 \uBC1B\uC544 \uACBD\uCC30\uC5D0 \uC804\uD654\uB97C \uAC78\uC9C0\uB9CC
+        \uACBD\uCC30\uC740 \uC624\uC9C0 \uC54A\uACE0 \uB808\uC774\uB294 \uC545\uB2F9\uB4E4\uC758
+        \uC190\uC5D0 \uC8FD\uACE0 \uB9CC\uB2E4. \uC288\uD37C\uB9C8\uCF13\uC744 \uBC1C\uACAC\uD55C
+        \uADF8\uB4E4\uC740 \uACBD\uCC30\uC744 \uC624\uAC8C \uD558\uB824\uACE0 \uC77C\uBD80\uB7EC
+        \uC720\uB9AC\uCC3D\uC744 \uAE68\uC9C0\uB9CC \uADF8\uACF3\uAE4C\uC9C0 \uC77C\uB2F9\uC774
+        \uB530\uB77C\uC640 \uC874\uACFC \uB9C8\uC774\uD06C\uB294 \uBD80\uC0C1\uC744
+        \uC785\uAC8C \uB418\uACE0 \uB9C8\uC9C0\uB9C9\uAE4C\uC9C0 \uBB34\uC0AC\uD588\uB358
+        \uD504\uB7AD\uD06C\uB294 \uB3C4\uC6C0\uC744 \uCCAD\uD558\uACA0\uB2E4\uBA70
+        \uB098\uAC14\uB2E4\uAC00 \uC545\uB2F9 \uC77C\uD589 \uC911 \uC720\uC77C\uD558\uAC8C
+        \uC0B4\uC544\uB0A8\uC740 \uB450\uBAA9 \uD544\uB860\uACFC \uC815\uBA74\uC73C\uB85C
+        \uB300\uACB0\uD558\uAC8C \uB418\uB294\uB370...\",\"runtime\":0,\"tagline\":\"\",\"title\":\"\uD0AC\uB7EC
+        \uB098\uC774\uD2B8\"}},{\"iso_3166_1\":\"SE\",\"iso_639_1\":\"sv\",\"name\":\"svenska\",\"english_name\":\"Swedish\",\"data\":{\"homepage\":\"\",\"overview\":\"Fyra
+        v\xE4nner \xE4r p\xE5 v\xE4g till en boxningsmatch men hamnar i h\xE5rd trafik
+        och f\xF6r att hinna dit i tid, s\xE5 tar de en genv\xE4g. Men de hamnar i
+        de kvarteren man inte vill hamna i och n\xE4r de blir vittnen till ett mord,
+        blir inte situationen b\xE4ttre. M\xF6rdaren vill inte ha vittnen och f\xF6rs\xF6ker
+        d\xF6da dom, men v\xE4nnerna kommer undan, men m\xF6rdaren ger sig inte och
+        v\xE5ra v\xE4nner m\xE5ste hitta hj\xE4lp i dessa farliga kvarter.\",\"runtime\":0,\"tagline\":\"\",\"title\":\"\"}},{\"iso_3166_1\":\"TH\",\"iso_639_1\":\"th\",\"name\":\"\u0E20\u0E32\u0E29\u0E32\u0E44\u0E17\u0E22\",\"english_name\":\"Thai\",\"data\":{\"homepage\":\"\",\"overview\":\"Frank
+        , Mike \u0E41\u0E25\u0E30 Ray \u0E04\u0E37\u0E2D\u0E01\u0E25\u0E38\u0E48\u0E21\u0E40\u0E1E\u0E37\u0E48\u0E2D\u0E19\u0E0B\u0E35\u0E49
+        3 \u0E04\u0E19\u0E17\u0E35\u0E48\u0E21\u0E35\u0E40\u0E1B\u0E49\u0E32\u0E2B\u0E21\u0E32\u0E22\u0E43\u0E19\u0E04\u0E37\u0E19\u0E27\u0E31\u0E19\u0E2B\u0E22\u0E38\u0E14\u0E2D\u0E31\u0E19\u0E41\u0E2A\u0E19\u0E27\u0E34\u0E40\u0E28\u0E29\u0E14\u0E49\u0E27\u0E22\u0E01\u0E32\u0E23\u0E02\u0E31\u0E1A\u0E23\u0E16
+        \u0E1A\u0E49\u0E32\u0E19\u0E2A\u0E38\u0E14\u0E2B\u0E23\u0E39\u0E40\u0E02\u0E49\u0E32\u0E40\u0E21\u0E37\u0E2D\u0E07\u0E44\u0E1B\u0E0A\u0E21\u0E21\u0E27\u0E22\u0E41\u0E21\u0E15\u0E0A\u0E4C\u0E2A\u0E33\u0E04\u0E31\u0E0D
+        \u0E42\u0E14\u0E22\u0E21\u0E35 John \u0E19\u0E49\u0E2D\u0E07\u0E0A\u0E32\u0E22\u0E27\u0E31\u0E22\u0E23\u0E38\u0E48\u0E19\u0E02\u0E2D\u0E07
+        Frank \u0E01\u0E47\u0E15\u0E34\u0E14\u0E2A\u0E2D\u0E22\u0E2B\u0E49\u0E2D\u0E22\u0E15\u0E32\u0E21\u0E44\u0E1B\u0E14\u0E49\u0E27\u0E22
+        \u0E01\u0E32\u0E23\u0E40\u0E14\u0E34\u0E19\u0E17\u0E32\u0E07\u0E04\u0E23\u0E31\u0E49\u0E07\u0E19\u0E35\u0E49\u0E44\u0E21\u0E48\u0E19\u0E48\u0E32\u0E08\u0E30\u0E21\u0E35\u0E2D\u0E30\u0E44\u0E23\u0E1C\u0E34\u0E14\u0E1B\u0E01\u0E15\u0E34
+        \u0E08\u0E19\u0E01\u0E23\u0E30\u0E17\u0E31\u0E48\u0E07\u0E40\u0E21\u0E37\u0E48\u0E2D\u0E1E\u0E27\u0E01\u0E40\u0E02\u0E32\u0E15\u0E31\u0E14\u0E2A\u0E34\u0E19\u0E43\u0E08\u0E2B\u0E31\u0E19\u0E2B\u0E31\u0E27\u0E23\u0E16\u0E25\u0E07\u0E08\u0E32\u0E01\u0E17\u0E32\u0E07\u0E14\u0E48\u0E27\u0E19\u0E17\u0E35
+        \u0E48\u0E01\u0E32\u0E23\u0E08\u0E23\u0E32\u0E08\u0E23\u0E15\u0E34\u0E14\u0E02\u0E31\u0E14
+        \u0E44\u0E1B\u0E22\u0E31\u0E07\u0E17\u0E32\u0E07\u0E25\u0E31\u0E14\u0E17\u0E35\u0E48\u0E19\u0E33\u0E1E\u0E32\u0E1E\u0E27\u0E01\u0E40\u0E02\u0E32\u0E44\u0E1B\u0E2A\u0E39\u0E48\u0E22\u0E48\u0E32\u0E19\u0E40\u0E2A\u0E37\u0E48\u0E2D\u0E21\u0E42\u0E17\u0E23\u0E21\u0E02\u0E2D\u0E07\u0E40\u0E21\u0E37\u0E2D\u0E07\u0E17\u0E35\u0E48\u0E27\u0E31\u0E07\u0E40\u0E27\u0E07
+        \u0E01\u0E23\u0E30\u0E17\u0E31\u0E48\u0E07\u0E1E\u0E27\u0E01\u0E40\u0E02\u0E32\u0E44\u0E14\u0E49\u0E1E\u0E1A\u0E40\u0E2B\u0E47\u0E19\u0E01\u0E32\u0E23\u0E06\u0E32\u0E15\u0E01\u0E23\u0E23\u0E21\u0E0A\u0E32\u0E22\u0E04\u0E19\u0E2B\u0E19\u0E36\u0E48\u0E07\u0E42\u0E14\u0E22\u0E1A\u0E31\u0E07\u0E40\u0E2D\u0E34\u0E0D
+        \u0E17\u0E33\u0E43\u0E2B\u0E49\u0E1E\u0E27\u0E01\u0E40\u0E02\u0E32\u0E15\u0E49\u0E2D\u0E07\u0E15\u0E01\u0E40\u0E1B\u0E47\u0E19\u0E40\u0E2B\u0E25\u0E37\u0E2D\u0E01\u0E32\u0E23\u0E15\u0E32\u0E21\u0E25\u0E48\u0E32\u0E02\u0E2D\u0E07\u0E40\u0E2B\u0E25\u0E48\u0E32\u0E2D\u0E32\u0E0A\u0E0D\u0E32\u0E01\u0E23
+        \u0E17\u0E35\u0E48\u0E15\u0E49\u0E2D\u0E07\u0E01\u0E32\u0E23\u0E40\u0E01\u0E47\u0E1A\u0E1C\u0E39\u0E49\u0E23\u0E39\u0E49\u0E40\u0E2B\u0E47\u0E19\u0E17\u0E38\u0E01\u0E04\u0E19\u0E43\u0E2B\u0E49\u0E40\u0E23\u0E35\u0E22\u0E1A
+        \u0E17\u0E31\u0E49\u0E07\u0E2B\u0E21\u0E14\u0E19\u0E35\u0E49\u0E19\u0E33\u0E21\u0E32\u0E0B\u0E36\u0E48\u0E07\u0E01\u0E32\u0E23\u0E44\u0E25\u0E48\u0E25\u0E48\u0E32\u0E0A\u0E19\u0E34\u0E14\u0E17\u0E30\u0E25\u0E38\u0E40\u0E21\u0E37\u0E2D\u0E07\u0E43\u0E19\u0E04\u0E48\u0E33\u0E04\u0E37\u0E19\u0E17\u0E35\u0E48\u0E41\u0E2A\u0E19\u0E22\u0E32\u0E27\u0E44\u0E01\u0E25\",\"runtime\":0,\"tagline\":\"\",\"title\":\"4
+        \u0E25\u0E48\u0E32 4 \u0E2B\u0E19\u0E35 \u0E2B\u0E25\u0E31\u0E07\u0E0A\u0E19\u0E1D\u0E32\"}},{\"iso_3166_1\":\"CN\",\"iso_639_1\":\"zh\",\"name\":\"\u666E\u901A\u8BDD\",\"english_name\":\"Mandarin\",\"data\":{\"homepage\":\"\",\"overview\":\"\u65AF\u8482\u82AC\uFF0E\u970D\u666E\u91D1\u65AF\u6267\u5BFC\u7684\u672C\u7247\u8BB2\u8FF0\u7684\u662F\uFF0C\u56DB\u4E2A\u672A\u77E5\u4E16\u9014\u9669\u6076\u7684\u9752\u5E74\u7ED3\u4F34\u524D\u5F80\u53C2\u89C2\u6BD4\u8D5B\uFF0C\u5C82\u6599\u9014\u4E2D\u9047\u4E0A\u8BB8\u591A\u610F\u60F3\u4E0D\u5230\u7684\u7ECF\u5386\u3002\u7531\u4E8E\u4ED6\u4EEC\u5904\u8EAB\u4E00\u4E2A\u66B4\u529B\u4E16\u754C\u4E2D\uFF0C\u6070\u5DE7\u76EE\u51FB\u4E00\u5B97\u8C0B\u6740\u6848\u53D1\u751F\uFF0C\u7ED3\u679C\u7D2F\u5F97\u4ED6\u4EEC\u56DB\u5904\u9003\u907F\u4FDD\u547D\uFF0C\u800C\u8FD9\u5B97\u7A81\u53D1\u4E8B\u4EF6\u6B63\u597D\u8003\u9A8C\u4F17\u5E74\u8F7B\u4EBA\u7684\u52C7\u6C14\u3002\u672C\u7247\u6545\u4E8B\u60C5\u8282\u79BB\u5947\u66F2\u6298\uFF0C\u7D27\u7D27\u6293\u4F4F\u89C2\u4F17\u7684\u597D\u5947\u5FC3\uFF0C\u62CD\u6444\u6280\u5DE7\u4E5F\u6070\u5230\u597D\u5904\u3002\",\"runtime\":0,\"tagline\":\"\",\"title\":\"\u591C\u60CA\u9B42\"}},{\"iso_3166_1\":\"MK\",\"iso_639_1\":\"mk\",\"name\":\"\",\"english_name\":\"Macedonian\",\"data\":{\"homepage\":\"\",\"overview\":\"\u0411\u0440\u0437\u0430\u0458\u045C\u0438
+        \u0434\u0430 \u0441\u0442\u0438\u0433\u043D\u0430\u0442 \u043D\u0430 \u0431\u043E\u043A\u0441
+        \u043D\u0430\u0442\u043F\u0440\u0435\u0432\u0430\u0440, \u0447\u0435\u0442\u0432\u043E\u0440\u0438\u0446\u0430\u0442\u0430
+        \u0434\u0440\u0443\u0433\u0430\u0440\u0438 \u0424\u0440\u0435\u043D\u043A,
+        \u041C\u0430\u0458\u043A, \u040F\u043E\u043D \u0438 \u0420\u0435\u0458 \u0437\u0430\u0433\u043B\u0430\u0432\u0443\u0432\u0430\u0430\u0442
+        \u0432\u043E \u0433\u0443\u0441\u0442 \u0441\u043E\u043E\u0431\u0440\u0430\u045C\u0430\u0458.
+        \u0417\u0430 \u0434\u0430 \u0441\u0442\u0438\u0433\u043D\u0430\u0442 \u043F\u043E\u0431\u0440\u0437\u043E
+        \u043D\u0430 \u043D\u0430\u0442\u043F\u0440\u0435\u0432\u0430\u0440\u043E\u0442,
+        \u0441\u0435 \u0438\u0441\u043A\u043B\u0443\u0447\u0443\u0432\u0430\u0430\u0442
+        \u043D\u0430 \u043F\u0440\u0432\u0438\u043E\u0442 \u0438\u0437\u043B\u0435\u0437
+        \u043E\u0434 \u0430\u0432\u0442\u043E\u043F\u0430\u0442\u043E\u0442, \u043D\u0435
+        \u0437\u043D\u0430\u0435\u0458\u045C\u0438 \u0434\u0435\u043A\u0430 \u045C\u0435
+        \u0432\u043B\u0435\u0437\u0430\u0442 \u0432\u043E \u0433\u0435\u0442\u043E
+        \u0432\u043E \u043A\u043E\u0435 \u0432\u043B\u0430\u0434\u0435\u0430\u0442
+        \u043A\u0440\u0438\u043C\u0438\u043D\u0430\u043B\u043D\u0438 \u0431\u0430\u043D\u0434\u0438.
+        \u0412\u043E\u0437\u0435\u0458\u045C\u0438 \u0438\u0437\u0433\u0443\u0431\u0435\u043D\u043E
+        \u043D\u0438\u0437 \u0443\u043B\u0438\u0446\u0438\u0442\u0435 \u043D\u0430
+        \u0433\u0435\u0442\u043E\u0442\u043E, \u0441\u0435 \u0437\u0430\u0433\u043B\u0430\u0432\u0443\u0432\u0430\u0430\u0442
+        \u0438 \u0441\u0442\u0430\u043D\u0443\u0432\u0430\u0430\u0442 \u0441\u0432\u0435\u0434\u043E\u0446\u0438
+        \u043D\u0430 \u0443\u0431\u0438\u0441\u0442\u0432\u043E, \u0438\u0437\u0432\u0440\u0448\u0435\u043D\u043E
+        \u043E\u0434 \u0424\u0430\u043B\u043E\u043D, \u0431\u0435\u0437\u043C\u0438\u043B\u043E\u0441\u0435\u043D
+        \u0434\u0438\u043B\u0435\u0440 \u043D\u0430 \u0434\u0440\u043E\u0433\u0430,
+        \u043A\u043E\u0458 \u043F\u043E\u0447\u043D\u0443\u0432\u0430 \u0434\u0430
+        \u0433\u0438 \u0431\u0440\u043A\u0430 \u043D\u0438\u0437 \u0443\u0440\u0431\u0430\u043D\u0430\u0442\u0430
+        \u045F\u0443\u043D\u0433\u043B\u0430.\",\"runtime\":0,\"tagline\":\"\u041D\u0435
+        \u043C\u0440\u0434\u0430\u0458. \u041D\u0435 \u0448\u0435\u043F\u043E\u0442\u0438.
+        \u041D\u0435\u043C\u043E\u0458 \u043D\u0438 \u0434\u0430 \u0434\u0438\u0448\u0435\u0448.\",\"title\":\"\u0421\u0443\u0434\u043D\u0430\u0442\u0430
+        \u043D\u043E\u045C\"}},{\"iso_3166_1\":\"IR\",\"iso_639_1\":\"fa\",\"name\":\"\u0641\u0627\u0631\u0633\u06CC\",\"english_name\":\"Persian\",\"data\":{\"homepage\":\"\",\"overview\":\"\",\"runtime\":0,\"tagline\":\"\",\"title\":\"\u0634\u0628
+        \u0642\u0636\u0627\u0648\u062A\"}},{\"iso_3166_1\":\"PT\",\"iso_639_1\":\"pt\",\"name\":\"Portugu\xEAs\",\"english_name\":\"Portuguese\",\"data\":{\"homepage\":\"\",\"overview\":\"Quatro
+        jovens amigos, ao apanharem um atalho a caminho de um combate de boxe local,
+        testemunham um assass\xEDnio brutal que os deixa a correr pelas suas vidas.\",\"runtime\":0,\"tagline\":\"Eles
+        tinham uma escolha, matar ou ser morto\",\"title\":\"Noite Maldita\"}},{\"iso_3166_1\":\"NO\",\"iso_639_1\":\"no\",\"name\":\"Norsk\",\"english_name\":\"Norwegian\",\"data\":{\"homepage\":\"\",\"overview\":\"Fire
+        venner er p\xE5 vei til en boksekamp, men havner i trafikkork. For \xE5 rekke
+        kampen i tide m\xE5 de finne en annen vei og tar av ved f\xF8rste avkj\xF8ring.
+        De havner i slumomr\xE5det i byen, hvor de blir vitne til et brutalt mord.
+        Morderen pr\xF8ver \xE5 eliminere dem ogs\xE5, og plutselig flykter de for
+        livet i et omr\xE5de hvor de f\xF8ler seg langt fra hjemme.\",\"runtime\":0,\"tagline\":\"\",\"title\":\"\"}},{\"iso_3166_1\":\"HK\",\"iso_639_1\":\"zh\",\"name\":\"\u666E\u901A\u8BDD\",\"english_name\":\"Mandarin\",\"data\":{\"homepage\":\"\",\"overview\":\"\u65AF\u8482\u82AC\uFF0E\u970D\u666E\u91D1\u65AF\u57F7\u5C0E\u7684\u672C\u7247\u8B1B\u8FF0\u7684\u662F\uFF0C\u56DB\u500B\u672A\u77E5\u4E16\u9014\u96AA\u60E1\u7684\u9752\u5E74\u7D50\u4F34\u524D\u5F80\u53C2\u89C0\u6BD4\u8CFD\uFF0C\u8C48\u6599\u9014\u4E2D\u9047\u4E0A\u8A31\u591A\u610F\u60F3\u4E0D\u5230\u7684\u7D93\u6B77\u3002\u7531\u65BC\u4ED6\u5011\u8655\u8EAB\u4E00\u500B\u66B4\u529B\u4E16\u754C\u4E2D\uFF0C\u6070\u5DE7\u76EE\u64CA\u4E00\u5B97\u8B00\u6BBA\u6848\u767C\u751F\uFF0C\u7D50\u679C\u7D2F\u5F97\u4ED6\u5011\u56DB\u8655\u9003\u907F\u4FDD\u547D\uFF0C\u800C\u9019\u5B97\u7A81\u767C\u4E8B\u4EF6\u6B63\u597D\u8003\u9A57\u773E\u5E74\u8F15\u4EBA\u7684\u52C7\u6C23\u3002\u672C\u7247\u6545\u4E8B\u60C5\u7BC0\u96E2\u5947\u66F2\u6298\uFF0C\u7DCA\u7DCA\u6293\u4F4F\u89C0\u773E\u7684\u597D\u5947\u5FC3\uFF0C\u62CD\u651D\u6280\u5DE7\u4E5F\u6070\u5230\u597D\u8655\u3002\",\"runtime\":0,\"tagline\":\"\",\"title\":\"\u591C\u9A5A\u9B42\"}},{\"iso_3166_1\":\"MX\",\"iso_639_1\":\"es\",\"name\":\"Espa\xF1ol\",\"english_name\":\"Spanish\",\"data\":{\"homepage\":\"\",\"overview\":\"Cuatro
+        amigos en camino a un combate de boxeo quedan atrapados en el tr\xE1fico,
+        por lo que toman un atajo para llegar m\xE1s r\xE1pido, desafortunadamente
+        les lleva a presenciar un asesinato y a correr por sus vidas.\",\"runtime\":0,\"tagline\":\"\",\"title\":\"La
+        noche del juicio\"}}]}}"
+    headers:
+      Age:
+      - '7787'
+      Alt-Svc:
+      - h3=":443"; ma=86400
+      Cache-Control:
+      - public, max-age=20745
+      Connection:
+      - keep-alive
+      Content-Type:
+      - application/json;charset=utf-8
+      Date:
+      - Wed, 30 Sep 2026 20:12:48 GMT
+      ETag:
+      - W/"0f6dfcfb937a7af77fc49f7e651ef5cd"
+      Server:
+      - openresty
+      Transfer-Encoding:
+      - chunked
+      Vary:
+      - Origin
+      Via:
+      - 1.1 6d98bef126a4247ea75e1c5621ccd3fc.cloudfront.net (CloudFront)
+      X-Amz-Cf-Id:
+      - TsesaAIqDsE4Kv4DUL4bCzqEjYg9h4KdoMVSKE-CWKVVXp681t3F3Q==
+      X-Amz-Cf-Pop:
+      - DUS51-P2
+      X-Cache:
+      - Hit from cloudfront
+      X-Gateway-Cache-Status:
+      - HIT
+      content-length:
+      - '65384'
+      x-az:
+      - us-east-1b
+      x-task-id:
+      - 01ec314bb2364e079c5809b9fd05339b
+    status:
+      code: 200
+      message: OK
+version: 1

@@ -1,0 +1,51 @@
+interactions:
+- request:
+    body: null
+    headers:
+      Accept:
+      - '*/*'
+      Accept-Encoding:
+      - gzip, deflate
+      Connection:
+      - keep-alive
+      User-Agent:
+      - python-requests/2.33.1
+      x-mal-client-id:
+      - REDACTED
+    method: GET
+    uri: https://api.myanimelist.net/v2/anime?fields=media_type&limit=24&q=Cowboy+Bebop
+  response:
+    body:
+      string: '{"data":[{"node":{"id":5,"title":"Cowboy Bebop: Tengoku no Tobira","main_picture":{"medium":"https:\/\/cdn.myanimelist.net\/images\/anime\/1439\/93480.jpg","large":"https:\/\/cdn.myanimelist.net\/images\/anime\/1439\/93480l.jpg"},"media_type":"movie"}},{"node":{"id":1,"title":"Cowboy
+        Bebop","main_picture":{"medium":"https:\/\/cdn.myanimelist.net\/images\/anime\/4\/19644.jpg","large":"https:\/\/cdn.myanimelist.net\/images\/anime\/4\/19644l.jpg"},"media_type":"tv"}},{"node":{"id":4037,"title":"Cowboy
+        Bebop: Yose Atsume Blues","main_picture":{"medium":"https:\/\/cdn.myanimelist.net\/images\/anime\/10\/54341.jpg","large":"https:\/\/cdn.myanimelist.net\/images\/anime\/10\/54341l.jpg"},"media_type":"tv_special"}},{"node":{"id":17205,"title":"Cowboy
+        Bebop: Ein no Natsuyasumi","main_picture":{"medium":"https:\/\/cdn.myanimelist.net\/images\/anime\/1565\/127387.jpg","large":"https:\/\/cdn.myanimelist.net\/images\/anime\/1565\/127387l.jpg"},"media_type":"special"}}],"paging":{}}'
+    headers:
+      Akamai-Cache-Status:
+      - NotCacheable from child
+      Alt-Svc:
+      - h3=":443"; ma=93600,h3-29=":443"; ma=93600
+      Cache-Control:
+      - max-age=0, no-cache, no-store
+      Connection:
+      - keep-alive
+      Content-Type:
+      - application/json; charset=UTF-8
+      Date:
+      - Wed, 30 Sep 2026 22:24:52 GMT
+      Expires:
+      - Wed, 30 Sep 2026 22:24:52 GMT
+      Pragma:
+      - no-cache
+      Strict-Transport-Security:
+      - max-age=63072000; includeSubDomains; preload
+      Vary:
+      - Content-Length,Accept-Encoding
+      X-Robots-Tag:
+      - noindex,nofollow
+      content-length:
+      - '983'
+    status:
+      code: 200
+      message: OK
+version: 1

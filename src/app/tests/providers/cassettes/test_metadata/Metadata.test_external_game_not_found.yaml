@@ -1,0 +1,210 @@
+interactions:
+- request:
+    body: '{"grant_type": "client_credentials", "client_id": "REDACTED", "client_secret":
+      "REDACTED"}'
+    headers:
+      Accept:
+      - '*/*'
+      Accept-Encoding:
+      - gzip, deflate
+      Connection:
+      - keep-alive
+      Content-Length:
+      - '134'
+      Content-Type:
+      - application/json
+      User-Agent:
+      - python-requests/2.33.1
+    method: POST
+    uri: https://id.twitch.tv/oauth2/token
+  response:
+    body:
+      string: '{"access_token": "REDACTED", "expires_in": 5140948, "token_type": "bearer"}'
+    headers:
+      Access-Control-Allow-Origin:
+      - '*'
+      Alt-Svc:
+      - h3=":443"; ma=86400
+      Connection:
+      - keep-alive
+      Content-Length:
+      - '93'
+      Content-Type:
+      - application/json
+      Date:
+      - Wed, 30 Sep 2026 22:24:13 GMT
+      Strict-Transport-Security:
+      - max-age=300; includeSubDomains
+      Timing-Allow-Origin:
+      - https://www.twitch.tv
+      Vary:
+      - Accept-Encoding
+      - Origin
+      Via:
+      - 1.1 d30e9ef7d45510c3e1e87e0ae5a4bcf2.cloudfront.net (CloudFront)
+      X-Amz-Cf-Id:
+      - DaVszpSOGZD6GI2z1HhivgAP8K71JwKjyD2AbPdCls_jrAmjBwHGGw==
+      X-Amz-Cf-Pop:
+      - DUS51-P6
+      X-Cache:
+      - Miss from cloudfront
+    status:
+      code: 200
+      message: OK
+- request:
+    body: fields game; where uid = "999999999" & external_game_source = 1;
+    headers:
+      Accept:
+      - '*/*'
+      Accept-Encoding:
+      - gzip, deflate
+      Connection:
+      - keep-alive
+      Content-Length:
+      - '64'
+      User-Agent:
+      - python-requests/2.33.1
+      authorization:
+      - REDACTED
+      client-id:
+      - REDACTED
+    method: POST
+    uri: https://api.igdb.com/v4/external_games
+  response:
+    body:
+      string: '{"message":"Too Many Requests"}'
+    headers:
+      Connection:
+      - keep-alive
+      Content-Length:
+      - '31'
+      Content-Type:
+      - application/json
+      Date:
+      - Wed, 30 Sep 2026 22:24:13 GMT
+      Via:
+      - 1.1 ba4328d32c3d8a9ff4ec4e9ead06a9e4.cloudfront.net (CloudFront)
+      X-Amz-Cf-Id:
+      - TpbDgv7kSFoLkjG51cw50e9RWcLOcpFbLEpnkb1yhMBaloGs3j8o_g==
+      X-Amz-Cf-Pop:
+      - DUS51-P6
+      X-Amzn-Trace-Id:
+      - Root=1-6abd8c0d-187e61367c960ab05d97a165
+      X-Cache:
+      - Error from cloudfront
+      x-amz-apigw-id:
+      - EiLSMGkovHcEQRQ=
+      x-amzn-ErrorType:
+      - TooManyRequestsException
+      x-amzn-RequestId:
+      - a21f909d-8e60-4a41-a413-909116d9dd95
+    status:
+      code: 429
+      message: ''
+- request:
+    body: fields game; where uid = "999999999" & external_game_source = 1;
+    headers:
+      Accept:
+      - '*/*'
+      Accept-Encoding:
+      - gzip, deflate
+      Connection:
+      - keep-alive
+      Content-Length:
+      - '64'
+      User-Agent:
+      - python-requests/2.33.1
+      authorization:
+      - REDACTED
+      client-id:
+      - REDACTED
+    method: POST
+    uri: https://api.igdb.com/v4/external_games
+  response:
+    body:
+      string: '{"message":"Too Many Requests"}'
+    headers:
+      Connection:
+      - keep-alive
+      Content-Length:
+      - '31'
+      Content-Type:
+      - application/json
+      Date:
+      - Wed, 30 Sep 2026 22:24:22 GMT
+      Via:
+      - 1.1 bbf9d0c9812f36d6979a7bd871f62876.cloudfront.net (CloudFront)
+      X-Amz-Cf-Id:
+      - BgiRNryNPgCj4BQJwZ0DLwwSKE3ftdzooBQDIZMg5p_ekr082uTd_g==
+      X-Amz-Cf-Pop:
+      - DUS51-P6
+      X-Amzn-Trace-Id:
+      - Root=1-6abd8c16-27344a904af67ef301017dc4
+      X-Cache:
+      - Error from cloudfront
+      x-amz-apigw-id:
+      - EiLThFLOvHcEpaQ=
+      x-amzn-ErrorType:
+      - TooManyRequestsException
+      x-amzn-RequestId:
+      - fc439a01-7d9b-4df7-972e-17bbf79207d4
+    status:
+      code: 429
+      message: ''
+- request:
+    body: fields game; where uid = "999999999" & external_game_source = 1;
+    headers:
+      Accept:
+      - '*/*'
+      Accept-Encoding:
+      - gzip, deflate
+      Connection:
+      - keep-alive
+      Content-Length:
+      - '64'
+      User-Agent:
+      - python-requests/2.33.1
+      authorization:
+      - REDACTED
+      client-id:
+      - REDACTED
+    method: POST
+    uri: https://api.igdb.com/v4/external_games
+  response:
+    body:
+      string: '[]'
+    headers:
+      Connection:
+      - keep-alive
+      Content-Length:
+      - '2'
+      Content-Type:
+      - application/json
+      Date:
+      - Wed, 30 Sep 2026 22:24:30 GMT
+      Via:
+      - 1.1 7d07680190d3e172d2db10ae7d8b826e.cloudfront.net (CloudFront)
+      X-Amz-Cf-Id:
+      - 2vPM2KZnRC96TT-du5cW7Q1-8UOwCJ6zJgLczBpRqgaQrrJlox6iPQ==
+      X-Amz-Cf-Pop:
+      - DUS51-P6
+      X-Amzn-Trace-Id:
+      - Root=1-6abd8c1e-278e0c4a1b3500b14a0743e6
+      X-Cache:
+      - Miss from cloudfront
+      X-Count:
+      - '0'
+      X-Pool:
+      - slow
+      x-amz-apigw-id:
+      - EiLU2GChPHcEpaQ=
+      x-amzn-Remapped-Content-Length:
+      - '2'
+      x-amzn-Remapped-Date:
+      - Wed, 30 Sep 2026 22:24:30 GMT
+      x-amzn-RequestId:
+      - 807d4cdb-3474-49b7-b2b1-aff768504fd5
+    status:
+      code: 200
+      message: OK
+version: 1

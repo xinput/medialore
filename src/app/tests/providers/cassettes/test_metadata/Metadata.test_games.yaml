@@ -1,0 +1,228 @@
+interactions:
+- request:
+    body: '{"grant_type": "client_credentials", "client_id": "REDACTED", "client_secret":
+      "REDACTED"}'
+    headers:
+      Accept:
+      - '*/*'
+      Accept-Encoding:
+      - gzip, deflate
+      Connection:
+      - keep-alive
+      Content-Length:
+      - '134'
+      Content-Type:
+      - application/json
+      User-Agent:
+      - python-requests/2.33.1
+    method: POST
+    uri: https://id.twitch.tv/oauth2/token
+  response:
+    body:
+      string: '{"access_token": "REDACTED", "expires_in": 5694864, "token_type": "bearer"}'
+    headers:
+      Access-Control-Allow-Origin:
+      - '*'
+      Alt-Svc:
+      - h3=":443"; ma=86400
+      Connection:
+      - keep-alive
+      Content-Length:
+      - '93'
+      Content-Type:
+      - application/json
+      Date:
+      - Wed, 30 Sep 2026 22:24:48 GMT
+      Strict-Transport-Security:
+      - max-age=300; includeSubDomains
+      Timing-Allow-Origin:
+      - https://www.twitch.tv
+      Vary:
+      - Accept-Encoding
+      - Origin
+      Via:
+      - 1.1 c0a0cdf5d61bf70d0fe50ab875ea5822.cloudfront.net (CloudFront)
+      X-Amz-Cf-Id:
+      - Dy1rNSFOYe-Ee1rorI1LXe5v30NktqWn9crf0ObmjWC9u8wtmoaU0Q==
+      X-Amz-Cf-Pop:
+      - DUS51-P6
+      X-Cache:
+      - Miss from cloudfront
+    status:
+      code: 200
+      message: OK
+- request:
+    body: query games "GameData" {fields name,cover.image_id,artworks.image_id,url,summary,game_type,first_release_date,total_rating,total_rating_count,genres.name,themes.name,platforms.name,involved_companies.company.name,parent_game.name,parent_game.cover.image_id,remasters.name,remasters.cover.image_id,remakes.name,remakes.cover.image_id,expansions.name,expansions.cover.image_id,standalone_expansions.name,standalone_expansions.cover.image_id,expanded_games.name,expanded_games.cover.image_id,similar_games.name,similar_games.cover.image_id,dlcs.name,dlcs.cover.image_id;where
+      id = 1942;};query game_time_to_beats "TTBData" {fields hastily,normally,completely;where
+      game_id = 1942;};
+    headers:
+      Accept:
+      - '*/*'
+      Accept-Encoding:
+      - gzip, deflate
+      Connection:
+      - keep-alive
+      Content-Length:
+      - '679'
+      User-Agent:
+      - python-requests/2.33.1
+      authorization:
+      - REDACTED
+      client-id:
+      - REDACTED
+    method: POST
+    uri: https://api.igdb.com/v4/multiquery
+  response:
+    body:
+      string: "[\n  {\n    \"name\": \"GameData\",\n    \"result\": [\n      {\n        \"id\":
+        1942,\n        \"artworks\": [\n          {\n            \"id\": 303975,\n
+        \           \"image_id\": \"ar6ijr\"\n          },\n          {\n            \"id\":
+        168458,\n            \"image_id\": \"ar3lze\"\n          },\n          {\n
+        \           \"id\": 168459,\n            \"image_id\": \"ar3lzf\"\n          },\n
+        \         {\n            \"id\": 168463,\n            \"image_id\": \"ar3lzj\"\n
+        \         },\n          {\n            \"id\": 168460,\n            \"image_id\":
+        \"ar3lzg\"\n          },\n          {\n            \"id\": 168465,\n            \"image_id\":
+        \"ar3lzl\"\n          },\n          {\n            \"id\": 168461,\n            \"image_id\":
+        \"ar3lzh\"\n          },\n          {\n            \"id\": 168464,\n            \"image_id\":
+        \"ar3lzk\"\n          },\n          {\n            \"id\": 168457,\n            \"image_id\":
+        \"ar3lzd\"\n          },\n          {\n            \"id\": 168455,\n            \"image_id\":
+        \"ar3lzb\"\n          },\n          {\n            \"id\": 168466,\n            \"image_id\":
+        \"ar3lzm\"\n          },\n          {\n            \"id\": 168456,\n            \"image_id\":
+        \"ar3lzc\"\n          },\n          {\n            \"id\": 168467,\n            \"image_id\":
+        \"ar3lzn\"\n          },\n          {\n            \"id\": 168462,\n            \"image_id\":
+        \"ar3lzi\"\n          },\n          {\n            \"id\": 168533,\n            \"image_id\":
+        \"ar3m1h\"\n          },\n          {\n            \"id\": 168532,\n            \"image_id\":
+        \"ar3m1g\"\n          }\n        ],\n        \"cover\": {\n          \"id\":
+        480513,\n          \"image_id\": \"coaarl\"\n        },\n        \"dlcs\":
+        [\n          {\n            \"id\": 157580,\n            \"cover\": {\n              \"id\":
+        262953,\n              \"image_id\": \"co5mw9\"\n            },\n            \"name\":
+        \"The Witcher 3: Wild Hunt - New Quest \\u0027Contract: Skellige\\u0027s Most
+        Wanted\\u0027\"\n          },\n          {\n            \"id\": 226413,\n
+        \           \"cover\": {\n              \"id\": 270594,\n              \"image_id\":
+        \"co5ssi\"\n            },\n            \"name\": \"The Witcher 3: Wild Hunt
+        - New Quest: Scavenger Hunt: Wolf School Gear\"\n          },\n          {\n
+        \           \"id\": 170449,\n            \"cover\": {\n              \"id\":
+        265414,\n              \"image_id\": \"co5osm\"\n            },\n            \"name\":
+        \"The Witcher 3: Wild Hunt - New Quest \\u0027Where the Cat and Wolf Play...\\u0027\"\n
+        \         },\n          {\n            \"id\": 170450,\n            \"cover\":
+        {\n              \"id\": 262954,\n              \"image_id\": \"co5mwa\"\n
+        \           },\n            \"name\": \"The Witcher 3: Wild Hunt - New Quest
+        \\u0027Fool\\u0027s Gold\\u0027\"\n          },\n          {\n            \"id\":
+        170451,\n            \"cover\": {\n              \"id\": 262955,\n              \"image_id\":
+        \"co5mwb\"\n            },\n            \"name\": \"The Witcher 3: Wild Hunt
+        - New Quest \\u0027Contract: Missing Miners\\u0027\"\n          }\n        ],\n
+        \       \"expansions\": [\n          {\n            \"id\": 13166,\n            \"cover\":
+        {\n              \"id\": 121128,\n              \"image_id\": \"co2lgo\"\n
+        \           },\n            \"name\": \"The Witcher 3: Wild Hunt - Blood and
+        Wine\"\n          },\n          {\n            \"id\": 12503,\n            \"cover\":
+        {\n              \"id\": 84518,\n              \"image_id\": \"co1t7q\"\n
+        \           },\n            \"name\": \"The Witcher 3: Wild Hunt - Hearts
+        of Stone\"\n          },\n          {\n            \"id\": 403150,\n            \"cover\":
+        {\n              \"id\": 565688,\n              \"image_id\": \"coc4hk\"\n
+        \           },\n            \"name\": \"The Witcher 3: Wild Hunt - Songs of
+        the Past\"\n          }\n        ],\n        \"first_release_date\": 1431993600,\n
+        \       \"genres\": [\n          {\n            \"id\": 12,\n            \"name\":
+        \"Role-playing (RPG)\"\n          },\n          {\n            \"id\": 31,\n
+        \           \"name\": \"Adventure\"\n          }\n        ],\n        \"involved_companies\":
+        [\n          {\n            \"id\": 17436,\n            \"company\": {\n              \"id\":
+        50,\n              \"name\": \"WB Games\"\n            }\n          },\n          {\n
+        \           \"id\": 17769,\n            \"company\": {\n              \"id\":
+        3119,\n              \"name\": \"cdp.pl\"\n            }\n          },\n          {\n
+        \           \"id\": 17771,\n            \"company\": {\n              \"id\":
+        1217,\n              \"name\": \"Spike Chunsoft\"\n            }\n          },\n
+        \         {\n            \"id\": 17768,\n            \"company\": {\n              \"id\":
+        248,\n              \"name\": \"Bandai Namco Entertainment\"\n            }\n
+        \         },\n          {\n            \"id\": 42142,\n            \"company\":
+        {\n              \"id\": 908,\n              \"name\": \"CD Projekt RED\"\n
+        \           }\n          },\n          {\n            \"id\": 64293,\n            \"company\":
+        {\n              \"id\": 5696,\n              \"name\": \"D3T Limited\"\n
+        \           }\n          },\n          {\n            \"id\": 196544,\n            \"company\":
+        {\n              \"id\": 946,\n              \"name\": \"Saber Interactive\"\n
+        \           }\n          }\n        ],\n        \"name\": \"The Witcher 3:
+        Wild Hunt\",\n        \"platforms\": [\n          {\n            \"id\": 169,\n
+        \           \"name\": \"Xbox Series X|S\"\n          },\n          {\n            \"id\":
+        48,\n            \"name\": \"PlayStation 4\"\n          },\n          {\n
+        \           \"id\": 6,\n            \"name\": \"PC (Microsoft Windows)\"\n
+        \         },\n          {\n            \"id\": 167,\n            \"name\":
+        \"PlayStation 5\"\n          },\n          {\n            \"id\": 49,\n            \"name\":
+        \"Xbox One\"\n          },\n          {\n            \"id\": 130,\n            \"name\":
+        \"Nintendo Switch\"\n          }\n        ],\n        \"similar_games\": [\n
+        \         {\n            \"id\": 119133,\n            \"cover\": {\n              \"id\":
+        212094,\n              \"image_id\": \"co4jni\"\n            },\n            \"name\":
+        \"Elden Ring\"\n          },\n          {\n            \"id\": 1887,\n            \"cover\":
+        {\n              \"id\": 122974,\n              \"image_id\": \"co2mvy\"\n
+        \           },\n            \"name\": \"Dragon Age: Inquisition\"\n          },\n
+        \         {\n            \"id\": 3025,\n            \"cover\": {\n              \"id\":
+        94225,\n              \"image_id\": \"co20pd\"\n            },\n            \"name\":
+        \"Middle-earth: Shadow of Mordor\"\n          },\n          {\n            \"id\":
+        27421,\n            \"cover\": {\n              \"id\": 94238,\n              \"image_id\":
+        \"co20pq\"\n            },\n            \"name\": \"Middle-earth: Shadow of
+        War\"\n          },\n          {\n            \"id\": 6142,\n            \"cover\":
+        {\n              \"id\": 96038,\n              \"image_id\": \"co223q\"\n
+        \           },\n            \"name\": \"Risen 3: Titan Lords\"\n          },\n
+        \         {\n            \"id\": 5503,\n            \"cover\": {\n              \"id\":
+        487955,\n              \"image_id\": \"coagib\"\n            },\n            \"name\":
+        \"Batman: Arkham Knight\"\n          },\n          {\n            \"id\":
+        25076,\n            \"cover\": {\n              \"id\": 80403,\n              \"image_id\":
+        \"co1q1f\"\n            },\n            \"name\": \"Red Dead Redemption 2\"\n
+        \         },\n          {\n            \"id\": 27384,\n            \"cover\":
+        {\n              \"id\": 88311,\n              \"image_id\": \"co1w53\"\n
+        \           },\n            \"name\": \"Graveyard Keeper\"\n          },\n
+        \         {\n            \"id\": 7346,\n            \"cover\": {\n              \"id\":
+        172453,\n              \"image_id\": \"co3p2d\"\n            },\n            \"name\":
+        \"The Legend of Zelda: Breath of the Wild\"\n          },\n          {\n            \"id\":
+        115289,\n            \"cover\": {\n              \"id\": 531786,\n              \"image_id\":
+        \"cobebu\"\n            },\n            \"name\": \"Hollow Knight: Silksong\"\n
+        \         }\n        ],\n        \"summary\": \"The Witcher 3: Wild Hunt is
+        an open-world action role-playing game developed by CD Projekt Red.\\n\\nSet
+        in a dark fantasy world, the game follows Geralt of Rivia, a monster hunter
+        searching for his adopted daughter, Ciri, while navigating political conflicts
+        and supernatural threats. Gameplay features exploration, combat, character
+        progression, and branching narratives shaped by player choices. Widely acclaimed
+        for its writing, world-building, and depth, it is considered one of the most
+        influential RPGs of its generation.\",\n        \"themes\": [\n          {\n
+        \           \"id\": 1,\n            \"name\": \"Action\"\n          },\n          {\n
+        \           \"id\": 17,\n            \"name\": \"Fantasy\"\n          },\n
+        \         {\n            \"id\": 38,\n            \"name\": \"Open world\"\n
+        \         }\n        ],\n        \"total_rating\": 92.75303332939103,\n        \"total_rating_count\":
+        5502,\n        \"url\": \"https://www.igdb.com/games/the-witcher-3-wild-hunt\",\n
+        \       \"remasters\": [\n          {\n            \"id\": 415005,\n            \"cover\":
+        {\n              \"id\": 595561,\n              \"image_id\": \"cocrjd\"\n
+        \           },\n            \"name\": \"The Witcher 3: Wild Hunt Remastered\"\n
+        \         }\n        ],\n        \"game_type\": 0\n      }\n    ]\n  },\n
+        \ {\n    \"name\": \"TTBData\",\n    \"result\": [\n      {\n        \"id\":
+        432,\n        \"hastily\": 134552,\n        \"normally\": 254778,\n        \"completely\":
+        581483\n      }\n    ]\n  }\n]"
+    headers:
+      Connection:
+      - keep-alive
+      Content-Type:
+      - application/json
+      Date:
+      - Wed, 30 Sep 2026 22:24:49 GMT
+      Via:
+      - 1.1 d30e9ef7d45510c3e1e87e0ae5a4bcf2.cloudfront.net (CloudFront)
+      X-Amz-Cf-Id:
+      - gRffWNp-40OMxq60PxIhElh-sz_IYIBt4LaZkqKuR54Rq8XasrU42Q==
+      X-Amz-Cf-Pop:
+      - DUS51-P6
+      X-Amzn-Trace-Id:
+      - Root=1-6abd8c30-469c5f4834fbe798201e33ce
+      X-Cache:
+      - Miss from cloudfront
+      X-Pool:
+      - slow
+      content-length:
+      - '8848'
+      x-amz-apigw-id:
+      - EiLXuEbcvHcEXJg=
+      x-amzn-Remapped-Content-Length:
+      - '1833'
+      x-amzn-Remapped-Date:
+      - Wed, 30 Sep 2026 22:24:49 GMT
+      x-amzn-RequestId:
+      - 1ca9cf46-4f53-49b5-8963-a431a488e0e2
+    status:
+      code: 200
+      message: OK
+version: 1

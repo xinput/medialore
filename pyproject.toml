@@ -52,6 +52,8 @@ test = [
   "fakeredis[lua]~=2.35.1",
   "pytest-django~=4.12.0",
   "pytest-playwright~=0.7.2",
+  "pytest-recording~=0.13",
+  "pytest-xdist~=3.8",
   "tblib~=3.2.2",
 ]
 dev = [

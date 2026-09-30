@@ -1,0 +1,76 @@
+interactions:
+- request:
+    body: '{"query": "\n        query SearchBooks($query: String!, $per_page: Int!,
+      $page: Int!) {\n          search(\n            query: $query,\n            query_type:
+      \"Book\",\n            per_page: $per_page,\n            page: $page,\n          )
+      {\n            results\n          }\n        }\n        ", "variables": {"query":
+      "xjkqzptmvnsieurytowahdbfglc", "per_page": 24, "page": 1}}'
+    headers:
+      Accept:
+      - '*/*'
+      Accept-Encoding:
+      - gzip, deflate
+      Connection:
+      - keep-alive
+      Content-Length:
+      - '383'
+      Content-Type:
+      - application/json
+      User-Agent:
+      - python-requests/2.33.1
+      authorization:
+      - REDACTED
+    method: POST
+    uri: https://api.hardcover.app/v1/graphql
+  response:
+    body:
+      string: '{"data":{"search":{"results":{"facet_counts":[],"found":0,"hits":[],"out_of":2620337,"page":1,"request_params":{"collection_name":"Book_production_1760914612","first_q":"xjkqzptmvnsieurytowahdbfglc","per_page":24,"q":"xjkqzptmvnsieurytowahdbfglc"},"search_cutoff":false,"search_time_ms":21}}}}'
+    headers:
+      Cache-Control:
+      - no-cache
+      Content-Type:
+      - application/json; charset=utf-8
+      Date:
+      - Wed, 30 Sep 2026 22:24:58 GMT
+      Ratelimit:
+      - '"Free (JWT)";r=3;t=0, "daily";r=2742;t=5702'
+      Ratelimit-Policy:
+      - '"Free (JWT)";q=60;w=60;burst=5, "daily";q=5000;w=86400'
+      Referrer-Policy:
+      - strict-origin-when-cross-origin
+      Strict-Transport-Security:
+      - max-age=63072000; includeSubDomains
+      Transfer-Encoding:
+      - chunked
+      Vary:
+      - Accept, Accept-Encoding, Origin
+      X-Content-Type-Options:
+      - nosniff
+      X-Frame-Options:
+      - SAMEORIGIN
+      X-Permitted-Cross-Domain-Policies:
+      - none
+      X-Ratelimit-Daily-Limit:
+      - '5000'
+      X-Ratelimit-Daily-Remaining:
+      - '2742'
+      X-Ratelimit-Daily-Reset:
+      - '1790812800'
+      X-Ratelimit-Limit:
+      - '5'
+      X-Ratelimit-Remaining:
+      - '3'
+      X-Ratelimit-Reset:
+      - '1790807098'
+      X-Request-Id:
+      - b838c2f2-34fe-4369-8294-71668c9e0ea1
+      X-Runtime:
+      - '0.055116'
+      X-Xss-Protection:
+      - '0'
+      content-length:
+      - '293'
+    status:
+      code: 200
+      message: OK
+version: 1

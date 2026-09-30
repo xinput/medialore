@@ -1,0 +1,79 @@
+interactions:
+- request:
+    body: null
+    headers:
+      Accept:
+      - '*/*'
+      Accept-Encoding:
+      - gzip, deflate
+      Connection:
+      - keep-alive
+      User-Agent:
+      - python-requests/2.33.1
+    method: GET
+    uri: https://api.themoviedb.org/3/search/tv?api_key=REDACTED&language=en&page=1&query=Breaking+Bad
+  response:
+    body:
+      string: "{\"page\":1,\"results\":[{\"adult\":false,\"backdrop_path\":\"/tsRy63Mu5cu8etL1X7ZLyf7UP1M.jpg\",\"genre_ids\":[18,80],\"id\":1396,\"origin_country\":[\"US\"],\"original_language\":\"en\",\"original_name\":\"Breaking
+        Bad\",\"overview\":\"Walter White, a New Mexico chemistry teacher, is diagnosed
+        with Stage III cancer and given a prognosis of only two years left to live.
+        He becomes filled with a sense of fearlessness and an unrelenting desire to
+        secure his family's financial future at any cost as he enters the dangerous
+        world of drugs and crime.\",\"popularity\":223.0959,\"poster_path\":\"/anFx9aTOOYqgS3v7x3R84Kz67ly.jpg\",\"first_air_date\":\"2008-01-20\",\"softcore\":false,\"name\":\"Breaking
+        Bad\",\"vote_average\":9.0,\"vote_count\":18726},{\"adult\":false,\"backdrop_path\":null,\"genre_ids\":[18,9648],\"id\":232533,\"origin_country\":[\"CN\"],\"original_language\":\"zh\",\"original_name\":\"\u7EDD\u547D\u5366\u5E08\",\"overview\":\"During
+        the Ming Dynasty, the emperor sets out for Xinjiang to advocate peace. Shortly
+        after his absence, mysterious occurrences plague the palace and Daoist Tian
+        Mu Tong is called to cast out demons. Together with eunuch Xiao Mo Gu and
+        Jin Yi Wei leader Yun Xiang Rong, Mu Tong uncovers deep dark secrets and conspiracies
+        hidden within conspiracies.\",\"popularity\":2.5145,\"poster_path\":\"/n8dKkbPkdEPFCFmjNvrUl1gUAYr.jpg\",\"first_air_date\":\"2016-04-11\",\"softcore\":false,\"name\":\"Breaking
+        Bad Fortune Teller\",\"vote_average\":7.5,\"vote_count\":1},{\"adult\":false,\"backdrop_path\":null,\"genre_ids\":[],\"id\":326283,\"origin_country\":[\"US\"],\"original_language\":\"en\",\"original_name\":\"Breaking
+        the Deal with My Hockey Bad Boy\",\"overview\":\"Jane has a crush on stepbrother
+        Nate. Her enemy Zach Gates discovers this secret. When Nate's girlfriend Melissa
+        threatens to expose Jane's story, Zach suggests they fake date to protect
+        her. Their pretense leads to unexpected feelings.\",\"popularity\":1.1481,\"poster_path\":\"/cjvq9nh9oVMC2ike0s6L9f72pZF.jpg\",\"first_air_date\":\"2025-06-08\",\"softcore\":false,\"name\":\"Breaking
+        the Deal with My Hockey Bad Boy\",\"vote_average\":0.0,\"vote_count\":0},{\"adult\":false,\"backdrop_path\":\"/pXdkJvhBcPf8oEj831ASMkLPXKT.jpg\",\"genre_ids\":[16,80,35,10751],\"id\":302540,\"origin_country\":[\"US\"],\"original_language\":\"en\",\"original_name\":\"The
+        Bad Guys: The Series\",\"overview\":\"How did the Bad Guys break into the
+        bad guy business in the first place? Find out in this hilarious prequel series
+        set before the hit films.\",\"popularity\":16.9506,\"poster_path\":\"/1F19BFivPc2N3sXJ4461cWsrK33.jpg\",\"first_air_date\":\"2025-11-06\",\"softcore\":false,\"name\":\"The
+        Bad Guys: The Series\",\"vote_average\":7.0,\"vote_count\":41}],\"total_pages\":1,\"total_results\":4}"
+    headers:
+      Age:
+      - '15375'
+      Alt-Svc:
+      - h3=":443"; ma=86400
+      Cache-Control:
+      - public, max-age=16322
+      Connection:
+      - keep-alive
+      Content-Type:
+      - application/json;charset=utf-8
+      Date:
+      - Wed, 30 Sep 2026 18:08:45 GMT
+      ETag:
+      - W/"30a6255dbf3e065173aaf0d9aabfd09ba1397c3d171350363d63c99c6e3b20da"
+      Server:
+      - openresty
+      Transfer-Encoding:
+      - chunked
+      Vary:
+      - Origin
+      Via:
+      - 1.1 7dc1e6ca5d933ea10694c61d8475b502.cloudfront.net (CloudFront)
+      X-Amz-Cf-Id:
+      - I_nNR_kZ6LGjkZjxM1tlq1h8DgIiLSxmXayXSekyHN2ZmiiZqSMn0Q==
+      X-Amz-Cf-Pop:
+      - DUS51-P2
+      X-Cache:
+      - Hit from cloudfront
+      X-Gateway-Cache-Status:
+      - HIT
+      content-length:
+      - '2600'
+      x-az:
+      - us-east-1c
+      x-task-id:
+      - 04212ef2db3b4bee9f190f4879704e13
+    status:
+      code: 200
+      message: OK
+version: 1

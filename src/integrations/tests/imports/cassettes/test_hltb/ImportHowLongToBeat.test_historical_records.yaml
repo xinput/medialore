@@ -1,0 +1,252 @@
+interactions:
+- request:
+    body: '{"grant_type": "client_credentials", "client_id": "REDACTED", "client_secret":
+      "REDACTED"}'
+    headers:
+      Accept:
+      - '*/*'
+      Accept-Encoding:
+      - gzip, deflate
+      Connection:
+      - keep-alive
+      Content-Length:
+      - '134'
+      Content-Type:
+      - application/json
+      User-Agent:
+      - python-requests/2.33.1
+    method: POST
+    uri: https://id.twitch.tv/oauth2/token
+  response:
+    body:
+      string: '{"access_token": "REDACTED", "expires_in": 5036806, "token_type": "bearer"}'
+    headers:
+      Access-Control-Allow-Origin:
+      - '*'
+      Alt-Svc:
+      - h3=":443"; ma=86400
+      Connection:
+      - keep-alive
+      Content-Length:
+      - '93'
+      Content-Type:
+      - application/json
+      Date:
+      - Wed, 30 Sep 2026 22:35:59 GMT
+      Strict-Transport-Security:
+      - max-age=300; includeSubDomains
+      Timing-Allow-Origin:
+      - https://www.twitch.tv
+      Vary:
+      - Accept-Encoding
+      - Origin
+      Via:
+      - 1.1 fef7394a03c2eea903ca94de818b003e.cloudfront.net (CloudFront)
+      X-Amz-Cf-Id:
+      - 49Ei3-JYiY2_1IWSS3cd5i0wUn6-emIgym7JCDKm41A1vO-fObTmXQ==
+      X-Amz-Cf-Pop:
+      - DUS51-P6
+      X-Cache:
+      - Miss from cloudfront
+    status:
+      code: 200
+      message: OK
+- request:
+    body: 'query games "SearchResults" {fields name,cover.image_id;sort name asc;limit
+      24;offset 0;where name ~ *"Resident Evil 7: Biohazard"* & game_type = (0,1,2,3,4,5,6,7,8,9,10)
+      & themes != (42);};query games/count "TotalCount" {where name ~ *"Resident Evil
+      7: Biohazard"* & game_type = (0,1,2,3,4,5,6,7,8,9,10) & themes != (42);};'
+    headers:
+      Accept:
+      - '*/*'
+      Accept-Encoding:
+      - gzip, deflate
+      Connection:
+      - keep-alive
+      Content-Length:
+      - '324'
+      User-Agent:
+      - python-requests/2.33.1
+      authorization:
+      - REDACTED
+      client-id:
+      - REDACTED
+    method: POST
+    uri: https://api.igdb.com/v4/multiquery
+  response:
+    body:
+      string: '{"message":"Too Many Requests"}'
+    headers:
+      Connection:
+      - keep-alive
+      Content-Length:
+      - '31'
+      Content-Type:
+      - application/json
+      Date:
+      - Wed, 30 Sep 2026 22:35:59 GMT
+      Via:
+      - 1.1 d2b3704e12ade302677c8edbf6c665f0.cloudfront.net (CloudFront)
+      X-Amz-Cf-Id:
+      - 09pqr6KdBEF906y6emmWPWYHZLbFuzpj0fDADJ3zekKaKTNHL81Y6w==
+      X-Amz-Cf-Pop:
+      - DUS51-P6
+      X-Amzn-Trace-Id:
+      - Root=1-6abd8ecf-4406cfa04549923814f4ad83
+      X-Cache:
+      - Error from cloudfront
+      x-amz-apigw-id:
+      - EiNAgF4LPHcEHVg=
+      x-amzn-ErrorType:
+      - TooManyRequestsException
+      x-amzn-RequestId:
+      - 62f3b800-5b32-477d-b920-e9793df2bedb
+    status:
+      code: 429
+      message: ''
+- request:
+    body: 'query games "SearchResults" {fields name,cover.image_id;sort name asc;limit
+      24;offset 0;where name ~ *"Resident Evil 7: Biohazard"* & game_type = (0,1,2,3,4,5,6,7,8,9,10)
+      & themes != (42);};query games/count "TotalCount" {where name ~ *"Resident Evil
+      7: Biohazard"* & game_type = (0,1,2,3,4,5,6,7,8,9,10) & themes != (42);};'
+    headers:
+      Accept:
+      - '*/*'
+      Accept-Encoding:
+      - gzip, deflate
+      Connection:
+      - keep-alive
+      Content-Length:
+      - '324'
+      User-Agent:
+      - python-requests/2.33.1
+      authorization:
+      - REDACTED
+      client-id:
+      - REDACTED
+    method: POST
+    uri: https://api.igdb.com/v4/multiquery
+  response:
+    body:
+      string: '{"message":"Too Many Requests"}'
+    headers:
+      Connection:
+      - keep-alive
+      Content-Length:
+      - '31'
+      Content-Type:
+      - application/json
+      Date:
+      - Wed, 30 Sep 2026 22:36:07 GMT
+      Via:
+      - 1.1 5b46935f757d818179da107d58095340.cloudfront.net (CloudFront)
+      X-Amz-Cf-Id:
+      - Q1GLUU2JbCO2AdtsEdxRdeyFW1L9DcM8tw32wfvZLz1RGj8weqItWA==
+      X-Amz-Cf-Pop:
+      - DUS51-P6
+      X-Amzn-Trace-Id:
+      - Root=1-6abd8ed7-00e856cb2346eb7c4bea68a1
+      X-Cache:
+      - Error from cloudfront
+      x-amz-apigw-id:
+      - EiNBzHBtPHcEp7A=
+      x-amzn-ErrorType:
+      - TooManyRequestsException
+      x-amzn-RequestId:
+      - 129fec81-4a46-45b6-95d0-702cfac56470
+    status:
+      code: 429
+      message: ''
+- request:
+    body: 'query games "SearchResults" {fields name,cover.image_id;sort name asc;limit
+      24;offset 0;where name ~ *"Resident Evil 7: Biohazard"* & game_type = (0,1,2,3,4,5,6,7,8,9,10)
+      & themes != (42);};query games/count "TotalCount" {where name ~ *"Resident Evil
+      7: Biohazard"* & game_type = (0,1,2,3,4,5,6,7,8,9,10) & themes != (42);};'
+    headers:
+      Accept:
+      - '*/*'
+      Accept-Encoding:
+      - gzip, deflate
+      Connection:
+      - keep-alive
+      Content-Length:
+      - '324'
+      User-Agent:
+      - python-requests/2.33.1
+      authorization:
+      - REDACTED
+      client-id:
+      - REDACTED
+    method: POST
+    uri: https://api.igdb.com/v4/multiquery
+  response:
+    body:
+      string: "[\n  {\n    \"name\": \"SearchResults\",\n    \"result\": [\n      {\n
+        \       \"id\": 19562,\n        \"cover\": {\n          \"id\": 551969,\n
+        \         \"image_id\": \"cobtwh\"\n        },\n        \"name\": \"Resident
+        Evil 7: Biohazard\"\n      },\n      {\n        \"id\": 27018,\n        \"cover\":
+        {\n          \"id\": 425836,\n          \"image_id\": \"co94ks\"\n        },\n
+        \       \"name\": \"Resident Evil 7: Biohazard - Banned Footage Vol. 1\"\n
+        \     },\n      {\n        \"id\": 27019,\n        \"cover\": {\n          \"id\":
+        425844,\n          \"image_id\": \"co94l0\"\n        },\n        \"name\":
+        \"Resident Evil 7: Biohazard - Banned Footage Vol. 2\"\n      },\n      {\n
+        \       \"id\": 102075,\n        \"cover\": {\n          \"id\": 400361,\n
+        \         \"image_id\": \"co8kx5\"\n        },\n        \"name\": \"Resident
+        Evil 7: Biohazard - Cloud\"\n      },\n      {\n        \"id\": 264946,\n
+        \       \"name\": \"Resident Evil 7: Biohazard - Cloud Version: Z Version\"\n
+        \     },\n      {\n        \"id\": 22143,\n        \"cover\": {\n          \"id\":
+        271812,\n          \"image_id\": \"co5tqc\"\n        },\n        \"name\":
+        \"Resident Evil 7: Biohazard - Collector\\u0027s Edition\"\n      },\n      {\n
+        \       \"id\": 41626,\n        \"cover\": {\n          \"id\": 99398,\n          \"image_id\":
+        \"co24p2\"\n        },\n        \"name\": \"Resident Evil 7: Biohazard - Deluxe
+        Edition\"\n      },\n      {\n        \"id\": 75236,\n        \"cover\": {\n
+        \         \"id\": 277891,\n          \"image_id\": \"co5yf7\"\n        },\n
+        \       \"name\": \"Resident Evil 7: Biohazard - End of Zoe\"\n      },\n
+        \     {\n        \"id\": 57692,\n        \"cover\": {\n          \"id\": 439717,\n
+        \         \"image_id\": \"co9fad\"\n        },\n        \"name\": \"Resident
+        Evil 7: Biohazard - Gold Edition\"\n      },\n      {\n        \"id\": 167065,\n
+        \       \"cover\": {\n          \"id\": 225083,\n          \"image_id\": \"co4tob\"\n
+        \       },\n        \"name\": \"Resident Evil 7: Biohazard - Gold Edition
+        Grotesque Version\"\n      },\n      {\n        \"id\": 27395,\n        \"cover\":
+        {\n          \"id\": 277892,\n          \"image_id\": \"co5yf8\"\n        },\n
+        \       \"name\": \"Resident Evil 7: Biohazard - Not A Hero\"\n      },\n
+        \     {\n        \"id\": 75449,\n        \"cover\": {\n          \"id\": 225086,\n
+        \         \"image_id\": \"co4toe\"\n        },\n        \"name\": \"Resident
+        Evil 7: Biohazard - Season Pass\"\n      },\n      {\n        \"id\": 41857,\n
+        \       \"cover\": {\n          \"id\": 124172,\n          \"image_id\": \"co2nt8\"\n
+        \       },\n        \"name\": \"Resident Evil 7: Biohazard - Steelbook Edition\"\n
+        \     }\n    ]\n  },\n  {\n    \"name\": \"TotalCount\",\n    \"count\": 13\n
+        \ }\n]"
+    headers:
+      Connection:
+      - keep-alive
+      Content-Type:
+      - application/json
+      Date:
+      - Wed, 30 Sep 2026 22:36:16 GMT
+      Via:
+      - 1.1 23f6c203689d3005a88392104c36ed1c.cloudfront.net (CloudFront)
+      X-Amz-Cf-Id:
+      - weA-GrEBZ8dQxTg5ydTYJVfCQQUKap_IxJY5uwwUp1H9kgp-mZG2fg==
+      X-Amz-Cf-Pop:
+      - DUS51-P6
+      X-Amzn-Trace-Id:
+      - Root=1-6abd8ee0-0fb6d23606d623e7384ecd69
+      X-Cache:
+      - Miss from cloudfront
+      X-Pool:
+      - slow
+      content-length:
+      - '2448'
+      x-amz-apigw-id:
+      - EiNDIEzovHcEZjg=
+      x-amzn-Remapped-Content-Length:
+      - '496'
+      x-amzn-Remapped-Date:
+      - Wed, 30 Sep 2026 22:36:16 GMT
+      x-amzn-RequestId:
+      - 459de2b4-e30e-46f0-bcc4-e35d81871461
+    status:
+      code: 200
+      message: OK
+version: 1

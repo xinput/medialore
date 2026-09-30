@@ -1,0 +1,48 @@
+interactions:
+- request:
+    body: null
+    headers:
+      Accept:
+      - '*/*'
+      Accept-Encoding:
+      - gzip, deflate
+      Connection:
+      - keep-alive
+      User-Agent:
+      - python-requests/2.33.1
+      x-mal-client-id:
+      - REDACTED
+    method: GET
+    uri: https://api.myanimelist.net/v2/users/fhdsufdsu/animelist?fields=num_episodes%2Cnum_chapters%2Clist_status%7Bcomments%2Cnum_times_rewatched%2Cnum_times_reread%7D&limit=1000&nsfw=true
+  response:
+    body:
+      string: '{"message":"","error":"not_found"}'
+    headers:
+      Akamai-Cache-Status:
+      - NotCacheable from child
+      Alt-Svc:
+      - h3=":443"; ma=93600,h3-29=":443"; ma=93600
+      Cache-Control:
+      - max-age=0, no-cache, no-store
+      Connection:
+      - keep-alive
+      Content-Length:
+      - '34'
+      Content-Type:
+      - application/json; charset=UTF-8
+      Date:
+      - Wed, 30 Sep 2026 22:37:02 GMT
+      Expires:
+      - Wed, 30 Sep 2026 22:37:02 GMT
+      Pragma:
+      - no-cache
+      Strict-Transport-Security:
+      - max-age=63072000; includeSubDomains; preload
+      Vary:
+      - Content-Length,Accept-Encoding
+      X-Robots-Tag:
+      - noindex,nofollow
+    status:
+      code: 404
+      message: Not Found
+version: 1

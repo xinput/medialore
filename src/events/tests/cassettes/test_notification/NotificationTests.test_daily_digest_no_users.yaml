@@ -1,0 +1,835 @@
+interactions:
+- request:
+    body: null
+    headers:
+      Accept:
+      - '*/*'
+      Accept-Encoding:
+      - gzip, deflate
+      Connection:
+      - keep-alive
+      User-Agent:
+      - python-requests/2.33.1
+      x-mal-client-id:
+      - REDACTED
+    method: GET
+    uri: https://api.myanimelist.net/v2/anime/1?fields=title%2Cmain_picture%2Cmedia_type%2Cstart_date%2Cend_date%2Csynopsis%2Cstatus%2Cgenres%2Cmean%2Cnum_scoring_users%2Crecommendations%2Cnum_episodes%2Caverage_episode_duration%2Cstudios%2Cstart_season%2Cbroadcast%2Csource%2Crelated_anime
+  response:
+    body:
+      string: '{"id":1,"title":"Cowboy Bebop","main_picture":{"medium":"https:\/\/cdn.myanimelist.net\/images\/anime\/4\/19644.jpg","large":"https:\/\/cdn.myanimelist.net\/images\/anime\/4\/19644l.jpg"},"media_type":"tv","start_date":"1998-04-03","end_date":"1999-04-24","synopsis":"Crime
+        is timeless. By the year 2071, humanity has expanded across the galaxy, filling
+        the surface of other planets with settlements like those on Earth. These new
+        societies are plagued by murder, drug use, and theft, and intergalactic outlaws
+        are hunted by a growing number of tough bounty hunters.\n\nSpike Spiegel and
+        Jet Black pursue criminals throughout space to make a humble living. Beneath
+        his goofy and aloof demeanor, Spike is haunted by the weight of his violent
+        past. Meanwhile, Jet manages his own troubled memories while taking care of
+        Spike and the Bebop, their ship. The duo is joined by the beautiful con artist
+        Faye Valentine, odd child Edward Wong Hau Pepelu Tivrusky IV, and Ein, a bioengineered
+        Welsh corgi.\n\nWhile developing bonds and working to catch a colorful cast
+        of criminals, the Bebop crew''s lives are disrupted by a menace from Spike''s
+        past. As a rival''s maniacal plot continues to unravel, Spike must choose
+        between life with his newfound family or revenge for his old wounds.\n\n[Written
+        by MAL Rewrite]","status":"finished_airing","genres":[{"id":1,"name":"Action"},{"id":50,"name":"Adult
+        Cast"},{"id":46,"name":"Award Winning"},{"id":24,"name":"Sci-Fi"},{"id":29,"name":"Space"}],"mean":8.75,"num_scoring_users":1077003,"recommendations":[{"node":{"id":205,"title":"Samurai
+        Champloo","main_picture":{"medium":"https:\/\/cdn.myanimelist.net\/images\/anime\/1370\/135212.webp","large":"https:\/\/cdn.myanimelist.net\/images\/anime\/1370\/135212l.webp"}},"num_recommendations":122},{"node":{"id":6,"title":"Trigun","main_picture":{"medium":"https:\/\/cdn.myanimelist.net\/images\/anime\/1130\/120002.jpg","large":"https:\/\/cdn.myanimelist.net\/images\/anime\/1130\/120002l.jpg"}},"num_recommendations":94},{"node":{"id":889,"title":"Black
+        Lagoon","main_picture":{"medium":"https:\/\/cdn.myanimelist.net\/images\/anime\/1906\/121592.jpg","large":"https:\/\/cdn.myanimelist.net\/images\/anime\/1906\/121592l.jpg"}},"num_recommendations":55},{"node":{"id":400,"title":"Seihou
+        Bukyou Outlaw Star","main_picture":{"medium":"https:\/\/cdn.myanimelist.net\/images\/anime\/1868\/145122.webp","large":"https:\/\/cdn.myanimelist.net\/images\/anime\/1868\/145122l.webp"}},"num_recommendations":47},{"node":{"id":20057,"title":"Space\u2606Dandy","main_picture":{"medium":"https:\/\/cdn.myanimelist.net\/images\/anime\/4\/56611.webp","large":"https:\/\/cdn.myanimelist.net\/images\/anime\/4\/56611l.webp"}},"num_recommendations":40},{"node":{"id":2251,"title":"Baccano!","main_picture":{"medium":"https:\/\/cdn.myanimelist.net\/images\/anime\/3\/14547.jpg","large":"https:\/\/cdn.myanimelist.net\/images\/anime\/3\/14547l.jpg"}},"num_recommendations":29},{"node":{"id":4087,"title":"Michiko
+        to Hatchin","main_picture":{"medium":"https:\/\/cdn.myanimelist.net\/images\/anime\/10\/59535.jpg","large":"https:\/\/cdn.myanimelist.net\/images\/anime\/10\/59535l.jpg"}},"num_recommendations":19},{"node":{"id":2025,"title":"Darker
+        than Black: Kuro no Keiyakusha","main_picture":{"medium":"https:\/\/cdn.myanimelist.net\/images\/anime\/5\/19570.jpg","large":"https:\/\/cdn.myanimelist.net\/images\/anime\/5\/19570l.jpg"}},"num_recommendations":17},{"node":{"id":918,"title":"Gintama","main_picture":{"medium":"https:\/\/cdn.myanimelist.net\/images\/anime\/10\/73274.jpg","large":"https:\/\/cdn.myanimelist.net\/images\/anime\/10\/73274l.jpg"}},"num_recommendations":14},{"node":{"id":13601,"title":"Psycho-Pass","main_picture":{"medium":"https:\/\/cdn.myanimelist.net\/images\/anime\/1314\/142015.webp","large":"https:\/\/cdn.myanimelist.net\/images\/anime\/1314\/142015l.webp"}},"num_recommendations":12}],"num_episodes":26,"average_episode_duration":1440,"studios":[{"id":14,"name":"Sunrise"}],"start_season":{"year":1998,"season":"spring"},"broadcast":{"day_of_the_week":"saturday","start_time":"01:00"},"source":"original","related_anime":[{"node":{"id":5,"title":"Cowboy
+        Bebop: Tengoku no Tobira","main_picture":{"medium":"https:\/\/cdn.myanimelist.net\/images\/anime\/1439\/93480.webp","large":"https:\/\/cdn.myanimelist.net\/images\/anime\/1439\/93480l.webp"}},"relation_type":"side_story","relation_type_formatted":"Side
+        story"},{"node":{"id":4037,"title":"Cowboy Bebop: Yose Atsume Blues","main_picture":{"medium":"https:\/\/cdn.myanimelist.net\/images\/anime\/10\/54341.jpg","large":"https:\/\/cdn.myanimelist.net\/images\/anime\/10\/54341l.jpg"}},"relation_type":"summary","relation_type_formatted":"Summary"},{"node":{"id":17205,"title":"Cowboy
+        Bebop: Ein no Natsuyasumi","main_picture":{"medium":"https:\/\/cdn.myanimelist.net\/images\/anime\/1565\/127387.jpg","large":"https:\/\/cdn.myanimelist.net\/images\/anime\/1565\/127387l.jpg"}},"relation_type":"side_story","relation_type_formatted":"Side
+        story"}]}'
+    headers:
+      Akamai-Cache-Status:
+      - NotCacheable from child
+      Alt-Svc:
+      - h3=":443"; ma=93600,h3-29=":443"; ma=93600
+      Cache-Control:
+      - max-age=0, no-cache, no-store
+      Connection:
+      - keep-alive
+      Content-Type:
+      - application/json; charset=UTF-8
+      Date:
+      - Wed, 30 Sep 2026 22:33:15 GMT
+      Expires:
+      - Wed, 30 Sep 2026 22:33:15 GMT
+      Pragma:
+      - no-cache
+      Strict-Transport-Security:
+      - max-age=63072000; includeSubDomains; preload
+      Vary:
+      - Content-Length,Accept-Encoding
+      X-Robots-Tag:
+      - noindex,nofollow
+      content-length:
+      - '5000'
+    status:
+      code: 200
+      message: OK
+- request:
+    body: null
+    headers:
+      Accept:
+      - '*/*'
+      Accept-Encoding:
+      - gzip, deflate
+      Connection:
+      - keep-alive
+      User-Agent:
+      - python-requests/2.33.1
+      x-mal-client-id:
+      - REDACTED
+    method: GET
+    uri: https://api.myanimelist.net/v2/manga/2?fields=title%2Cmain_picture%2Cmedia_type%2Cstart_date%2Cend_date%2Csynopsis%2Cstatus%2Cgenres%2Cmean%2Cnum_scoring_users%2Crecommendations%2Cnum_chapters%2Crelated_manga%2Crecommendations
+  response:
+    body:
+      string: '{"id":2,"title":"Berserk","main_picture":{"medium":"https:\/\/cdn.myanimelist.net\/images\/manga\/1\/157897.webp","large":"https:\/\/cdn.myanimelist.net\/images\/manga\/1\/157897l.webp"},"media_type":"manga","start_date":"1989-08-25","synopsis":"Guts,
+        a former mercenary now known as the Black Swordsman, is out for revenge. After
+        a tumultuous childhood, he finally finds someone he respects and believes
+        he can trust, only to have everything fall apart when this person takes away
+        everything important to Guts for the purpose of fulfilling his own desires.
+        Now marked for death, Guts becomes condemned to a fate in which he is relentlessly
+        pursued by demonic beings.\n\nSetting out on a dreadful quest riddled with
+        misfortune, Guts, armed with a massive sword and monstrous strength, will
+        let nothing stop him, not even death itself, until he is finally able to take
+        the head of the one who stripped him\u2014and his loved one\u2014of their
+        humanity.\n\n[Written by MAL Rewrite]\n\nIncluded one-shot:\nVolume 14: Berserk:
+        The Prototype","status":"currently_publishing","genres":[{"id":1,"name":"Action"},{"id":2,"name":"Adventure"},{"id":46,"name":"Award
+        Winning"},{"id":8,"name":"Drama"},{"id":10,"name":"Fantasy"},{"id":58,"name":"Gore"},{"id":14,"name":"Horror"},{"id":38,"name":"Military"},{"id":40,"name":"Psychological"},{"id":41,"name":"Seinen"}],"mean":9.46,"num_scoring_users":405603,"recommendations":[{"node":{"id":583,"title":"Claymore","main_picture":{"medium":"https:\/\/cdn.myanimelist.net\/images\/manga\/2\/255378.jpg","large":"https:\/\/cdn.myanimelist.net\/images\/manga\/2\/255378l.jpg"}},"num_recommendations":43},{"node":{"id":656,"title":"Vagabond","main_picture":{"medium":"https:\/\/cdn.myanimelist.net\/images\/manga\/1\/259070.jpg","large":"https:\/\/cdn.myanimelist.net\/images\/manga\/1\/259070l.jpg"}},"num_recommendations":43},{"node":{"id":642,"title":"Vinland
+        Saga","main_picture":{"medium":"https:\/\/cdn.myanimelist.net\/images\/manga\/2\/188925.jpg","large":"https:\/\/cdn.myanimelist.net\/images\/manga\/2\/188925l.jpg"}},"num_recommendations":29},{"node":{"id":23390,"title":"Shingeki
+        no Kyojin","main_picture":{"medium":"https:\/\/cdn.myanimelist.net\/images\/manga\/2\/37846.webp","large":"https:\/\/cdn.myanimelist.net\/images\/manga\/2\/37846l.webp"}},"num_recommendations":15},{"node":{"id":564,"title":"Gantz","main_picture":{"medium":"https:\/\/cdn.myanimelist.net\/images\/manga\/1\/278020.webp","large":"https:\/\/cdn.myanimelist.net\/images\/manga\/1\/278020l.webp"}},"num_recommendations":12},{"node":{"id":1474,"title":"Devilman","main_picture":{"medium":"https:\/\/cdn.myanimelist.net\/images\/manga\/2\/1431.jpg","large":"https:\/\/cdn.myanimelist.net\/images\/manga\/2\/1431l.jpg"}},"num_recommendations":12},{"node":{"id":736,"title":"Shin
+        Angyo Onshi","main_picture":{"medium":"https:\/\/cdn.myanimelist.net\/images\/manga\/1\/161805.jpg","large":"https:\/\/cdn.myanimelist.net\/images\/manga\/1\/161805l.jpg"}},"num_recommendations":11},{"node":{"id":70,"title":"\u00dcbel
+        Blatt","main_picture":{"medium":"https:\/\/cdn.myanimelist.net\/images\/manga\/2\/55347.webp","large":"https:\/\/cdn.myanimelist.net\/images\/manga\/2\/55347l.webp"}},"num_recommendations":9},{"node":{"id":116778,"title":"Chainsaw
+        Man","main_picture":{"medium":"https:\/\/cdn.myanimelist.net\/images\/manga\/3\/216464.jpg","large":"https:\/\/cdn.myanimelist.net\/images\/manga\/3\/216464l.jpg"}},"num_recommendations":9},{"node":{"id":98270,"title":"Fire
+        Punch","main_picture":{"medium":"https:\/\/cdn.myanimelist.net\/images\/manga\/2\/180430.jpg","large":"https:\/\/cdn.myanimelist.net\/images\/manga\/2\/180430l.jpg"}},"num_recommendations":8}],"num_chapters":0,"related_manga":[{"node":{"id":92299,"title":"Berserk:
+        Shinen no Kami 2","main_picture":{"medium":"https:\/\/cdn.myanimelist.net\/images\/manga\/1\/162254.jpg","large":"https:\/\/cdn.myanimelist.net\/images\/manga\/1\/162254l.jpg"}},"relation_type":"other","relation_type_formatted":"Other"},{"node":{"id":106677,"title":"Shousetsu
+        Berserk: Enryuu no Kishi","main_picture":{"medium":"https:\/\/cdn.myanimelist.net\/images\/manga\/3\/266240.jpg","large":"https:\/\/cdn.myanimelist.net\/images\/manga\/3\/266240l.jpg"}},"relation_type":"spin_off","relation_type_formatted":"Spin-off"}]}'
+    headers:
+      Akamai-Cache-Status:
+      - NotCacheable from child
+      Alt-Svc:
+      - h3=":443"; ma=93600,h3-29=":443"; ma=93600
+      Cache-Control:
+      - max-age=0, no-cache, no-store
+      Connection:
+      - keep-alive
+      Content-Type:
+      - application/json; charset=UTF-8
+      Date:
+      - Wed, 30 Sep 2026 22:33:15 GMT
+      Expires:
+      - Wed, 30 Sep 2026 22:33:15 GMT
+      Pragma:
+      - no-cache
+      Strict-Transport-Security:
+      - max-age=63072000; includeSubDomains; preload
+      Vary:
+      - Content-Length,Accept-Encoding
+      X-Robots-Tag:
+      - noindex,nofollow
+      content-length:
+      - '4279'
+    status:
+      code: 200
+      message: OK
+- request:
+    body: null
+    headers:
+      Accept:
+      - '*/*'
+      Accept-Encoding:
+      - gzip, deflate
+      Connection:
+      - keep-alive
+      User-Agent:
+      - python-requests/2.33.1
+    method: GET
+    uri: https://api.themoviedb.org/3/tv/1668?api_key=REDACTED&append_to_response=recommendations%2Cexternal_ids%2Cwatch%2Fproviders%2Ctranslations&language=en
+  response:
+    body:
+      string: "{\"adult\":false,\"backdrop_path\":\"/l0qVZIpXtIo7km9u5Yqh0nKPOr5.jpg\",\"created_by\":[{\"id\":163461,\"credit_id\":\"525710bf19c295731c03280b\",\"name\":\"Marta
+        Kauffman\",\"original_name\":\"Marta Kauffman\",\"gender\":1,\"profile_path\":\"/AsX4ZOoQP5oQVLiA51zdRiTNKTm.jpg\"},{\"id\":1216352,\"credit_id\":\"525710bf19c295731c032811\",\"name\":\"David
+        Crane\",\"original_name\":\"David Crane\",\"gender\":2,\"profile_path\":\"/1NYo5ZYCSqoxQ5sqXLMDm3cqvKp.jpg\"}],\"episode_run_time\":[],\"first_air_date\":\"1994-09-22\",\"genres\":[{\"id\":35,\"name\":\"Comedy\"}],\"homepage\":\"\",\"id\":1668,\"in_production\":false,\"languages\":[\"en\"],\"last_air_date\":\"2004-05-06\",\"last_episode_to_air\":{\"id\":87632,\"name\":\"The
+        Last One\",\"overview\":\"Erica goes into labor and the new parents, Monica
+        and Chandler, get a bit more than they bargained for. Meanwhile, Joey gets
+        them a housewarming gift - Chick Jr. and Duck Jr., who unfortunately get trapped
+        inside the foosball table. Also, after their night together, Ross realizes
+        that he's still in love with Rachel and doesn't want her to leave. Other friends
+        convince him to go after her and Phoebe races Ross to the airport in a bid
+        to stop Rachel from leaving for Paris.\\n\\nThe six friends prepare to say
+        goodbye and embark on the next chapters of their lives.\",\"vote_average\":8.92,\"vote_count\":75,\"air_date\":\"2004-05-06\",\"episode_number\":17,\"episode_type\":\"finale\",\"production_code\":\"176266
+        / 176267\",\"runtime\":48,\"season_number\":10,\"show_id\":1668,\"still_path\":\"/7XmwmXkJtObpt6ABPENanrJHlg9.jpg\"},\"name\":\"Friends\",\"next_episode_to_air\":null,\"networks\":[{\"id\":6,\"logo_path\":\"/cm111bsDVlYaC1foL0itvEI4yLG.png\",\"name\":\"NBC\",\"origin_country\":\"US\"}],\"number_of_episodes\":228,\"number_of_seasons\":10,\"origin_country\":[\"US\"],\"original_language\":\"en\",\"original_name\":\"Friends\",\"overview\":\"Six
+        young people from New York City, on their own and struggling to survive in
+        the real world, find the companionship, comfort and support they get from
+        each other to be the perfect antidote to the pressures of life.\",\"popularity\":215.8371,\"poster_path\":\"/2koX1xLkpTQM4IZebYvKysFW1Nh.jpg\",\"production_companies\":[{\"id\":1957,\"logo_path\":\"/pJJw98MtNFC9cHn3o15G7vaUnnX.png\",\"name\":\"Warner
+        Bros. Television\",\"origin_country\":\"US\"},{\"id\":31810,\"logo_path\":\"/3oyBCnFO3tIRmny3yzYQpF5n2cS.png\",\"name\":\"Bright/Kauffman/Crane
+        Productions\",\"origin_country\":\"US\"}],\"production_countries\":[{\"iso_3166_1\":\"US\",\"name\":\"United
+        States of America\"}],\"seasons\":[{\"air_date\":\"2001-02-15\",\"episode_count\":39,\"id\":4583,\"name\":\"Specials\",\"overview\":\"\",\"poster_path\":\"/xaEj0Vw0LOmp7kBeX2vmYPb5sTg.jpg\",\"season_number\":0,\"vote_average\":0.0},{\"air_date\":\"1994-09-22\",\"episode_count\":24,\"id\":4573,\"name\":\"Season
+        1\",\"overview\":\"\",\"poster_path\":\"/odCW88Cq5hAF0ZFVOkeJmeQv1nV.jpg\",\"season_number\":1,\"vote_average\":7.9},{\"air_date\":\"1995-09-21\",\"episode_count\":24,\"id\":4574,\"name\":\"Season
+        2\",\"overview\":\"\",\"poster_path\":\"/kC9VHoMh1KkoAYfsY3QlHpZRxDy.jpg\",\"season_number\":2,\"vote_average\":8.2},{\"air_date\":\"1996-09-16\",\"episode_count\":25,\"id\":4575,\"name\":\"Season
+        3\",\"overview\":\"\",\"poster_path\":\"/n9u4pslqb6tpiLc8soldL5IbAyG.jpg\",\"season_number\":3,\"vote_average\":8.2},{\"air_date\":\"1997-09-25\",\"episode_count\":23,\"id\":4576,\"name\":\"Season
+        4\",\"overview\":\"\",\"poster_path\":\"/3WdH3FNMXgp3Qlx21T7kwKS8Mtc.jpg\",\"season_number\":4,\"vote_average\":8.3},{\"air_date\":\"1998-09-24\",\"episode_count\":23,\"id\":4577,\"name\":\"Season
+        5\",\"overview\":\"\",\"poster_path\":\"/aEwLXWbo6gV1TNIv9veu4rRwsPZ.jpg\",\"season_number\":5,\"vote_average\":8.3},{\"air_date\":\"1999-09-23\",\"episode_count\":23,\"id\":4578,\"name\":\"Season
+        6\",\"overview\":\"\",\"poster_path\":\"/7EU6bV6d8j1Xbc1F8QoNkOZrpsi.jpg\",\"season_number\":6,\"vote_average\":8.2},{\"air_date\":\"2000-10-12\",\"episode_count\":23,\"id\":4579,\"name\":\"Season
+        7\",\"overview\":\"\",\"poster_path\":\"/yvUZVChjOnqCjB9rjdEqEmpDdnQ.jpg\",\"season_number\":7,\"vote_average\":8.2},{\"air_date\":\"2001-09-27\",\"episode_count\":23,\"id\":4580,\"name\":\"Season
+        8\",\"overview\":\"\",\"poster_path\":\"/eh6PPkrzkXsEksRJDcdtx9lZsqX.jpg\",\"season_number\":8,\"vote_average\":8.3},{\"air_date\":\"2002-09-26\",\"episode_count\":23,\"id\":4581,\"name\":\"Season
+        9\",\"overview\":\"\",\"poster_path\":\"/1IvIdN4I5jJ0bwC3BkmDCy4pQ9j.jpg\",\"season_number\":9,\"vote_average\":8.2},{\"air_date\":\"2003-09-25\",\"episode_count\":17,\"id\":4582,\"name\":\"Season
+        10\",\"overview\":\"\",\"poster_path\":\"/67ETB6XIqYc5vZkyAjN8XINOX5i.jpg\",\"season_number\":10,\"vote_average\":8.4}],\"softcore\":false,\"spoken_languages\":[{\"english_name\":\"English\",\"iso_639_1\":\"en\",\"name\":\"English\"}],\"status\":\"Ended\",\"tagline\":\"I'll
+        be there for you.\",\"type\":\"Scripted\",\"vote_average\":8.409,\"vote_count\":9431,\"recommendations\":{\"page\":1,\"results\":[{\"adult\":false,\"backdrop_path\":\"/pIPMPMEZErCxTvQG9HDt4AsnAfn.jpg\",\"id\":4454,\"name\":\"Will
+        & Grace\",\"original_name\":\"Will & Grace\",\"overview\":\"Will Truman and
+        Grace Adler are best friends living in New York, and when Grace's engagement
+        falls apart, she moves in with Will. Together, along with their friends, they
+        go through the trials of dating, sex, relationships and their careers, butting
+        heads at times but ultimately supporting one another while exchanging plenty
+        of witty banter along the way.\",\"poster_path\":\"/aEaYdyHcpHN3fIXHhXHtXOs8Rtk.jpg\",\"media_type\":\"tv\",\"original_language\":\"en\",\"genre_ids\":[35],\"popularity\":100.7753,\"first_air_date\":\"1998-09-21\",\"softcore\":false,\"vote_average\":6.9,\"vote_count\":597,\"origin_country\":[\"US\"]},{\"adult\":false,\"backdrop_path\":\"/3f8aW6vcYRP6mTZdgXm83BiuB9t.jpg\",\"id\":1100,\"name\":\"How
+        I Met Your Mother\",\"original_name\":\"How I Met Your Mother\",\"overview\":\"A
+        father recounts to his children - through a series of flashbacks - the journey
+        he and his four best friends took leading up to him meeting their mother.\",\"poster_path\":\"/b34jPzmB0wZy7EjUZoleXOl2RRI.jpg\",\"media_type\":\"tv\",\"original_language\":\"en\",\"genre_ids\":[35],\"popularity\":150.6188,\"first_air_date\":\"2005-09-19\",\"softcore\":false,\"vote_average\":8.118,\"vote_count\":5974,\"origin_country\":[\"US\"]},{\"adult\":false,\"backdrop_path\":\"/l3xAsPkZiIMeA9mGMFwMtUYaMbT.jpg\",\"id\":39331,\"name\":\"Don't
+        Trust the B---- in Apartment 23\",\"original_name\":\"Don't Trust the B----
+        in Apartment 23\",\"overview\":\"After a naive Midwestern girl's big city
+        dreams are dashed her first week in New York, she finds herself living with
+        her worst nightmare in this hilarious, contemporary comedy about a female
+        odd couple who are surrounded by an outrageous cast of characters.\",\"poster_path\":\"/ice3QRGMPs7JpwV8Fb8BpfWtYxP.jpg\",\"media_type\":\"tv\",\"original_language\":\"en\",\"genre_ids\":[35],\"popularity\":26.4248,\"first_air_date\":\"2012-04-11\",\"softcore\":false,\"vote_average\":6.8,\"vote_count\":348,\"origin_country\":[\"US\"]},{\"adult\":false,\"backdrop_path\":\"/7Ls73KYosHXFYOmgUE6zSflRJpA.jpg\",\"id\":33,\"name\":\"What
+        I Like About You\",\"original_name\":\"What I Like About You\",\"overview\":\"Valerie
+        Tyler is a 28-year-old organization freak who loves her 16-year-old sister
+        Holly. Even if Holly is rambunctious. Spontaneous. Impulsive. Disconcerting.
+        And definitely disorganized. Then Holly moves in with Val, and the sisters
+        discover they may make better siblings than roomies.\",\"poster_path\":\"/zSBXCHUwMR3uCCeheTCeb6lzpEI.jpg\",\"media_type\":\"tv\",\"original_language\":\"en\",\"genre_ids\":[35],\"popularity\":45.2239,\"first_air_date\":\"2002-09-20\",\"softcore\":false,\"vote_average\":6.4,\"vote_count\":75,\"origin_country\":[\"US\"]},{\"adult\":false,\"backdrop_path\":\"/tMRdEsMg9MyXAkcufK9YJEeIaNW.jpg\",\"id\":1400,\"name\":\"Seinfeld\",\"original_name\":\"Seinfeld\",\"overview\":\"A
+        stand-up comedian and his three offbeat friends weather the pitfalls and payoffs
+        of life in New York City in the '90s. It's a show about nothing.\",\"poster_path\":\"/aCw8ONfyz3AhngVQa1E2Ss4KSUQ.jpg\",\"media_type\":\"tv\",\"original_language\":\"en\",\"genre_ids\":[35],\"popularity\":200.8696,\"first_air_date\":\"1989-07-05\",\"softcore\":false,\"vote_average\":8.2,\"vote_count\":2462,\"origin_country\":[\"US\"]},{\"adult\":false,\"backdrop_path\":\"/b9jS70kNYCh4js0drvmmHWHLcIg.jpg\",\"id\":40505,\"name\":\"The
+        Exes\",\"original_name\":\"The Exes\",\"overview\":\"A sitcom about three
+        divorced men sharing an apartment across the hall from their female divorce
+        attorney, who is also their landlord.\",\"poster_path\":\"/ngvNlJKZ0mb9Y9dym0tXxnfE3Hi.jpg\",\"media_type\":\"tv\",\"original_language\":\"en\",\"genre_ids\":[35],\"popularity\":30.0302,\"first_air_date\":\"2011-11-30\",\"softcore\":false,\"vote_average\":6.6,\"vote_count\":58,\"origin_country\":[\"US\"]},{\"adult\":false,\"backdrop_path\":\"/hpNiE5Dbf3RtESQXP0Wxb2rNL89.jpg\",\"id\":1964,\"name\":\"The
+        Jeffersons\",\"original_name\":\"The Jeffersons\",\"overview\":\"Sitcom following
+        a successful African-American couple, George and Louise \u201CWeezy\xF6 Jefferson
+        as they \u201Cmove on up\u201D from working-class Queens to a ritzy Manhattan
+        apartment. A spin-off of All in the Family.\",\"poster_path\":\"/huCetHpJmTa7BnPo6WedWdfl3g5.jpg\",\"media_type\":\"tv\",\"original_language\":\"en\",\"genre_ids\":[35,10751],\"popularity\":36.1328,\"first_air_date\":\"1975-01-18\",\"softcore\":false,\"vote_average\":7.3,\"vote_count\":130,\"origin_country\":[\"US\"]},{\"adult\":false,\"backdrop_path\":\"/u04AvxFIDgL9JSd9xoVNK3BoBEd.jpg\",\"id\":39340,\"name\":\"2
+        Broke Girls\",\"original_name\":\"2 Broke Girls\",\"overview\":\"Comedy about
+        the unlikely friendship that develops between two very different young women
+        who meet waitressing at a diner in trendy Williamsburg, Brooklyn, and form
+        a bond over one day owning their own successful cupcake business. Only one
+        thing stands in their way \u2013 they\u2019re broke.\",\"poster_path\":\"/wW1SDEoZ6pDfnSkVQuXwOo8ICep.jpg\",\"media_type\":\"tv\",\"original_language\":\"en\",\"genre_ids\":[35],\"popularity\":109.1015,\"first_air_date\":\"2011-09-19\",\"softcore\":false,\"vote_average\":7.2,\"vote_count\":1796,\"origin_country\":[\"US\"]},{\"adult\":false,\"backdrop_path\":\"/xF4zSVyrOBO60Lwu2wDN0dBjEgk.jpg\",\"id\":4238,\"name\":\"The
+        King of Queens\",\"original_name\":\"The King of Queens\",\"overview\":\"Life\u2019s
+        good for deliveryman Doug Heffernan, until his newly widowed father-in-law,
+        Arthur, moves in with him and his wife Carrie. Doug is no longer the king
+        of his domain, and instead of having a big screen television in his recently
+        renovated basement, he now has a crazy old man.\",\"poster_path\":\"/vXs300Yvjy4Kr0iHgBtajHkYbAt.jpg\",\"media_type\":\"tv\",\"original_language\":\"en\",\"genre_ids\":[35],\"popularity\":97.8971,\"first_air_date\":\"1998-09-21\",\"softcore\":false,\"vote_average\":7.2,\"vote_count\":769,\"origin_country\":[\"US\"]},{\"adult\":false,\"backdrop_path\":\"/8B9rrj0wKXfZoBpHNP5wppCOmyJ.jpg\",\"id\":58823,\"name\":\"Friends
+        with Better Lives\",\"original_name\":\"Friends with Better Lives\",\"overview\":\"A
+        comedy about six friends at different stages in their lives \u2013 married,
+        divorced, newly engaged and single \u2013 who are outwardly happy, but secretly
+        questioning if their friends have it better. Andi and Bobby are happily married
+        with two kids but at times long for the days they had less responsibility
+        and more fun; Will is newly single and preaching the bachelor lifestyle, but
+        still pining for his ex-wife; Jules and Lowell are high on their passionate
+        new relationship; and Kate has a successful career but may take a swan dive
+        into the L.A. River when she finds out her last remaining single friend, Jules,
+        just got engaged. When it comes to relationships, these six friends are finding
+        it a challenge to look at each other without wondering\u2026 who really has
+        the better life?\",\"poster_path\":\"/amSUQrW7siuXgjINMajG3klqV1h.jpg\",\"media_type\":\"tv\",\"original_language\":\"en\",\"genre_ids\":[35],\"popularity\":10.934,\"first_air_date\":\"2014-03-31\",\"softcore\":false,\"vote_average\":6.5,\"vote_count\":55,\"origin_country\":[\"US\"]},{\"adult\":false,\"backdrop_path\":\"/7sv8GR9eeSKOnMiEZ9pa9qzbfom.jpg\",\"id\":79583,\"name\":\"Happy
+        Together\",\"original_name\":\"Happy Together\",\"overview\":\"A thirty-something
+        couple, tired of their mundane life, starts to reconnect with their younger,
+        cooler selves when an emerging pop star, who is drawn to their super-normal
+        suburban life, moves in.\",\"poster_path\":\"/h9vLHRPf4OxxiYEh9vqxBfRDLcJ.jpg\",\"media_type\":\"tv\",\"original_language\":\"en\",\"genre_ids\":[35],\"popularity\":8.0805,\"first_air_date\":\"2018-10-01\",\"softcore\":false,\"vote_average\":7.1,\"vote_count\":29,\"origin_country\":[\"US\"]},{\"adult\":false,\"backdrop_path\":\"/rSp9xdhF8PiTUUU9xmhXEjxgHLc.jpg\",\"id\":1938,\"name\":\"227\",\"original_name\":\"227\",\"overview\":\"A
+        housewife sits on the stoop of her apartment building in a black neighborhood
+        of Washington, D.C., and discusses all manner of things with her neighbors.\",\"poster_path\":\"/yoIFuErMvCb4ZTSnQ079cIcWYjf.jpg\",\"media_type\":\"tv\",\"original_language\":\"en\",\"genre_ids\":[35,10751],\"popularity\":21.4917,\"first_air_date\":\"1985-09-14\",\"softcore\":false,\"vote_average\":6.9,\"vote_count\":44,\"origin_country\":[\"US\"]},{\"adult\":false,\"backdrop_path\":\"/nApVs1jPXXXBc7Ge2PnaFpBfCVW.jpg\",\"id\":284725,\"name\":\"Not
+        Suitable for Work\",\"original_name\":\"Not Suitable for Work\",\"overview\":\"Follow
+        five work-obsessed twenty-somethings striving for professional success and,
+        if they have time, personal happiness in Manhattan's most glamorous neighborhood,
+        Murray Hill.\",\"poster_path\":\"/hpucDFIvWwcn6sXk8EOEX0dbY0C.jpg\",\"media_type\":\"tv\",\"original_language\":\"en\",\"genre_ids\":[35],\"popularity\":17.7206,\"first_air_date\":\"2026-06-02\",\"softcore\":false,\"vote_average\":6.6,\"vote_count\":78,\"origin_country\":[\"US\"]},{\"adult\":false,\"backdrop_path\":\"/28uzlYzp6u63hFjfSGn8GKE1T5d.jpg\",\"id\":1869,\"name\":\"What's
+        Happening!!\",\"original_name\":\"What's Happening!!\",\"overview\":\"Buddies
+        Raj, Rerun and Dwayne come of age in 1970s Los Angeles. The trio have a penchant
+        for mischief and trying to find ways of getting rich quick. Almost always
+        the trio's schemes wind up getting them into trouble and it's up to Raj's
+        mother Mabel to get them out of it. Also, half of the time, the guys get into
+        trouble because of Raj's bratty sister Dee.\",\"poster_path\":\"/oaDvj8di0QjPuxqnANxT9ybn0E1.jpg\",\"media_type\":\"tv\",\"original_language\":\"en\",\"genre_ids\":[35],\"popularity\":16.3182,\"first_air_date\":\"1976-08-05\",\"softcore\":false,\"vote_average\":7.4,\"vote_count\":31,\"origin_country\":[\"US\"]},{\"adult\":false,\"backdrop_path\":\"/rYpI2A8ZLcXMHN3OAsVyinBlciM.jpg\",\"id\":253254,\"name\":\"Fantasmas\",\"original_name\":\"Fantasmas\",\"overview\":\"Julio
+        Torres spins a fantastical tale of when he lost a gold oyster earring. In
+        his search to find the precious object, Julio reflects on the offbeat characters
+        he encounters in introspective, often eerie, and always comedic vignettes
+        set in a dreamy, alternate version of New York City.\",\"poster_path\":\"/3aGkoKJLA0URkJHU7XDXB58C02G.jpg\",\"media_type\":\"tv\",\"original_language\":\"en\",\"genre_ids\":[35,10765],\"popularity\":9.8371,\"first_air_date\":\"2024-06-07\",\"softcore\":false,\"vote_average\":6.3,\"vote_count\":33,\"origin_country\":[\"US\"]},{\"adult\":false,\"backdrop_path\":\"/3W4EoaC7TuUcmycQf7zLqKAGwTm.jpg\",\"id\":1995,\"name\":\"Gimme
+        Gimme Gimme\",\"original_name\":\"Gimme Gimme Gimme\",\"overview\":\"Linda
+        La Hughes shares a flat with Tom Farrell. Linda is overweight, loudmouthed
+        and not particularly attractive. She thinks she's gorgeous and irrestible,
+        however. She's also sex mad and obsessed with men. Tom is an aspiring actor.
+        He's got an agent, but finds it difficult to get parts. He doesn't like Linda
+        much, in spite of (or perhaps because of) the fact that they share a flat.
+        She isn't completely comfortable with his homosexuality, perhaps because she
+        finds it difficult to live with a man who doesn't find her sexually attractive.\",\"poster_path\":\"/tS2V05uCLDH6EU7O3u6aisVbPGe.jpg\",\"media_type\":\"tv\",\"original_language\":\"en\",\"genre_ids\":[35],\"popularity\":6.8378,\"first_air_date\":\"1999-01-08\",\"softcore\":false,\"vote_average\":7.1,\"vote_count\":37,\"origin_country\":[\"GB\"]},{\"adult\":false,\"backdrop_path\":\"/l8obW2p8irzAdt0WRVY5yvwS1PT.jpg\",\"id\":4155,\"name\":\"Game
+        On\",\"original_name\":\"Game On\",\"overview\":\"Following the lives of three
+        20-somethings sharing a flat in Battersea. They're young, bright and sexy
+        - so why aren't they having a good time ? Join Matthew (the agoraphobic, self-obsessed,
+        macho man); Martin (the wimpish, sex-starved underdog) and Mandy (the gorgeous
+        blonde, who always ends up with the wrong men), in this outrageously funny
+        flat-share comedy that is anything but politically correct.\",\"poster_path\":\"/iPrwhNbldLomS0rzr7l35wTc3uk.jpg\",\"media_type\":\"tv\",\"original_language\":\"en\",\"genre_ids\":[35],\"popularity\":8.3919,\"first_air_date\":\"1995-03-27\",\"softcore\":false,\"vote_average\":7.6,\"vote_count\":28,\"origin_country\":[\"GB\"]},{\"adult\":false,\"backdrop_path\":\"/azDlPDaWs0d7yxVA4Kr3ka8l2kE.jpg\",\"id\":4277,\"name\":\"Archie
+        Bunker's Place\",\"original_name\":\"Archie Bunker's Place\",\"overview\":\"Archie
+        Bunker's Place is an American sitcom originally broadcast on the CBS network,
+        conceived in 1979 as a spin-off and continuation of All in the Family. While
+        not as popular as its predecessor, the show maintained a large enough audience
+        to last for four seasons, until its cancellation in 1983. In its first season,
+        the show performed so well that it knocked Mork & Mindy out of its new Sunday
+        night time slot.\",\"poster_path\":\"/kjNp6j9XIfUtNrIJWOC9uzfvZN4.jpg\",\"media_type\":\"tv\",\"original_language\":\"en\",\"genre_ids\":[35],\"popularity\":20.3074,\"first_air_date\":\"1979-09-23\",\"softcore\":false,\"vote_average\":6.5,\"vote_count\":24,\"origin_country\":[\"US\"]},{\"adult\":false,\"backdrop_path\":\"/pUnc42vE3suyNBf6euwdAd5JNgx.jpg\",\"id\":32825,\"name\":\"Traffic
+        Light\",\"original_name\":\"Traffic Light\",\"overview\":\"Brothers-in-arms
+        Ethan, Adam and Mike have been friends since college and have seen each other
+        through highs and lows. Now well into their 30s, the three find themselves
+        at different stages in their lives and trying to wrap their heads around the
+        very grown-up decisions they have to make.\",\"poster_path\":\"/rfjOdHzFnzsNuGjCZuyEbkF5Sik.jpg\",\"media_type\":\"tv\",\"original_language\":\"en\",\"genre_ids\":[35],\"popularity\":12.6491,\"first_air_date\":\"2011-02-08\",\"softcore\":false,\"vote_average\":6.8,\"vote_count\":22,\"origin_country\":[\"US\"]},{\"adult\":false,\"backdrop_path\":\"/9AeiA1XtP5sel2tAf9LaGeUjhDb.jpg\",\"id\":48891,\"name\":\"Brooklyn
+        Nine-Nine\",\"original_name\":\"Brooklyn Nine-Nine\",\"overview\":\"A single-camera
+        ensemble comedy following the lives of an eclectic group of detectives in
+        a New York precinct, including one slacker who is forced to shape up when
+        he gets a new boss.\",\"poster_path\":\"/mpjlDzVjp7oyHUe2LaF9ltKe6f1.jpg\",\"media_type\":\"tv\",\"original_language\":\"en\",\"genre_ids\":[35,80],\"popularity\":142.918,\"first_air_date\":\"2013-09-17\",\"softcore\":false,\"vote_average\":8.208,\"vote_count\":4161,\"origin_country\":[\"US\"]}],\"total_pages\":16,\"total_results\":305},\"external_ids\":{\"imdb_id\":\"tt0108778\",\"freebase_mid\":\"/m/030cx\",\"freebase_id\":\"/en/friends\",\"tvdb_id\":79168,\"tvrage_id\":3616,\"wikidata_id\":\"Q79784\",\"facebook_id\":\"friends.tv\",\"instagram_id\":\"friends\",\"twitter_id\":\"FriendsTV\"},\"watch/providers\":{\"results\":{\"AD\":{\"link\":\"https://www.themoviedb.org/tv/1668-friends/watch?locale=AD\",\"flatrate\":[{\"logo_path\":\"/rK1KljqmbvO9HQa1PBFLILWah72.png\",\"provider_id\":8,\"provider_name\":\"Netflix\",\"display_priority\":0},{\"logo_path\":\"/skypuy7SXuugIQeYg0IglmzoKaS.png\",\"provider_id\":1899,\"provider_name\":\"HBO
+        Max\",\"display_priority\":25}]},\"AE\":{\"link\":\"https://www.themoviedb.org/tv/1668-friends/watch?locale=AE\",\"flatrate\":[{\"logo_path\":\"/rK1KljqmbvO9HQa1PBFLILWah72.png\",\"provider_id\":8,\"provider_name\":\"Netflix\",\"display_priority\":0},{\"logo_path\":\"/3Gfphgh5Uvcvb3IgbwUn79CT8Un.png\",\"provider_id\":629,\"provider_name\":\"OSN+\",\"display_priority\":9}]},\"AG\":{\"link\":\"https://www.themoviedb.org/tv/1668-friends/watch?locale=AG\",\"flatrate\":[{\"logo_path\":\"/rK1KljqmbvO9HQa1PBFLILWah72.png\",\"provider_id\":8,\"provider_name\":\"Netflix\",\"display_priority\":0},{\"logo_path\":\"/skypuy7SXuugIQeYg0IglmzoKaS.png\",\"provider_id\":1899,\"provider_name\":\"HBO
+        Max\",\"display_priority\":11}]},\"AL\":{\"link\":\"https://www.themoviedb.org/tv/1668-friends/watch?locale=AL\",\"flatrate\":[{\"logo_path\":\"/rK1KljqmbvO9HQa1PBFLILWah72.png\",\"provider_id\":8,\"provider_name\":\"Netflix\",\"display_priority\":0},{\"logo_path\":\"/skypuy7SXuugIQeYg0IglmzoKaS.png\",\"provider_id\":1899,\"provider_name\":\"HBO
+        Max\",\"display_priority\":36}]},\"AO\":{\"link\":\"https://www.themoviedb.org/tv/1668-friends/watch?locale=AO\",\"flatrate\":[{\"logo_path\":\"/rK1KljqmbvO9HQa1PBFLILWah72.png\",\"provider_id\":8,\"provider_name\":\"Netflix\",\"display_priority\":0}]},\"AR\":{\"link\":\"https://www.themoviedb.org/tv/1668-friends/watch?locale=AR\",\"flatrate\":[{\"logo_path\":\"/rK1KljqmbvO9HQa1PBFLILWah72.png\",\"provider_id\":8,\"provider_name\":\"Netflix\",\"display_priority\":0},{\"logo_path\":\"/skypuy7SXuugIQeYg0IglmzoKaS.png\",\"provider_id\":1899,\"provider_name\":\"HBO
+        Max\",\"display_priority\":35}]},\"AT\":{\"link\":\"https://www.themoviedb.org/tv/1668-friends/watch?locale=AT\",\"flatrate\":[{\"logo_path\":\"/rK1KljqmbvO9HQa1PBFLILWah72.png\",\"provider_id\":8,\"provider_name\":\"Netflix\",\"display_priority\":0},{\"logo_path\":\"/64fLWeSyZ1KQZhIdvTdy4QHeWty.png\",\"provider_id\":1825,\"provider_name\":\"HBO
+        Max Amazon Channel\",\"display_priority\":150},{\"logo_path\":\"/skypuy7SXuugIQeYg0IglmzoKaS.png\",\"provider_id\":1899,\"provider_name\":\"HBO
+        Max\",\"display_priority\":151}],\"buy\":[{\"logo_path\":\"/jn6TLbtaTZntTRX9UYucHJvpQx1.png\",\"provider_id\":10,\"provider_name\":\"Amazon
+        Video\",\"display_priority\":5},{\"logo_path\":\"/aZRENwYILujqs0RVOZutTh0BVGV.png\",\"provider_id\":3,\"provider_name\":\"Google
+        Play Movies\",\"display_priority\":8},{\"logo_path\":\"/872dfVu1biZISJ8rO143CZZutPR.png\",\"provider_id\":35,\"provider_name\":\"Rakuten
+        TV\",\"display_priority\":10},{\"logo_path\":\"/mjB4eyswPoC0XeJPUd1W1oitOlh.png\",\"provider_id\":20,\"provider_name\":\"maxdome
+        Store\",\"display_priority\":14}],\"ads\":[{\"logo_path\":\"/fXtgvU410LTT6NjQ4ERdUzoUHQC.png\",\"provider_id\":304,\"provider_name\":\"Joyn\",\"display_priority\":68}]},\"AU\":{\"link\":\"https://www.themoviedb.org/tv/1668-friends/watch?locale=AU\",\"ads\":[{\"logo_path\":\"/t0Rghe8mHePFrWfEnGVYiWlu6YF.png\",\"provider_id\":82,\"provider_name\":\"10\",\"display_priority\":23}],\"buy\":[{\"logo_path\":\"/qdEGArH3lKfFnAtYXMkSYk5wxuG.png\",\"provider_id\":2,\"provider_name\":\"Apple
+        TV Store\",\"display_priority\":13},{\"logo_path\":\"/jn6TLbtaTZntTRX9UYucHJvpQx1.png\",\"provider_id\":10,\"provider_name\":\"Amazon
+        Video\",\"display_priority\":14}],\"flatrate\":[{\"logo_path\":\"/rK1KljqmbvO9HQa1PBFLILWah72.png\",\"provider_id\":8,\"provider_name\":\"Netflix\",\"display_priority\":1},{\"logo_path\":\"/eGUwOOIxcazwEBxqJpSN5sWEu6V.png\",\"provider_id\":1796,\"provider_name\":\"Netflix
+        Standard with Ads\",\"display_priority\":49},{\"logo_path\":\"/64fLWeSyZ1KQZhIdvTdy4QHeWty.png\",\"provider_id\":1825,\"provider_name\":\"HBO
+        Max Amazon Channel\",\"display_priority\":102}]},\"AZ\":{\"link\":\"https://www.themoviedb.org/tv/1668-friends/watch?locale=AZ\",\"flatrate\":[{\"logo_path\":\"/rK1KljqmbvO9HQa1PBFLILWah72.png\",\"provider_id\":8,\"provider_name\":\"Netflix\",\"display_priority\":0}]},\"BA\":{\"link\":\"https://www.themoviedb.org/tv/1668-friends/watch?locale=BA\",\"flatrate\":[{\"logo_path\":\"/rK1KljqmbvO9HQa1PBFLILWah72.png\",\"provider_id\":8,\"provider_name\":\"Netflix\",\"display_priority\":0},{\"logo_path\":\"/skypuy7SXuugIQeYg0IglmzoKaS.png\",\"provider_id\":1899,\"provider_name\":\"HBO
+        Max\",\"display_priority\":28}]},\"BB\":{\"link\":\"https://www.themoviedb.org/tv/1668-friends/watch?locale=BB\",\"flatrate\":[{\"logo_path\":\"/rK1KljqmbvO9HQa1PBFLILWah72.png\",\"provider_id\":8,\"provider_name\":\"Netflix\",\"display_priority\":0},{\"logo_path\":\"/skypuy7SXuugIQeYg0IglmzoKaS.png\",\"provider_id\":1899,\"provider_name\":\"HBO
+        Max\",\"display_priority\":23}]},\"BE\":{\"link\":\"https://www.themoviedb.org/tv/1668-friends/watch?locale=BE\",\"flatrate\":[{\"logo_path\":\"/rK1KljqmbvO9HQa1PBFLILWah72.png\",\"provider_id\":8,\"provider_name\":\"Netflix\",\"display_priority\":0},{\"logo_path\":\"/skypuy7SXuugIQeYg0IglmzoKaS.png\",\"provider_id\":1899,\"provider_name\":\"HBO
+        Max\",\"display_priority\":38},{\"logo_path\":\"/64fLWeSyZ1KQZhIdvTdy4QHeWty.png\",\"provider_id\":1825,\"provider_name\":\"HBO
+        Max Amazon Channel\",\"display_priority\":61}],\"buy\":[{\"logo_path\":\"/jn6TLbtaTZntTRX9UYucHJvpQx1.png\",\"provider_id\":10,\"provider_name\":\"Amazon
+        Video\",\"display_priority\":33}]},\"BG\":{\"link\":\"https://www.themoviedb.org/tv/1668-friends/watch?locale=BG\",\"buy\":[{\"logo_path\":\"/jn6TLbtaTZntTRX9UYucHJvpQx1.png\",\"provider_id\":10,\"provider_name\":\"Amazon
+        Video\",\"display_priority\":29}],\"flatrate\":[{\"logo_path\":\"/rK1KljqmbvO9HQa1PBFLILWah72.png\",\"provider_id\":8,\"provider_name\":\"Netflix\",\"display_priority\":0},{\"logo_path\":\"/skypuy7SXuugIQeYg0IglmzoKaS.png\",\"provider_id\":1899,\"provider_name\":\"HBO
+        Max\",\"display_priority\":21}]},\"BH\":{\"link\":\"https://www.themoviedb.org/tv/1668-friends/watch?locale=BH\",\"flatrate\":[{\"logo_path\":\"/rK1KljqmbvO9HQa1PBFLILWah72.png\",\"provider_id\":8,\"provider_name\":\"Netflix\",\"display_priority\":0},{\"logo_path\":\"/3Gfphgh5Uvcvb3IgbwUn79CT8Un.png\",\"provider_id\":629,\"provider_name\":\"OSN+\",\"display_priority\":28}]},\"BM\":{\"link\":\"https://www.themoviedb.org/tv/1668-friends/watch?locale=BM\",\"flatrate\":[{\"logo_path\":\"/rK1KljqmbvO9HQa1PBFLILWah72.png\",\"provider_id\":8,\"provider_name\":\"Netflix\",\"display_priority\":0}]},\"BO\":{\"link\":\"https://www.themoviedb.org/tv/1668-friends/watch?locale=BO\",\"flatrate\":[{\"logo_path\":\"/rK1KljqmbvO9HQa1PBFLILWah72.png\",\"provider_id\":8,\"provider_name\":\"Netflix\",\"display_priority\":0},{\"logo_path\":\"/skypuy7SXuugIQeYg0IglmzoKaS.png\",\"provider_id\":1899,\"provider_name\":\"HBO
+        Max\",\"display_priority\":30}]},\"BR\":{\"link\":\"https://www.themoviedb.org/tv/1668-friends/watch?locale=BR\",\"buy\":[{\"logo_path\":\"/jn6TLbtaTZntTRX9UYucHJvpQx1.png\",\"provider_id\":10,\"provider_name\":\"Amazon
+        Video\",\"display_priority\":13}],\"flatrate\":[{\"logo_path\":\"/rK1KljqmbvO9HQa1PBFLILWah72.png\",\"provider_id\":8,\"provider_name\":\"Netflix\",\"display_priority\":0},{\"logo_path\":\"/skypuy7SXuugIQeYg0IglmzoKaS.png\",\"provider_id\":1899,\"provider_name\":\"HBO
+        Max\",\"display_priority\":8},{\"logo_path\":\"/eGUwOOIxcazwEBxqJpSN5sWEu6V.png\",\"provider_id\":1796,\"provider_name\":\"Netflix
+        Standard with Ads\",\"display_priority\":41},{\"logo_path\":\"/64fLWeSyZ1KQZhIdvTdy4QHeWty.png\",\"provider_id\":1825,\"provider_name\":\"HBO
+        Max Amazon Channel\",\"display_priority\":48}]},\"BS\":{\"link\":\"https://www.themoviedb.org/tv/1668-friends/watch?locale=BS\",\"flatrate\":[{\"logo_path\":\"/rK1KljqmbvO9HQa1PBFLILWah72.png\",\"provider_id\":8,\"provider_name\":\"Netflix\",\"display_priority\":0},{\"logo_path\":\"/skypuy7SXuugIQeYg0IglmzoKaS.png\",\"provider_id\":1899,\"provider_name\":\"HBO
+        Max\",\"display_priority\":24}]},\"BY\":{\"link\":\"https://www.themoviedb.org/tv/1668-friends/watch?locale=BY\",\"flatrate\":[{\"logo_path\":\"/rK1KljqmbvO9HQa1PBFLILWah72.png\",\"provider_id\":8,\"provider_name\":\"Netflix\",\"display_priority\":0}]},\"BZ\":{\"link\":\"https://www.themoviedb.org/tv/1668-friends/watch?locale=BZ\",\"flatrate\":[{\"logo_path\":\"/rK1KljqmbvO9HQa1PBFLILWah72.png\",\"provider_id\":8,\"provider_name\":\"Netflix\",\"display_priority\":0},{\"logo_path\":\"/skypuy7SXuugIQeYg0IglmzoKaS.png\",\"provider_id\":1899,\"provider_name\":\"HBO
+        Max\",\"display_priority\":9}]},\"CA\":{\"link\":\"https://www.themoviedb.org/tv/1668-friends/watch?locale=CA\",\"buy\":[{\"logo_path\":\"/qdEGArH3lKfFnAtYXMkSYk5wxuG.png\",\"provider_id\":2,\"provider_name\":\"Apple
+        TV Store\",\"display_priority\":6},{\"logo_path\":\"/jn6TLbtaTZntTRX9UYucHJvpQx1.png\",\"provider_id\":10,\"provider_name\":\"Amazon
+        Video\",\"display_priority\":55}],\"flatrate\":[{\"logo_path\":\"/a2o4bE63LR71m8jHrkx9BnBucN0.png\",\"provider_id\":230,\"provider_name\":\"Crave\",\"display_priority\":14},{\"logo_path\":\"/6EuODonAziRYWv90wAtEmUjk78R.png\",\"provider_id\":2604,\"provider_name\":\"Crave
+        Amazon Channel\",\"display_priority\":136}]},\"CH\":{\"link\":\"https://www.themoviedb.org/tv/1668-friends/watch?locale=CH\",\"buy\":[{\"logo_path\":\"/aZRENwYILujqs0RVOZutTh0BVGV.png\",\"provider_id\":3,\"provider_name\":\"Google
+        Play Movies\",\"display_priority\":7},{\"logo_path\":\"/872dfVu1biZISJ8rO143CZZutPR.png\",\"provider_id\":35,\"provider_name\":\"Rakuten
+        TV\",\"display_priority\":10},{\"logo_path\":\"/jn6TLbtaTZntTRX9UYucHJvpQx1.png\",\"provider_id\":10,\"provider_name\":\"Amazon
+        Video\",\"display_priority\":73}],\"flatrate\":[{\"logo_path\":\"/skypuy7SXuugIQeYg0IglmzoKaS.png\",\"provider_id\":1899,\"provider_name\":\"HBO
+        Max\",\"display_priority\":75}]},\"CI\":{\"link\":\"https://www.themoviedb.org/tv/1668-friends/watch?locale=CI\",\"flatrate\":[{\"logo_path\":\"/rK1KljqmbvO9HQa1PBFLILWah72.png\",\"provider_id\":8,\"provider_name\":\"Netflix\",\"display_priority\":0}]},\"CL\":{\"link\":\"https://www.themoviedb.org/tv/1668-friends/watch?locale=CL\",\"flatrate\":[{\"logo_path\":\"/rK1KljqmbvO9HQa1PBFLILWah72.png\",\"provider_id\":8,\"provider_name\":\"Netflix\",\"display_priority\":0},{\"logo_path\":\"/skypuy7SXuugIQeYg0IglmzoKaS.png\",\"provider_id\":1899,\"provider_name\":\"HBO
+        Max\",\"display_priority\":8}],\"buy\":[{\"logo_path\":\"/jn6TLbtaTZntTRX9UYucHJvpQx1.png\",\"provider_id\":10,\"provider_name\":\"Amazon
+        Video\",\"display_priority\":55}]},\"CM\":{\"link\":\"https://www.themoviedb.org/tv/1668-friends/watch?locale=CM\",\"flatrate\":[{\"logo_path\":\"/rK1KljqmbvO9HQa1PBFLILWah72.png\",\"provider_id\":8,\"provider_name\":\"Netflix\",\"display_priority\":0}]},\"CO\":{\"link\":\"https://www.themoviedb.org/tv/1668-friends/watch?locale=CO\",\"flatrate\":[{\"logo_path\":\"/rK1KljqmbvO9HQa1PBFLILWah72.png\",\"provider_id\":8,\"provider_name\":\"Netflix\",\"display_priority\":0},{\"logo_path\":\"/skypuy7SXuugIQeYg0IglmzoKaS.png\",\"provider_id\":1899,\"provider_name\":\"HBO
+        Max\",\"display_priority\":7},{\"logo_path\":\"/64fLWeSyZ1KQZhIdvTdy4QHeWty.png\",\"provider_id\":1825,\"provider_name\":\"HBO
+        Max Amazon Channel\",\"display_priority\":68}],\"buy\":[{\"logo_path\":\"/jn6TLbtaTZntTRX9UYucHJvpQx1.png\",\"provider_id\":10,\"provider_name\":\"Amazon
+        Video\",\"display_priority\":56}]},\"CR\":{\"link\":\"https://www.themoviedb.org/tv/1668-friends/watch?locale=CR\",\"flatrate\":[{\"logo_path\":\"/rK1KljqmbvO9HQa1PBFLILWah72.png\",\"provider_id\":8,\"provider_name\":\"Netflix\",\"display_priority\":0},{\"logo_path\":\"/skypuy7SXuugIQeYg0IglmzoKaS.png\",\"provider_id\":1899,\"provider_name\":\"HBO
+        Max\",\"display_priority\":5}]},\"CV\":{\"link\":\"https://www.themoviedb.org/tv/1668-friends/watch?locale=CV\",\"flatrate\":[{\"logo_path\":\"/rK1KljqmbvO9HQa1PBFLILWah72.png\",\"provider_id\":8,\"provider_name\":\"Netflix\",\"display_priority\":0}]},\"CY\":{\"link\":\"https://www.themoviedb.org/tv/1668-friends/watch?locale=CY\",\"flatrate\":[{\"logo_path\":\"/rK1KljqmbvO9HQa1PBFLILWah72.png\",\"provider_id\":8,\"provider_name\":\"Netflix\",\"display_priority\":0},{\"logo_path\":\"/skypuy7SXuugIQeYg0IglmzoKaS.png\",\"provider_id\":1899,\"provider_name\":\"HBO
+        Max\",\"display_priority\":18}]},\"CZ\":{\"link\":\"https://www.themoviedb.org/tv/1668-friends/watch?locale=CZ\",\"flatrate\":[{\"logo_path\":\"/rK1KljqmbvO9HQa1PBFLILWah72.png\",\"provider_id\":8,\"provider_name\":\"Netflix\",\"display_priority\":0},{\"logo_path\":\"/gzlCSbeTdiLJNxdZuMKNhW8X7cy.png\",\"provider_id\":1939,\"provider_name\":\"Lepsi
+        TV\",\"display_priority\":26},{\"logo_path\":\"/skypuy7SXuugIQeYg0IglmzoKaS.png\",\"provider_id\":1899,\"provider_name\":\"HBO
+        Max\",\"display_priority\":30}],\"buy\":[{\"logo_path\":\"/jn6TLbtaTZntTRX9UYucHJvpQx1.png\",\"provider_id\":10,\"provider_name\":\"Amazon
+        Video\",\"display_priority\":41}]},\"DE\":{\"link\":\"https://www.themoviedb.org/tv/1668-friends/watch?locale=DE\",\"buy\":[{\"logo_path\":\"/qdEGArH3lKfFnAtYXMkSYk5wxuG.png\",\"provider_id\":2,\"provider_name\":\"Apple
+        TV Store\",\"display_priority\":5},{\"logo_path\":\"/jn6TLbtaTZntTRX9UYucHJvpQx1.png\",\"provider_id\":10,\"provider_name\":\"Amazon
+        Video\",\"display_priority\":7},{\"logo_path\":\"/f1uWfExJA6DSAvuTL0YJ9Kyftfg.png\",\"provider_id\":178,\"provider_name\":\"MagentaTV\",\"display_priority\":15},{\"logo_path\":\"/mjB4eyswPoC0XeJPUd1W1oitOlh.png\",\"provider_id\":20,\"provider_name\":\"maxdome
+        Store\",\"display_priority\":18},{\"logo_path\":\"/kWgg0b4wHDr4pwSyOXVK8nAsNKB.png\",\"provider_id\":1993,\"provider_name\":\"Videoload\",\"display_priority\":103},{\"logo_path\":\"/iUGee0WhY5ZSBZZuCunNt0K7au2.png\",\"provider_id\":2209,\"provider_name\":\"Freenet
+        meinVOD\",\"display_priority\":126}],\"ads\":[{\"logo_path\":\"/fXtgvU410LTT6NjQ4ERdUzoUHQC.png\",\"provider_id\":304,\"provider_name\":\"Joyn\",\"display_priority\":11}],\"flatrate\":[{\"logo_path\":\"/rK1KljqmbvO9HQa1PBFLILWah72.png\",\"provider_id\":8,\"provider_name\":\"Netflix\",\"display_priority\":0},{\"logo_path\":\"/eGUwOOIxcazwEBxqJpSN5sWEu6V.png\",\"provider_id\":1796,\"provider_name\":\"Netflix
+        Standard with Ads\",\"display_priority\":83},{\"logo_path\":\"/skypuy7SXuugIQeYg0IglmzoKaS.png\",\"provider_id\":1899,\"provider_name\":\"HBO
+        Max\",\"display_priority\":216},{\"logo_path\":\"/64fLWeSyZ1KQZhIdvTdy4QHeWty.png\",\"provider_id\":1825,\"provider_name\":\"HBO
+        Max Amazon Channel\",\"display_priority\":217}]},\"DK\":{\"link\":\"https://www.themoviedb.org/tv/1668-friends/watch?locale=DK\",\"flatrate\":[{\"logo_path\":\"/rK1KljqmbvO9HQa1PBFLILWah72.png\",\"provider_id\":8,\"provider_name\":\"Netflix\",\"display_priority\":0},{\"logo_path\":\"/hPIVVR7yvR0PrTe7eHR2I5nAFis.png\",\"provider_id\":1961,\"provider_name\":\"Allente\",\"display_priority\":37},{\"logo_path\":\"/skypuy7SXuugIQeYg0IglmzoKaS.png\",\"provider_id\":1899,\"provider_name\":\"HBO
+        Max\",\"display_priority\":39}],\"buy\":[{\"logo_path\":\"/jn6TLbtaTZntTRX9UYucHJvpQx1.png\",\"provider_id\":10,\"provider_name\":\"Amazon
+        Video\",\"display_priority\":47}]},\"DO\":{\"link\":\"https://www.themoviedb.org/tv/1668-friends/watch?locale=DO\",\"flatrate\":[{\"logo_path\":\"/rK1KljqmbvO9HQa1PBFLILWah72.png\",\"provider_id\":8,\"provider_name\":\"Netflix\",\"display_priority\":0},{\"logo_path\":\"/skypuy7SXuugIQeYg0IglmzoKaS.png\",\"provider_id\":1899,\"provider_name\":\"HBO
+        Max\",\"display_priority\":30}]},\"DZ\":{\"link\":\"https://www.themoviedb.org/tv/1668-friends/watch?locale=DZ\",\"flatrate\":[{\"logo_path\":\"/rK1KljqmbvO9HQa1PBFLILWah72.png\",\"provider_id\":8,\"provider_name\":\"Netflix\",\"display_priority\":0}]},\"EC\":{\"link\":\"https://www.themoviedb.org/tv/1668-friends/watch?locale=EC\",\"flatrate\":[{\"logo_path\":\"/rK1KljqmbvO9HQa1PBFLILWah72.png\",\"provider_id\":8,\"provider_name\":\"Netflix\",\"display_priority\":0},{\"logo_path\":\"/skypuy7SXuugIQeYg0IglmzoKaS.png\",\"provider_id\":1899,\"provider_name\":\"HBO
+        Max\",\"display_priority\":7}]},\"EE\":{\"link\":\"https://www.themoviedb.org/tv/1668-friends/watch?locale=EE\",\"buy\":[{\"logo_path\":\"/jn6TLbtaTZntTRX9UYucHJvpQx1.png\",\"provider_id\":10,\"provider_name\":\"Amazon
+        Video\",\"display_priority\":33}],\"flatrate\":[{\"logo_path\":\"/rK1KljqmbvO9HQa1PBFLILWah72.png\",\"provider_id\":8,\"provider_name\":\"Netflix\",\"display_priority\":0},{\"logo_path\":\"/skypuy7SXuugIQeYg0IglmzoKaS.png\",\"provider_id\":1899,\"provider_name\":\"HBO
+        Max\",\"display_priority\":36}]},\"EG\":{\"link\":\"https://www.themoviedb.org/tv/1668-friends/watch?locale=EG\",\"flatrate\":[{\"logo_path\":\"/rK1KljqmbvO9HQa1PBFLILWah72.png\",\"provider_id\":8,\"provider_name\":\"Netflix\",\"display_priority\":0},{\"logo_path\":\"/3Gfphgh5Uvcvb3IgbwUn79CT8Un.png\",\"provider_id\":629,\"provider_name\":\"OSN+\",\"display_priority\":21}]},\"ES\":{\"link\":\"https://www.themoviedb.org/tv/1668-friends/watch?locale=ES\",\"buy\":[{\"logo_path\":\"/jn6TLbtaTZntTRX9UYucHJvpQx1.png\",\"provider_id\":10,\"provider_name\":\"Amazon
+        Video\",\"display_priority\":33}],\"flatrate\":[{\"logo_path\":\"/rK1KljqmbvO9HQa1PBFLILWah72.png\",\"provider_id\":8,\"provider_name\":\"Netflix\",\"display_priority\":0},{\"logo_path\":\"/7OEtlOKTmjTXh40eHUES11Oc1i7.png\",\"provider_id\":149,\"provider_name\":\"Movistar
+        Plus+ Ficci\xF3n Total \",\"display_priority\":7},{\"logo_path\":\"/skypuy7SXuugIQeYg0IglmzoKaS.png\",\"provider_id\":1899,\"provider_name\":\"HBO
+        Max\",\"display_priority\":17},{\"logo_path\":\"/eGUwOOIxcazwEBxqJpSN5sWEu6V.png\",\"provider_id\":1796,\"provider_name\":\"Netflix
+        Standard with Ads\",\"display_priority\":51},{\"logo_path\":\"/o1Z73d95pgJMpS3iCfRDtK5XJgp.png\",\"provider_id\":1838,\"provider_name\":\"Tivify\",\"display_priority\":52},{\"logo_path\":\"/64fLWeSyZ1KQZhIdvTdy4QHeWty.png\",\"provider_id\":1825,\"provider_name\":\"HBO
+        Max Amazon Channel\",\"display_priority\":86}]},\"FI\":{\"link\":\"https://www.themoviedb.org/tv/1668-friends/watch?locale=FI\",\"flatrate\":[{\"logo_path\":\"/rK1KljqmbvO9HQa1PBFLILWah72.png\",\"provider_id\":8,\"provider_name\":\"Netflix\",\"display_priority\":0},{\"logo_path\":\"/skypuy7SXuugIQeYg0IglmzoKaS.png\",\"provider_id\":1899,\"provider_name\":\"HBO
+        Max\",\"display_priority\":41}],\"buy\":[{\"logo_path\":\"/jn6TLbtaTZntTRX9UYucHJvpQx1.png\",\"provider_id\":10,\"provider_name\":\"Amazon
+        Video\",\"display_priority\":52}]},\"FJ\":{\"link\":\"https://www.themoviedb.org/tv/1668-friends/watch?locale=FJ\",\"flatrate\":[{\"logo_path\":\"/rK1KljqmbvO9HQa1PBFLILWah72.png\",\"provider_id\":8,\"provider_name\":\"Netflix\",\"display_priority\":0},{\"logo_path\":\"/skypuy7SXuugIQeYg0IglmzoKaS.png\",\"provider_id\":1899,\"provider_name\":\"HBO
+        Max\",\"display_priority\":20}]},\"FR\":{\"link\":\"https://www.themoviedb.org/tv/1668-friends/watch?locale=FR\",\"flatrate\":[{\"logo_path\":\"/rK1KljqmbvO9HQa1PBFLILWah72.png\",\"provider_id\":8,\"provider_name\":\"Netflix\",\"display_priority\":0},{\"logo_path\":\"/g8P4BJ2Wrya0VkbGUxBoUqpXtSs.png\",\"provider_id\":1967,\"provider_name\":\"Molotov
+        TV\",\"display_priority\":32},{\"logo_path\":\"/j5w5U61YwOM6Adiaa5zuEVqrpP8.png\",\"provider_id\":1754,\"provider_name\":\"TF1+\",\"display_priority\":48},{\"logo_path\":\"/eGUwOOIxcazwEBxqJpSN5sWEu6V.png\",\"provider_id\":1796,\"provider_name\":\"Netflix
+        Standard with Ads\",\"display_priority\":51},{\"logo_path\":\"/9yt7CjnySiiOtRFknNWCz3gSyXz.png\",\"provider_id\":193,\"provider_name\":\"SFR
+        Play\",\"display_priority\":54},{\"logo_path\":\"/skypuy7SXuugIQeYg0IglmzoKaS.png\",\"provider_id\":1899,\"provider_name\":\"HBO
+        Max\",\"display_priority\":72},{\"logo_path\":\"/64fLWeSyZ1KQZhIdvTdy4QHeWty.png\",\"provider_id\":1825,\"provider_name\":\"HBO
+        Max Amazon Channel\",\"display_priority\":103}],\"buy\":[{\"logo_path\":\"/qdEGArH3lKfFnAtYXMkSYk5wxuG.png\",\"provider_id\":2,\"provider_name\":\"Apple
+        TV Store\",\"display_priority\":6},{\"logo_path\":\"/51fX3l4yElitnfui0IkbMUmfmgF.png\",\"provider_id\":58,\"provider_name\":\"Canal
+        VOD\",\"display_priority\":17},{\"logo_path\":\"/jn6TLbtaTZntTRX9UYucHJvpQx1.png\",\"provider_id\":10,\"provider_name\":\"Amazon
+        Video\",\"display_priority\":36},{\"logo_path\":\"/uzTONLCUH92RRMSzs206OYtWVml.png\",\"provider_id\":2286,\"provider_name\":\"VIVA
+        by videofutur\",\"display_priority\":76},{\"logo_path\":\"/yERf5EH3GjWMB0ZSWPaov1kCKrR.png\",\"provider_id\":2307,\"provider_name\":\"Premiere
+        Max\",\"display_priority\":78}],\"rent\":[{\"logo_path\":\"/51fX3l4yElitnfui0IkbMUmfmgF.png\",\"provider_id\":58,\"provider_name\":\"Canal
+        VOD\",\"display_priority\":17},{\"logo_path\":\"/uzTONLCUH92RRMSzs206OYtWVml.png\",\"provider_id\":2286,\"provider_name\":\"VIVA
+        by videofutur\",\"display_priority\":76},{\"logo_path\":\"/yERf5EH3GjWMB0ZSWPaov1kCKrR.png\",\"provider_id\":2307,\"provider_name\":\"Premiere
+        Max\",\"display_priority\":78}],\"ads\":[{\"logo_path\":\"/j5w5U61YwOM6Adiaa5zuEVqrpP8.png\",\"provider_id\":1754,\"provider_name\":\"TF1+\",\"display_priority\":48}]},\"GB\":{\"link\":\"https://www.themoviedb.org/tv/1668-friends/watch?locale=GB\",\"flatrate\":[{\"logo_path\":\"/64fLWeSyZ1KQZhIdvTdy4QHeWty.png\",\"provider_id\":1825,\"provider_name\":\"HBO
+        Max Amazon Channel\",\"display_priority\":12},{\"logo_path\":\"/skypuy7SXuugIQeYg0IglmzoKaS.png\",\"provider_id\":1899,\"provider_name\":\"HBO
+        Max\",\"display_priority\":174}],\"buy\":[{\"logo_path\":\"/qdEGArH3lKfFnAtYXMkSYk5wxuG.png\",\"provider_id\":2,\"provider_name\":\"Apple
+        TV Store\",\"display_priority\":5},{\"logo_path\":\"/jn6TLbtaTZntTRX9UYucHJvpQx1.png\",\"provider_id\":10,\"provider_name\":\"Amazon
+        Video\",\"display_priority\":8},{\"logo_path\":\"/nNkZ1JKe6vNhzti14KiKEUWHE6H.png\",\"provider_id\":130,\"provider_name\":\"Sky
+        Store\",\"display_priority\":18}]},\"GF\":{\"link\":\"https://www.themoviedb.org/tv/1668-friends/watch?locale=GF\",\"flatrate\":[{\"logo_path\":\"/rK1KljqmbvO9HQa1PBFLILWah72.png\",\"provider_id\":8,\"provider_name\":\"Netflix\",\"display_priority\":0}]},\"GG\":{\"link\":\"https://www.themoviedb.org/tv/1668-friends/watch?locale=GG\",\"buy\":[{\"logo_path\":\"/jn6TLbtaTZntTRX9UYucHJvpQx1.png\",\"provider_id\":10,\"provider_name\":\"Amazon
+        Video\",\"display_priority\":81}]},\"GH\":{\"link\":\"https://www.themoviedb.org/tv/1668-friends/watch?locale=GH\",\"flatrate\":[{\"logo_path\":\"/rK1KljqmbvO9HQa1PBFLILWah72.png\",\"provider_id\":8,\"provider_name\":\"Netflix\",\"display_priority\":0}]},\"GR\":{\"link\":\"https://www.themoviedb.org/tv/1668-friends/watch?locale=GR\",\"buy\":[{\"logo_path\":\"/jn6TLbtaTZntTRX9UYucHJvpQx1.png\",\"provider_id\":10,\"provider_name\":\"Amazon
+        Video\",\"display_priority\":33}],\"flatrate\":[{\"logo_path\":\"/rK1KljqmbvO9HQa1PBFLILWah72.png\",\"provider_id\":8,\"provider_name\":\"Netflix\",\"display_priority\":0},{\"logo_path\":\"/skypuy7SXuugIQeYg0IglmzoKaS.png\",\"provider_id\":1899,\"provider_name\":\"HBO
+        Max\",\"display_priority\":35}]},\"GT\":{\"link\":\"https://www.themoviedb.org/tv/1668-friends/watch?locale=GT\",\"flatrate\":[{\"logo_path\":\"/rK1KljqmbvO9HQa1PBFLILWah72.png\",\"provider_id\":8,\"provider_name\":\"Netflix\",\"display_priority\":0},{\"logo_path\":\"/skypuy7SXuugIQeYg0IglmzoKaS.png\",\"provider_id\":1899,\"provider_name\":\"HBO
+        Max\",\"display_priority\":5}]},\"GY\":{\"link\":\"https://www.themoviedb.org/tv/1668-friends/watch?locale=GY\",\"flatrate\":[{\"logo_path\":\"/skypuy7SXuugIQeYg0IglmzoKaS.png\",\"provider_id\":1899,\"provider_name\":\"HBO
+        Max\",\"display_priority\":2}]},\"HK\":{\"link\":\"https://www.themoviedb.org/tv/1668-friends/watch?locale=HK\",\"flatrate\":[{\"logo_path\":\"/rK1KljqmbvO9HQa1PBFLILWah72.png\",\"provider_id\":8,\"provider_name\":\"Netflix\",\"display_priority\":0},{\"logo_path\":\"/skypuy7SXuugIQeYg0IglmzoKaS.png\",\"provider_id\":1899,\"provider_name\":\"HBO
+        Max\",\"display_priority\":36}]},\"HN\":{\"link\":\"https://www.themoviedb.org/tv/1668-friends/watch?locale=HN\",\"flatrate\":[{\"logo_path\":\"/rK1KljqmbvO9HQa1PBFLILWah72.png\",\"provider_id\":8,\"provider_name\":\"Netflix\",\"display_priority\":0},{\"logo_path\":\"/skypuy7SXuugIQeYg0IglmzoKaS.png\",\"provider_id\":1899,\"provider_name\":\"HBO
+        Max\",\"display_priority\":30}]},\"HR\":{\"link\":\"https://www.themoviedb.org/tv/1668-friends/watch?locale=HR\",\"buy\":[{\"logo_path\":\"/jn6TLbtaTZntTRX9UYucHJvpQx1.png\",\"provider_id\":10,\"provider_name\":\"Amazon
+        Video\",\"display_priority\":42}],\"flatrate\":[{\"logo_path\":\"/rK1KljqmbvO9HQa1PBFLILWah72.png\",\"provider_id\":8,\"provider_name\":\"Netflix\",\"display_priority\":0},{\"logo_path\":\"/skypuy7SXuugIQeYg0IglmzoKaS.png\",\"provider_id\":1899,\"provider_name\":\"HBO
+        Max\",\"display_priority\":33}]},\"HU\":{\"link\":\"https://www.themoviedb.org/tv/1668-friends/watch?locale=HU\",\"flatrate\":[{\"logo_path\":\"/rK1KljqmbvO9HQa1PBFLILWah72.png\",\"provider_id\":8,\"provider_name\":\"Netflix\",\"display_priority\":0},{\"logo_path\":\"/skypuy7SXuugIQeYg0IglmzoKaS.png\",\"provider_id\":1899,\"provider_name\":\"HBO
+        Max\",\"display_priority\":28}],\"buy\":[{\"logo_path\":\"/jn6TLbtaTZntTRX9UYucHJvpQx1.png\",\"provider_id\":10,\"provider_name\":\"Amazon
+        Video\",\"display_priority\":37}]},\"ID\":{\"link\":\"https://www.themoviedb.org/tv/1668-friends/watch?locale=ID\",\"flatrate\":[{\"logo_path\":\"/rK1KljqmbvO9HQa1PBFLILWah72.png\",\"provider_id\":8,\"provider_name\":\"Netflix\",\"display_priority\":0},{\"logo_path\":\"/skypuy7SXuugIQeYg0IglmzoKaS.png\",\"provider_id\":1899,\"provider_name\":\"HBO
+        Max\",\"display_priority\":37}]},\"IE\":{\"link\":\"https://www.themoviedb.org/tv/1668-friends/watch?locale=IE\",\"buy\":[{\"logo_path\":\"/nNkZ1JKe6vNhzti14KiKEUWHE6H.png\",\"provider_id\":130,\"provider_name\":\"Sky
+        Store\",\"display_priority\":10},{\"logo_path\":\"/jn6TLbtaTZntTRX9UYucHJvpQx1.png\",\"provider_id\":10,\"provider_name\":\"Amazon
+        Video\",\"display_priority\":42}],\"flatrate\":[{\"logo_path\":\"/skypuy7SXuugIQeYg0IglmzoKaS.png\",\"provider_id\":1899,\"provider_name\":\"HBO
+        Max\",\"display_priority\":66}]},\"IL\":{\"link\":\"https://www.themoviedb.org/tv/1668-friends/watch?locale=IL\",\"flatrate\":[{\"logo_path\":\"/rK1KljqmbvO9HQa1PBFLILWah72.png\",\"provider_id\":8,\"provider_name\":\"Netflix\",\"display_priority\":0},{\"logo_path\":\"/skypuy7SXuugIQeYg0IglmzoKaS.png\",\"provider_id\":1899,\"provider_name\":\"HBO
+        Max\",\"display_priority\":36}]},\"IN\":{\"link\":\"https://www.themoviedb.org/tv/1668-friends/watch?locale=IN\",\"ads\":[{\"logo_path\":\"/ledoS6EgdjTNq8F1e6wubUQer18.png\",\"provider_id\":2336,\"provider_name\":\"JioHotstar\",\"display_priority\":3}],\"flatrate\":[{\"logo_path\":\"/rK1KljqmbvO9HQa1PBFLILWah72.png\",\"provider_id\":8,\"provider_name\":\"Netflix\",\"display_priority\":0},{\"logo_path\":\"/ledoS6EgdjTNq8F1e6wubUQer18.png\",\"provider_id\":2336,\"provider_name\":\"JioHotstar\",\"display_priority\":3}]},\"IQ\":{\"link\":\"https://www.themoviedb.org/tv/1668-friends/watch?locale=IQ\",\"flatrate\":[{\"logo_path\":\"/rK1KljqmbvO9HQa1PBFLILWah72.png\",\"provider_id\":8,\"provider_name\":\"Netflix\",\"display_priority\":0}]},\"IS\":{\"link\":\"https://www.themoviedb.org/tv/1668-friends/watch?locale=IS\",\"flatrate\":[{\"logo_path\":\"/rK1KljqmbvO9HQa1PBFLILWah72.png\",\"provider_id\":8,\"provider_name\":\"Netflix\",\"display_priority\":0},{\"logo_path\":\"/skypuy7SXuugIQeYg0IglmzoKaS.png\",\"provider_id\":1899,\"provider_name\":\"HBO
+        Max\",\"display_priority\":41}],\"buy\":[{\"logo_path\":\"/jn6TLbtaTZntTRX9UYucHJvpQx1.png\",\"provider_id\":10,\"provider_name\":\"Amazon
+        Video\",\"display_priority\":38}]},\"IT\":{\"link\":\"https://www.themoviedb.org/tv/1668-friends/watch?locale=IT\",\"flatrate\":[{\"logo_path\":\"/rK1KljqmbvO9HQa1PBFLILWah72.png\",\"provider_id\":8,\"provider_name\":\"Netflix\",\"display_priority\":0},{\"logo_path\":\"/64fLWeSyZ1KQZhIdvTdy4QHeWty.png\",\"provider_id\":1825,\"provider_name\":\"HBO
+        Max Amazon Channel\",\"display_priority\":84},{\"logo_path\":\"/skypuy7SXuugIQeYg0IglmzoKaS.png\",\"provider_id\":1899,\"provider_name\":\"HBO
+        Max\",\"display_priority\":85}],\"buy\":[{\"logo_path\":\"/jn6TLbtaTZntTRX9UYucHJvpQx1.png\",\"provider_id\":10,\"provider_name\":\"Amazon
+        Video\",\"display_priority\":34}]},\"JM\":{\"link\":\"https://www.themoviedb.org/tv/1668-friends/watch?locale=JM\",\"flatrate\":[{\"logo_path\":\"/rK1KljqmbvO9HQa1PBFLILWah72.png\",\"provider_id\":8,\"provider_name\":\"Netflix\",\"display_priority\":0},{\"logo_path\":\"/skypuy7SXuugIQeYg0IglmzoKaS.png\",\"provider_id\":1899,\"provider_name\":\"HBO
+        Max\",\"display_priority\":23}]},\"JO\":{\"link\":\"https://www.themoviedb.org/tv/1668-friends/watch?locale=JO\",\"flatrate\":[{\"logo_path\":\"/rK1KljqmbvO9HQa1PBFLILWah72.png\",\"provider_id\":8,\"provider_name\":\"Netflix\",\"display_priority\":0},{\"logo_path\":\"/3Gfphgh5Uvcvb3IgbwUn79CT8Un.png\",\"provider_id\":629,\"provider_name\":\"OSN+\",\"display_priority\":30}]},\"JP\":{\"link\":\"https://www.themoviedb.org/tv/1668-friends/watch?locale=JP\",\"flatrate\":[{\"logo_path\":\"/rK1KljqmbvO9HQa1PBFLILWah72.png\",\"provider_id\":8,\"provider_name\":\"Netflix\",\"display_priority\":0},{\"logo_path\":\"/44uAnmSqvA4yBOdbPWN8YgQHjWm.png\",\"provider_id\":15,\"provider_name\":\"Hulu\",\"display_priority\":5},{\"logo_path\":\"/3DGpCh83CR9lDzyKbNWlmUBexBF.png\",\"provider_id\":84,\"provider_name\":\"U-NEXT\",\"display_priority\":6},{\"logo_path\":\"/eGUwOOIxcazwEBxqJpSN5sWEu6V.png\",\"provider_id\":1796,\"provider_name\":\"Netflix
+        Standard with Ads\",\"display_priority\":24},{\"logo_path\":\"/mrzVKXhM1vryerBWd65emU9TfUm.png\",\"provider_id\":2284,\"provider_name\":\"HBO
+        Max on U-Next\",\"display_priority\":27}],\"buy\":[{\"logo_path\":\"/jn6TLbtaTZntTRX9UYucHJvpQx1.png\",\"provider_id\":10,\"provider_name\":\"Amazon
+        Video\",\"display_priority\":7},{\"logo_path\":\"/aZRENwYILujqs0RVOZutTh0BVGV.png\",\"provider_id\":3,\"provider_name\":\"Google
+        Play Movies\",\"display_priority\":9}],\"rent\":[{\"logo_path\":\"/jn6TLbtaTZntTRX9UYucHJvpQx1.png\",\"provider_id\":10,\"provider_name\":\"Amazon
+        Video\",\"display_priority\":7}]},\"KE\":{\"link\":\"https://www.themoviedb.org/tv/1668-friends/watch?locale=KE\",\"flatrate\":[{\"logo_path\":\"/rK1KljqmbvO9HQa1PBFLILWah72.png\",\"provider_id\":8,\"provider_name\":\"Netflix\",\"display_priority\":0}]},\"KR\":{\"link\":\"https://www.themoviedb.org/tv/1668-friends/watch?locale=KR\",\"flatrate\":[{\"logo_path\":\"/rK1KljqmbvO9HQa1PBFLILWah72.png\",\"provider_id\":8,\"provider_name\":\"Netflix\",\"display_priority\":0},{\"logo_path\":\"/eGUwOOIxcazwEBxqJpSN5sWEu6V.png\",\"provider_id\":1796,\"provider_name\":\"Netflix
+        Standard with Ads\",\"display_priority\":26}]},\"KW\":{\"link\":\"https://www.themoviedb.org/tv/1668-friends/watch?locale=KW\",\"flatrate\":[{\"logo_path\":\"/rK1KljqmbvO9HQa1PBFLILWah72.png\",\"provider_id\":8,\"provider_name\":\"Netflix\",\"display_priority\":0}]},\"LB\":{\"link\":\"https://www.themoviedb.org/tv/1668-friends/watch?locale=LB\",\"flatrate\":[{\"logo_path\":\"/rK1KljqmbvO9HQa1PBFLILWah72.png\",\"provider_id\":8,\"provider_name\":\"Netflix\",\"display_priority\":0},{\"logo_path\":\"/3Gfphgh5Uvcvb3IgbwUn79CT8Un.png\",\"provider_id\":629,\"provider_name\":\"OSN+\",\"display_priority\":9}]},\"LC\":{\"link\":\"https://www.themoviedb.org/tv/1668-friends/watch?locale=LC\",\"flatrate\":[{\"logo_path\":\"/rK1KljqmbvO9HQa1PBFLILWah72.png\",\"provider_id\":8,\"provider_name\":\"Netflix\",\"display_priority\":0},{\"logo_path\":\"/skypuy7SXuugIQeYg0IglmzoKaS.png\",\"provider_id\":1899,\"provider_name\":\"HBO
+        Max\",\"display_priority\":11}]},\"LI\":{\"link\":\"https://www.themoviedb.org/tv/1668-friends/watch?locale=LI\",\"flatrate\":[{\"logo_path\":\"/rK1KljqmbvO9HQa1PBFLILWah72.png\",\"provider_id\":8,\"provider_name\":\"Netflix\",\"display_priority\":0},{\"logo_path\":\"/skypuy7SXuugIQeYg0IglmzoKaS.png\",\"provider_id\":1899,\"provider_name\":\"HBO
+        Max\",\"display_priority\":41}]},\"LT\":{\"link\":\"https://www.themoviedb.org/tv/1668-friends/watch?locale=LT\",\"buy\":[{\"logo_path\":\"/jn6TLbtaTZntTRX9UYucHJvpQx1.png\",\"provider_id\":10,\"provider_name\":\"Amazon
+        Video\",\"display_priority\":34}],\"flatrate\":[{\"logo_path\":\"/rK1KljqmbvO9HQa1PBFLILWah72.png\",\"provider_id\":8,\"provider_name\":\"Netflix\",\"display_priority\":0},{\"logo_path\":\"/skypuy7SXuugIQeYg0IglmzoKaS.png\",\"provider_id\":1899,\"provider_name\":\"HBO
+        Max\",\"display_priority\":37}]},\"LU\":{\"link\":\"https://www.themoviedb.org/tv/1668-friends/watch?locale=LU\",\"flatrate\":[{\"logo_path\":\"/rK1KljqmbvO9HQa1PBFLILWah72.png\",\"provider_id\":8,\"provider_name\":\"Netflix\",\"display_priority\":0},{\"logo_path\":\"/skypuy7SXuugIQeYg0IglmzoKaS.png\",\"provider_id\":1899,\"provider_name\":\"HBO
+        Max\",\"display_priority\":25}]},\"LV\":{\"link\":\"https://www.themoviedb.org/tv/1668-friends/watch?locale=LV\",\"flatrate\":[{\"logo_path\":\"/rK1KljqmbvO9HQa1PBFLILWah72.png\",\"provider_id\":8,\"provider_name\":\"Netflix\",\"display_priority\":0},{\"logo_path\":\"/skypuy7SXuugIQeYg0IglmzoKaS.png\",\"provider_id\":1899,\"provider_name\":\"HBO
+        Max\",\"display_priority\":37}],\"buy\":[{\"logo_path\":\"/jn6TLbtaTZntTRX9UYucHJvpQx1.png\",\"provider_id\":10,\"provider_name\":\"Amazon
+        Video\",\"display_priority\":33}]},\"LY\":{\"link\":\"https://www.themoviedb.org/tv/1668-friends/watch?locale=LY\",\"flatrate\":[{\"logo_path\":\"/rK1KljqmbvO9HQa1PBFLILWah72.png\",\"provider_id\":8,\"provider_name\":\"Netflix\",\"display_priority\":0}]},\"MA\":{\"link\":\"https://www.themoviedb.org/tv/1668-friends/watch?locale=MA\",\"flatrate\":[{\"logo_path\":\"/rK1KljqmbvO9HQa1PBFLILWah72.png\",\"provider_id\":8,\"provider_name\":\"Netflix\",\"display_priority\":0}]},\"MC\":{\"link\":\"https://www.themoviedb.org/tv/1668-friends/watch?locale=MC\",\"flatrate\":[{\"logo_path\":\"/rK1KljqmbvO9HQa1PBFLILWah72.png\",\"provider_id\":8,\"provider_name\":\"Netflix\",\"display_priority\":0},{\"logo_path\":\"/skypuy7SXuugIQeYg0IglmzoKaS.png\",\"provider_id\":1899,\"provider_name\":\"HBO
+        Max\",\"display_priority\":25}]},\"MD\":{\"link\":\"https://www.themoviedb.org/tv/1668-friends/watch?locale=MD\",\"flatrate\":[{\"logo_path\":\"/rK1KljqmbvO9HQa1PBFLILWah72.png\",\"provider_id\":8,\"provider_name\":\"Netflix\",\"display_priority\":0},{\"logo_path\":\"/skypuy7SXuugIQeYg0IglmzoKaS.png\",\"provider_id\":1899,\"provider_name\":\"HBO
+        Max\",\"display_priority\":25}]},\"ME\":{\"link\":\"https://www.themoviedb.org/tv/1668-friends/watch?locale=ME\",\"flatrate\":[{\"logo_path\":\"/rK1KljqmbvO9HQa1PBFLILWah72.png\",\"provider_id\":8,\"provider_name\":\"Netflix\",\"display_priority\":0},{\"logo_path\":\"/skypuy7SXuugIQeYg0IglmzoKaS.png\",\"provider_id\":1899,\"provider_name\":\"HBO
+        Max\",\"display_priority\":6}]},\"MG\":{\"link\":\"https://www.themoviedb.org/tv/1668-friends/watch?locale=MG\",\"flatrate\":[{\"logo_path\":\"/rK1KljqmbvO9HQa1PBFLILWah72.png\",\"provider_id\":8,\"provider_name\":\"Netflix\",\"display_priority\":0}]},\"MK\":{\"link\":\"https://www.themoviedb.org/tv/1668-friends/watch?locale=MK\",\"flatrate\":[{\"logo_path\":\"/rK1KljqmbvO9HQa1PBFLILWah72.png\",\"provider_id\":8,\"provider_name\":\"Netflix\",\"display_priority\":0},{\"logo_path\":\"/skypuy7SXuugIQeYg0IglmzoKaS.png\",\"provider_id\":1899,\"provider_name\":\"HBO
+        Max\",\"display_priority\":26}]},\"ML\":{\"link\":\"https://www.themoviedb.org/tv/1668-friends/watch?locale=ML\",\"flatrate\":[{\"logo_path\":\"/rK1KljqmbvO9HQa1PBFLILWah72.png\",\"provider_id\":8,\"provider_name\":\"Netflix\",\"display_priority\":0}]},\"MT\":{\"link\":\"https://www.themoviedb.org/tv/1668-friends/watch?locale=MT\",\"flatrate\":[{\"logo_path\":\"/rK1KljqmbvO9HQa1PBFLILWah72.png\",\"provider_id\":8,\"provider_name\":\"Netflix\",\"display_priority\":0},{\"logo_path\":\"/skypuy7SXuugIQeYg0IglmzoKaS.png\",\"provider_id\":1899,\"provider_name\":\"HBO
+        Max\",\"display_priority\":34}]},\"MU\":{\"link\":\"https://www.themoviedb.org/tv/1668-friends/watch?locale=MU\",\"flatrate\":[{\"logo_path\":\"/rK1KljqmbvO9HQa1PBFLILWah72.png\",\"provider_id\":8,\"provider_name\":\"Netflix\",\"display_priority\":0}]},\"MX\":{\"link\":\"https://www.themoviedb.org/tv/1668-friends/watch?locale=MX\",\"buy\":[{\"logo_path\":\"/jn6TLbtaTZntTRX9UYucHJvpQx1.png\",\"provider_id\":10,\"provider_name\":\"Amazon
+        Video\",\"display_priority\":8}],\"flatrate\":[{\"logo_path\":\"/rK1KljqmbvO9HQa1PBFLILWah72.png\",\"provider_id\":8,\"provider_name\":\"Netflix\",\"display_priority\":0},{\"logo_path\":\"/skypuy7SXuugIQeYg0IglmzoKaS.png\",\"provider_id\":1899,\"provider_name\":\"HBO
+        Max\",\"display_priority\":7},{\"logo_path\":\"/64fLWeSyZ1KQZhIdvTdy4QHeWty.png\",\"provider_id\":1825,\"provider_name\":\"HBO
+        Max Amazon Channel\",\"display_priority\":16},{\"logo_path\":\"/eGUwOOIxcazwEBxqJpSN5sWEu6V.png\",\"provider_id\":1796,\"provider_name\":\"Netflix
+        Standard with Ads\",\"display_priority\":40}]},\"MY\":{\"link\":\"https://www.themoviedb.org/tv/1668-friends/watch?locale=MY\",\"flatrate\":[{\"logo_path\":\"/rK1KljqmbvO9HQa1PBFLILWah72.png\",\"provider_id\":8,\"provider_name\":\"Netflix\",\"display_priority\":0},{\"logo_path\":\"/skypuy7SXuugIQeYg0IglmzoKaS.png\",\"provider_id\":1899,\"provider_name\":\"HBO
+        Max\",\"display_priority\":30}]},\"MZ\":{\"link\":\"https://www.themoviedb.org/tv/1668-friends/watch?locale=MZ\",\"flatrate\":[{\"logo_path\":\"/rK1KljqmbvO9HQa1PBFLILWah72.png\",\"provider_id\":8,\"provider_name\":\"Netflix\",\"display_priority\":0}]},\"NE\":{\"link\":\"https://www.themoviedb.org/tv/1668-friends/watch?locale=NE\",\"flatrate\":[{\"logo_path\":\"/rK1KljqmbvO9HQa1PBFLILWah72.png\",\"provider_id\":8,\"provider_name\":\"Netflix\",\"display_priority\":0}]},\"NG\":{\"link\":\"https://www.themoviedb.org/tv/1668-friends/watch?locale=NG\",\"flatrate\":[{\"logo_path\":\"/rK1KljqmbvO9HQa1PBFLILWah72.png\",\"provider_id\":8,\"provider_name\":\"Netflix\",\"display_priority\":0}]},\"NI\":{\"link\":\"https://www.themoviedb.org/tv/1668-friends/watch?locale=NI\",\"flatrate\":[{\"logo_path\":\"/rK1KljqmbvO9HQa1PBFLILWah72.png\",\"provider_id\":8,\"provider_name\":\"Netflix\",\"display_priority\":0},{\"logo_path\":\"/skypuy7SXuugIQeYg0IglmzoKaS.png\",\"provider_id\":1899,\"provider_name\":\"HBO
+        Max\",\"display_priority\":13}]},\"NL\":{\"link\":\"https://www.themoviedb.org/tv/1668-friends/watch?locale=NL\",\"buy\":[{\"logo_path\":\"/jn6TLbtaTZntTRX9UYucHJvpQx1.png\",\"provider_id\":10,\"provider_name\":\"Amazon
+        Video\",\"display_priority\":35}],\"flatrate\":[{\"logo_path\":\"/rK1KljqmbvO9HQa1PBFLILWah72.png\",\"provider_id\":8,\"provider_name\":\"Netflix\",\"display_priority\":0},{\"logo_path\":\"/skypuy7SXuugIQeYg0IglmzoKaS.png\",\"provider_id\":1899,\"provider_name\":\"HBO
+        Max\",\"display_priority\":48},{\"logo_path\":\"/64fLWeSyZ1KQZhIdvTdy4QHeWty.png\",\"provider_id\":1825,\"provider_name\":\"HBO
+        Max Amazon Channel\",\"display_priority\":74}]},\"NO\":{\"link\":\"https://www.themoviedb.org/tv/1668-friends/watch?locale=NO\",\"flatrate\":[{\"logo_path\":\"/rK1KljqmbvO9HQa1PBFLILWah72.png\",\"provider_id\":8,\"provider_name\":\"Netflix\",\"display_priority\":0},{\"logo_path\":\"/mlNPljPGzSDqNK2Fjr4SS0gTITj.png\",\"provider_id\":578,\"provider_name\":\"Strim\",\"display_priority\":28},{\"logo_path\":\"/skypuy7SXuugIQeYg0IglmzoKaS.png\",\"provider_id\":1899,\"provider_name\":\"HBO
+        Max\",\"display_priority\":40}],\"buy\":[{\"logo_path\":\"/jn6TLbtaTZntTRX9UYucHJvpQx1.png\",\"provider_id\":10,\"provider_name\":\"Amazon
+        Video\",\"display_priority\":48}]},\"NZ\":{\"link\":\"https://www.themoviedb.org/tv/1668-friends/watch?locale=NZ\",\"flatrate\":[{\"logo_path\":\"/rK1KljqmbvO9HQa1PBFLILWah72.png\",\"provider_id\":8,\"provider_name\":\"Netflix\",\"display_priority\":0},{\"logo_path\":\"/64fLWeSyZ1KQZhIdvTdy4QHeWty.png\",\"provider_id\":1825,\"provider_name\":\"HBO
+        Max Amazon Channel\",\"display_priority\":5},{\"logo_path\":\"/skypuy7SXuugIQeYg0IglmzoKaS.png\",\"provider_id\":1899,\"provider_name\":\"HBO
+        Max\",\"display_priority\":68}],\"buy\":[{\"logo_path\":\"/jn6TLbtaTZntTRX9UYucHJvpQx1.png\",\"provider_id\":10,\"provider_name\":\"Amazon
+        Video\",\"display_priority\":56}]},\"OM\":{\"link\":\"https://www.themoviedb.org/tv/1668-friends/watch?locale=OM\",\"flatrate\":[{\"logo_path\":\"/rK1KljqmbvO9HQa1PBFLILWah72.png\",\"provider_id\":8,\"provider_name\":\"Netflix\",\"display_priority\":0},{\"logo_path\":\"/3Gfphgh5Uvcvb3IgbwUn79CT8Un.png\",\"provider_id\":629,\"provider_name\":\"OSN+\",\"display_priority\":30}]},\"PA\":{\"link\":\"https://www.themoviedb.org/tv/1668-friends/watch?locale=PA\",\"flatrate\":[{\"logo_path\":\"/rK1KljqmbvO9HQa1PBFLILWah72.png\",\"provider_id\":8,\"provider_name\":\"Netflix\",\"display_priority\":0},{\"logo_path\":\"/skypuy7SXuugIQeYg0IglmzoKaS.png\",\"provider_id\":1899,\"provider_name\":\"HBO
+        Max\",\"display_priority\":30}]},\"PE\":{\"link\":\"https://www.themoviedb.org/tv/1668-friends/watch?locale=PE\",\"flatrate\":[{\"logo_path\":\"/rK1KljqmbvO9HQa1PBFLILWah72.png\",\"provider_id\":8,\"provider_name\":\"Netflix\",\"display_priority\":0},{\"logo_path\":\"/skypuy7SXuugIQeYg0IglmzoKaS.png\",\"provider_id\":1899,\"provider_name\":\"HBO
+        Max\",\"display_priority\":8}]},\"PF\":{\"link\":\"https://www.themoviedb.org/tv/1668-friends/watch?locale=PF\",\"flatrate\":[{\"logo_path\":\"/rK1KljqmbvO9HQa1PBFLILWah72.png\",\"provider_id\":8,\"provider_name\":\"Netflix\",\"display_priority\":0}]},\"PG\":{\"link\":\"https://www.themoviedb.org/tv/1668-friends/watch?locale=PG\",\"flatrate\":[{\"logo_path\":\"/skypuy7SXuugIQeYg0IglmzoKaS.png\",\"provider_id\":1899,\"provider_name\":\"HBO
+        Max\",\"display_priority\":13}]},\"PH\":{\"link\":\"https://www.themoviedb.org/tv/1668-friends/watch?locale=PH\",\"flatrate\":[{\"logo_path\":\"/rK1KljqmbvO9HQa1PBFLILWah72.png\",\"provider_id\":8,\"provider_name\":\"Netflix\",\"display_priority\":0},{\"logo_path\":\"/skypuy7SXuugIQeYg0IglmzoKaS.png\",\"provider_id\":1899,\"provider_name\":\"HBO
+        Max\",\"display_priority\":31}]},\"PK\":{\"link\":\"https://www.themoviedb.org/tv/1668-friends/watch?locale=PK\",\"flatrate\":[{\"logo_path\":\"/rK1KljqmbvO9HQa1PBFLILWah72.png\",\"provider_id\":8,\"provider_name\":\"Netflix\",\"display_priority\":0},{\"logo_path\":\"/skypuy7SXuugIQeYg0IglmzoKaS.png\",\"provider_id\":1899,\"provider_name\":\"HBO
+        Max\",\"display_priority\":17}]},\"PL\":{\"link\":\"https://www.themoviedb.org/tv/1668-friends/watch?locale=PL\",\"buy\":[{\"logo_path\":\"/jn6TLbtaTZntTRX9UYucHJvpQx1.png\",\"provider_id\":10,\"provider_name\":\"Amazon
+        Video\",\"display_priority\":27}],\"flatrate\":[{\"logo_path\":\"/rK1KljqmbvO9HQa1PBFLILWah72.png\",\"provider_id\":8,\"provider_name\":\"Netflix\",\"display_priority\":0},{\"logo_path\":\"/skypuy7SXuugIQeYg0IglmzoKaS.png\",\"provider_id\":1899,\"provider_name\":\"HBO
+        Max\",\"display_priority\":38}]},\"PS\":{\"link\":\"https://www.themoviedb.org/tv/1668-friends/watch?locale=PS\",\"flatrate\":[{\"logo_path\":\"/rK1KljqmbvO9HQa1PBFLILWah72.png\",\"provider_id\":8,\"provider_name\":\"Netflix\",\"display_priority\":0}]},\"PT\":{\"link\":\"https://www.themoviedb.org/tv/1668-friends/watch?locale=PT\",\"buy\":[{\"logo_path\":\"/jn6TLbtaTZntTRX9UYucHJvpQx1.png\",\"provider_id\":10,\"provider_name\":\"Amazon
+        Video\",\"display_priority\":43}],\"flatrate\":[{\"logo_path\":\"/rK1KljqmbvO9HQa1PBFLILWah72.png\",\"provider_id\":8,\"provider_name\":\"Netflix\",\"display_priority\":0},{\"logo_path\":\"/skypuy7SXuugIQeYg0IglmzoKaS.png\",\"provider_id\":1899,\"provider_name\":\"HBO
+        Max\",\"display_priority\":33}]},\"PY\":{\"link\":\"https://www.themoviedb.org/tv/1668-friends/watch?locale=PY\",\"flatrate\":[{\"logo_path\":\"/rK1KljqmbvO9HQa1PBFLILWah72.png\",\"provider_id\":8,\"provider_name\":\"Netflix\",\"display_priority\":0},{\"logo_path\":\"/skypuy7SXuugIQeYg0IglmzoKaS.png\",\"provider_id\":1899,\"provider_name\":\"HBO
+        Max\",\"display_priority\":29}]},\"QA\":{\"link\":\"https://www.themoviedb.org/tv/1668-friends/watch?locale=QA\",\"flatrate\":[{\"logo_path\":\"/rK1KljqmbvO9HQa1PBFLILWah72.png\",\"provider_id\":8,\"provider_name\":\"Netflix\",\"display_priority\":0},{\"logo_path\":\"/3Gfphgh5Uvcvb3IgbwUn79CT8Un.png\",\"provider_id\":629,\"provider_name\":\"OSN+\",\"display_priority\":30}]},\"RO\":{\"link\":\"https://www.themoviedb.org/tv/1668-friends/watch?locale=RO\",\"flatrate\":[{\"logo_path\":\"/rK1KljqmbvO9HQa1PBFLILWah72.png\",\"provider_id\":8,\"provider_name\":\"Netflix\",\"display_priority\":0},{\"logo_path\":\"/skypuy7SXuugIQeYg0IglmzoKaS.png\",\"provider_id\":1899,\"provider_name\":\"HBO
+        Max\",\"display_priority\":24}],\"buy\":[{\"logo_path\":\"/jn6TLbtaTZntTRX9UYucHJvpQx1.png\",\"provider_id\":10,\"provider_name\":\"Amazon
+        Video\",\"display_priority\":34}]},\"RS\":{\"link\":\"https://www.themoviedb.org/tv/1668-friends/watch?locale=RS\",\"flatrate\":[{\"logo_path\":\"/rK1KljqmbvO9HQa1PBFLILWah72.png\",\"provider_id\":8,\"provider_name\":\"Netflix\",\"display_priority\":0},{\"logo_path\":\"/skypuy7SXuugIQeYg0IglmzoKaS.png\",\"provider_id\":1899,\"provider_name\":\"HBO
+        Max\",\"display_priority\":28}]},\"SA\":{\"link\":\"https://www.themoviedb.org/tv/1668-friends/watch?locale=SA\",\"flatrate\":[{\"logo_path\":\"/rK1KljqmbvO9HQa1PBFLILWah72.png\",\"provider_id\":8,\"provider_name\":\"Netflix\",\"display_priority\":0},{\"logo_path\":\"/3Gfphgh5Uvcvb3IgbwUn79CT8Un.png\",\"provider_id\":629,\"provider_name\":\"OSN+\",\"display_priority\":21}]},\"SC\":{\"link\":\"https://www.themoviedb.org/tv/1668-friends/watch?locale=SC\",\"flatrate\":[{\"logo_path\":\"/rK1KljqmbvO9HQa1PBFLILWah72.png\",\"provider_id\":8,\"provider_name\":\"Netflix\",\"display_priority\":0}]},\"SE\":{\"link\":\"https://www.themoviedb.org/tv/1668-friends/watch?locale=SE\",\"buy\":[{\"logo_path\":\"/jn6TLbtaTZntTRX9UYucHJvpQx1.png\",\"provider_id\":10,\"provider_name\":\"Amazon
+        Video\",\"display_priority\":38}],\"flatrate\":[{\"logo_path\":\"/rK1KljqmbvO9HQa1PBFLILWah72.png\",\"provider_id\":8,\"provider_name\":\"Netflix\",\"display_priority\":0},{\"logo_path\":\"/skypuy7SXuugIQeYg0IglmzoKaS.png\",\"provider_id\":1899,\"provider_name\":\"HBO
+        Max\",\"display_priority\":43},{\"logo_path\":\"/64fLWeSyZ1KQZhIdvTdy4QHeWty.png\",\"provider_id\":1825,\"provider_name\":\"HBO
+        Max Amazon Channel\",\"display_priority\":64}]},\"SG\":{\"link\":\"https://www.themoviedb.org/tv/1668-friends/watch?locale=SG\",\"flatrate\":[{\"logo_path\":\"/rK1KljqmbvO9HQa1PBFLILWah72.png\",\"provider_id\":8,\"provider_name\":\"Netflix\",\"display_priority\":0},{\"logo_path\":\"/skypuy7SXuugIQeYg0IglmzoKaS.png\",\"provider_id\":1899,\"provider_name\":\"HBO
+        Max\",\"display_priority\":30}]},\"SI\":{\"link\":\"https://www.themoviedb.org/tv/1668-friends/watch?locale=SI\",\"flatrate\":[{\"logo_path\":\"/rK1KljqmbvO9HQa1PBFLILWah72.png\",\"provider_id\":8,\"provider_name\":\"Netflix\",\"display_priority\":0},{\"logo_path\":\"/skypuy7SXuugIQeYg0IglmzoKaS.png\",\"provider_id\":1899,\"provider_name\":\"HBO
+        Max\",\"display_priority\":29}]},\"SK\":{\"link\":\"https://www.themoviedb.org/tv/1668-friends/watch?locale=SK\",\"flatrate\":[{\"logo_path\":\"/rK1KljqmbvO9HQa1PBFLILWah72.png\",\"provider_id\":8,\"provider_name\":\"Netflix\",\"display_priority\":0},{\"logo_path\":\"/skypuy7SXuugIQeYg0IglmzoKaS.png\",\"provider_id\":1899,\"provider_name\":\"HBO
+        Max\",\"display_priority\":38}],\"buy\":[{\"logo_path\":\"/jn6TLbtaTZntTRX9UYucHJvpQx1.png\",\"provider_id\":10,\"provider_name\":\"Amazon
+        Video\",\"display_priority\":46}]},\"SM\":{\"link\":\"https://www.themoviedb.org/tv/1668-friends/watch?locale=SM\",\"flatrate\":[{\"logo_path\":\"/rK1KljqmbvO9HQa1PBFLILWah72.png\",\"provider_id\":8,\"provider_name\":\"Netflix\",\"display_priority\":0}]},\"SN\":{\"link\":\"https://www.themoviedb.org/tv/1668-friends/watch?locale=SN\",\"flatrate\":[{\"logo_path\":\"/rK1KljqmbvO9HQa1PBFLILWah72.png\",\"provider_id\":8,\"provider_name\":\"Netflix\",\"display_priority\":0}]},\"SV\":{\"link\":\"https://www.themoviedb.org/tv/1668-friends/watch?locale=SV\",\"flatrate\":[{\"logo_path\":\"/rK1KljqmbvO9HQa1PBFLILWah72.png\",\"provider_id\":8,\"provider_name\":\"Netflix\",\"display_priority\":0},{\"logo_path\":\"/skypuy7SXuugIQeYg0IglmzoKaS.png\",\"provider_id\":1899,\"provider_name\":\"HBO
+        Max\",\"display_priority\":30}]},\"TC\":{\"link\":\"https://www.themoviedb.org/tv/1668-friends/watch?locale=TC\",\"flatrate\":[{\"logo_path\":\"/rK1KljqmbvO9HQa1PBFLILWah72.png\",\"provider_id\":8,\"provider_name\":\"Netflix\",\"display_priority\":0},{\"logo_path\":\"/skypuy7SXuugIQeYg0IglmzoKaS.png\",\"provider_id\":1899,\"provider_name\":\"HBO
+        Max\",\"display_priority\":10}]},\"TD\":{\"link\":\"https://www.themoviedb.org/tv/1668-friends/watch?locale=TD\",\"flatrate\":[{\"logo_path\":\"/rK1KljqmbvO9HQa1PBFLILWah72.png\",\"provider_id\":8,\"provider_name\":\"Netflix\",\"display_priority\":0}]},\"TH\":{\"link\":\"https://www.themoviedb.org/tv/1668-friends/watch?locale=TH\",\"flatrate\":[{\"logo_path\":\"/rK1KljqmbvO9HQa1PBFLILWah72.png\",\"provider_id\":8,\"provider_name\":\"Netflix\",\"display_priority\":0},{\"logo_path\":\"/skypuy7SXuugIQeYg0IglmzoKaS.png\",\"provider_id\":1899,\"provider_name\":\"HBO
+        Max\",\"display_priority\":29}]},\"TN\":{\"link\":\"https://www.themoviedb.org/tv/1668-friends/watch?locale=TN\",\"flatrate\":[{\"logo_path\":\"/rK1KljqmbvO9HQa1PBFLILWah72.png\",\"provider_id\":8,\"provider_name\":\"Netflix\",\"display_priority\":0}]},\"TR\":{\"link\":\"https://www.themoviedb.org/tv/1668-friends/watch?locale=TR\",\"flatrate\":[{\"logo_path\":\"/rK1KljqmbvO9HQa1PBFLILWah72.png\",\"provider_id\":8,\"provider_name\":\"Netflix\",\"display_priority\":0},{\"logo_path\":\"/ck9ropbn6okqSdtgxGkkvMMgtSe.png\",\"provider_id\":1904,\"provider_name\":\"TV+\",\"display_priority\":10},{\"logo_path\":\"/skypuy7SXuugIQeYg0IglmzoKaS.png\",\"provider_id\":1899,\"provider_name\":\"HBO
+        Max\",\"display_priority\":29}]},\"TT\":{\"link\":\"https://www.themoviedb.org/tv/1668-friends/watch?locale=TT\",\"flatrate\":[{\"logo_path\":\"/rK1KljqmbvO9HQa1PBFLILWah72.png\",\"provider_id\":8,\"provider_name\":\"Netflix\",\"display_priority\":0},{\"logo_path\":\"/skypuy7SXuugIQeYg0IglmzoKaS.png\",\"provider_id\":1899,\"provider_name\":\"HBO
+        Max\",\"display_priority\":12}]},\"TW\":{\"link\":\"https://www.themoviedb.org/tv/1668-friends/watch?locale=TW\",\"flatrate\":[{\"logo_path\":\"/rK1KljqmbvO9HQa1PBFLILWah72.png\",\"provider_id\":8,\"provider_name\":\"Netflix\",\"display_priority\":0},{\"logo_path\":\"/skypuy7SXuugIQeYg0IglmzoKaS.png\",\"provider_id\":1899,\"provider_name\":\"HBO
+        Max\",\"display_priority\":36}]},\"TZ\":{\"link\":\"https://www.themoviedb.org/tv/1668-friends/watch?locale=TZ\",\"flatrate\":[{\"logo_path\":\"/rK1KljqmbvO9HQa1PBFLILWah72.png\",\"provider_id\":8,\"provider_name\":\"Netflix\",\"display_priority\":0}]},\"UA\":{\"link\":\"https://www.themoviedb.org/tv/1668-friends/watch?locale=UA\",\"flatrate\":[{\"logo_path\":\"/skypuy7SXuugIQeYg0IglmzoKaS.png\",\"provider_id\":1899,\"provider_name\":\"HBO
+        Max\",\"display_priority\":17}]},\"UG\":{\"link\":\"https://www.themoviedb.org/tv/1668-friends/watch?locale=UG\",\"flatrate\":[{\"logo_path\":\"/rK1KljqmbvO9HQa1PBFLILWah72.png\",\"provider_id\":8,\"provider_name\":\"Netflix\",\"display_priority\":0}]},\"US\":{\"link\":\"https://www.themoviedb.org/tv/1668-friends/watch?locale=US\",\"flatrate\":[{\"logo_path\":\"/64fLWeSyZ1KQZhIdvTdy4QHeWty.png\",\"provider_id\":1825,\"provider_name\":\"HBO
+        Max Amazon Channel\",\"display_priority\":11},{\"logo_path\":\"/48bVXEIyCLSL9pZUQ7gB9ToyWto.png\",\"provider_id\":2528,\"provider_name\":\"YouTube
+        TV\",\"display_priority\":38},{\"logo_path\":\"/8MX4rbkjJUf2NMb2ZVwHq0IATJf.png\",\"provider_id\":506,\"provider_name\":\"TBS\",\"display_priority\":115},{\"logo_path\":\"/skypuy7SXuugIQeYg0IglmzoKaS.png\",\"provider_id\":1899,\"provider_name\":\"HBO
+        Max\",\"display_priority\":151}],\"buy\":[{\"logo_path\":\"/jn6TLbtaTZntTRX9UYucHJvpQx1.png\",\"provider_id\":10,\"provider_name\":\"Amazon
+        Video\",\"display_priority\":8},{\"logo_path\":\"/qdEGArH3lKfFnAtYXMkSYk5wxuG.png\",\"provider_id\":2,\"provider_name\":\"Apple
+        TV Store\",\"display_priority\":9},{\"logo_path\":\"/aZRENwYILujqs0RVOZutTh0BVGV.png\",\"provider_id\":3,\"provider_name\":\"Google
+        Play Movies\",\"display_priority\":20},{\"logo_path\":\"/wpOt6x0dRxTrIzuBosto4LGd7E9.png\",\"provider_id\":7,\"provider_name\":\"Fandango
+        At Home\",\"display_priority\":37}]},\"UY\":{\"link\":\"https://www.themoviedb.org/tv/1668-friends/watch?locale=UY\",\"flatrate\":[{\"logo_path\":\"/rK1KljqmbvO9HQa1PBFLILWah72.png\",\"provider_id\":8,\"provider_name\":\"Netflix\",\"display_priority\":0},{\"logo_path\":\"/skypuy7SXuugIQeYg0IglmzoKaS.png\",\"provider_id\":1899,\"provider_name\":\"HBO
+        Max\",\"display_priority\":5}]},\"VE\":{\"link\":\"https://www.themoviedb.org/tv/1668-friends/watch?locale=VE\",\"flatrate\":[{\"logo_path\":\"/rK1KljqmbvO9HQa1PBFLILWah72.png\",\"provider_id\":8,\"provider_name\":\"Netflix\",\"display_priority\":0},{\"logo_path\":\"/skypuy7SXuugIQeYg0IglmzoKaS.png\",\"provider_id\":1899,\"provider_name\":\"HBO
+        Max\",\"display_priority\":27}]},\"YE\":{\"link\":\"https://www.themoviedb.org/tv/1668-friends/watch?locale=YE\",\"flatrate\":[{\"logo_path\":\"/rK1KljqmbvO9HQa1PBFLILWah72.png\",\"provider_id\":8,\"provider_name\":\"Netflix\",\"display_priority\":0}]},\"ZA\":{\"link\":\"https://www.themoviedb.org/tv/1668-friends/watch?locale=ZA\",\"flatrate\":[{\"logo_path\":\"/rK1KljqmbvO9HQa1PBFLILWah72.png\",\"provider_id\":8,\"provider_name\":\"Netflix\",\"display_priority\":1}]},\"ZM\":{\"link\":\"https://www.themoviedb.org/tv/1668-friends/watch?locale=ZM\",\"flatrate\":[{\"logo_path\":\"/rK1KljqmbvO9HQa1PBFLILWah72.png\",\"provider_id\":8,\"provider_name\":\"Netflix\",\"display_priority\":0}]},\"ZW\":{\"link\":\"https://www.themoviedb.org/tv/1668-friends/watch?locale=ZW\",\"flatrate\":[{\"logo_path\":\"/rK1KljqmbvO9HQa1PBFLILWah72.png\",\"provider_id\":8,\"provider_name\":\"Netflix\",\"display_priority\":0}]}}},\"translations\":{\"translations\":[{\"iso_3166_1\":\"US\",\"iso_639_1\":\"en\",\"name\":\"English\",\"english_name\":\"English\",\"data\":{\"name\":\"\",\"overview\":\"Six
+        young people from New York City, on their own and struggling to survive in
+        the real world, find the companionship, comfort and support they get from
+        each other to be the perfect antidote to the pressures of life.\",\"homepage\":\"\",\"tagline\":\"I'll
+        be there for you.\"}},{\"iso_3166_1\":\"RU\",\"iso_639_1\":\"ru\",\"name\":\"P\u0443\u0441\u0441\u043A\u0438\u0439\",\"english_name\":\"Russian\",\"data\":{\"name\":\"\u0414\u0440\u0443\u0437\u044C\u044F\",\"overview\":\"\u0413\u043B\u0430\u0432\u043D\u044B\u0435
+        \u0433\u0435\u0440\u043E\u0438 \u2013 \u0448\u0435\u0441\u0442\u0435\u0440\u043E
+        \u0434\u0440\u0443\u0437\u0435\u0439 \u2013 \u0420\u0435\u0439\u0447\u0435\u043B,
+        \u041C\u043E\u043D\u0438\u043A\u0430, \u0424\u0438\u0431\u0438, \u0414\u0436\u043E\u0443\u0438,
+        \u0427\u0435\u043D\u0434\u043B\u0435\u0440 \u0438 \u0420\u043E\u0441\u0441.
+        \u0422\u0440\u0438 \u0434\u0435\u0432\u0443\u0448\u043A\u0438 \u0438 \u0442\u0440\u0438
+        \u043F\u0430\u0440\u043D\u044F, \u043A\u043E\u0442\u043E\u0440\u044B\u0435
+        \u0434\u0440\u0443\u0436\u0430\u0442, \u0436\u0438\u0432\u0443\u0442 \u043F\u043E
+        \u0441\u043E\u0441\u0435\u0434\u0441\u0442\u0432\u0443, \u0432\u043C\u0435\u0441\u0442\u0435
+        \u0443\u0431\u0438\u0432\u0430\u044E\u0442 \u0432\u0440\u0435\u043C\u044F
+        \u0438 \u043F\u0440\u043E\u0442\u0438\u0432\u043E\u0441\u0442\u043E\u044F\u0442
+        \u0436\u0435\u0441\u0442\u043E\u043A\u043E\u0439 \u0440\u0435\u0430\u043B\u044C\u043D\u043E\u0441\u0442\u0438,
+        \u0434\u0435\u043B\u044F\u0442\u0441\u044F \u0441\u0432\u043E\u0438\u043C\u0438
+        \u0441\u0435\u043A\u0440\u0435\u0442\u0430\u043C\u0438 \u0438 \u0438\u043D\u043E\u0433\u0434\u0430
+        \u043E\u0447\u0435\u043D\u044C \u0441\u0438\u043B\u044C\u043D\u043E \u0432\u043B\u044E\u0431\u043B\u044F\u044E\u0442\u0441\u044F.\",\"homepage\":\"\",\"tagline\":\"\"}},{\"iso_3166_1\":\"DE\",\"iso_639_1\":\"de\",\"name\":\"Deutsch\",\"english_name\":\"German\",\"data\":{\"name\":\"\",\"overview\":\"Ross,
+        Rachel,  Monica,  Chandler und Joey sind beste Freunde. Ob bei regelm\xE4\xDFigen
+        Treffen im Caf\xE9 Central Perk oder in der WG mit den lilafarbenen W\xE4nden,
+        gemeinsam wird getratscht, gestritten und gelacht. Dabei ergeben sich im Laufe
+        der Zeit immer wieder auch amour\xF6se Verbindungen in und au\xDFerhalb der
+        Gruppe, die zu Konflikten, aber auch zu herrlich romantischen Momenten f\xFChren.
+        \",\"homepage\":\"\",\"tagline\":\"\"}},{\"iso_3166_1\":\"HU\",\"iso_639_1\":\"hu\",\"name\":\"Magyar\",\"english_name\":\"Hungarian\",\"data\":{\"name\":\"J\xF3bar\xE1tok\",\"overview\":\"A
+        sorozat hat, a h\xFAszas \xE9veiben j\xE1r\xF3 fiatal (h\xE1rom f\xE9rfi \xE9s
+        h\xE1rom n\u0151) mindennapjait k\xF6veti nyomon. Rachel Green elk\xE9nyeztetett
+        \\\"apuka-kisl\xE1nya\\\"; Monica Geller k\xE9nyszeresen rend- \xE9s tisztas\xE1gm\xE1ni\xE1s
+        s\xE9f; Chandler Bing viccel\u0151d\u0151 okostoj\xE1s, a szerelemben szerencs\xE9tlen
+        irodakukac; Joey Tribbiani szexm\xE1ni\xE1s, gyerekded sz\xEDn\xE9sz; Ross
+        Geller elv\xE1lt, str\xE9ber paleontol\xF3gus, Phoebe Buffay pedig sz\xF3rakozott
+        hippi, massz\u0151z, \xE9nekesn\u0151 \xE9s dalsz\xF6veg\xEDr\xF3.\",\"homepage\":\"\",\"tagline\":\"\"}},{\"iso_3166_1\":\"FR\",\"iso_639_1\":\"fr\",\"name\":\"Fran\xE7ais\",\"english_name\":\"French\",\"data\":{\"name\":\"\",\"overview\":\"Les
+        p\xE9rip\xE9ties de 6 jeunes newyorkais li\xE9s par une profonde amiti\xE9.
+        Entre amour, travail, famille, ils partagent leurs bonheurs et leurs soucis
+        au Central Perk, leur caf\xE9 favori...\",\"homepage\":\"\",\"tagline\":\"Je
+        serai l\xE0 pour toi\"}},{\"iso_3166_1\":\"ES\",\"iso_639_1\":\"es\",\"name\":\"Espa\xF1ol\",\"english_name\":\"Spanish\",\"data\":{\"name\":\"\",\"overview\":\"Las
+        aventuras de seis j\xF3venes neoyorquinos unidos por una divertida amistad.
+        Entre el amor, el trabajo y la familia, comparten sus alegr\xEDas y preocupaciones
+        en el Central Perk, su caf\xE9 favorito.\",\"homepage\":\"\",\"tagline\":\"Estar\xE9
+        ah\xED para ti.\"}},{\"iso_3166_1\":\"PT\",\"iso_639_1\":\"pt\",\"name\":\"Portugu\xEAs\",\"english_name\":\"Portuguese\",\"data\":{\"name\":\"\",\"overview\":\"Ross,
+        Rachel, M\xF4nica, Chandler, Joey e Phoebe formam um grupo de seis amigos
+        que lutam para se sobressair e progredir na competitiva vida de Manhattan.
+        Seu humor inteligente e apoio m\xFAtuo incondicional fazem com sua amizade
+        seja cada vez mais forte, superando assim todos os obst\xE1culos que a vida
+        lhes apresenta. Trabalho, fam\xEDlia, responsabilidade, dinheiro, sexo, compromisso
+        e, sobretudo, amor e amizade, s\xE3o alguns dos temas que preocupam e, \xE1s
+        vezes, divertem esses personagens. N\xE3o foi \xE0 toa que o sof\xE1 do Central
+        Perk, o caf\xE9 onde se re\xFAnem para conversar, foi trocado duas vezes por
+        excesso de uso. Esta s\xE9rie foi filmada por dez temporadas, conquistando
+        um sucesso ap\xF3s o outro. Sua trilha sonora promocional, \\\"I'll Be There
+        for You\\\" (Rembrandts), \xE9 t\xE3o famosa quanto o programa, pois a sua
+        mensagem e o refr\xE3o definem perfeitamente o significado da exist\xEAncia
+        da s\xE9rie.\",\"homepage\":\"\",\"tagline\":\"\"}},{\"iso_3166_1\":\"BG\",\"iso_639_1\":\"bg\",\"name\":\"\u0431\u044A\u043B\u0433\u0430\u0440\u0441\u043A\u0438
+        \u0435\u0437\u0438\u043A\",\"english_name\":\"Bulgarian\",\"data\":{\"name\":\"\u041F\u0440\u0438\u044F\u0442\u0435\u043B\u0438\",\"overview\":\"\u041A\u043E\u043C\u043F\u0430\u043D\u0438\u044F\u0442\u0430
+        \u043E\u0442 \u043F\u0440\u0438\u044F\u0442\u0435\u043B\u0438 \u0432\u043A\u043B\u044E\u0447\u0432\u0430:
+        \u041C\u043E\u043D\u0438\u043A\u0430 (\u0433\u043E\u0442\u0432\u0430\u0447
+        \u0432 \u041C\u0430\u043D\u0445\u0430\u0442\u044A\u043D), \u0424\u0438\u0439\u0431\u0438
+        (\u0431\u0438\u0432\u0448\u0430 \u0441\u044A\u043A\u0432\u0430\u0440\u0442\u0438\u0440\u0430\u043D\u0442\u043A\u0430
+        \u043D\u0430 \u041C\u043E\u043D\u0438\u043A\u0430), \u0420\u0435\u0439\u0447\u044A\u043B
+        (\u0440\u0430\u0437\u0433\u043B\u0435\u0437\u0435\u043D\u0430\u0442\u0430
+        \u0431\u043E\u0433\u0430\u0442\u0430\u0448\u043A\u0430, \u043A\u043E\u044F\u0442\u043E
+        \u0432\u0435\u0447\u0435 \u0441\u0435 \u0441\u043F\u0440\u0430\u0432\u044F
+        \u0441\u0430\u043C\u0430 \u0441 \u0436\u0438\u0432\u043E\u0442\u0430) \u0420\u043E\u0441
+        (\u0431\u0440\u0430\u0442\u044A\u0442 \u043D\u0430 \u041C\u043E\u043D\u0438\u043A\u0430,
+        \u0442\u0430\u0439\u043D\u043E \u0432\u043B\u044E\u0431\u0435\u043D \u0432
+        \u0420\u0435\u0439\u0447\u044A\u043B), \u0414\u0436\u043E\u0443\u0438 \u0438
+        \u0427\u0430\u043D\u0434\u043B\u044A\u0440 (\u0430\u043A\u0442\u044C\u043E\u0440,
+        \u043F\u0440\u0438\u0441\u0442\u0440\u0430\u0441\u0442\u0435\u043D \u043A\u044A\u043C
+        \u0436\u0435\u043D\u0438\u0442\u0435).\_\u0421\u0435\u0440\u0438\u0430\u043B\u044A\u0442
+        \u043F\u0440\u043E\u0441\u043B\u0435\u0434\u044F\u0432\u0430 \u0435\u0436\u0435\u0434\u043D\u0435\u0432\u0438\u0435\u0442\u043E
+        \u043D\u0430 \u0442\u0435\u0437\u0438 \u0448\u0435\u0441\u0442 \u0433\u0435\u0440\u043E\u044F,
+        \u0441\u044A\u0449\u043E \u043A\u0430\u043A\u0442\u043E \u0440\u0430\u0437\u0432\u0438\u0442\u0438\u0435\u0442\u043E
+        \u043D\u0430 \u0442\u0435\u0445\u043D\u0438\u0442\u0435 \u043E\u0442\u043D\u043E\u0448\u0435\u043D\u0438\u044F
+        \u0438 \u043D\u0430 \u043F\u0440\u043E\u0444\u0435\u0441\u0438\u043E\u043D\u0430\u043B\u043D\u0438\u044F
+        \u0438 \u043B\u0438\u0447\u043D\u0438\u044F \u0438\u043C \u0436\u0438\u0432\u043E\u0442,
+        \u0441\u044A\u0441 \u0441\u0432\u043E\u044F\u0442\u0430 \u0441\u043C\u0435\u0441\u0438\u0446\u0430
+        \u043E\u0442 \u0440\u0430\u0434\u043E\u0441\u0442\u0438 \u0438 \u0440\u0430\u0437\u043E\u0447\u0430\u0440\u043E\u0432\u0430\u043D\u0438\u044F.\",\"homepage\":\"\",\"tagline\":\"\u0429\u0435
+        \u0431\u044A\u0434\u0435 \u0434\u043E \u0442\u0435\u0431\"}},{\"iso_3166_1\":\"IT\",\"iso_639_1\":\"it\",\"name\":\"Italiano\",\"english_name\":\"Italian\",\"data\":{\"name\":\"\",\"overview\":\"Una
+        delle commedie televisive pi\xF9 amate di sempre su un gruppo di sei amici
+        trentenni, la trama si svolge prevalentemente in due appartamenti e un Coffee-Bar:
+        Monica, Rachel, Phoebe, Chandler, Ross e Joey condividono sogni, amori, delusioni
+        e speranze fra gag esilaranti e battute dal ritmo serratissimo.\",\"homepage\":\"\",\"tagline\":\"\"}},{\"iso_3166_1\":\"NL\",\"iso_639_1\":\"nl\",\"name\":\"Nederlands\",\"english_name\":\"Dutch\",\"data\":{\"name\":\"Friends\",\"overview\":\"Friends
+        gaat over het dagelijks leven van zes vrienden in New York. Monica is de nette
+        en georganiseerde zus van paleontoloog Ross. De mooie Rachel is de prinses
+        van het stel en brengt het hoofd van Ross telkens weer op hol. Chandler is
+        een oud-studiegenoot van Ross, Phoebe is een excentriekeling en Joey wil heel
+        graag een beroemd acteur worden.\",\"homepage\":\"\",\"tagline\":\"\"}},{\"iso_3166_1\":\"CZ\",\"iso_639_1\":\"cs\",\"name\":\"\u010Cesk\xFD\",\"english_name\":\"Czech\",\"data\":{\"name\":\"P\u0159\xE1tel\xE9\",\"overview\":\"Chytr\xE1
+        a sofistikovan\xE1 komedie nab\xEDz\xED vesel\xFD pohled na \xFAzkosti a absurdity
+        p\u0159\xE1telstv\xED, kari\xE9r a rand\u011Bn\xED \u0161estice bl\xEDzk\xFDch
+        p\u0159\xE1tel \u017Eij\xEDc\xEDch v New Yorku.\",\"homepage\":\"\",\"tagline\":\"\"}},{\"iso_3166_1\":\"GR\",\"iso_639_1\":\"el\",\"name\":\"\u03B5\u03BB\u03BB\u03B7\u03BD\u03B9\u03BA\u03AC\",\"english_name\":\"Greek\",\"data\":{\"name\":\"\u03A4\u03B1
+        \u03A6\u03B9\u03BB\u03B1\u03C1\u03AC\u03BA\u03B9\u03B1\",\"overview\":\"\u0397
+        \u03B5\u03C0\u03B9\u03C4\u03C5\u03C7\u03B7\u03BC\u03AD\u03BD\u03B7 \u03C3\u03B5\u03B9\u03C1\u03AC
+        \u03B1\u03BA\u03BF\u03BB\u03BF\u03C5\u03B8\u03B5\u03AF \u03C4\u03B9\u03C2
+        \u03C0\u03B5\u03C1\u03B9\u03C0\u03AD\u03C4\u03B5\u03B9\u03B5\u03C2 \u03AD\u03BE\u03B9
+        20\u03AC\u03C1\u03B7\u03B4\u03C9\u03BD \u03C6\u03AF\u03BB\u03C9\u03BD, \u03BA\u03B1\u03B8\u03CE\u03C2
+        \u03B1\u03BD\u03C4\u03B9\u03BC\u03B5\u03C4\u03C9\u03C0\u03AF\u03B6\u03BF\u03C5\u03BD
+        \u03BA\u03B1\u03B8\u03B7\u03BC\u03B5\u03C1\u03B9\u03BD\u03AC \u03C0\u03C1\u03BF\u03B2\u03BB\u03AE\u03BC\u03B1\u03C4\u03B1
+        \u03C3\u03C4\u03B7 \u03B4\u03BF\u03C5\u03BB\u03B5\u03B9\u03AC, \u03C4\u03B7
+        \u03B6\u03C9\u03AE \u03BA\u03B1\u03B9 \u03C4\u03BF\u03BD \u03AD\u03C1\u03C9\u03C4\u03B1
+        \u03C3\u03C4\u03BF \u039C\u03B1\u03BD\u03C7\u03AC\u03C4\u03B1\u03BD \u03C4\u03BF\u03C5
+        '90.\",\"homepage\":\"\",\"tagline\":\"\u03B8\u03B1 \u03B5\u03B9\u03BC\u03B1\u03B9
+        \u03B5\u03BA\u03B5\u03B9 \u03B3\u03B9\u03B1 \u03C3\u03B5\u03BD\u03B1\"}},{\"iso_3166_1\":\"SK\",\"iso_639_1\":\"sk\",\"name\":\"Sloven\u010Dina\",\"english_name\":\"Slovak\",\"data\":{\"name\":\"Priatelia\",\"overview\":\"Ponorte
+        sa do s\u0155dc a mysl\xED \u0161estice priate\u013Eov \u017Eij\xFAcich v
+        New Yorku, sk\xFAmaj\xFAcich \xFAzkosti a absurdity skuto\u010Dn\xE9 dospelosti.
+        Tento sofistikovan\xFD kultov\xFD seri\xE1l pon\xFAka vesel\xFD poh\u013Ead
+        na randenie a pr\xE1cu vo ve\u013Ekomeste. Ako si Rachel, Monica, Phoebe,
+        Joey, Chandler a Ross dobre uvedomuj\xFA, h\u013Eadanie \u0161\u0165astia
+        \u010Dasto zdanlivo prin\xE1\u0161a ove\u013Ea viac ot\xE1zok ne\u017E odpoved\xED.
+        K\xFDm sa sna\u017Eia dosiahnu\u0165 vlastn\xE9ho naplnenia, staraj\xFA sa
+        jeden o druh\xE9ho v tejto vzru\u0161uj\xFAcej dobe, kedy je mo\u017En\xE9
+        \xFAplne v\u0161etko - k\xFDm m\xE1te priate\u013Eov.\",\"homepage\":\"\",\"tagline\":\"\"}},{\"iso_3166_1\":\"IL\",\"iso_639_1\":\"he\",\"name\":\"\u05E2\u05B4\u05D1\u05B0\u05E8\u05B4\u05D9\u05EA\",\"english_name\":\"Hebrew\",\"data\":{\"name\":\"\u05D7\u05D1\u05E8\u05D9\u05DD\",\"overview\":\"\u05E9\u05D9\u05E9\u05D4
+        \u05E6\u05E2\u05D9\u05E8\u05D9\u05DD \u05E9\u05D2\u05E8\u05D9\u05DD \u05D9\u05D7\u05D3
+        \u05D5\u05E7\u05E8\u05D5\u05D1 \u05DE\u05D0\u05D5\u05D3 (\u05DC\u05E4\u05E2\u05DE\u05D9\u05DD
+        \u05E7\u05E8\u05D5\u05D1 \u05DE\u05D3\u05D9). \u05DE\u05D7\u05E4\u05E9\u05D9\u05DD
+        \u05D9\u05E6\u05D9\u05D1\u05D5\u05EA \u05D0\u05D1\u05DC \u05DE\u05E4\u05D7\u05D3\u05D9\u05DD
+        \u05DE\u05DE\u05D7\u05D5\u05D9\u05D1\u05D5\u05EA, \u05DE\u05D7\u05E4\u05E9\u05D9\u05DD
+        \u05D1\u05E0\u05D9 \u05D6\u05D5\u05D2 \u05D0\u05D1\u05DC \u05E4\u05D5\u05D7\u05D3\u05D9\u05DD
+        \u05DE\u05E7\u05E9\u05E8. \u05E1\u05D3\u05E8\u05D4 \u05E2\u05DC \u05D0\u05D4\u05D1\u05D4,
+        \u05E1\u05E7\u05E1, \u05E7\u05E8\u05D9\u05D9\u05E8\u05D4 \u05D5\u05D4\u05DB\u05DC
+        \u05D1\u05E9\u05DC\u05D1 \u05D4\u05E7\u05E1\u05D5\u05DD \u05E9\u05DC \u05D4\u05D7\u05D9\u05D9\u05DD,
+        \u05D1\u05D5 \u05D4\u05DB\u05DC \u05E2\u05D5\u05D3 \u05D0\u05E4\u05E9\u05E8\u05D9.
+        \u05DB\u05E9\u05D0\u05EA\u05D4 \u05E8\u05D5\u05D5\u05E7 \u05E6\u05E2\u05D9\u05E8
+        \u05D1\u05EA\u05E4\u05D5\u05D7 \u05D4\u05D2\u05D3\u05D5\u05DC \u05D4\u05D7\u05D1\u05E8\u05D9\u05DD
+        \u05E9\u05DC\u05DA \u05D4\u05DD \u05D4\u05DE\u05E9\u05E4\u05D7\u05D4 \u05E9\u05DC\u05DA.
+        \u05DE\u05E2\u05DC \u05DC\u05DB\u05DC \u05D6\u05D5\u05D4\u05D9 \u05E1\u05D3\u05E8\u05D4
+        \u05E2\u05DC \u05D7\u05D1\u05E8\u05D5\u05EA. \\\"\u05D7\u05D1\u05E8\u05D9\u05DD\\\",
+        \u05D6\u05D5\u05DB\u05EA \u05E4\u05E8\u05E1\u05D9 \u05D4\u05D0\u05DE\u05D9
+        \u05D5\u05DE\u05D5\u05E2\u05DE\u05D3\u05EA \u05DC\u05E4\u05E8\u05E1 \u05D2\u05DC\u05D5\u05D1\u05D5\u05E1
+        \u05D4\u05D6\u05D4\u05D1.\",\"homepage\":\"\",\"tagline\":\"\u05D0\u05E0\u05D9
+        \u05D0\u05D4\u05D9\u05D4 \u05E9\u05DD \u05D1\u05E9\u05D1\u05D9\u05DC\u05DA...\"}},{\"iso_3166_1\":\"DK\",\"iso_639_1\":\"da\",\"name\":\"Dansk\",\"english_name\":\"Danish\",\"data\":{\"name\":\"Venner\",\"overview\":\"Sitcom-hittet
+        f\xF8lger de sjove genvordigheder for seks venner i tyverne, mens de styrer
+        klar af problemer med arbejdet, livet og k\xE6rligheden p\xE5 90'ernes Manhattan.\",\"homepage\":\"\",\"tagline\":\"\"}},{\"iso_3166_1\":\"JP\",\"iso_639_1\":\"ja\",\"name\":\"\u65E5\u672C\u8A9E\",\"english_name\":\"Japanese\",\"data\":{\"name\":\"\u30D5\u30EC\u30F3\u30BA\",\"overview\":\"1990\u5E74\u4EE3\u306E\u30DE\u30F3\u30CF\u30C3\u30BF\u30F3\u304C\u821E\u53F0\u306E\u3053\u306E\u5927\u30D2\u30C3\u30C8\u30B3\u30E1\u30C7\u30A3\u3067\u306F\u3001\u4ED5\u4E8B\u3001\u79C1\u751F\u6D3B\u3001\u604B\u611B\u306E\u843D\u3068\u3057\u7A74\u3092\u907F\u3051\u306A\u304C\u3089\u300120\u4EE3\u524D\u5F8C\u306E6\u4EBA\u304C\u6109\u5FEB\u306A\u4E8B\u4EF6\u3092\u7E70\u308A\u5E83\u3052\u308B\u3002\",\"homepage\":\"\",\"tagline\":\"\"}},{\"iso_3166_1\":\"PL\",\"iso_639_1\":\"pl\",\"name\":\"Polski\",\"english_name\":\"Polish\",\"data\":{\"name\":\"Przyjaciele\",\"overview\":\"Przyjaciele
+        to ameryka\u0144ski sitcom stworzony przez Davida Crane\u2019a i Mart\u0119
+        Kauffman. Serial by\u0142 nadawany od  22 wrze\u015Bnia 1994 do 6 maja 2004
+        i opowiada historie grupy sze\u015Bciu przyjaci\xF3\u0142 mieszkaj\u0105cych
+        i pracuj\u0105cych  w Nowym Jorku.\",\"homepage\":\"\",\"tagline\":\"\"}},{\"iso_3166_1\":\"CN\",\"iso_639_1\":\"zh\",\"name\":\"\u666E\u901A\u8BDD\",\"english_name\":\"Mandarin\",\"data\":{\"name\":\"\u8001\u53CB\u8BB0\",\"overview\":\"\u516D\u4F4D\u597D\u53CB\u751F\u6D3B\u5728\u7EBD\u7EA6\uFF0C\u5171\u540C\u7ECF\u5386\u7231\u60C5\u3001\u4E8B\u4E1A\u3001\u5BB6\u5EAD\u4E0E\u53CB\u60C5\u4E2D\u7684\u79CD\u79CD\u53D8\u5316\uFF0C\u5728\u76F8\u4E92\u966A\u4F34\u4E2D\u5EA6\u8FC7\u4EBA\u751F\u7684\u91CD\u8981\u9636\u6BB5\u3002\",\"homepage\":\"\",\"tagline\":\"\"}},{\"iso_3166_1\":\"RO\",\"iso_639_1\":\"ro\",\"name\":\"Rom\xE2n\u0103\",\"english_name\":\"Romanian\",\"data\":{\"name\":\"Prietenii
+        t\u0103i\",\"overview\":\"Un sitcom de senza\u021Bie cu p\u0103\u021Baniile
+        amuzante a \u0219ase tineri amici care au de \xEEnfruntat greut\u0103\u021Bile
+        ce apar \xEEn munc\u0103, via\u021B\u0103 \u0219i iubire, \xEEn Manhattan-ul
+        anilor '90.\",\"homepage\":\"\",\"tagline\":\"\"}},{\"iso_3166_1\":\"HR\",\"iso_639_1\":\"hr\",\"name\":\"Hrvatski\",\"english_name\":\"Croatian\",\"data\":{\"name\":\"Prijatelji\",\"overview\":\"Radnja
+        serije prati \u017Eivote, me\u0111usobne odnose, ljubavi i humoristi\u010Dne
+        situacije \u0161estero prijatelja - Rachel, Phoebe, Monice, Rossa, Chandlera
+        i Joeya.\",\"homepage\":\"\",\"tagline\":\"\"}},{\"iso_3166_1\":\"BS\",\"iso_639_1\":\"bs\",\"name\":\"Bosanski\",\"english_name\":\"Bosnian\",\"data\":{\"name\":\"\",\"overview\":\"Na\u0161i
+        junaci serije (Rachel, Phoebe, Monica, Ross, Chandler i Joey) \u017Eive u
+        New Yorku, gdje se odvija velik dio radnje. Naj\u010De\u0161\u0107e lokacije
+        su dva stana u kojima junaci \u017Eive. Ve\u0107i dio radnje odvija se i u
+        kafi\u0107u \u201CCentral Perk\u201D, a periodi\u010Dno se ubacuju Rossov
+        i Phoebein stan te bezbroj jednokratnih lokacija...\",\"homepage\":\"\",\"tagline\":\"\"}},{\"iso_3166_1\":\"TR\",\"iso_639_1\":\"tr\",\"name\":\"T\xFCrk\xE7e\",\"english_name\":\"Turkish\",\"data\":{\"name\":\"S\u0131k\u0131
+        Dostlar\",\"overview\":\"1990'lar\u0131n Manhattan'\u0131nda i\u015F hayat\u0131n\u0131n,
+        a\u015Fk\u0131n ve g\xFCndelik ya\u015Fam\u0131n zorluklar\u0131yla u\u011Fra\u015Fan
+        20'li ya\u015Flarda \xFC\xE7\xFC kad\u0131n, \xFC\xE7\xFC erkek alt\u0131
+        ki\u015Filik yak\u0131n arkada\u015F grubunun komik maceralar\u0131.\",\"homepage\":\"\",\"tagline\":\"\"}},{\"iso_3166_1\":\"SE\",\"iso_639_1\":\"sv\",\"name\":\"svenska\",\"english_name\":\"Swedish\",\"data\":{\"name\":\"V\xE4nner\",\"overview\":\"V\xE4nner
+        handlar om Monica, Rachel, Phoebe, Ross, Chandler och Joey \u2013 sex personer
+        som bor p\xE5 Manhattan i New York \u2013 och deras f\xF6rh\xE5llanden, deras
+        lycka, sorg och allt d\xE4remellan.\",\"homepage\":\"\",\"tagline\":\"\"}},{\"iso_3166_1\":\"UA\",\"iso_639_1\":\"uk\",\"name\":\"\u0423\u043A\u0440\u0430\u0457\u043D\u0441\u044C\u043A\u0438\u0439\",\"english_name\":\"Ukrainian\",\"data\":{\"name\":\"\u0414\u0440\u0443\u0437\u0456\",\"overview\":\"\u0423
+        \u0446\u0435\u043D\u0442\u0440\u0456 \u043F\u043E\u0434\u0456\u0439 \u043E\u043F\u0438\u043D\u044F\u044E\u0442\u044C\u0441\u044F
+        \u043D\u0430\u0439\u043A\u0440\u0430\u0449\u0456 \u0434\u0440\u0443\u0437\u0456
+        \u2014 \u041C\u043E\u043D\u0456\u043A\u0430, \u0420\u0435\u0439\u0447\u0435\u043B,
+        \u0424\u0456\u0431\u0456, \u0414\u0436\u043E\u0457, \u0420\u043E\u0441\u0441
+        \u0456 \u0427\u0435\u043D\u0434\u043B\u0435\u0440. \u0428\u0435\u0441\u0442\u0435\u0440\u043E
+        \u0433\u0435\u0440\u043E\u0457\u0432 \u0436\u0438\u0432\u0443\u0442\u044C
+        \u043D\u0435\u043F\u043E\u0434\u0430\u043B\u0456\u043A \u043E\u0434\u043D\u0435
+        \u0432\u0456\u0434 \u043E\u0434\u043D\u043E\u0433\u043E, \u0440\u0430\u0437\u043E\u043C
+        \u043F\u0440\u043E\u0432\u043E\u0434\u044F\u0442\u044C \u0432\u0456\u043B\u044C\u043D\u0438\u0439
+        \u0447\u0430\u0441 \u0456 \u043D\u0430\u043C\u0430\u0433\u0430\u044E\u0442\u044C\u0441\u044F
+        \u043F\u0435\u0440\u0435\u0436\u0438\u0442\u0438 \u0442\u0440\u0443\u0434\u043D\u043E\u0449\u0456,
+        \u0449\u043E \u0432\u0438\u043D\u0438\u043A\u0430\u044E\u0442\u044C. \u0412\u043E\u043D\u0438
+        \u0434\u0456\u043B\u044F\u0442\u044C\u0441\u044F \u0441\u0432\u043E\u0457\u043C\u0438
+        \u0442\u0430\u0454\u043C\u043D\u0438\u0446\u044F\u043C\u0438 \u0442\u0430
+        \u0432\u043B\u0430\u0448\u0442\u043E\u0432\u0443\u044E\u0442\u044C \u043E\u0441\u043E\u0431\u0438\u0441\u0442\u0435
+        \u0436\u0438\u0442\u0442\u044F.\",\"homepage\":\"\",\"tagline\":\"\"}},{\"iso_3166_1\":\"MX\",\"iso_639_1\":\"es\",\"name\":\"Espa\xF1ol\",\"english_name\":\"Spanish\",\"data\":{\"name\":\"\",\"overview\":\"\\\"Friends\\\"
+        narra las aventuras y desventuras de seis j\xF3venes de Nueva York. Rachel
+        (Jennifer Aniston), Monica (Courteney Cox), Phoebe (Lisa Kudrow), Ross (David
+        Schwimmer), Chandler (Matthew Perry) y Joey (Matt LeBlanc) forman una unida
+        pandilla de amigos que viven en Manhattan y que suelen reunirse en sus apartamentos
+        o en su bar habitual, el Central Perk. A pesar de los numerosos cambios que
+        se producen en sus vidas, su amistad es inquebrantable en la dura batalla
+        por salir adelante en sus periplos profesionales y personales.\",\"homepage\":\"\",\"tagline\":\"\"}},{\"iso_3166_1\":\"BR\",\"iso_639_1\":\"pt\",\"name\":\"Portugu\xEAs\",\"english_name\":\"Portuguese\",\"data\":{\"name\":\"\",\"overview\":\"Seis
+        jovens s\xE3o unidos por la\xE7os familiares, rom\xE2nticos e, principalmente,
+        de amizade, enquanto tentam vingar em Nova York.\",\"homepage\":\"\",\"tagline\":\"Eu
+        estarei l\xE1 para voc\xEA\"}},{\"iso_3166_1\":\"KR\",\"iso_639_1\":\"ko\",\"name\":\"\uD55C\uAD6D\uC5B4/\uC870\uC120\uB9D0\",\"english_name\":\"Korean\",\"data\":{\"name\":\"\uD504\uB80C\uC988\",\"overview\":\"90\uB144\uB300
+        \uB274\uC695\uC758 \uCCAD\uCD98, \uC5B4\uCA4C\uBA74 \uC624\uB298\uC744 \uC0B4\uC544\uAC00\uB294
+        \uC6B0\uB9AC \uBAA8\uB450\uC758 \uC774\uC57C\uAE30! \uAE68\uC54C \uC6C3\uC74C\uACFC
+        \uCC21\uD55C \uAC10\uB3D9\uC774 \uD568\uAED8\uD558\uB294 \uC5EC\uC12F \uCE5C\uAD6C\uC758
+        \uC88C\uCDA9\uC6B0\uB3CC \uC131\uC7A5\uAE30\uAC00 \uB9E8\uD574\uD2BC \uD55C\uBCF5\uD310\uC5D0\uC11C
+        \uC9C0\uAE08 \uD3BC\uCCD0\uC9C4\uB2E4.\",\"homepage\":\"\",\"tagline\":\"\"}},{\"iso_3166_1\":\"IN\",\"iso_639_1\":\"hi\",\"name\":\"\u0939\u093F\u0928\u094D\u0926\u0940\",\"english_name\":\"Hindi\",\"data\":{\"name\":\"\u0926\u094B\u0938\u094D\u0924\",\"overview\":\"\u092E\u0948\u0928\u0939\u091F\u094D\u091F\u0928
+        \u092E\u0947\u0902 \u0915\u093E\u092E, \u091C\u0940\u0935\u0928 \u0914\u0930
+        \u092A\u094D\u092F\u093E\u0930 \u0915\u0947 \u0928\u0941\u0915\u0938\u093E\u0928
+        \u0915\u094B \u0928\u0947\u0935\u093F\u0917\u0947\u091F \u0915\u0930\u0924\u0947
+        \u0939\u0941\u090F \u0926\u094B\u0938\u094D\u0924\u094B\u0902 \u0915\u0947
+        \u090F\u0915 \u0938\u092E\u0942\u0939 \u0915\u0947 \u0926\u0941\u0938\u094D\u0938\u093E\u0939\u0938\u0964\",\"homepage\":\"\",\"tagline\":\"\"}},{\"iso_3166_1\":\"RS\",\"iso_639_1\":\"sr\",\"name\":\"Srpski\",\"english_name\":\"Serbian\",\"data\":{\"name\":\"\u041F\u0440\u0438\u0458\u0430\u0442\u0435\u0459\u0438\",\"overview\":\"\u041D\u0435\u0441\u0440\u0435\u045B\u0435
+        \u0433\u0440\u0443\u043F\u0435 \u043F\u0440\u0438\u0458\u0430\u0442\u0435\u0459\u0430
+        \u0434\u043E\u043A \u0441\u0435 \u043A\u0440\u0435\u045B\u0443 \u043A\u0440\u043E\u0437
+        \u0437\u0430\u043C\u043A\u0435 \u043F\u043E\u0441\u043B\u0430, \u0436\u0438\u0432\u043E\u0442\u0430
+        \u0438 \u0459\u0443\u0431\u0430\u0432\u0438 \u043D\u0430 \u041C\u0435\u043D\u0445\u0435\u0442\u043D\u0443.\",\"homepage\":\"\",\"tagline\":\"\u0411\u0438\u045B\u0443
+        \u0442\u0443 \u0437\u0430 \u0442\u0435\u0431\u0435.\"}},{\"iso_3166_1\":\"TW\",\"iso_639_1\":\"zh\",\"name\":\"\u666E\u901A\u8BDD\",\"english_name\":\"Mandarin\",\"data\":{\"name\":\"\u516D\u4EBA\u884C\",\"overview\":\"\u9019\u90E8\u5927\u53D7\u6B61\u8FCE\u7684\u60C5\u5883\u559C\u5287\u63CF\u8FF0\u516D\u4F4D
+        20 \u591A\u6B72\u7684\u646F\u53CB\uFF0C\u5728 1990 \u5E74\u4EE3\u7684\u66FC\u54C8\u9813\u906D\u9047\u5DE5\u4F5C\u3001\u751F\u6D3B\u53CA\u611B\u60C5\u7684\u56F0\u5883\u6642\uFF0C\u6ECB\u751F\u7684\u6B61\u7B11\u518F\u4E8B\u3002\",\"homepage\":\"\",\"tagline\":\"\"}},{\"iso_3166_1\":\"FI\",\"iso_639_1\":\"fi\",\"name\":\"suomi\",\"english_name\":\"Finnish\",\"data\":{\"name\":\"Frendit\",\"overview\":\"Tilannekomediasarja
+        seuraa kuuden reilun parikymppisen yst\xE4v\xE4n koettelemuksia heid\xE4n
+        navigoidessaan ty\xF6n, el\xE4m\xE4n ja rakkauden karikkojen l\xE4pi 1990-luvun
+        Manhattanilla.\",\"homepage\":\"\",\"tagline\":\"\"}},{\"iso_3166_1\":\"IR\",\"iso_639_1\":\"fa\",\"name\":\"\u0641\u0627\u0631\u0633\u06CC\",\"english_name\":\"Persian\",\"data\":{\"name\":\"\u062F\u0648\u0633\u062A\u0627\u0646\",\"overview\":\"\u0633\u0631\u06CC\u0627\u0644
+        \u062F\u0648\u0633\u062A\u0627\u0646 \u06CC\u06A9 \u0645\u062C\u0645\u0648\u0639\u0647
+        \u06A9\u0645\u062F\u06CC \u062F\u0631 \u0645\u0648\u0631\u062F \u06AF\u0631\u0648\u0647\u06CC
+        \u0627\u0632 \u0634\u0634 \u062F\u0648\u0633\u062A \u0627\u0633\u062A \u06A9\u0647
+        \u062F\u0631 \u0645\u0646\u0637\u0642\u0647 \u0645\u0646\u0647\u062A\u0646
+        \u0634\u0647\u0631 \u0646\u06CC\u0648\u06CC\u0648\u0631\u06A9 \u0632\u0646\u062F\u06AF\u06CC
+        \u0645\u06CC\u200C\u06A9\u0646\u0646\u062F. \u0627\u06CC\u0646 \u0645\u062C\u0645\u0648\u0639\u0647
+        \u062A\u0648\u0633\u0637 \u062F\u06CC\u0648\u06CC\u062F \u06A9\u0631\u06CC\u0646\u0648
+        \u0645\u0627\u0631\u062A\u0627 \u06A9\u0627\u0641\u0645\u0646 \u0627\u0632
+        \u0633\u0627\u0644 \u06F1\u06F9\u06F9\u06F4 \u062A\u0627 \u0633\u0627\u0644
+        \u06F2\u06F0\u06F0\u06F4 \u0633\u0627\u062E\u062A\u0647 \u0634\u062F\u0647\u200C\u0627\u0633\u062A.
+        \u0627\u06CC\u0646 \u0633\u0631\u06CC\u0627\u0644 \u0645\u062A\u0645\u0631\u06A9\u0632
+        \u0628\u0631 \u0632\u0646\u062F\u06AF\u06CC \u0633\u0647 \u0645\u0631\u062F
+        \u0648 \u0633\u0647 \u0632\u0646 \u0628\u06CC\u0633\u062A \u0648 \u0686\u0646\u062F
+        \u0633\u0627\u0644\u0647 (\u06A9\u0647 \u062F\u0631 \u0631\u0648\u0646\u062F
+        \u0633\u0631\u06CC\u0627\u0644 \u0628\u0647 \u0633\u06CC \u0648 \u0686\u0646\u062F
+        \u0633\u0627\u0644\u06AF\u06CC \u0645\u06CC\u0631\u0633\u0646\u062F) \u0627\u0633\u062A
+        \u06A9\u0647 \u0633\u0627\u06A9\u0646 \u0645\u062D\u0644\u0647 \u06AF\u0631\u06CC\u0646
+        \u0648\u06CC\u0686 \u0647\u0633\u062A\u0646\u062F. \u0627\u06CC\u0646 \u0633\u0631\u06CC\u0627\u0644
+        \u06CC\u06A9\u06CC \u0627\u0632 \u0645\u062D\u0628\u0648\u0628\u062A\u0631\u06CC\u0646
+        \u0645\u062C\u0645\u0648\u0639\u0647\u200C\u0647\u0627\u06CC \u06A9\u0645\u062F\u06CC
+        \u0631\u0648\u0632\u0645\u0631\u0647 \u062F\u0631 \u062A\u0627\u0631\u06CC\u062E
+        \u062A\u0644\u0648\u06CC\u0632\u06CC\u0648\u0646 \u0622\u0645\u0631\u06CC\u06A9\u0627
+        \u0627\u0633\u062A \u06A9\u0647 \u062F\u0647\u0647\u0627 \u0645\u06CC\u0644\u06CC\u0648\u0646
+        \u0637\u0631\u0641\u062F\u0627\u0631 \u062F\u0631 \u0633\u0631\u0627\u0633\u0631
+        \u062C\u0647\u0627\u0646 \u0628\u062F\u0633\u062A \u0622\u0648\u0631\u062F\u0647\u200C\u0627\u0633\u062A.
+        \u0633\u0631\u06CC\u0627\u0644 \u062F\u0648\u0633\u062A\u0627\u0646 \u062F\u0631
+        \u062A\u0644\u0648\u06CC\u0632\u06CC\u0648\u0646\u0647\u0627\u06CC \u0628\u06CC\u0634
+        \u0627\u0632 \u06CC\u06A9\u0635\u062F \u06A9\u0634\u0648\u0631 \u062C\u0647\u0627\u0646
+        \u0646\u0645\u0627\u06CC\u0634 \u062F\u0627\u062F\u0647 \u0634\u062F\u0647\u200C\u0627\u0633\u062A
+        \u0648 \u0631\u0648\u0632\u0628\u0631\u0648\u0632 \u0628\u0647 \u0634\u0645\u0627\u0631
+        \u0637\u0631\u0641\u062F\u0627\u0631\u0627\u0646 \u0622\u0646 \u0627\u0641\u0632\u0648\u062F\u0647
+        \u0645\u06CC\u200C\u0634\u0648\u062F.\",\"homepage\":\"\",\"tagline\":\"\"}},{\"iso_3166_1\":\"NO\",\"iso_639_1\":\"no\",\"name\":\"Norsk\",\"english_name\":\"Norwegian\",\"data\":{\"name\":\"Venner
+        for livet\",\"overview\":\"Vennene Monica, Ross, Joey, Phoebe, Rachel og Chandler
+        er i midten av 20-\xE5rene og tilbringer det meste av tiden sin sammen enten
+        i hverandres leiligheter eller p\xE5 cafeen Central Park.\",\"homepage\":\"\",\"tagline\":\"\"}},{\"iso_3166_1\":\"LT\",\"iso_639_1\":\"lt\",\"name\":\"Lietuvi\u0173\",\"english_name\":\"Lithuanian\",\"data\":{\"name\":\"Draugai\",\"overview\":\"Draugai
+        \u2013 vienas s\u0117kmingiausi\u0173 vis\u0173 laik\u0173 komedijini\u0173
+        serial\u0173. Serialo pagrindinis akcentas \u2013 \u0161e\u0161i\u0173 draug\u0173,
+        gyvenan\u010Di\u0173 Manhetene (Niujorkas), istorija. Tie draugai \u2013 Rei\u010Del,
+        Monika, Fibi, \u010Candleris, D\u017Eo ir Rosas. Did\u017Eioji dalis veiksmo
+        vyksta Monikos bute bei tame pa\u010Diame pastate \u012Fsik\u016Brusioje kavin\u0117je
+        \u201ECentral Perk\u201C.\",\"homepage\":\"\",\"tagline\":\"\"}},{\"iso_3166_1\":\"UZ\",\"iso_639_1\":\"uz\",\"name\":\"ozbek\",\"english_name\":\"Uzbek\",\"data\":{\"name\":\"Do\u2018stlar\",\"overview\":\"Do'stlar
+        guruhining Manxettendagi ish, hayot va muhabbat tuzoqlarida yurish paytida
+        qilgan noto'g'riligi.\",\"homepage\":\"\",\"tagline\":\"\"}},{\"iso_3166_1\":\"GE\",\"iso_639_1\":\"ka\",\"name\":\"\u10E5\u10D0\u10E0\u10D7\u10E3\u10DA\u10D8\",\"english_name\":\"Georgian\",\"data\":{\"name\":\"\u10DB\u10D4\u10D2\u10DD\u10D1\u10E0\u10D4\u10D1\u10D8\",\"overview\":\"\u10DB\u10D4\u10D2\u10DD\u10D1\u10E0\u10D4\u10D1\u10D8\u10E1
+        \u10EF\u10D2\u10E3\u10E4\u10D8\u10E1 \u10E3\u10D1\u10D4\u10D3\u10E3\u10E0\u10D8
+        \u10E8\u10D4\u10DB\u10D7\u10EE\u10D5\u10D4\u10D5\u10D4\u10D1\u10D8, \u10E0\u10DD\u10D3\u10D4\u10E1\u10D0\u10EA
+        \u10D8\u10E1\u10D8\u10DC\u10D8 \u10DB\u10D0\u10DC\u10F0\u10D4\u10E2\u10D4\u10DC\u10D6\u10D4
+        \u10DB\u10E3\u10E8\u10D0\u10DD\u10D1\u10D8\u10E1, \u10EA\u10EE\u10DD\u10D5\u10E0\u10D4\u10D1\u10D8\u10E1\u10D0
+        \u10D3\u10D0 \u10E1\u10D8\u10E7\u10D5\u10D0\u10E0\u10E3\u10DA\u10D8\u10E1
+        \u10DE\u10E0\u10DD\u10D1\u10DA\u10D4\u10DB\u10D4\u10D1\u10D6\u10D4 \u10DB\u10D8\u10D3\u10D8\u10D0\u10DC.\",\"homepage\":\"\",\"tagline\":\"\"}},{\"iso_3166_1\":\"CA\",\"iso_639_1\":\"fr\",\"name\":\"Fran\xE7ais\",\"english_name\":\"French\",\"data\":{\"name\":\"\",\"overview\":\"\",\"homepage\":\"\",\"tagline\":\"\"}},{\"iso_3166_1\":\"SI\",\"iso_639_1\":\"sl\",\"name\":\"Sloven\u0161\u010Dina\",\"english_name\":\"Slovenian\",\"data\":{\"name\":\"Prijatelji\",\"overview\":\"Ena
+        najbolj priljubljenih televizijskih komi\u010Dnih serij vseh \u010Dasov prikazuje
+        strahove in absurde odra\u0161\u010Danja, prijateljstva, kariere in ljubezenskih
+        izku\u0161enj \u0161estih dobrih prijateljev, ki skupaj \u017Eivijo v New
+        Yorku. Fabula epizod obi\u010Dajno sloni na komi\u010Dnih zmenkarijah prijateljev,
+        te\u017Eavah s kariero; Joey hodi na avdicije za najrazli\u010Dnej\u0161e
+        vloge, Rachel si i\u0161\u010De bolj\u0161o slu\u017Ebo, saj se \u017Eeli
+        povzpeti v svet mode. Prijatelji hodijo na zmenke in imajo ve\u010D resnih
+        razmerij; Monico omre\u017Ei Richard Burke, Ross se zaplete z Emily Waltham.
+        Najbolj zapleten odnos je med Rossom in Rachel, ki do\u017Eivlja vzpone in
+        padce skozi vse sezone serije. Chandler in Monica se sre\u010Dno poro\u010Dita,
+        prav tako tudi Phoebe in Mike Hannigan. V epizodah ve\u010Dkrat nastopijo
+        tudi Monicini in Rossovi star\u0161i, Rossova prva \u017Eena Carol, ter njun
+        sin Ben, Chandlerjevo ve\u010Dkratno biv\u0161e dekle Janice ter Gunter, ki
+        dela v Central Perku in je zaljubljen v Rachel.\",\"homepage\":\"\",\"tagline\":\"\"}},{\"iso_3166_1\":\"HK\",\"iso_639_1\":\"zh\",\"name\":\"\u666E\u901A\u8BDD\",\"english_name\":\"Mandarin\",\"data\":{\"name\":\"\u8001\u53CB\u8A18\",\"overview\":\"\u9019\u90E8\u5927\u53D7\u6B61\u8FCE\u7684\u60C5\u5883\u559C\u5287\u63CF\u8FF0\u516D\u4F4D
+        20 \u591A\u6B72\u7684\u646F\u53CB\uFF0C\u5728 1990 \u5E74\u4EE3\u7684\u66FC\u54C8\u9813\u906D\u9047\u5DE5\u4F5C\u3001\u751F\u6D3B\u53CA\u611B\u60C5\u7684\u56F0\u5883\u6642\uFF0C\u6ECB\u751F\u7684\u6B61\u7B11\u518F\u4E8B\u3002\",\"homepage\":\"\",\"tagline\":\"\"}},{\"iso_3166_1\":\"SA\",\"iso_639_1\":\"ar\",\"name\":\"\u0627\u0644\u0639\u0631\u0628\u064A\u0629\",\"english_name\":\"Arabic\",\"data\":{\"name\":\"\u0623\u0635\u062F\u0642\u0627\u0621\",\"overview\":\"\u0645\u063A\u0627\u0645\u0631\u0627\u062A
+        \u0645\u062C\u0645\u0648\u0639\u0629 \u0645\u0646 \u0627\u0644\u0623\u0635\u062F\u0642\u0627\u0621
+        \u0648\u0647\u0645 \u064A\u0628\u062D\u0631\u0648\u0646 \u0641\u064A \u0645\u0637\u0628\u0627\u062A
+        \u0627\u0644\u0639\u0645\u0644 \u0648\u0627\u0644\u062D\u064A\u0627\u0629
+        \u0648\u0627\u0644\u062D\u0628 \u0641\u064A \u0645\u0627\u0646\u0647\u0627\u062A\u0646.\",\"homepage\":\"\",\"tagline\":\"\u0633\u062A\u062C\u062F\u0646\u064A
+        \u062D\u064A\u0646 \u062A\u062D\u062A\u0627\u062C\u0646\u064A\"}},{\"iso_3166_1\":\"TH\",\"iso_639_1\":\"th\",\"name\":\"\u0E20\u0E32\u0E29\u0E32\u0E44\u0E17\u0E22\",\"english_name\":\"Thai\",\"data\":{\"name\":\"\u0E40\u0E1F\u0E23\u0E19\u0E2A\u0E4C\",\"overview\":\"\u0E0B\u0E34\u0E17\u0E04\u0E2D\u0E21\u0E2A\u0E38\u0E14\u0E2E\u0E34\u0E15\u0E17\u0E35\u0E48\u0E1E\u0E32\u0E40\u0E23\u0E32\u0E44\u0E1B\u0E15\u0E32\u0E21\u0E15\u0E34\u0E14\u0E40\u0E23\u0E37\u0E48\u0E2D\u0E07\u0E23\u0E32\u0E27\u0E2A\u0E19\u0E38\u0E01\u0E2A\u0E19\u0E32\u0E19\u0E02\u0E2D\u0E07\u0E0A\u0E35\u0E27\u0E34\u0E15\u0E02\u0E36\u0E49\u0E19\u0E46
+        \u0E25\u0E07\u0E46 \u0E43\u0E19\u0E0A\u0E48\u0E27\u0E07\u0E2D\u0E32\u0E22\u0E38\u0E22\u0E35\u0E48\u0E2A\u0E34\u0E1A\u0E02\u0E2D\u0E07\u0E40\u0E1E\u0E37\u0E48\u0E2D\u0E19\u0E01\u0E4A\u0E27\u0E19\u0E2B\u0E19\u0E36\u0E48\u0E07
+        \u0E17\u0E31\u0E49\u0E07\u0E40\u0E23\u0E37\u0E48\u0E2D\u0E07\u0E01\u0E32\u0E23\u0E07\u0E32\u0E19
+        \u0E0A\u0E35\u0E27\u0E34\u0E15 \u0E41\u0E25\u0E30\u0E04\u0E27\u0E32\u0E21\u0E23\u0E31\u0E01
+        \u0E42\u0E14\u0E22\u0E21\u0E35\u0E09\u0E32\u0E01\u0E2B\u0E25\u0E31\u0E07\u0E40\u0E1B\u0E47\u0E19\u0E41\u0E21\u0E19\u0E2E\u0E31\u0E15\u0E15\u0E31\u0E19\u0E22\u0E38\u0E04
+        1990\",\"homepage\":\"\",\"tagline\":\"\"}},{\"iso_3166_1\":\"LV\",\"iso_639_1\":\"lv\",\"name\":\"Latvie\u0161u\",\"english_name\":\"Latvian\",\"data\":{\"name\":\"Draugi\",\"overview\":\"Draugu
+        grupas nelaimes gad\u012Bjumi, kad vi\u0146i Manheten\u0101 p\u0101rvietojas
+        ar darba, dz\u012Bves un m\u012Blest\u012Bbas slazdiem.\",\"homepage\":\"\",\"tagline\":\"\"}},{\"iso_3166_1\":\"EE\",\"iso_639_1\":\"et\",\"name\":\"Eesti\",\"english_name\":\"Estonian\",\"data\":{\"name\":\"S\xF5brad\",\"overview\":\"\xDCks
+        l\xE4biaegade edukaimaid seriaale r\xE4\xE4gib kuue v\xE4ga erineva s\xF5bra
+        elust Manhattanil. Nad k\xF5ik elavad koos \xFChes korteris ja naljast neil
+        juba puudu ei tule.\",\"homepage\":\"\",\"tagline\":\"\"}},{\"iso_3166_1\":\"VN\",\"iso_639_1\":\"vi\",\"name\":\"Ti\u1EBFng
+        Vi\u1EC7t\",\"english_name\":\"Vietnamese\",\"data\":{\"name\":\"Nh\u1EEFng
+        Ng\u01B0\u1EDDi B\u1EA1n\",\"overview\":\"Lo\u1EA1t phim d\xF5i theo nh\u1EEFng
+        s\u1EF1 c\u1ED1 vui nh\u1ED9n c\u1EE7a 6 ng\u01B0\u1EDDi b\u1EA1n tu\u1ED5i
+        \u0111\xF4i m\u01B0\u01A1i \u0111ang v\u1EADt l\u1ED9n v\u1EDBi nh\u1EEFng
+        th\u1EED th\xE1ch trong c\xF4ng vi\u1EC7c, cu\u1ED9c s\u1ED1ng, t\xECnh y\xEAu
+        t\u1EA1i Manhattan nh\u1EEFng n\u0103m 1990.\",\"homepage\":\"\",\"tagline\":\"\"}},{\"iso_3166_1\":\"MY\",\"iso_639_1\":\"my\",\"name\":\"\",\"english_name\":\"Burmese\",\"data\":{\"name\":\"\",\"overview\":\"\u1007\u102C\u1010\u103A\u101C\u1019\u103A\u1038\u101C\u1031\u1038\u1000\u1010\u1031\u102C\u1037
+        \u101B\u102D\u102F\u1038\u101B\u102D\u102F\u1038\u101C\u1031\u1038\u1015\u1032\u104B
+        \u1014\u101A\u1030\u1038\u101A\u1031\u102C\u1037\u1001\u103A\u1019\u103C\u102D\u102F\u1037\u1019\u103E\u102C\u1014\u1031\u1010\u1032\u1037
+        \u101E\u1030\u1004\u101A\u103A\u1001\u103B\u1004\u103A\u1038\u1001\u103C\u1031\u102C\u1000\u103A\u101A\u1031\u102C\u1000\u103A\u101B\u1032\u1037
+        \u1007\u102C\u1010\u103A\u1000\u103C\u1031\u102C\u1004\u103A\u1038\u1000\u102D\u102F
+        \u1021\u1001\u103B\u102D\u1014\u103A\u1014\u1032\u1037\u1010\u1004\u103A\u1006\u1000\u103A\u1015\u103C\u101E\u103D\u102C\u1038\u1010\u102C\u1015\u102B\u1015\u1032\u104B\u1012\u102E\u101C\u102D\u102F
+        Situational Comedy \u1006\u102D\u102F\u1010\u1032\u1037 Sit-com \u1010\u103D\u1031\u1000\u102D\u102F
+        \u1000\u103C\u102C\u1038\u1000\u1014\u1031 \u101F\u102D\u102F\u1016\u1031\u102C\u1000\u103A\u1012\u102E\u1016\u1031\u102C\u1000\u103A\u1000\u103C\u100A\u1037\u103A\u101C\u100A\u103A\u1038
+        \u1018\u102C\u1019\u103E\u1019\u1016\u103C\u1005\u103A\u1015\u1031\u1019\u101A\u1037\u103A\u101C\u102D\u102F\u1037
+        \u1005\u102E\u1006\u1004\u103A\u1021\u1019\u103B\u102C\u1038\u1000\u103C\u102E\u1038\u1000\u102D\u102F
+        \u1021\u1005\u1000\u1014\u1031 \u1021\u1006\u102F\u1036\u1038\u1011\u102D
+        \u1000\u103C\u100A\u1037\u103A\u1015\u103C\u102E\u1038 \u1018\u101A\u103A\u1007\u102C\u1010\u103A\u1000\u1031\u102C\u1004\u103A\u101B\u1032\u1037
+        \u1018\u101A\u103A\u1021\u1000\u103B\u1004\u1037\u103A\u1005\u101B\u102D\u102F\u1000\u103A\u1000
+        \u1000\u102D\u102F\u101A\u103A\u1014\u1032\u1037\u101E\u103D\u102C\u1038\u1010\u1030\u101C\u102D\u102F\u1037
+        \u101E\u1018\u1031\u102C\u1000\u103B\u1019\u102D\u1010\u102C\u1019\u103B\u102D\u102F\u1038\u104A
+        \u1000\u103C\u100A\u1037\u103A\u1010\u102C\u1000\u103C\u102C\u101C\u102C\u101C\u1031\u101C\u1031
+        \u1000\u102D\u102F\u101A\u103A\u1014\u1032\u1037\u101B\u1004\u103A\u1038\u1014\u103E\u102E\u1038\u101C\u102C\u1015\u103C\u102E\u1038
+        \u1007\u102C\u1010\u103A\u1000\u1031\u102C\u1004\u103A\u1010\u103D\u1031\u101B\u1032\u1037
+        \u1021\u1000\u103B\u1004\u1037\u103A\u1005\u101B\u102D\u102F\u1000\u103A\u1000
+        \u1000\u102D\u102F\u101A\u1037\u103A\u1015\u1031\u102B\u103A\u1011\u1004\u103A\u101F\u1015\u103A\u101C\u102C\u1010\u102C\u1019\u103B\u102D\u102F\u1038\u1000
+        Sit-com \u1010\u103D\u1031\u101B\u1032\u1037 \u1021\u1014\u103E\u1005\u103A\u101E\u102C\u101B\u1015\u1031\u102B\u1037\u104B
+        \u1012\u102E\u1005\u102E\u1038\u101B\u102E\u1038\u1000\u103C\u100A\u1037\u103A\u1015\u103C\u102E\u1038\u101C\u100A\u103A\u1038
+        Ross \u101C\u102D\u102F PhD \u1019\u101B\u1001\u103B\u1004\u103A\u1014\u1031\u104A
+        Rachel \u101C\u102D\u102F \u1016\u1000\u103A\u101B\u103E\u1004\u103A\u1021\u1019\u103C\u1004\u103A\u1019\u101B\u103E\u102D\u1010\u102C\u1011\u102C\u1038\u104A
+        Monica \u101C\u102D\u102F \u101F\u1004\u103A\u1038\u1001\u103B\u1000\u103A\u1000\u103B\u103D\u1019\u103A\u1038\u1010\u102C\u1000\u1014\u1031\u102C\u1000\u103A\u1019\u103E\u104A
+        Joey \u101C\u102D\u102F \u1005\u1031\u102C\u103A\u1019\u1000\u103C\u100A\u103A\u1018\u1030\u1038\u1011\u102C\u1038\u104A
+        Phoebe \u101C\u102D\u102F \u101E\u102E\u1001\u103B\u1004\u103A\u1038\u1019\u1005\u1015\u103A\u1010\u1010\u103A\u1001\u103B\u1004\u103A\u1014\u1031\u104A
+        \u101E\u1031\u1001\u103B\u102C\u1010\u102C\u1010\u1005\u103A\u1001\u102F\u1000\u1010\u1031\u102C\u1037
+        Chandler \u101C\u102D\u102F \u1021\u101B\u103D\u1032\u1037\u1010\u102D\u102F\u1000\u103A\u1010\u1010\u103A\u101E\u103D\u102C\u1038\u1019\u101A\u103A\u1006\u102D\u102F\u1010\u102C\u1015\u102B\u1015\u1032\u104B\u1012\u102E\u1000\u102C\u101C\u1000\u103C\u102E\u1038\u1019\u103E\u102C
+        \u1001\u1004\u103A\u1017\u103B\u102C\u1038\u1010\u102D\u102F\u1037\u1021\u1014\u1031\u1014\u1032\u1037\u101C\u100A\u103A\u1038
+        \u1021\u1015\u1014\u103A\u1038\u1016\u103C\u1031\u1005\u101B\u102C \u1021\u102D\u102F\u1021\u1031\u1005\u1005\u103A\u101C\u1031\u1038\u1010\u1005\u103A\u1001\u102F
+        \u101C\u102D\u102F\u1000\u102D\u102F\u101C\u102D\u102F\u1014\u1031\u1019\u103E\u1014\u103A\u1038
+        \u1000\u103B\u103D\u1014\u103A\u1010\u1031\u102C\u103A\u1010\u102D\u102F\u1037\u101C\u100A\u103A\u1038
+        \u101E\u102D\u1015\u102B\u1010\u101A\u103A\u104B \u1012\u102E\u1010\u1031\u102C\u1037
+        \u1012\u102E\u1005\u102E\u1038\u101B\u102E\u1038\u1000\u103C\u100A\u1037\u103A\u1015\u103C\u102E\u1038
+        \u101C\u1031\u102C\u1000\u1000\u103C\u102E\u1038\u1000\u102D\u102F \u101B\u101A\u103A\u101B\u101A\u103A\u1019\u1031\u102C\u1019\u1031\u102C\u1014\u1032\u1037
+        \u1021\u101B\u103D\u1032\u1037\u1010\u102D\u102F\u1000\u103A\u101C\u102D\u102F\u1000\u103A\u1000\u103C\u1010\u102C\u1015\u1031\u102B\u1037\u1017\u103B\u102C\u2026\u104B\",\"homepage\":\"\",\"tagline\":\"\"}},{\"iso_3166_1\":\"ES\",\"iso_639_1\":\"ca\",\"name\":\"Catal\xE0\",\"english_name\":\"Catalan\",\"data\":{\"name\":\"\",\"overview\":\"Les
+        aventures de sis joves novaiorquesos units per una divertida amistat. Entre
+        l'amor, la feina i la fam\xEDlia, comparteixen les seves alegries i preocupacions
+        al Central Perk, el caf\xE8 favorit.\",\"homepage\":\"\",\"tagline\":\"Estar\xE9
+        aqu\xED per a tu.\"}},{\"iso_3166_1\":\"MK\",\"iso_639_1\":\"mk\",\"name\":\"\",\"english_name\":\"Macedonian\",\"data\":{\"name\":\"\u041F\u0440\u0438\u0458\u0430\u0442\u0435\u043B\u0438\",\"overview\":\"\u0414\u0435\u0458\u0441\u0442\u0432\u0438\u0435\u0442\u043E
+        \u043D\u0430 \u0441\u0435\u0440\u0438\u0458\u0430\u0442\u0430 \u0433\u0438
+        \u0441\u043B\u0435\u0434\u0438 \u0436\u0438\u0432\u043E\u0442\u0438\u0442\u0435,
+        \u043C\u0435\u0453\u0443\u0441\u0435\u0431\u043D\u0438\u0442\u0435 \u0432\u0440\u0441\u043A\u0438,
+        \u0459\u0443\u0431\u043E\u0432\u0442\u0430 \u0438 \u0445\u0443\u043C\u043E\u0440\u0438\u0441\u0442\u0438\u0447\u043D\u0438\u0442\u0435
+        \u0441\u0438\u0442\u0443\u0430\u0446\u0438\u0438 \u043D\u0430 \u0448\u0435\u0441\u0442
+        \u043F\u0440\u0438\u0458\u0430\u0442\u0435\u043B\u0438 \u043E\u0434 \u040A\u0443\u0458\u043E\u0440\u043A
+        - \u0420\u0435\u0458\u0447\u0435\u043B, \u041C\u043E\u043D\u0438\u043A\u0430,
+        \u0424\u0438\u0431\u0438, \u0420\u043E\u0441, \u0427\u0435\u043D\u0434\u043B\u0435\u0440
+        \u0438 \u040F\u043E\u0438.\",\"homepage\":\"\",\"tagline\":\"\u040C\u0435
+        \u0431\u0438\u0434\u0430\u043C \u0442\u0443\u043A\u0430 \u0437\u0430 \u0442\u0435\u0431\u0435.\"}},{\"iso_3166_1\":\"AZ\",\"iso_639_1\":\"az\",\"name\":\"Az\u0259rbaycan\",\"english_name\":\"Azerbaijani\",\"data\":{\"name\":\"Dostlar\",\"overview\":\"Manhettend\u0259
+        ya\u015Fayan alt\u0131 ehtiyats\u0131z b\xF6y\xFCkl\u0259rin h\u0259yat\u0131n\u0131
+        izl\u0259yin; onlar \xF6z h\u0259yatlar\u0131n\u0131 h\u0259m \xE7\u0259tin,
+        h\u0259m d\u0259 mac\u0259ral\u0131 ed\u0259n t\u0259cr\xFCb\u0259l\u0259r\u0259
+        ba\u015F vururlar.\",\"homepage\":\"\",\"tagline\":\"\"}}]}}"
+    headers:
+      Age:
+      - '11694'
+      Alt-Svc:
+      - h3=":443"; ma=86400
+      Cache-Control:
+      - public, max-age=17749
+      Connection:
+      - keep-alive
+      Content-Type:
+      - application/json;charset=utf-8
+      Date:
+      - Wed, 30 Sep 2026 19:18:21 GMT
+      ETag:
+      - W/"740363f4adaeeba64f99d7dd74a78ec4"
+      Server:
+      - openresty
+      Transfer-Encoding:
+      - chunked
+      Vary:
+      - accept-encoding
+      - Origin
+      Via:
+      - 1.1 98bb66c97d4f153aac116d087b36dc40.cloudfront.net (CloudFront)
+      X-Amz-Cf-Id:
+      - J9f48k2lpiJtuiUE-rF5prRQLygCi7bDT39_GghA03_QYoOalMzv8g==
+      X-Amz-Cf-Pop:
+      - DUS51-P2
+      X-Cache:
+      - Hit from cloudfront
+      X-Gateway-Cache-Status:
+      - MISS
+      content-length:
+      - '92156'
+      x-az:
+      - us-east-1c
+      x-task-id:
+      - 04212ef2db3b4bee9f190f4879704e13
+    status:
+      code: 200
+      message: OK
+version: 1

@@ -1,0 +1,192 @@
+interactions:
+- request:
+    body: null
+    headers:
+      Accept:
+      - '*/*'
+      Accept-Encoding:
+      - gzip, deflate
+      Connection:
+      - keep-alive
+      User-Agent:
+      - python-requests/2.33.1
+    method: GET
+    uri: https://api.themoviedb.org/3/tv/12345?api_key=REDACTED&append_to_response=recommendations%2Cexternal_ids%2Cwatch%2Fproviders%2Ctranslations&language=en
+  response:
+    body:
+      string: "{\"adult\":false,\"backdrop_path\":\"/A30OGTxVIc0L44oRf6kFZTQK5xm.jpg\",\"created_by\":[{\"id\":136840,\"credit_id\":\"642fa76367203d00bdcf5482\",\"name\":\"Nicolas
+        Freeling\",\"original_name\":\"Nicolas Freeling\",\"gender\":0,\"profile_path\":null}],\"episode_run_time\":[50],\"first_air_date\":\"1972-09-13\",\"genres\":[{\"id\":18,\"name\":\"Drama\"}],\"homepage\":\"\",\"id\":12345,\"in_production\":false,\"languages\":[\"en\"],\"last_air_date\":\"1992-02-19\",\"last_episode_to_air\":{\"id\":479560,\"name\":\"Still
+        Waters\",\"overview\":\"\",\"vote_average\":0.0,\"vote_count\":0,\"air_date\":\"1992-02-19\",\"episode_number\":3,\"episode_type\":\"finale\",\"production_code\":\"\",\"runtime\":103,\"season_number\":5,\"show_id\":12345,\"still_path\":null},\"name\":\"Van
+        der Valk\",\"next_episode_to_air\":null,\"networks\":[{\"id\":9,\"logo_path\":\"/oz9pjTHnBUmlju8OkaTymhKbh6C.png\",\"name\":\"ITV1\",\"origin_country\":\"GB\"}],\"number_of_episodes\":32,\"number_of_seasons\":5,\"origin_country\":[\"GB\"],\"original_language\":\"en\",\"original_name\":\"Van
+        der Valk\",\"overview\":\"Van der Valk is a British television series that
+        was produced by Thames Television for the ITV network. It starred Barry Foster
+        in the title role as Dutch detective Commissaris \\\"Piet\\\" van der Valk.
+        Based on the characters and atmosphere of the novels of Nicolas Freeling,
+        the first series was shown in 1972.\",\"popularity\":24.1515,\"poster_path\":\"/7cSyT7qrAVHOdiaUqcZAdj4Jny1.jpg\",\"production_companies\":[],\"production_countries\":[],\"seasons\":[{\"air_date\":\"1972-09-13\",\"episode_count\":6,\"id\":23150,\"name\":\"Season
+        1\",\"overview\":\"\",\"poster_path\":null,\"season_number\":1,\"vote_average\":0.0},{\"air_date\":\"1973-08-29\",\"episode_count\":7,\"id\":23151,\"name\":\"Season
+        2\",\"overview\":\"\",\"poster_path\":null,\"season_number\":2,\"vote_average\":1.0},{\"air_date\":\"1977-09-05\",\"episode_count\":12,\"id\":23152,\"name\":\"Season
+        3\",\"overview\":\"\",\"poster_path\":null,\"season_number\":3,\"vote_average\":0.0},{\"air_date\":\"1991-01-16\",\"episode_count\":4,\"id\":23153,\"name\":\"Season
+        4\",\"overview\":\"\",\"poster_path\":null,\"season_number\":4,\"vote_average\":1.0},{\"air_date\":\"1992-02-05\",\"episode_count\":3,\"id\":23154,\"name\":\"Season
+        5\",\"overview\":\"\",\"poster_path\":null,\"season_number\":5,\"vote_average\":0.0}],\"softcore\":false,\"spoken_languages\":[{\"english_name\":\"English\",\"iso_639_1\":\"en\",\"name\":\"English\"}],\"status\":\"Ended\",\"tagline\":\"\",\"type\":\"Scripted\",\"vote_average\":6.2,\"vote_count\":10,\"recommendations\":{\"page\":1,\"results\":[{\"adult\":false,\"backdrop_path\":\"/oZ2ST23FHaAWgN2A04oTBQU9lqE.jpg\",\"id\":133908,\"name\":\"SkyMed\",\"original_name\":\"SkyMed\",\"overview\":\"Life,
+        death and drama at 20,000 feet. The series weaves together intense character
+        journeys and high-stakes medical rescues, as we follow the triumphs, heartbreaks
+        and tribulations of budding nurses and pilots flying air ambulances in remote
+        Northern Canada. They\u2019re all in over their heads, and on their own, with
+        no one to rely on but each other.\",\"poster_path\":\"/tOKUKERvfaOf7Dy2IAKT5HYYXJJ.jpg\",\"media_type\":\"tv\",\"original_language\":\"en\",\"genre_ids\":[18],\"popularity\":19.5736,\"first_air_date\":\"2022-07-10\",\"softcore\":false,\"vote_average\":6.7,\"vote_count\":95,\"origin_country\":[\"CA\"]},{\"adult\":false,\"backdrop_path\":\"/5puZfo53LmwAkqOGObg59X3qmC7.jpg\",\"id\":241549,\"name\":\"Murder
+        in a Small Town\",\"original_name\":\"Murder in a Small Town\",\"overview\":\"Karl
+        Alberg moves to a quiet coastal town to soothe a psyche that has been battered
+        by big-city police work but finds himself needing to call upon all his skills
+        to solve the murders that continue to wash up on his shore.\",\"poster_path\":\"/9oE2YKjY9mo7LVEUVm8NuaKFiEw.jpg\",\"media_type\":\"tv\",\"original_language\":\"en\",\"genre_ids\":[18,80],\"popularity\":26.57,\"first_air_date\":\"2024-09-24\",\"softcore\":false,\"vote_average\":6.9,\"vote_count\":68,\"origin_country\":[\"CA\",\"US\"]},{\"adult\":false,\"backdrop_path\":\"/7kH7yoDhk7RWSIfeLDRqpSmhoeI.jpg\",\"id\":155278,\"name\":\"Dangerous
+        Liaisons\",\"original_name\":\"Dangerous Liaisons\",\"overview\":\"A pair
+        of scheming ex-lovers attempt to exploit others by using the power of seduction.
+        TV adaptation of Pierre Choderlos de Laclos' classic 18th Century novel \\\"Les
+        Liaisons Dangereuses\\\".\",\"poster_path\":\"/epuxWxRq1cSvhw0SkWzSiuntrBs.jpg\",\"media_type\":\"tv\",\"original_language\":\"en\",\"genre_ids\":[18],\"popularity\":7.0409,\"first_air_date\":\"2022-11-06\",\"softcore\":false,\"vote_average\":6.4,\"vote_count\":31,\"origin_country\":[\"US\"]},{\"adult\":false,\"backdrop_path\":\"/b7ANUUupHb9sxoMyiArsxFvSJxm.jpg\",\"id\":126660,\"name\":\"Professor
+        T\",\"original_name\":\"Professor T\",\"overview\":\"Professor Jasper Tempest,
+        a genius Cambridge University criminologist with OCD and an overbearing mother,
+        advises the police. British version of the Belgian crime drama of the same
+        name.\",\"poster_path\":\"/jJ9SjrX7tEAwHigRq20TeANhH1Q.jpg\",\"media_type\":\"tv\",\"original_language\":\"en\",\"genre_ids\":[80,9648,18],\"popularity\":19.2967,\"first_air_date\":\"2021-07-18\",\"softcore\":false,\"vote_average\":7.3,\"vote_count\":63,\"origin_country\":[\"GB\"]},{\"adult\":false,\"backdrop_path\":\"/yxHPyiOGOcc3k2WGGAzrHnrq5kw.jpg\",\"id\":58057,\"name\":\"Jack
+        Irish\",\"original_name\":\"Jack Irish\",\"overview\":\"Jack Irish is a man
+        getting his life back together again. A former criminal lawyer whose world
+        imploded, he now spends his days as a part-time investigator, debt collector,
+        apprentice cabinet maker, punter and sometime lover \u2013 the complete man
+        really. An expert in finding those who don\u2019t want to be found \u2013
+        dead or alive, Jack helps out his mates while avoiding the past. That is until
+        the past finds him.\",\"poster_path\":\"/9f66kq0vLHztRL44FcGCqyaqUJo.jpg\",\"media_type\":\"tv\",\"original_language\":\"en\",\"genre_ids\":[18,80],\"popularity\":16.5316,\"first_air_date\":\"2016-02-11\",\"softcore\":false,\"vote_average\":6.4,\"vote_count\":42,\"origin_country\":[\"AU\"]},{\"adult\":false,\"backdrop_path\":\"/kvC4lHBdGYKmEusPcbdke4fCFvt.jpg\",\"id\":12026,\"name\":\"Reilly:
+        Ace of Spies\",\"original_name\":\"Reilly: Ace of Spies\",\"overview\":\"Reilly,
+        Ace of Spies is a 1983 television miniseries dramatising the life of Sidney
+        Reilly, a Russian Jew who became one of the greatest spies ever to work for
+        the British. Among his exploits, in the early 20th-century, were the infiltration
+        of the German General Staff in 1917 and a near-overthrow of the Bolsheviks
+        in 1918. His reputation with women was as legendary as his genius for espionage.\",\"poster_path\":\"/xsM7xRTIoba2J70eaRnlThureUS.jpg\",\"media_type\":\"tv\",\"original_language\":\"en\",\"genre_ids\":[80,18],\"popularity\":14.8365,\"first_air_date\":\"1983-09-05\",\"softcore\":false,\"vote_average\":7.0,\"vote_count\":25,\"origin_country\":[\"GB\"]},{\"adult\":false,\"backdrop_path\":\"/1lBEfsnzUkxtxzvFwimENpM6bEP.jpg\",\"id\":6127,\"name\":\"Agatha
+        Christie's Marple\",\"original_name\":\"Agatha Christie's Marple\",\"overview\":\"The
+        adventures of Miss Jane Marple, an elderly spinster living in the quiet little
+        village of St Mary Mead. During her many visits to friends and relatives in
+        other villages, Miss Marple often stumbles upon mysterious murders which she
+        helps solve. Although the police are sometimes reluctant to accept Miss Marple's
+        help, her reputation and unparalleled powers of observation eventually win
+        them over.\",\"poster_path\":\"/nVswrZQpqQND9TgwgbWgz18KgAo.jpg\",\"media_type\":\"tv\",\"original_language\":\"en\",\"genre_ids\":[18,80,9648],\"popularity\":44.7551,\"first_air_date\":\"2004-12-12\",\"softcore\":false,\"vote_average\":7.8,\"vote_count\":150,\"origin_country\":[\"GB\"]},{\"adult\":false,\"backdrop_path\":\"/jB3CQHS4zBzD00yZG936WmsH6P4.jpg\",\"id\":790,\"name\":\"Agatha
+        Christie's Poirot\",\"original_name\":\"Agatha Christie's Poirot\",\"overview\":\"From
+        England to Egypt, accompanied by his elegant and trustworthy sidekicks, the
+        intelligent yet eccentrically-refined Belgian detective Hercule Poirot pits
+        his wits against a collection of first class deceptions.\",\"poster_path\":\"/6f4IVfbn8knb7RjdZlGLuW5guDc.jpg\",\"media_type\":\"tv\",\"original_language\":\"en\",\"genre_ids\":[80,18,9648],\"popularity\":121.2946,\"first_air_date\":\"1989-01-08\",\"softcore\":false,\"vote_average\":8.197,\"vote_count\":589,\"origin_country\":[\"GB\"]},{\"adult\":false,\"backdrop_path\":\"/8XDVqIrQuXbxbZy8ThfzqCGI5e.jpg\",\"id\":10360,\"name\":\"The
+        New Avengers\",\"original_name\":\"The New Avengers\",\"overview\":\"The New
+        Avengers is a British secret agent fantasy adventure television series broadcast
+        during 1976 and 1977. It is a sequel to the 1960s series The Avengers and
+        was developed by Albert Fennell and Brian Clemens.\\n\\nA joint United Kingdom-France-Canada
+        production, the show picks up the adventures of John Steed and his team of
+        Avengers fighting evil plots and world domination. Whereas in the original
+        series Steed had almost always been partnered with a woman, in the new series
+        he had two partners: Mike Gambit, a top agent, crack marksman and trained
+        martial artist, and Purdey, a former trainee with The Royal Ballet who was
+        an amalgam of many of the best talents from Steed's previous female partners.\",\"poster_path\":\"/bk1J1bvfBVbvchK3RFSpHO9eXcg.jpg\",\"media_type\":\"tv\",\"original_language\":\"en\",\"genre_ids\":[18,10759],\"popularity\":21.901,\"first_air_date\":\"1976-10-22\",\"softcore\":false,\"vote_average\":7.2,\"vote_count\":52,\"origin_country\":[\"CA\",\"GB\"]},{\"adult\":false,\"backdrop_path\":\"/22rfjnlUJjG9Ups86pI6imeJ6IK.jpg\",\"id\":6554,\"name\":\"Murder
+        in Suburbia\",\"original_name\":\"Murder in Suburbia\",\"overview\":\"Murder
+        in Suburbia was a British detective drama that ran for two series in 2004
+        and 2005. Detective Inspector Kate Ashurst, a graduate of a posh girls' academy,
+        has a sharp, analytical mind; her working-class partner, Detective Sergeant
+        Emma Scribbins, relies on her instincts. Together this sassy, sexy investigative
+        team uncovers the dark urges behind suburban Middleford's placid fa\xE7ade.\",\"poster_path\":\"/vr71Fj5nNtLXlWhS0LDocefUuZu.jpg\",\"media_type\":\"tv\",\"original_language\":\"en\",\"genre_ids\":[18,9648,80],\"popularity\":9.5681,\"first_air_date\":\"2004-03-13\",\"softcore\":false,\"vote_average\":7.5,\"vote_count\":20,\"origin_country\":[\"GB\"]},{\"adult\":false,\"backdrop_path\":\"/ddttjSeT7LcsoCfNGcASJH2tljW.jpg\",\"id\":5325,\"name\":\"Army
+        Wives\",\"original_name\":\"Army Wives\",\"overview\":\"Army Wives is an American
+        drama series that follows the lives of four army wives, one army husband,
+        and their families.\",\"poster_path\":\"/vycEpFfopE9M6AjCEubMOnrYSKm.jpg\",\"media_type\":\"tv\",\"original_language\":\"en\",\"genre_ids\":[18],\"popularity\":62.393,\"first_air_date\":\"2007-06-03\",\"softcore\":false,\"vote_average\":7.5,\"vote_count\":37,\"origin_country\":[\"US\"]},{\"adult\":false,\"backdrop_path\":\"/4HERsyJqaAIH6gPyArFnc9Njvol.jpg\",\"id\":1465,\"name\":\"Danger
+        Man\",\"original_name\":\"Danger Man\",\"overview\":\"Danger Man is a British
+        television series which was broadcast between 1960 and 1962, and again between
+        1964 and 1968. The series featured Patrick McGoohan as secret agent John Drake.
+        Ralph Smart created the programme and wrote many of the scripts. Danger Man
+        was financed by Lew Grade's ITC Entertainment.\",\"poster_path\":\"/5wCJ8Rt9PA1j6jzzmUQg0EjsxwV.jpg\",\"media_type\":\"tv\",\"original_language\":\"en\",\"genre_ids\":[10759,18],\"popularity\":29.3983,\"first_air_date\":\"1960-09-11\",\"softcore\":false,\"vote_average\":7.3,\"vote_count\":25,\"origin_country\":[\"GB\"]},{\"adult\":false,\"backdrop_path\":\"/72zLfNDaL8JpfLDwmQ2b8DPbeHc.jpg\",\"id\":21762,\"name\":\"Parenthood\",\"original_name\":\"Parenthood\",\"overview\":\"The
+        trials and tribulations of the very large, colorful and imperfect Braverman
+        family.\",\"poster_path\":\"/9KjKLJrrUI1sU9bNsQaQ5H8kTyY.jpg\",\"media_type\":\"tv\",\"original_language\":\"en\",\"genre_ids\":[18],\"popularity\":63.3586,\"first_air_date\":\"2010-03-02\",\"softcore\":false,\"vote_average\":7.5,\"vote_count\":189,\"origin_country\":[\"US\"]},{\"adult\":false,\"backdrop_path\":\"/coh0nl5ov1o42fy7f74MDMvme2I.jpg\",\"id\":211564,\"name\":\"Sullivan's
+        Crossing\",\"original_name\":\"Sullivan's Crossing\",\"overview\":\"After
+        Neurosurgeon Maggie Sullivan\u2019s personal and professional life are thrown
+        into turmoil she returns home to Sullivan\u2019s Crossing. While there, Maggie
+        is forced to navigate her complicated present while confronting the painful
+        past she has chosen to ignore for years.\",\"poster_path\":\"/nYRnuQNR13nEYaXkOZaY0qIWl2K.jpg\",\"media_type\":\"tv\",\"original_language\":\"en\",\"genre_ids\":[18],\"popularity\":25.818,\"first_air_date\":\"2023-03-19\",\"softcore\":false,\"vote_average\":8.1,\"vote_count\":82,\"origin_country\":[\"CA\"]},{\"adult\":false,\"backdrop_path\":\"/lXbDlJGnFe5T5mu7JzWBKAWDbYM.jpg\",\"id\":75944,\"name\":\"Mosaic\",\"original_name\":\"Mosaic\",\"overview\":\"Explore
+        the psychological underpinnings of love and murder in a small mountain resort
+        town while following popular children\u2019s book author and illustrator Olivia
+        Lake, whose literary success makes her a local celebrity in the tight-knit
+        community.\",\"poster_path\":\"/kTmUn0TS1TW1hFB7IGwZDpwFWaS.jpg\",\"media_type\":\"tv\",\"original_language\":\"en\",\"genre_ids\":[18,80,9648],\"popularity\":10.7836,\"first_air_date\":\"2018-01-22\",\"softcore\":false,\"vote_average\":6.5,\"vote_count\":80,\"origin_country\":[\"US\"]},{\"adult\":false,\"backdrop_path\":\"/LdcSeybOK0xoWTkDjyy1P49KvA.jpg\",\"id\":95004,\"name\":\"Tyler
+        Perry's The Oval\",\"original_name\":\"Tyler Perry's The Oval\",\"overview\":\"A
+        seemingly perfect interracial first family becomes the White House's newest
+        residents. But behind closed doors they unleash a torrent of lies, cheating
+        and corruption.\",\"poster_path\":\"/vtYuACIAniAyr33HpyfkXFNmgFe.jpg\",\"media_type\":\"tv\",\"original_language\":\"en\",\"genre_ids\":[18,10751],\"popularity\":27.8997,\"first_air_date\":\"2019-10-23\",\"softcore\":false,\"vote_average\":8.2,\"vote_count\":98,\"origin_country\":[\"US\"]},{\"adult\":false,\"backdrop_path\":\"/7lYBvjfgrguOUgnS9NrpysHtaCq.jpg\",\"id\":4582,\"name\":\"Ironside\",\"original_name\":\"Ironside\",\"overview\":\"When
+        an assassin's bullet confines him to a wheelchair for life ending his career
+        as Chief of Detectives, Robert T. Ironside becomes a consultant to the police
+        department. Detective Sergeant Ed Brown and policewoman Eve Whitfield join
+        with him to crack varied and fascinating cases. Ex-con Mark Sanger is employed
+        by the chief as home help but eventually becomes a fully fledged member of
+        the team also. Officer Whitfield leaves after 4 years service, and is replaced
+        by Officer Fran Belding.\",\"poster_path\":\"/Fu9Sv0pQ0s89uWwwXcaG0kiNW7.jpg\",\"media_type\":\"tv\",\"original_language\":\"en\",\"genre_ids\":[80,18,9648],\"popularity\":108.1324,\"first_air_date\":\"1967-03-28\",\"softcore\":false,\"vote_average\":6.789,\"vote_count\":71,\"origin_country\":[\"US\"]},{\"adult\":false,\"backdrop_path\":\"/Am2ZRSkoOQd00kmhUF7QtOFbLWQ.jpg\",\"id\":3828,\"name\":\"Hill
+        Street Blues\",\"original_name\":\"Hill Street Blues\",\"overview\":\"A realistic
+        glimpse into the daily lives of the officers and detectives at an urban police
+        station.\",\"poster_path\":\"/elvCmYxmwVzv2va3rLKponOJOfm.jpg\",\"media_type\":\"tv\",\"original_language\":\"en\",\"genre_ids\":[18,80],\"popularity\":88.1213,\"first_air_date\":\"1981-01-15\",\"softcore\":false,\"vote_average\":7.6,\"vote_count\":130,\"origin_country\":[\"US\"]},{\"adult\":false,\"backdrop_path\":\"/7yEbqUxa0UcWCQ0LsIHLnPLO98C.jpg\",\"id\":33155,\"name\":\"Offspring\",\"original_name\":\"Offspring\",\"overview\":\"An
+        exuberant drama set in Melbourne's Fitzroy, centering on Nina Proudman and
+        her struggle to deal with her fabulously messy family, her hunt for a decent
+        love life and her tendency to overthink and fly off into fantasy.\",\"poster_path\":\"/m0lZo55EY4Mxf5MdkYoVoIkOR8W.jpg\",\"media_type\":\"tv\",\"original_language\":\"en\",\"genre_ids\":[18],\"popularity\":13.6013,\"first_air_date\":\"2010-08-22\",\"softcore\":false,\"vote_average\":6.9,\"vote_count\":27,\"origin_country\":[\"AU\"]},{\"adult\":false,\"backdrop_path\":\"/ploUH2EYcNQhjWivB9zC6HdfHxn.jpg\",\"id\":862,\"name\":\"In
+        the Heat of the Night\",\"original_name\":\"In the Heat of the Night\",\"overview\":\"In
+        the Heat of the Night is an American television series based on the motion
+        picture and novel of the same name starring Carroll O'Connor as the white
+        police chief William Gillespie, and Howard Rollins as the African-American
+        police detective Virgil Tibbs. It was broadcast on NBC from 1988 until 1992,
+        and then on CBS until 1995. Its executive producers were Fred Silverman, Juanita
+        Bartlett and Carroll O'Connor. TGG Direct released the first season of the
+        series to DVD on August 28, 2012.\",\"poster_path\":\"/tZ1EH5HiMclbP6DWgIl8D7qETv2.jpg\",\"media_type\":\"tv\",\"original_language\":\"en\",\"genre_ids\":[80,18],\"popularity\":33.0348,\"first_air_date\":\"1988-03-06\",\"softcore\":false,\"vote_average\":7.6,\"vote_count\":69,\"origin_country\":[\"US\"]}],\"total_pages\":26,\"total_results\":510},\"external_ids\":{\"imdb_id\":\"tt0149540\",\"freebase_mid\":\"/m/06b230\",\"freebase_id\":\"/en/van_der_valk\",\"tvdb_id\":78290,\"tvrage_id\":null,\"wikidata_id\":\"Q1269958\",\"facebook_id\":null,\"instagram_id\":null,\"twitter_id\":null},\"watch/providers\":{\"results\":{\"BE\":{\"link\":\"https://www.themoviedb.org/tv/12345-van-der-valk/watch?locale=BE\",\"ads\":[{\"logo_path\":\"/7rFl1Di4V2kGzpiNy4w5j8CTjJd.png\",\"provider_id\":312,\"provider_name\":\"VRT
+        MAX\",\"display_priority\":7}]},\"CA\":{\"link\":\"https://www.themoviedb.org/tv/12345-van-der-valk/watch?locale=CA\",\"flatrate\":[{\"logo_path\":\"/aZASQOdPFvGnXiJ015OVGVJ9vt7.png\",\"provider_id\":294,\"provider_name\":\"PBS
+        Masterpiece Amazon Channel\",\"display_priority\":21}]},\"GB\":{\"link\":\"https://www.themoviedb.org/tv/12345-van-der-valk/watch?locale=GB\",\"flatrate\":[{\"logo_path\":\"/nIViE3wOPV5Jyv45T7hetHyG6iS.png\",\"provider_id\":2300,\"provider_name\":\"ITVX
+        Premium\",\"display_priority\":111}]},\"US\":{\"link\":\"https://www.themoviedb.org/tv/12345-van-der-valk/watch?locale=US\",\"flatrate\":[{\"logo_path\":\"/kwKCUFjKjq1GlZeIjImBV62IypB.png\",\"provider_id\":209,\"provider_name\":\"PBS\",\"display_priority\":41},{\"logo_path\":\"/aZASQOdPFvGnXiJ015OVGVJ9vt7.png\",\"provider_id\":294,\"provider_name\":\"PBS
+        Masterpiece Amazon Channel\",\"display_priority\":70},{\"logo_path\":\"/dQKjAyrGlA3HPbDs4hp8RyaXUiK.png\",\"provider_id\":2622,\"provider_name\":\"Thirteen\",\"display_priority\":349},{\"logo_path\":\"/fwzxYZXp5T57T2WaazFhzArAmYd.png\",\"provider_id\":2657,\"provider_name\":\"WETA+\",\"display_priority\":351}],\"ads\":[{\"logo_path\":\"/gq031DkuykfuuHVoLPx9BFNyfPU.png\",\"provider_id\":2621,\"provider_name\":\"KQED\",\"display_priority\":348}]}}},\"translations\":{\"translations\":[{\"iso_3166_1\":\"US\",\"iso_639_1\":\"en\",\"name\":\"English\",\"english_name\":\"English\",\"data\":{\"name\":\"\",\"overview\":\"Van
+        der Valk is a British television series that was produced by Thames Television
+        for the ITV network. It starred Barry Foster in the title role as Dutch detective
+        Commissaris \\\"Piet\\\" van der Valk. Based on the characters and atmosphere
+        of the novels of Nicolas Freeling, the first series was shown in 1972.\",\"homepage\":\"\",\"tagline\":\"\"}},{\"iso_3166_1\":\"DE\",\"iso_639_1\":\"de\",\"name\":\"Deutsch\",\"english_name\":\"German\",\"data\":{\"name\":\"Van
+        der Valk\",\"overview\":\"Kommissars Piet Van der Valk lebt und arbeitet in
+        Amsterdam. Hier hat er diverse Kriminalf\xE4lle zu l\xF6sen. Dabei sind ihm
+        seine Frau Arlette und sein Assistent Kroon zuverl\xE4ssige Verb\xFCndete
+        bei allen Ermittlungen.\",\"homepage\":\"\",\"tagline\":\"\"}},{\"iso_3166_1\":\"RU\",\"iso_639_1\":\"ru\",\"name\":\"P\u0443\u0441\u0441\u043A\u0438\u0439\",\"english_name\":\"Russian\",\"data\":{\"name\":\"\u0412\u0430\u043D
+        \u0434\u0435\u0440 \u0412\u0430\u043B\u043A\",\"overview\":\"\",\"homepage\":\"\",\"tagline\":\"\"}},{\"iso_3166_1\":\"FR\",\"iso_639_1\":\"fr\",\"name\":\"Fran\xE7ais\",\"english_name\":\"French\",\"data\":{\"name\":\"\",\"overview\":\"Le
+        cynique commissaire-d\xE9tective n\xE9erlandais \\\"Piet\\\" Van der Valk
+        et ses coll\xE8gues enqu\xEAtent sur les meurtres, les enl\xE8vements et la
+        corruption politique.\",\"homepage\":\"\",\"tagline\":\"\"}},{\"iso_3166_1\":\"NL\",\"iso_639_1\":\"nl\",\"name\":\"Nederlands\",\"english_name\":\"Dutch\",\"data\":{\"name\":\"\",\"overview\":\"Commissaris
+        Piet Van der Valk woont en werkt in Amsterdam. Hier moet hij verschillende
+        strafzaken oplossen. Zijn vrouw Arlette en zijn assistent Kroon zijn betrouwbare
+        bondgenoten bij alle onderzoeken.\",\"homepage\":\"\",\"tagline\":\"\"}}]}}"
+    headers:
+      Age:
+      - '11213'
+      Alt-Svc:
+      - h3=":443"; ma=86400
+      Cache-Control:
+      - public, max-age=19062
+      Connection:
+      - keep-alive
+      Content-Type:
+      - application/json;charset=utf-8
+      Date:
+      - Wed, 30 Sep 2026 19:30:21 GMT
+      ETag:
+      - W/"5cf6a9f13991b4eb3dcfaadbdfaa3864"
+      Server:
+      - openresty
+      Transfer-Encoding:
+      - chunked
+      Vary:
+      - accept-encoding
+      - Origin
+      Via:
+      - 1.1 e4aaaf9d55a242f83ddc793442b0ebe2.cloudfront.net (CloudFront)
+      X-Amz-Cf-Id:
+      - vAzPRtMGWSBcrjFEE3HdorMj8zNcK7aUfDyGzNVt2k1vb2JCAoG3bA==
+      X-Amz-Cf-Pop:
+      - DUS51-P2
+      X-Cache:
+      - Hit from cloudfront
+      X-Gateway-Cache-Status:
+      - MISS
+      content-length:
+      - '19443'
+      x-az:
+      - us-east-1b
+      x-task-id:
+      - 68c948105ab34ec8b97f344c93b0480d
+    status:
+      code: 200
+      message: OK
+version: 1

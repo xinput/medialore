@@ -1,0 +1,2 @@
+# Recorded HTTP fixtures for tests; hide them from diffs and language stats.
+src/**/cassettes/** linguist-generated=true -diff

@@ -1,0 +1,807 @@
+interactions:
+- request:
+    body: null
+    headers:
+      Accept:
+      - '*/*'
+      Accept-Encoding:
+      - gzip, deflate
+      Connection:
+      - keep-alive
+      User-Agent:
+      - python-requests/2.33.1
+    method: GET
+    uri: https://api.themoviedb.org/3/movie/10494?api_key=REDACTED&append_to_response=recommendations%2Cexternal_ids%2Ccredits%2Cwatch%2Fproviders%2Ctranslations&language=en
+  response:
+    body:
+      string: "{\"adult\":false,\"backdrop_path\":\"/mHG7dpLb0ZScSY3LpP443IHRmjy.jpg\",\"belongs_to_collection\":null,\"budget\":830442,\"genres\":[{\"id\":16,\"name\":\"Animation\"},{\"id\":53,\"name\":\"Thriller\"}],\"homepage\":\"https://gkids.com/films/perfect-blue\",\"id\":10494,\"imdb_id\":\"tt0156887\",\"origin_country\":[\"JP\"],\"original_language\":\"ja\",\"original_title\":\"PERFECT
+        BLUE\",\"overview\":\"Rising pop star Mima Kirigoe quits singing to pursue
+        a career as an actress. After she takes up a role on a popular detective show,
+        her handlers and collaborators begin turning up murdered. Harboring feelings
+        of guilt and haunted by visions of her former self, Mima's reality and fantasy
+        meld into a frenzied paranoia.\",\"popularity\":20.3196,\"poster_path\":\"/6WTiOCfDPP8XV4jqfloiVWf7KHq.jpg\",\"production_companies\":[{\"id\":3464,\"logo_path\":\"/9k0nr75nwnNeT2MHerf1OXJN0hj.png\",\"name\":\"Madhouse\",\"origin_country\":\"JP\"},{\"id\":185544,\"logo_path\":null,\"name\":\"Rex
+        Entertainment\",\"origin_country\":\"JP\"},{\"id\":201821,\"logo_path\":null,\"name\":\"Kotobuki
+        Seihan Printing\",\"origin_country\":\"JP\"},{\"id\":4868,\"logo_path\":\"/3ExeT4zGXBFU7ei1crOvuzKnc1z.png\",\"name\":\"Asahi
+        Broadcasting Corporation\",\"origin_country\":\"JP\"},{\"id\":201822,\"logo_path\":null,\"name\":\"Fangs\",\"origin_country\":\"JP\"},{\"id\":30652,\"logo_path\":null,\"name\":\"ONIRO\",\"origin_country\":\"JP\"}],\"production_countries\":[{\"iso_3166_1\":\"JP\",\"name\":\"Japan\"}],\"release_date\":\"1998-02-28\",\"revenue\":2743097,\"runtime\":81,\"softcore\":false,\"spoken_languages\":[{\"english_name\":\"Japanese\",\"iso_639_1\":\"ja\",\"name\":\"\u65E5\u672C\u8A9E\"}],\"status\":\"Released\",\"tagline\":\"\\\"excuse
+        me... who are you?\\\"\",\"title\":\"Perfect Blue\",\"video\":false,\"vote_average\":8.305,\"vote_count\":3376,\"recommendations\":{\"page\":1,\"results\":[{\"adult\":false,\"backdrop_path\":\"/qZkwpsYaCsC2uli38mUXCYbkmjh.jpg\",\"id\":23167,\"title\":\"The
+        Garden of Sinners: A Study in Murder - Part 2\",\"original_title\":\"\u5287\u5834\u7248\u300C\u7A7A\u306E\u5883\u754C\u300D\u7B2C\u4E03\u7AE0
+        \u6BBA\u4EBA\u8003\u5BDF\uFF08\u5F8C\uFF09\",\"overview\":\"In February 1999,
+        a string of murders has Shiki Ryougi and Mikiya Kokutou on edge. These crimes
+        share a disturbing resemblance to a similar set of homicides from 1995, when
+        Shiki and Mikiya first met, and awaken a dark, murderous desire that has laid
+        dormant within Shiki's soul ever since then.\",\"poster_path\":\"/kiOc87AV2sDlZomxKQtJrvHETiZ.jpg\",\"media_type\":\"movie\",\"original_language\":\"ja\",\"genre_ids\":[16,14,9648,10749,28,80],\"popularity\":2.8253,\"release_date\":\"2009-08-08\",\"softcore\":false,\"video\":false,\"vote_average\":7.2,\"vote_count\":98},{\"adult\":false,\"backdrop_path\":\"/1C3Y8XqOxR9LLhKl4BxS5nTTr3C.jpg\",\"id\":48624,\"title\":\"Urotsukid\u014Dji:
+        Legend of the Overfiend\",\"original_title\":\"\u8D85\u795E\u4F1D\u8AAC \u3046\u308D\u3064\u304D\u7AE5\u5B50\",\"overview\":\"Legend
+        has it that the human race is not the only dominant civilization living on
+        Earth. Two other races exist in this world: the Makai (a demon race) and the
+        Jujinkai (a half-man, half-beast race). Once every 3,000 years, a supreme
+        being known as the Choujin (Overfiend) will emerge and bring balance to all
+        three realms on Earth. In present-day Japan, after 300 years of endless searching,
+        a Jujinkai named Amano Jyaku has discovered the presence of the Choujin inside
+        high school slacker Tatsuo Nagumo. But now, Amano, along with his sister Megumi
+        and their sidekick Kuroko, must protect Nagumo and his new girlfriend Akemi
+        Ito from the Makai, who believe that Nagumo is not the Choujin, but an evil
+        entity bent on destroying all living beings on Earth.\",\"poster_path\":\"/5JzDyR3gEkOf1USGIeC8lSOlo3m.jpg\",\"media_type\":\"movie\",\"original_language\":\"ja\",\"genre_ids\":[16,28,27,14],\"popularity\":5.3265,\"release_date\":\"1989-03-18\",\"softcore\":false,\"video\":false,\"vote_average\":6.0,\"vote_count\":123},{\"adult\":false,\"backdrop_path\":\"/vqycIvfLRFtdiCAvOmGX9iP7mAE.jpg\",\"id\":10543,\"title\":\"Fear\",\"original_title\":\"Fear\",\"overview\":\"Nicole
+        Walker always dreamed of being swept away by someone special \u2014 someone
+        strong, sexy and sensitive who would care for her more than anything else
+        in the world. David is all that and more: a modern-day knight who charms and
+        seduces her, body and soul. But her perfect boyfriend is not all he seems
+        to be. His sweet facade masks a savage, dark side that will soon transform
+        Nicole's dream into a nightmare.\",\"poster_path\":\"/ut8snuINzOibbKnvpTnsGWQr4Nl.jpg\",\"media_type\":\"movie\",\"original_language\":\"en\",\"genre_ids\":[53,27],\"popularity\":8.9862,\"release_date\":\"1996-04-12\",\"softcore\":false,\"video\":false,\"vote_average\":6.7,\"vote_count\":1136},{\"adult\":false,\"backdrop_path\":\"/p9UJnaKy2GDjZpQFG4fwTILuxEp.jpg\",\"id\":62182,\"title\":\"Devilman
+        - Volume 3: Devilman Apocalypse\",\"original_title\":\"AMON \u30C7\u30D3\u30EB\u30DE\u30F3\u9ED9\u793A\u9332\",\"overview\":\"Fear
+        runs rampant throughout Tokyo with the revelation that demons in fact exist
+        amongst us. Paranoia and the darker side of humanity boils onto the streets
+        as people turn on one another, suspecting that anyone could in fact be a demon
+        hiding in human clothing. Amidst the growing tensions, tragedy strikes Akira
+        causing his mind to snap, retreating into his subconscious, allowing his Devilish
+        alter-ego Amon to break free from Akira's cage of flesh and wreak havoc on
+        both human and demons alike.\",\"poster_path\":\"/jFqY8LaZLrn0uCiOuqZ2ebiSRkn.jpg\",\"media_type\":\"movie\",\"original_language\":\"ja\",\"genre_ids\":[16,14,27],\"popularity\":3.0823,\"release_date\":\"2000-05-24\",\"softcore\":false,\"video\":false,\"vote_average\":7.0,\"vote_count\":70},{\"adult\":false,\"backdrop_path\":\"/dQmxPgx2ymhGNnF9YjGBeilYEw2.jpg\",\"id\":23155,\"title\":\"The
+        Garden of Sinners: Paradox Spiral\",\"original_title\":\"\u5287\u5834\u7248\u300C\u7A7A\u306E\u5883\u754C\u300D\u7B2C\u4E94\u7AE0
+        \u77DB\u76FE\u87BA\u65CB\",\"overview\":\"Tomoe Enjou is attacked by bullies
+        from his old school and saved by Shiki Ryougi. He asks her to hide him at
+        her place and admits that he killed someone. Several days later, there are
+        still no broadcasts about the murder as if it didn't happen... and when the
+        victims are found, they're alive and unharmed.\",\"poster_path\":\"/vScnbrMbDpuwbiRafOcuxHjDKsI.jpg\",\"media_type\":\"movie\",\"original_language\":\"ja\",\"genre_ids\":[28,16,18,9648,53,14],\"popularity\":2.4765,\"release_date\":\"2008-08-16\",\"softcore\":false,\"video\":false,\"vote_average\":7.6,\"vote_count\":111},{\"adult\":false,\"backdrop_path\":\"/7tYw1CqTyFPWqjtaCdEC3vi0gI5.jpg\",\"id\":23151,\"title\":\"The
+        Garden of Sinners: A Study in Murder - Part 1\",\"original_title\":\"\u5287\u5834\u7248\u300C\u7A7A\u306E\u5883\u754C\u300D\u7B2C\u4E8C\u7AE0
+        \u6BBA\u4EBA\u8003\u5BDF\uFF08\u524D\uFF09\",\"overview\":\"August 1995: Mikiya
+        first meets Shiki in a white kimono during a snowing day. Later on, at the
+        high school freshmen ceremony, Mikiya sees Shiki in the crowd and chases after
+        her, introducing himself to her. But Shiki hides a big secret: A wave of bizarre
+        murders occur around many loose ends, and no suspects. there are still many
+        questions: Who to believe? Who is the murderer? What is the secret of Shiki?
+        and especially: Who is SHIKI?\",\"poster_path\":\"/zxNZpMkis5XnD81Y3gqJhh9ZOmk.jpg\",\"media_type\":\"movie\",\"original_language\":\"ja\",\"genre_ids\":[16,28,80,10749,9648],\"popularity\":2.4085,\"release_date\":\"2007-12-29\",\"softcore\":false,\"video\":false,\"vote_average\":6.7,\"vote_count\":117},{\"adult\":false,\"backdrop_path\":\"/gpCfsRtAiOTG1H4sTVQpl6edZQV.jpg\",\"id\":64847,\"title\":\"Belladonna
+        of Sadness\",\"original_title\":\"\u54C0\u3057\u307F\u306E\u30D9\u30E9\u30C9\u30F3\u30CA\",\"overview\":\"An
+        evil feudal lord rapes a village girl on her wedding night and proceeds to
+        ruin her and her husband's lives. After she's eventually banished from her
+        village, the girl makes a pact with the devil to gain magical ability and
+        take revenge.\",\"poster_path\":\"/2okYZVVw7RdMwlOKcAJsQ7Nsrpr.jpg\",\"media_type\":\"movie\",\"original_language\":\"ja\",\"genre_ids\":[16,18,14],\"popularity\":3.5884,\"release_date\":\"1973-06-30\",\"softcore\":false,\"video\":false,\"vote_average\":7.359,\"vote_count\":380},{\"adult\":false,\"backdrop_path\":\"/cpMrhXxOX3clbuZrUCpen7Z3NAu.jpg\",\"id\":56669,\"title\":\"Hider
+        in the House\",\"original_title\":\"Hider in the House\",\"overview\":\"A
+        deranged man hides in the attic of a new house and becomes obsessed with the
+        unsuspecting family that moves in.\",\"poster_path\":\"/nBJ85rRodk41pcaJvZfy0KCNN3j.jpg\",\"media_type\":\"movie\",\"original_language\":\"en\",\"genre_ids\":[53],\"popularity\":3.4206,\"release_date\":\"1989-05-13\",\"softcore\":false,\"video\":false,\"vote_average\":6.0,\"vote_count\":59},{\"adult\":false,\"backdrop_path\":\"/udXzNuKUkVwLriw084f1KbB0STb.jpg\",\"id\":48628,\"title\":\"Urotsukid\u014Dji
+        III: Return of the Overfiend\",\"original_title\":\"\u8D85\u795E\u4F1D\u8AAC\u3046\u308D\u3064\u304D\u7AE5\u5B50
+        \u672A\u6765\u7BC7\",\"overview\":\"As the Overfiend slumbers, the mad emperor
+        Caesar rises to power, enslaving a new race of demon beasts. Into this cruel
+        existence is born the Lord of Chaos, the Overfiend's nemesis. As the blood-thirsty
+        beasts capture the tyrant's daughter in a brutal coup, the Overfiend must
+        awaken to an apocalyptic battle of the Gods.\",\"poster_path\":\"/ve47BKzivPD4C53BrkoItdWGE24.jpg\",\"media_type\":\"movie\",\"original_language\":\"ja\",\"genre_ids\":[16,27,14],\"popularity\":3.0012,\"release_date\":\"1993-12-31\",\"softcore\":false,\"video\":true,\"vote_average\":6.6,\"vote_count\":97},{\"adult\":false,\"backdrop_path\":\"/kSeU4uk19t82k6Cao7hc6ktDYhF.jpg\",\"id\":913290,\"title\":\"Barbarian\",\"original_title\":\"Barbarian\",\"overview\":\"In
+        town for a job interview, a young woman arrives at her Airbnb late at night
+        only to find that it has been mistakenly double-booked and a strange man is
+        already staying there. Against her better judgement, she decides to stay the
+        night anyway.\",\"poster_path\":\"/idT5mnqPcJgSkvpDX7pJffBzdVH.jpg\",\"media_type\":\"movie\",\"original_language\":\"en\",\"genre_ids\":[27,9648,53],\"popularity\":20.2305,\"release_date\":\"2022-08-29\",\"softcore\":false,\"video\":false,\"vote_average\":6.882,\"vote_count\":3558},{\"adult\":false,\"backdrop_path\":\"/rmhhTF2fr8w6iNh8KHNi6EqWLZv.jpg\",\"id\":21453,\"title\":\"Wicked
+        City\",\"original_title\":\"\u5996\u7363\u90FD\u5E02\",\"overview\":\"A peace
+        treaty between the Earth and the Black World, a parallel universe of demons,
+        is coming to an end. Two cops, Taki, a human male, and Maki, a female demon,
+        are assigned to protect a diplomat who will help secure another treaty. A
+        radical group of demons from the Black World are out to assassinate the diplomat
+        and prevent the treaty; only the bond that forms between the two cops can
+        save the Earth from destruction.\",\"poster_path\":\"/aFtLwGv6pcqO72M1v5iQYZOCkZ5.jpg\",\"media_type\":\"movie\",\"original_language\":\"ja\",\"genre_ids\":[16,14,27],\"popularity\":3.6775,\"release_date\":\"1987-04-19\",\"softcore\":false,\"video\":false,\"vote_average\":6.72,\"vote_count\":298},{\"adult\":false,\"backdrop_path\":\"/yZIfHR7LM1z97CmRXWf6xGTBME3.jpg\",\"id\":9605,\"title\":\"Single
+        White Female\",\"original_title\":\"Single White Female\",\"overview\":\"Having
+        recently split from her fianc\xE9, Allison Jones welcomes new roommate Hedra
+        Carlson. The young women quickly form a bond, but soon Allison begins to notice
+        not all\u2019s well with her new tenant.\",\"poster_path\":\"/yPGK58CcAM8NAX8ycR1jdjo2wiE.jpg\",\"media_type\":\"movie\",\"original_language\":\"en\",\"genre_ids\":[53],\"popularity\":4.775,\"release_date\":\"1992-08-14\",\"softcore\":false,\"video\":false,\"vote_average\":6.306,\"vote_count\":729},{\"adult\":false,\"backdrop_path\":\"/jcukqOKmduXvrlBJ80uBY2ExVj6.jpg\",\"id\":120852,\"title\":\"Lesson
+        of the Evil\",\"original_title\":\"\u60AA\u306E\u6559\u5178\",\"overview\":\"Seiji
+        Hasumi is a popular English teacher in a private high school. He is also a
+        violent and sociopathic killer who concocts an extreme plan to deal with the
+        rise of bullying and bad behavior among the student body.\",\"poster_path\":\"/pmf4NbnfOpfsRekqWoTeK1ttwyw.jpg\",\"media_type\":\"movie\",\"original_language\":\"ja\",\"genre_ids\":[53,27],\"popularity\":2.7076,\"release_date\":\"2012-11-10\",\"softcore\":false,\"video\":false,\"vote_average\":6.7,\"vote_count\":241},{\"adult\":false,\"backdrop_path\":\"/7IGKrY1f1KfwMipx9wZC4NRgIdF.jpg\",\"id\":216015,\"title\":\"Fifty
+        Shades of Grey\",\"original_title\":\"Fifty Shades of Grey\",\"overview\":\"When
+        college senior Anastasia Steele steps in for her sick roommate to interview
+        prominent businessman Christian Grey for their campus paper, little does she
+        realize the path her life will take. Christian, as enigmatic as he is rich
+        and powerful, finds himself strangely drawn to Ana, and she to him. Though
+        sexually inexperienced, Ana plunges headlong into an affair -- and learns
+        that Christian's true sexual proclivities push the boundaries of pain and
+        pleasure.\",\"poster_path\":\"/63kGofUkt1Mx0SIL4XI4Z5AoSgt.jpg\",\"media_type\":\"movie\",\"original_language\":\"en\",\"genre_ids\":[18,10749,53],\"popularity\":30.7492,\"release_date\":\"2015-02-11\",\"softcore\":false,\"video\":false,\"vote_average\":5.9,\"vote_count\":12559},{\"adult\":false,\"backdrop_path\":\"/3r9Oi2pzvhGCH3XLQT03Tf9Biyp.jpg\",\"id\":23153,\"title\":\"The
+        Garden of Sinners: Remaining Sense of Pain\",\"original_title\":\"\u5287\u5834\u7248\u300C\u7A7A\u306E\u5883\u754C\u300D\u7B2C\u4E09\u7AE0
+        \u75DB\u899A\u6B8B\u7559\",\"overview\":\"July 1998 - After a group of delinquents
+        is found dead in their hangout place with all their limbs twisted and torn
+        off, Aozaki Touko receives a request to find the murderer and asks Shiki for
+        help. The main suspect is Asagami Fujino; a girl who was the boys' plaything
+        until recently, who Shiki believes to be \\\"one of her kind\\\".\",\"poster_path\":\"/3TeeCstvdqb6E72dMPEb43rCD0U.jpg\",\"media_type\":\"movie\",\"original_language\":\"ja\",\"genre_ids\":[80,16,28,14,9648,18],\"popularity\":2.631,\"release_date\":\"2008-02-09\",\"softcore\":false,\"video\":false,\"vote_average\":7.0,\"vote_count\":120},{\"adult\":false,\"backdrop_path\":\"/iIME6qijTI7r0Nn8YtG73dqu1v8.jpg\",\"id\":225086,\"title\":\"Aura:
+        Koga Maryuin's Last War\",\"original_title\":\"AURA \uFF5E\u9B54\u7ADC\u9662\u5149\u7259\u6700\u5F8C\u306E\u95D8\u3044\uFF5E\",\"overview\":\"Satou
+        Ichirou once called himself 'Maryuuin Kouga' and behaved as if he were a hero
+        in a fantasy world. His strange behavior caused his classmates to bully him
+        and he left the school. At his new school, he tries to behave like a normal
+        boy, but one day he meets a girl who cosplays with a blue cape. She calls
+        herself \\\"a researcher traveling from the outer world to search for the
+        'Dragon Terminal'\\\". At first, Ichirou rejects the girl, Satou Ryouko, because
+        her behavior reminds him of his embarrassing past, but he changes his mind
+        after seeing her getting bullied. In order to bring Ryouko back to real life,
+        Ichirou accepts her and his past and begins the final battle as Maryuuin Kouga.\",\"poster_path\":\"/4A4xhymZbWTUeCf90uXipurbARB.jpg\",\"media_type\":\"movie\",\"original_language\":\"ja\",\"genre_ids\":[16,35,18,14,10749],\"popularity\":2.6982,\"release_date\":\"2013-04-13\",\"softcore\":false,\"video\":false,\"vote_average\":6.7,\"vote_count\":54},{\"adult\":false,\"backdrop_path\":\"/fQOFjdWCMDnYujXlDuGBmNhV4i1.jpg\",\"id\":12487,\"title\":\"Gozu\",\"original_title\":\"\u6975\u9053\u6050\u6016\u5927\u5287\u5834
+        \u725B\u982D GOZU\",\"overview\":\"Minami mistakenly kills a gangster associate
+        of his named Brother. Almost as soon as the murder takes place, the body of
+        the deceased man is gone, prompting Minami to conduct a search. While looking,
+        he finds a mysterious isolated hotel where he decides to take a rest. Not
+        only are the front desk clerks a bit strange, but even the ambiance feels
+        unusual. Minami soon realizes he may have gotten more than he bargained for.\",\"poster_path\":\"/mo5L0XzMYmLhdsvgA40qlYiHhAF.jpg\",\"media_type\":\"movie\",\"original_language\":\"ja\",\"genre_ids\":[27,35,80,53,9648,18],\"popularity\":2.5852,\"release_date\":\"2003-07-11\",\"softcore\":false,\"video\":false,\"vote_average\":6.8,\"vote_count\":246},{\"adult\":false,\"backdrop_path\":\"/hjyqNFHx5wIO8dqaRi0v2ix1wiR.jpg\",\"id\":808396,\"title\":\"God
+        Is a Bullet\",\"original_title\":\"God Is a Bullet\",\"overview\":\"Vice detective
+        Bob Hightower finds his ex-wife murdered and daughter kidnapped by a cult.
+        Frustrated by the botched official investigations, he quits the force and
+        infiltrates the cult to hunt down the leader with the help of the cult\u2019s
+        only female victim escapee, Case Hardin.\",\"poster_path\":\"/5kiLS9nsSJxDdlYUyYGiSUt8Fi8.jpg\",\"media_type\":\"movie\",\"original_language\":\"en\",\"genre_ids\":[53,28,80,27],\"popularity\":7.3878,\"release_date\":\"2023-06-22\",\"softcore\":false,\"video\":false,\"vote_average\":6.3,\"vote_count\":301},{\"adult\":false,\"backdrop_path\":\"/b6DSXmqDufJj30TDUkw6WngZffd.jpg\",\"id\":216580,\"title\":\"Savaged\",\"original_title\":\"Savaged\",\"overview\":\"After
+        thugs brutalize a deaf-mute woman, the spirit of an Apache warrior takes over
+        her lifeless body and sets out on a bloodthirsty quest for revenge.\",\"poster_path\":\"/bsPV6pXVDTAGbl4Tg4xWkm3Kkl.jpg\",\"media_type\":\"movie\",\"original_language\":\"en\",\"genre_ids\":[28,18,27,53],\"popularity\":3.0792,\"release_date\":\"2014-08-06\",\"softcore\":false,\"video\":false,\"vote_average\":6.6,\"vote_count\":227},{\"adult\":false,\"backdrop_path\":\"/48LdnfGahm8LuM2cg7LFWEmrTEd.jpg\",\"id\":1081208,\"title\":\"The
+        Dogs\",\"original_title\":\"The Dogs\",\"overview\":\"After fleeing his psychotic
+        father, a young teen and his mom seek refuge in a remote farmhouse, only to
+        face a pack of ferocious dogs and the sinister spirits that haunt the property.\",\"poster_path\":\"/kz6oqKyKCjmR8V1JdnF9brp9DSn.jpg\",\"media_type\":\"movie\",\"original_language\":\"en\",\"genre_ids\":[27,53,9648],\"popularity\":3.6701,\"release_date\":\"2025-06-13\",\"softcore\":false,\"video\":false,\"vote_average\":6.5,\"vote_count\":73}],\"total_pages\":22,\"total_results\":436},\"external_ids\":{\"imdb_id\":\"tt0156887\",\"wikidata_id\":\"Q1205051\",\"facebook_id\":null,\"instagram_id\":null,\"twitter_id\":null},\"credits\":{\"cast\":[{\"adult\":false,\"gender\":1,\"id\":65437,\"known_for_department\":\"Acting\",\"name\":\"Junko
+        Iwao\",\"original_name\":\"\u5CA9\u7537\u6F64\u5B50\",\"popularity\":1.7432,\"profile_path\":\"/bKyMLT1MgDTnXafsq2ur32VMwY5.jpg\",\"cast_id\":3,\"character\":\"Mima
+        Kirigoe (voice)\",\"credit_id\":\"52fe437a9251416c75011fd3\",\"order\":0},{\"adult\":false,\"gender\":1,\"id\":65424,\"known_for_department\":\"Acting\",\"name\":\"Rica
+        Matsumoto\",\"original_name\":\"\u677E\u672C\u68A8\u9999\",\"popularity\":2.8046,\"profile_path\":\"/8kGjV2Ke6MVaR2UGtO9YpFkvuTu.jpg\",\"cast_id\":2,\"character\":\"Rumi
+        (voice)\",\"credit_id\":\"52fe437a9251416c75011fcf\",\"order\":1},{\"adult\":false,\"gender\":1,\"id\":553949,\"known_for_department\":\"Acting\",\"name\":\"Shiho
+        Niiyama\",\"original_name\":\"\u65B0\u5C71\u5FD7\u4FDD\",\"popularity\":0.9123,\"profile_path\":\"/pP8onCIEUgXMyEQIADMkAvQfMrk.jpg\",\"cast_id\":20,\"character\":\"Rei
+        (voice)\",\"credit_id\":\"52fe437b9251416c75012025\",\"order\":2},{\"adult\":false,\"gender\":2,\"id\":1685,\"known_for_department\":\"Acting\",\"name\":\"Masaaki
+        Okura\",\"original_name\":\"\u5927\u5009\u6B63\u7AE0\",\"popularity\":1.0528,\"profile_path\":\"/lQmV0Nzww7i3cmbr2ToqGJ5q6qr.jpg\",\"cast_id\":5,\"character\":\"Mamoru
+        Uchida (voice)\",\"credit_id\":\"52fe437a9251416c75011fdb\",\"order\":3},{\"adult\":false,\"gender\":2,\"id\":65438,\"known_for_department\":\"Acting\",\"name\":\"Shinpachi
+        Tsuji\",\"original_name\":\"\u8FBB\u89AA\u516B\",\"popularity\":1.5568,\"profile_path\":\"/af5ILJbixauO84bsuLOr8XSU9yd.jpg\",\"cast_id\":4,\"character\":\"Tadokoro
+        (voice)\",\"credit_id\":\"52fe437a9251416c75011fd7\",\"order\":4},{\"adult\":false,\"gender\":0,\"id\":553950,\"known_for_department\":\"Acting\",\"name\":\"Emiko
+        Furukawa\",\"original_name\":\"Emiko Furukawa\",\"popularity\":0.5009,\"profile_path\":null,\"cast_id\":21,\"character\":\"Yukiko
+        (voice)\",\"credit_id\":\"52fe437b9251416c75012029\",\"order\":5},{\"adult\":false,\"gender\":2,\"id\":84509,\"known_for_department\":\"Acting\",\"name\":\"Yosuke
+        Akimoto\",\"original_name\":\"\u79CB\u5143\u7F8A\u4ECB\",\"popularity\":1.5172,\"profile_path\":\"/uzBTKym7osTko49r5odq86nPKT5.jpg\",\"cast_id\":13,\"character\":\"Tejima
+        (voice)\",\"credit_id\":\"52fe437b9251416c75012009\",\"order\":6},{\"adult\":false,\"gender\":2,\"id\":235337,\"known_for_department\":\"Acting\",\"name\":\"Yoku
+        Shioya\",\"original_name\":\"\u5869\u5C4B\u7FFC\",\"popularity\":1.2037,\"profile_path\":\"/zJCaOJWub2g8ZlXuH8vE9yaBVy1.jpg\",\"cast_id\":14,\"character\":\"Takao
+        Shibuya (voice)\",\"credit_id\":\"52fe437b9251416c7501200d\",\"order\":7},{\"adult\":false,\"gender\":2,\"id\":226637,\"known_for_department\":\"Acting\",\"name\":\"Hideyuki
+        Hori\",\"original_name\":\"\u5800\u79C0\u884C\",\"popularity\":1.7753,\"profile_path\":\"/fbWWkhe7GVSlhBljY89rJd01OnA.jpg\",\"cast_id\":15,\"character\":\"Sakuragi
+        (voice)\",\"credit_id\":\"52fe437b9251416c75012011\",\"order\":8},{\"adult\":false,\"gender\":1,\"id\":81851,\"known_for_department\":\"Acting\",\"name\":\"Emi
+        Shinohara\",\"original_name\":\"\u7BE0\u539F\u6075\u7F8E\",\"popularity\":1.7938,\"profile_path\":\"/ryGauSE9aoEh5DFMrlFw3H8sATC.jpg\",\"cast_id\":16,\"character\":\"Eri
+        Ochiai (voice)\",\"credit_id\":\"52fe437b9251416c75012015\",\"order\":9},{\"adult\":false,\"gender\":2,\"id\":111531,\"known_for_department\":\"Acting\",\"name\":\"Masashi
+        Ebara\",\"original_name\":\"\u6C5F\u539F\u6B63\u58EB\",\"popularity\":1.3262,\"profile_path\":\"/xJPCatQLQi75zc9YfWZo0gSpynq.jpg\",\"cast_id\":39,\"character\":\"Murano
+        (voice)\",\"credit_id\":\"57ed71e492514131c9000271\",\"order\":10},{\"adult\":false,\"gender\":2,\"id\":216454,\"known_for_department\":\"Acting\",\"name\":\"Kiyoyuki
+        Yanada\",\"original_name\":\"\u6881\u7530\u6E05\u4E4B\",\"popularity\":1.4429,\"profile_path\":\"/rczC3GZJDzfMyilcnKPG9OD1F0R.jpg\",\"cast_id\":18,\"character\":\"Kantoku
+        (voice)\",\"credit_id\":\"52fe437b9251416c7501201d\",\"order\":11},{\"adult\":false,\"gender\":2,\"id\":90566,\"known_for_department\":\"Acting\",\"name\":\"Toru
+        Furusawa\",\"original_name\":\"\u53E4\u6FA4\u878D\",\"popularity\":0.9437,\"profile_path\":\"/2XeXCdOFW1oDyniPIYozxsH3oM9.jpg\",\"cast_id\":19,\"character\":\"Yada
+        (voice)\",\"credit_id\":\"52fe437b9251416c75012021\",\"order\":12},{\"adult\":false,\"gender\":1,\"id\":553951,\"known_for_department\":\"Acting\",\"name\":\"Teiya
+        Ichiryusai\",\"original_name\":\"\u4E00\u9F8D\u658E\u8C9E\u5F25\",\"popularity\":0.7267,\"profile_path\":\"/bErWAc4TM2Vyz411qAKbkU7YtmC.jpg\",\"cast_id\":22,\"character\":\"Mima's
+        Mother (voice)\",\"credit_id\":\"52fe437b9251416c7501202d\",\"order\":13},{\"adult\":false,\"gender\":2,\"id\":62318,\"known_for_department\":\"Acting\",\"name\":\"Shin-ichiro
+        Miki\",\"original_name\":\"\u4E09\u6728\u771E\u4E00\u90CE\",\"popularity\":3.2066,\"profile_path\":\"/yL9Tx2HZgK7t5AssYl6oGE9bjdj.jpg\",\"cast_id\":23,\"character\":\"Taku
+        (voice)\",\"credit_id\":\"52fe437b9251416c75012031\",\"order\":14},{\"adult\":false,\"gender\":1,\"id\":553953,\"known_for_department\":\"Acting\",\"name\":\"Megumi
+        Tano\",\"original_name\":\"\u7530\u91CE\u3081\u3050\u307F\",\"popularity\":1.1833,\"profile_path\":\"/eadVJaXIxQdYHXgY4KtkynnLdBz.jpg\",\"cast_id\":25,\"character\":\"Child
+        (voice)\",\"credit_id\":\"52fe437b9251416c75012039\",\"order\":15},{\"adult\":true,\"gender\":1,\"id\":1247943,\"known_for_department\":\"Acting\",\"name\":\"Emi
+        Motoi\",\"original_name\":\"\u672C\u4E95\u3048\u307F\",\"popularity\":0.0,\"profile_path\":\"/1Rs5SpEH0rsooDUMH78YO2wb4XD.jpg\",\"cast_id\":37,\"character\":\"Child
+        (voice)\",\"credit_id\":\"546c74f3925141305d001081\",\"order\":16},{\"adult\":false,\"gender\":2,\"id\":553954,\"known_for_department\":\"Acting\",\"name\":\"Akio
+        Suyama\",\"original_name\":\"\u9676\u5C71\u7AE0\u592E\",\"popularity\":0.9637,\"profile_path\":\"/hDqMgo8Ud1xQPq4EhIWKmk39W1.jpg\",\"cast_id\":27,\"character\":\"Tadashi
+        Doi (voice)\",\"credit_id\":\"52fe437b9251416c75012041\",\"order\":17},{\"adult\":false,\"gender\":2,\"id\":553955,\"known_for_department\":\"Acting\",\"name\":\"Osamu
+        Hosoi\",\"original_name\":\"\u7D30\u4E95\u6CBB\",\"popularity\":0.9405,\"profile_path\":\"/mAncdPTy72a4fIScxV3e2NdRdQ3.jpg\",\"cast_id\":28,\"character\":\"Company
+        Employee (voice)\",\"credit_id\":\"52fe437b9251416c75012045\",\"order\":18},{\"adult\":false,\"gender\":2,\"id\":550662,\"known_for_department\":\"Acting\",\"name\":\"Koichi
+        Tochika\",\"original_name\":\"\u9060\u8FD1\u5B5D\u4E00\",\"popularity\":1.2555,\"profile_path\":\"/wZYe5RmOLYIhpesKEaFIxz7YN7G.jpg\",\"cast_id\":29,\"character\":\"Red
+        (voice)\",\"credit_id\":\"52fe437b9251416c75012049\",\"order\":19},{\"adult\":false,\"gender\":2,\"id\":89879,\"known_for_department\":\"Acting\",\"name\":\"Soichiro
+        Hoshi\",\"original_name\":\"\u4FDD\u5FD7\u7DCF\u4E00\u6717\",\"popularity\":3.1437,\"profile_path\":\"/kBULhALfWrkacAuX9KZHBx27nfJ.jpg\",\"cast_id\":38,\"character\":\"Green
+        (voice)\",\"credit_id\":\"5765ecdc9251417aa2001083\",\"order\":20},{\"adult\":false,\"gender\":2,\"id\":553959,\"known_for_department\":\"Acting\",\"name\":\"Kisho
+        Taniyama\",\"original_name\":\"\u8C37\u5C71\u7D00\u7AE0\",\"popularity\":3.1922,\"profile_path\":\"/9lOnUF6C6xEhZ0FQmYNzNZhcUpd.jpg\",\"cast_id\":32,\"character\":\"Blue
+        (voice)\",\"credit_id\":\"52fe437b9251416c75012055\",\"order\":21},{\"adult\":false,\"gender\":0,\"id\":553960,\"known_for_department\":\"Acting\",\"name\":\"Shokk\xE2
+        \xD4no\",\"original_name\":\"\u5C0F\u91CE\u7FD4\u52A0\",\"popularity\":0.3325,\"profile_path\":null,\"cast_id\":33,\"character\":\"Chairman
+        (voice)\",\"credit_id\":\"52fe437b9251416c75012059\",\"order\":22},{\"adult\":false,\"gender\":0,\"id\":553961,\"known_for_department\":\"Acting\",\"name\":\"Rofuto
+        Purasu Wan Buraz\xE2zu\",\"original_name\":\"Rofuto Purasu Wan Buraz\xE2zu\",\"popularity\":0.3094,\"profile_path\":null,\"cast_id\":34,\"character\":\"Audience
+        (voice)\",\"credit_id\":\"52fe437b9251416c7501205d\",\"order\":23},{\"adult\":false,\"gender\":2,\"id\":553962,\"known_for_department\":\"Acting\",\"name\":\"Makoto
+        Kitano\",\"original_name\":\"\u5317\u91CE\u8AA0\",\"popularity\":0.4795,\"profile_path\":null,\"cast_id\":35,\"character\":\"Reporter
+        (voice)\",\"credit_id\":\"52fe437b9251416c75012061\",\"order\":24},{\"adult\":false,\"gender\":1,\"id\":553963,\"known_for_department\":\"Acting\",\"name\":\"Kaori
+        Minami\",\"original_name\":\"Kaori Minami\",\"popularity\":0.5617,\"profile_path\":\"/gEvOnAAkPPidxjs1A1gemvvd3d5.jpg\",\"cast_id\":45,\"character\":\"Reporter
+        (voice)\",\"credit_id\":\"60b1881131644b0041d18e16\",\"order\":25},{\"adult\":false,\"gender\":2,\"id\":553952,\"known_for_department\":\"Acting\",\"name\":\"Jin
+        Yamanoi\",\"original_name\":\"\u5C71\u91CE\u4E95\u4EC1\",\"popularity\":0.9362,\"profile_path\":\"/sYo0kbKrEN3WPXs7TyHGyekeo8J.jpg\",\"cast_id\":44,\"character\":\"Additional
+        Voices (voice)\",\"credit_id\":\"60b1875731644b00593da4d6\",\"order\":26},{\"adult\":false,\"gender\":2,\"id\":553794,\"known_for_department\":\"Acting\",\"name\":\"Takashi
+        Nagasako\",\"original_name\":\"\u9577\u5D9D\u9AD8\u58EB\",\"popularity\":1.2632,\"profile_path\":\"/7DLrEXccZELodYFHV6hllZuizO3.jpg\",\"cast_id\":43,\"character\":\"Additional
+        Voices (voice)\",\"credit_id\":\"60b1872b8ee49c006dc57a1a\",\"order\":27}],\"crew\":[{\"adult\":false,\"gender\":2,\"id\":40333,\"known_for_department\":\"Writing\",\"name\":\"Satoshi
+        Kon\",\"original_name\":\"\u4ECA\u654F\",\"popularity\":1.6282,\"profile_path\":\"/b7Oqg1bjS0e2iEzEjYWnsyVVagt.jpg\",\"credit_id\":\"52fe437a9251416c75011fe1\",\"department\":\"Directing\",\"job\":\"Director\"},{\"adult\":false,\"gender\":2,\"id\":65441,\"known_for_department\":\"Writing\",\"name\":\"Sadayuki
+        Murai\",\"original_name\":\"\u6751\u4E95\u3055\u3060\u3086\u304D\",\"popularity\":1.154,\"profile_path\":\"/7VPZKq7XCMchB0QvK4au0zzwTZE.jpg\",\"credit_id\":\"52fe437a9251416c75011ff3\",\"department\":\"Writing\",\"job\":\"Screenplay\"},{\"adult\":false,\"gender\":2,\"id\":65443,\"known_for_department\":\"Editing\",\"name\":\"Harutoshi
+        Ogata\",\"original_name\":\"\u5C3E\u5F62\u6CBB\u654F\",\"popularity\":0.502,\"profile_path\":null,\"credit_id\":\"52fe437b9251416c75012005\",\"department\":\"Editing\",\"job\":\"Editor\"},{\"adult\":false,\"gender\":2,\"id\":12186,\"known_for_department\":\"Camera\",\"name\":\"Hisao
+        Shirai\",\"original_name\":\"\u767D\u4E95\u4E45\u7537\",\"popularity\":1.1039,\"profile_path\":null,\"credit_id\":\"52fe437b9251416c75011fff\",\"department\":\"Camera\",\"job\":\"Director
+        of Photography\"},{\"adult\":false,\"gender\":0,\"id\":65439,\"known_for_department\":\"Production\",\"name\":\"Hiroaki
+        Inoue\",\"original_name\":\"\u4E95\u4E0A\u5F18\u660E\",\"popularity\":0.5904,\"profile_path\":null,\"credit_id\":\"52fe437a9251416c75011fe7\",\"department\":\"Production\",\"job\":\"Producer\"},{\"adult\":false,\"gender\":2,\"id\":107855,\"known_for_department\":\"Directing\",\"name\":\"Hideki
+        Futamura\",\"original_name\":\"\u4E8C\u6751\u79C0\u6A39\",\"popularity\":0.9659,\"profile_path\":\"/sGxpmcLbf6Q9OZpHSD0tPEnwS7r.jpg\",\"credit_id\":\"62a2572dcf4a64009fa2d5f7\",\"department\":\"Visual
+        Effects\",\"job\":\"Key Animation\"},{\"adult\":false,\"gender\":2,\"id\":1454439,\"known_for_department\":\"Writing\",\"name\":\"Hisashi
+        Eguchi\",\"original_name\":\"\u6C5F\u53E3\u5BFF\u53F2\",\"popularity\":0.6393,\"profile_path\":\"/pZOET9l5YLTINyZwGUMjtM1KU46.jpg\",\"credit_id\":\"616e08a9160e73004321d18e\",\"department\":\"Visual
+        Effects\",\"job\":\"Character Designer\"},{\"adult\":false,\"gender\":2,\"id\":1481818,\"known_for_department\":\"Visual
+        Effects\",\"name\":\"Mamoru Kurosawa\",\"original_name\":\"\u9ED2\u6CA2\u5B88\",\"popularity\":0.5487,\"profile_path\":null,\"credit_id\":\"632b4f68cf9ba3007d802b09\",\"department\":\"Visual
+        Effects\",\"job\":\"Key Animation\"},{\"adult\":false,\"gender\":2,\"id\":1560487,\"known_for_department\":\"Visual
+        Effects\",\"name\":\"Hidenori Matsubara\",\"original_name\":\"\u677E\u539F\u79C0\u5178\",\"popularity\":0.8004,\"profile_path\":null,\"credit_id\":\"632b4efa2dffd80091fd395e\",\"department\":\"Visual
+        Effects\",\"job\":\"Key Animation\"},{\"adult\":false,\"gender\":2,\"id\":550621,\"known_for_department\":\"Visual
+        Effects\",\"name\":\"Hiroshi Hamasaki\",\"original_name\":\"\u6D5C\u5D0E\u535A\u55E3\",\"popularity\":1.2671,\"profile_path\":\"/mnjtGa8F6tIwIWosILZ7m2GFZ4o.jpg\",\"credit_id\":\"632b4f0e66a0d3007abfa7ad\",\"department\":\"Visual
+        Effects\",\"job\":\"Key Animation\"},{\"adult\":false,\"gender\":2,\"id\":2044964,\"known_for_department\":\"Visual
+        Effects\",\"name\":\"Kouichi Arai\",\"original_name\":\"\u65B0\u4E95\u6D69\u4E00\",\"popularity\":1.1464,\"profile_path\":null,\"credit_id\":\"632b4f34cf9ba3007aa3f996\",\"department\":\"Visual
+        Effects\",\"job\":\"Key Animation\"},{\"adult\":false,\"gender\":2,\"id\":1649348,\"known_for_department\":\"Visual
+        Effects\",\"name\":\"Makoto Koga\",\"original_name\":\"\u53E4\u8CC0\u8AA0\",\"popularity\":0.8149,\"profile_path\":null,\"credit_id\":\"632b4f5661bac4007e703e36\",\"department\":\"Visual
+        Effects\",\"job\":\"Key Animation\"},{\"adult\":false,\"gender\":2,\"id\":2498463,\"known_for_department\":\"Visual
+        Effects\",\"name\":\"Masaharu Tada\",\"original_name\":\"\u591A\u7530\u96C5\u6CBB\",\"popularity\":0.6577,\"profile_path\":null,\"credit_id\":\"632b4f72ba4802009392df44\",\"department\":\"Visual
+        Effects\",\"job\":\"Key Animation\"},{\"adult\":false,\"gender\":2,\"id\":2820178,\"known_for_department\":\"Visual
+        Effects\",\"name\":\"Morifumi Naka\",\"original_name\":\"\u4EF2\u76DB\u6587\",\"popularity\":1.3944,\"profile_path\":null,\"credit_id\":\"632b4f98ba4802009392df58\",\"department\":\"Visual
+        Effects\",\"job\":\"Key Animation\"},{\"adult\":false,\"gender\":1,\"id\":110678,\"known_for_department\":\"Visual
+        Effects\",\"name\":\"Kumiko Kawana\",\"original_name\":\"\u5DDD\u540D\u4E45\u7F8E\u5B50\",\"popularity\":0.6377,\"profile_path\":null,\"credit_id\":\"632b4f3e61bac4007e703e1a\",\"department\":\"Visual
+        Effects\",\"job\":\"Key Animation\"},{\"adult\":false,\"gender\":2,\"id\":9675,\"known_for_department\":\"Visual
+        Effects\",\"name\":\"Yoshihiro Kitano\",\"original_name\":\"Yoshihiro Kitano\",\"popularity\":0.6593,\"profile_path\":null,\"credit_id\":\"632b502eecbde9007e1572a4\",\"department\":\"Visual
+        Effects\",\"job\":\"Key Animation\"},{\"adult\":false,\"gender\":2,\"id\":78173,\"known_for_department\":\"Art\",\"name\":\"Hiroyuki
+        Morita\",\"original_name\":\"\u68EE\u7530\u5B8F\u5E78\",\"popularity\":0.9245,\"profile_path\":\"/7IuX0uzGB2gsATTPTcckQfBVrBv.jpg\",\"credit_id\":\"632b4f18a3b5e6007ddff278\",\"department\":\"Visual
+        Effects\",\"job\":\"Key Animation\"},{\"adult\":false,\"gender\":2,\"id\":1999367,\"known_for_department\":\"Directing\",\"name\":\"Katsuichi
+        Nakayama\",\"original_name\":\"\u4E2D\u5C71\u52DD\u4E00\",\"popularity\":0.973,\"profile_path\":null,\"credit_id\":\"632b4f2b61bac4007e703e0e\",\"department\":\"Visual
+        Effects\",\"job\":\"Key Animation\"},{\"adult\":false,\"gender\":1,\"id\":1456625,\"known_for_department\":\"Visual
+        Effects\",\"name\":\"Michiyo Suzuki\",\"original_name\":\"\u9234\u6728\u7F8E\u5343\u4EE3\",\"popularity\":0.7176,\"profile_path\":null,\"credit_id\":\"632b4f846af9dd00821ab513\",\"department\":\"Visual
+        Effects\",\"job\":\"Key Animation\"},{\"adult\":false,\"gender\":2,\"id\":1261622,\"known_for_department\":\"Visual
+        Effects\",\"name\":\"Mitsuo Iso\",\"original_name\":\"\u78EF\u5149\u96C4\",\"popularity\":0.7838,\"profile_path\":\"/tI5H7rBRNkf5xo8iacCn72YIFMY.jpg\",\"credit_id\":\"632b4f8f2dffd8007f226197\",\"department\":\"Visual
+        Effects\",\"job\":\"Key Animation\"},{\"adult\":false,\"gender\":2,\"id\":2045674,\"known_for_department\":\"Visual
+        Effects\",\"name\":\"Nobumasa Shinkawa\",\"original_name\":\"\u65B0\u5DDD\u4FE1\u6B63\",\"popularity\":0.7447,\"profile_path\":null,\"credit_id\":\"632b4fa1ecbde9007e157274\",\"department\":\"Visual
+        Effects\",\"job\":\"Key Animation\"},{\"adult\":false,\"gender\":0,\"id\":2843972,\"known_for_department\":\"Visual
+        Effects\",\"name\":\"Hikaru Takanashi\",\"original_name\":\"\u9AD8\u68A8\u5149\",\"popularity\":0.7863,\"profile_path\":null,\"credit_id\":\"632b4f04c8f3c4007bb5af7a\",\"department\":\"Visual
+        Effects\",\"job\":\"Key Animation\"},{\"adult\":false,\"gender\":2,\"id\":1567457,\"known_for_department\":\"Visual
+        Effects\",\"name\":\"Makoto Yamada\",\"original_name\":\"\u5C71\u7530\u8AA0\",\"popularity\":1.0628,\"profile_path\":null,\"credit_id\":\"632b4f5f2dffd8007f226187\",\"department\":\"Visual
+        Effects\",\"job\":\"Key Animation\"},{\"adult\":false,\"gender\":2,\"id\":2044731,\"known_for_department\":\"Visual
+        Effects\",\"name\":\"Shinji Hashimoto\",\"original_name\":\"\u6A4B\u672C\u664B\u6CBB\",\"popularity\":0.7383,\"profile_path\":null,\"credit_id\":\"632b4fb8ef9d72007b1d77fa\",\"department\":\"Visual
+        Effects\",\"job\":\"Key Animation\"},{\"adult\":false,\"gender\":2,\"id\":2997275,\"known_for_department\":\"Visual
+        Effects\",\"name\":\"Kunio Takahide\",\"original_name\":\"\u9AD8\u79C0\u56FD\u7537\",\"popularity\":0.5627,\"profile_path\":null,\"credit_id\":\"632b4f4a6ca9a0008297ac84\",\"department\":\"Visual
+        Effects\",\"job\":\"Key Animation\"},{\"adult\":false,\"gender\":2,\"id\":1845956,\"known_for_department\":\"Visual
+        Effects\",\"name\":\"Masahiro Kurio\",\"original_name\":\"\u6817\u5C3E\u660C\u5B8F\",\"popularity\":0.7099,\"profile_path\":null,\"credit_id\":\"632b4f7a9f5dfb007e19f3a9\",\"department\":\"Visual
+        Effects\",\"job\":\"Key Animation\"},{\"adult\":false,\"gender\":2,\"id\":1405406,\"known_for_department\":\"Visual
+        Effects\",\"name\":\"Shinya Takahashi\",\"original_name\":\"\u9AD8\u6A4B\u3057\u3093\u3084\",\"popularity\":0.8913,\"profile_path\":null,\"credit_id\":\"632b4ff1ecbde9007b2271cb\",\"department\":\"Visual
+        Effects\",\"job\":\"Key Animation\"},{\"adult\":false,\"gender\":2,\"id\":1456822,\"known_for_department\":\"Visual
+        Effects\",\"name\":\"Takaaki Yamashita\",\"original_name\":\"\u5C71\u4E0B\u9AD8\u660E\",\"popularity\":0.544,\"profile_path\":null,\"credit_id\":\"632b4ffd6ca9a0007d7f7bac\",\"department\":\"Visual
+        Effects\",\"job\":\"Key Animation\"},{\"adult\":false,\"gender\":2,\"id\":1456611,\"known_for_department\":\"Visual
+        Effects\",\"name\":\"Takeshi Honda\",\"original_name\":\"\u672C\u7530\u96C4\",\"popularity\":1.0291,\"profile_path\":\"/4dCyz7Cquni65F4Dcx9Eyp7FB5K.jpg\",\"credit_id\":\"632b50089f5dfb007e19f3ff\",\"department\":\"Visual
+        Effects\",\"job\":\"Key Animation\"},{\"adult\":false,\"gender\":2,\"id\":1456827,\"known_for_department\":\"Visual
+        Effects\",\"name\":\"Shigeru Fujita\",\"original_name\":\"\u85E4\u7530\u3057\u3052\u308B\",\"popularity\":0.6141,\"profile_path\":null,\"credit_id\":\"632b4fac39b6c3008652a97c\",\"department\":\"Visual
+        Effects\",\"job\":\"Key Animation\"},{\"adult\":false,\"gender\":2,\"id\":1450919,\"known_for_department\":\"Visual
+        Effects\",\"name\":\"Takuo Noda\",\"original_name\":\"\u91CE\u7530\u5353\u96C4\",\"popularity\":0.8064,\"profile_path\":null,\"credit_id\":\"632b5012c8f3c40083ea5fa6\",\"department\":\"Visual
+        Effects\",\"job\":\"Key Animation\"},{\"adult\":false,\"gender\":2,\"id\":40333,\"known_for_department\":\"Writing\",\"name\":\"Satoshi
+        Kon\",\"original_name\":\"\u4ECA\u654F\",\"popularity\":1.6282,\"profile_path\":\"/b7Oqg1bjS0e2iEzEjYWnsyVVagt.jpg\",\"credit_id\":\"6584fa2c71f095577c23d7c6\",\"department\":\"Visual
+        Effects\",\"job\":\"Character Designer\"},{\"adult\":false,\"gender\":2,\"id\":1456609,\"known_for_department\":\"Visual
+        Effects\",\"name\":\"Hideki Hamasu\",\"original_name\":\"\u6FF1\u6D32\u82F1\u559C\",\"popularity\":0.6545,\"profile_path\":null,\"credit_id\":\"6584fa0fbd588b13c6da250c\",\"department\":\"Visual
+        Effects\",\"job\":\"Animation Director\"},{\"adult\":false,\"gender\":2,\"id\":1456609,\"known_for_department\":\"Visual
+        Effects\",\"name\":\"Hideki Hamasu\",\"original_name\":\"\u6FF1\u6D32\u82F1\u559C\",\"popularity\":0.6545,\"profile_path\":null,\"credit_id\":\"6584fa3743cd54552a3bec8d\",\"department\":\"Visual
+        Effects\",\"job\":\"Character Designer\"},{\"adult\":false,\"gender\":2,\"id\":2158209,\"known_for_department\":\"Directing\",\"name\":\"Toshiya
+        Niidome\",\"original_name\":\"\u65B0\u7559\u4FCA\u54C9\",\"popularity\":0.8886,\"profile_path\":null,\"credit_id\":\"61f1a42d6e938a0045f3c308\",\"department\":\"Visual
+        Effects\",\"job\":\"Key Animation\"},{\"adult\":false,\"gender\":2,\"id\":1694241,\"known_for_department\":\"Directing\",\"name\":\"Hitoshi
+        Haga\",\"original_name\":\"\u57AA\u548C\u7B49\",\"popularity\":0.8355,\"profile_path\":null,\"credit_id\":\"63b3a4aea9117f05c4249bcf\",\"department\":\"Visual
+        Effects\",\"job\":\"Key Animation\"},{\"adult\":false,\"gender\":0,\"id\":4694499,\"known_for_department\":\"Sound\",\"name\":\"Masaaki
+        Hori\",\"original_name\":\"\u5800\u6B63\u660E\",\"popularity\":0.393,\"profile_path\":null,\"credit_id\":\"6636abf799d5c30126582d69\",\"department\":\"Sound\",\"job\":\"Music
+        Producer\"},{\"adult\":false,\"gender\":0,\"id\":2034855,\"known_for_department\":\"Art\",\"name\":\"Sachiko
+        Kato\",\"original_name\":\"\u52A0\u85E4\u5E78\u5B50\",\"popularity\":0.3825,\"profile_path\":null,\"credit_id\":\"5aea13fcc3a3682c0c000db1\",\"department\":\"Art\",\"job\":\"Background
+        Designer\"},{\"adult\":false,\"gender\":0,\"id\":4103625,\"known_for_department\":\"Production\",\"name\":\"Hitomi
+        Nakagaki\",\"original_name\":\"\u4E2D\u57A3\u3072\u3068\u307F\",\"popularity\":0.3667,\"profile_path\":null,\"credit_id\":\"64829f9ee375c000ff478330\",\"department\":\"Production\",\"job\":\"Producer\"},{\"adult\":false,\"gender\":2,\"id\":40340,\"known_for_department\":\"Sound\",\"name\":\"Masafumi
+        Mima\",\"original_name\":\"\u4E09\u9593\u96C5\u6587\",\"popularity\":0.8838,\"profile_path\":null,\"credit_id\":\"6482a028bf31f250569a877f\",\"department\":\"Sound\",\"job\":\"Sound
+        Director\"},{\"adult\":false,\"gender\":2,\"id\":67475,\"known_for_department\":\"Production\",\"name\":\"Masao
+        Maruyama\",\"original_name\":\"\u4E38\u5C71\u6B63\u96C4\",\"popularity\":9.3146,\"profile_path\":\"/jJmV2zhNe9YXoacYWi4GlZUAkK2.jpg\",\"credit_id\":\"64829f8de2726000afc199aa\",\"department\":\"Production\",\"job\":\"Producer\"},{\"adult\":false,\"gender\":0,\"id\":4103621,\"known_for_department\":\"Production\",\"name\":\"Yoshihisa
+        Ishihara\",\"original_name\":\"\u77F3\u539F\u6075\u4E45\",\"popularity\":0.4952,\"profile_path\":null,\"credit_id\":\"64829f4999259c011c3f4bd1\",\"department\":\"Production\",\"job\":\"Producer\"},{\"adult\":false,\"gender\":2,\"id\":4103628,\"known_for_department\":\"Production\",\"name\":\"Yuichi
+        Tsurumi\",\"original_name\":\"\u9DB4\u8EAB\u552F\u4E00\",\"popularity\":0.4044,\"profile_path\":null,\"credit_id\":\"64829fbebf31f250569a8734\",\"department\":\"Production\",\"job\":\"Executive
+        Producer\"},{\"adult\":false,\"gender\":2,\"id\":4103623,\"known_for_department\":\"Production\",\"name\":\"Koshiro
+        Kanda\",\"original_name\":\"\u795E\u7530\u5E78\u56DB\u90CE\",\"popularity\":0.2809,\"profile_path\":null,\"credit_id\":\"64829f78e375c0011c7eeeca\",\"department\":\"Production\",\"job\":\"Executive
+        Producer\"},{\"adult\":false,\"gender\":0,\"id\":4103627,\"known_for_department\":\"Production\",\"name\":\"Yutaka
+        Togo\",\"original_name\":\"\u6771\u90F7\u8C4A\",\"popularity\":0.3544,\"profile_path\":null,\"credit_id\":\"64829faed2b209014e07fb5e\",\"department\":\"Production\",\"job\":\"Producer\"},{\"adult\":false,\"gender\":2,\"id\":4103629,\"known_for_department\":\"Production\",\"name\":\"Ken
+        Washiya\",\"original_name\":\"\u9DF2\u8C37\u5065\",\"popularity\":0.451,\"profile_path\":null,\"credit_id\":\"64829fdec9dbf900e3feaad4\",\"department\":\"Production\",\"job\":\"Executive
+        Producer\"},{\"adult\":false,\"gender\":2,\"id\":40337,\"known_for_department\":\"Art\",\"name\":\"Nobutaka
+        Ike\",\"original_name\":\"\u6C60\u4FE1\u5B5D\",\"popularity\":0.6863,\"profile_path\":null,\"credit_id\":\"5b12828a925141670b0033c0\",\"department\":\"Art\",\"job\":\"Art
+        Direction\"},{\"adult\":false,\"gender\":2,\"id\":1009730,\"known_for_department\":\"Art\",\"name\":\"Nizou
+        Yamamoto\",\"original_name\":\"\u5C71\u672C\u4E8C\u4E09\",\"popularity\":0.8784,\"profile_path\":null,\"credit_id\":\"5b6586f6925141406006c7ad\",\"department\":\"Art\",\"job\":\"Background
+        Designer\"},{\"adult\":false,\"gender\":2,\"id\":553914,\"known_for_department\":\"Sound\",\"name\":\"Kei
+        Wakakusa\",\"original_name\":\"\u82E5\u8349\u6075\",\"popularity\":0.8422,\"profile_path\":\"/pJ5nh7PhSIEe9OIhHRogGR2s3cs.jpg\",\"credit_id\":\"68031aaa65c00a25a5d968ff\",\"department\":\"Sound\",\"job\":\"Music
+        Producer\"},{\"adult\":false,\"gender\":2,\"id\":116688,\"known_for_department\":\"Sound\",\"name\":\"Shizuo
+        Kurahashi\",\"original_name\":\"\u5009\u6A4B\u9759\u7537\",\"popularity\":0.898,\"profile_path\":\"/85G7woSi4vpLRlJX165p1DulfPJ.jpg\",\"credit_id\":\"68031b4bd317be5e5c995199\",\"department\":\"Sound\",\"job\":\"Sound
+        Effects\"},{\"adult\":false,\"gender\":2,\"id\":40344,\"known_for_department\":\"Visual
+        Effects\",\"name\":\"Satoshi Hashimoto\",\"original_name\":\"\u6A4B\u672C\u8CE2\",\"popularity\":0.7204,\"profile_path\":null,\"credit_id\":\"68cc16e8cde4cdfd2f0739c2\",\"department\":\"Visual
+        Effects\",\"job\":\"Color Designer\"},{\"adult\":false,\"gender\":2,\"id\":1361296,\"known_for_department\":\"Art\",\"name\":\"Shinichi
+        Uehara\",\"original_name\":\"\u4E0A\u539F\u4F38\u4E00\",\"popularity\":0.6411,\"profile_path\":null,\"credit_id\":\"68cc1779d9e181d4f9cf4761\",\"department\":\"Art\",\"job\":\"Background
+        Designer\"},{\"adult\":false,\"gender\":0,\"id\":3174563,\"known_for_department\":\"Art\",\"name\":\"Kaoru
+        Inoda\",\"original_name\":\"\u732A\u7530\u85AB\",\"popularity\":0.4452,\"profile_path\":null,\"credit_id\":\"68cc17cd9f95d334365e8e7f\",\"department\":\"Art\",\"job\":\"Background
+        Designer\"},{\"adult\":false,\"gender\":2,\"id\":1906532,\"known_for_department\":\"Art\",\"name\":\"Hisashi
+        Ikeda\",\"original_name\":\"\u6C60\u7530\u5C1A\",\"popularity\":0.51,\"profile_path\":null,\"credit_id\":\"68cc17ff31401c59cc0a84be\",\"department\":\"Art\",\"job\":\"Background
+        Designer\"},{\"adult\":false,\"gender\":1,\"id\":2158214,\"known_for_department\":\"Art\",\"name\":\"Ryo
+        Kono\",\"original_name\":\"\u6CB3\u91CE\u7F9A\",\"popularity\":0.5668,\"profile_path\":null,\"credit_id\":\"68cc18196df2b6e1e04db8b7\",\"department\":\"Art\",\"job\":\"Background
+        Designer\"},{\"adult\":false,\"gender\":2,\"id\":112274,\"known_for_department\":\"Art\",\"name\":\"Masayoshi
+        Banno\",\"original_name\":\"\u756A\u91CE\u96C5\u597D\",\"popularity\":0.3934,\"profile_path\":null,\"credit_id\":\"68cc18a0142aa088de5e8f21\",\"department\":\"Art\",\"job\":\"Background
+        Designer\"},{\"adult\":false,\"gender\":2,\"id\":1450835,\"known_for_department\":\"Art\",\"name\":\"Masaru
+        Oota\",\"original_name\":\"\u592A\u7530\u5927\",\"popularity\":0.3433,\"profile_path\":null,\"credit_id\":\"68cc19299d69807dc2cf47f1\",\"department\":\"Art\",\"job\":\"Background
+        Designer\"},{\"adult\":false,\"gender\":0,\"id\":2160541,\"known_for_department\":\"Art\",\"name\":\"Kim
+        Chul-kyu\",\"original_name\":\"\uAE40\uCCA0\uADDC\",\"popularity\":0.3456,\"profile_path\":null,\"credit_id\":\"68cc1a05288b8dd1ab14927a\",\"department\":\"Art\",\"job\":\"Background
+        Designer\"},{\"adult\":false,\"gender\":2,\"id\":2221529,\"known_for_department\":\"Art\",\"name\":\"Hiroshi
+        Washizaki\",\"original_name\":\"\u9DF2\u5D0E\u535A\",\"popularity\":0.4303,\"profile_path\":null,\"credit_id\":\"68cc1a9574c2ed6317bd0d0c\",\"department\":\"Art\",\"job\":\"Background
+        Designer\"},{\"adult\":false,\"gender\":2,\"id\":568034,\"known_for_department\":\"Art\",\"name\":\"Junichi
+        Taniguchi\",\"original_name\":\"\u8C37\u53E3\u6DF3\u4E00\",\"popularity\":0.6693,\"profile_path\":null,\"credit_id\":\"68cc1ab46dacf3c6060a84de\",\"department\":\"Art\",\"job\":\"Background
+        Designer\"},{\"adult\":false,\"gender\":2,\"id\":1276523,\"known_for_department\":\"Art\",\"name\":\"Kazusuke
+        Yoshihara\",\"original_name\":\"\u5409\u539F\u4E00\u8F14\",\"popularity\":0.449,\"profile_path\":null,\"credit_id\":\"68cc1acf34bfac92d7bd0b8b\",\"department\":\"Art\",\"job\":\"Background
+        Designer\"},{\"adult\":false,\"gender\":2,\"id\":1352126,\"known_for_department\":\"Art\",\"name\":\"Yuji
+        Ikeda\",\"original_name\":\"\u6C60\u7530\u7950\u4E8C\",\"popularity\":0.5088,\"profile_path\":null,\"credit_id\":\"68cc1b5e50182cf532382961\",\"department\":\"Art\",\"job\":\"Background
+        Designer\"},{\"adult\":false,\"gender\":1,\"id\":1843050,\"known_for_department\":\"Visual
+        Effects\",\"name\":\"Sachiko Sanada\",\"original_name\":\"\u771F\u7530\u7965\u5B50\",\"popularity\":0.4746,\"profile_path\":null,\"credit_id\":\"68cc1c280240b856a00738de\",\"department\":\"Crew\",\"job\":\"Special
+        Effects\"},{\"adult\":false,\"gender\":2,\"id\":5696627,\"known_for_department\":\"Visual
+        Effects\",\"name\":\"Tetsuo Ofuji\",\"original_name\":\"\u5927\u85E4\u54F2\u751F\",\"popularity\":0.4031,\"profile_path\":null,\"credit_id\":\"68cc1c8f0240b856a00738ee\",\"department\":\"Visual
+        Effects\",\"job\":\"Compositing Artist\"},{\"adult\":false,\"gender\":2,\"id\":1793990,\"known_for_department\":\"Camera\",\"name\":\"Motoaki
+        Ikegami\",\"original_name\":\"\u6C60\u4E0A\u5143\u79CB\",\"popularity\":0.8198,\"profile_path\":null,\"credit_id\":\"68cc6ca92d5456b7fb382b68\",\"department\":\"Visual
+        Effects\",\"job\":\"Compositing Artist\"},{\"adult\":false,\"gender\":2,\"id\":5697270,\"known_for_department\":\"Visual
+        Effects\",\"name\":\"Katsunori Maebara\",\"original_name\":\"\u524D\u539F\u52DD\u5247\",\"popularity\":0.4148,\"profile_path\":null,\"credit_id\":\"68cc6d2450182cf532382b34\",\"department\":\"Visual
+        Effects\",\"job\":\"Compositing Artist\"},{\"adult\":false,\"gender\":2,\"id\":1964184,\"known_for_department\":\"Camera\",\"name\":\"Yoichi
+        Kuroda\",\"original_name\":\"\u9ED2\u7530\u6D0B\u4E00\",\"popularity\":0.449,\"profile_path\":null,\"credit_id\":\"68cc6d5a9d69807dc2cf4949\",\"department\":\"Visual
+        Effects\",\"job\":\"Compositing Artist\"},{\"adult\":false,\"gender\":2,\"id\":4480966,\"known_for_department\":\"Visual
+        Effects\",\"name\":\"Hiroshi Noguchi\",\"original_name\":\"\u91CE\u53E3\u535A\u5FD7\",\"popularity\":0.6455,\"profile_path\":null,\"credit_id\":\"68cc6e18ef30620c6d4db99a\",\"department\":\"Visual
+        Effects\",\"job\":\"Compositing Artist\"},{\"adult\":false,\"gender\":2,\"id\":3769065,\"known_for_department\":\"Camera\",\"name\":\"Shinji
+        Ikegami\",\"original_name\":\"\u6C60\u4E0A\u4F38\u6CBB\",\"popularity\":0.4842,\"profile_path\":null,\"credit_id\":\"68cc6e3f288b8dd1ab14945e\",\"department\":\"Visual
+        Effects\",\"job\":\"Compositing Artist\"},{\"adult\":false,\"gender\":2,\"id\":4196945,\"known_for_department\":\"Visual
+        Effects\",\"name\":\"Naohisa Haishima\",\"original_name\":\"\u84DC\u5CF6\u5C1A\u4E45\",\"popularity\":0.5055,\"profile_path\":null,\"credit_id\":\"68cc6e62367d31db074db9f4\",\"department\":\"Visual
+        Effects\",\"job\":\"Compositing Artist\"},{\"adult\":false,\"gender\":2,\"id\":5697275,\"known_for_department\":\"Visual
+        Effects\",\"name\":\"Takashi Shimada\",\"original_name\":\"\u5CF6\u7530\u9686\u5FD7\",\"popularity\":0.2872,\"profile_path\":null,\"credit_id\":\"68cc6ec1d9e181d4f9cf491b\",\"department\":\"Visual
+        Effects\",\"job\":\"Compositing Artist\"},{\"adult\":false,\"gender\":2,\"id\":2136117,\"known_for_department\":\"Camera\",\"name\":\"Toshikazu
+        Hisano\",\"original_name\":\"\u4E45\u91CE\u5229\u548C\",\"popularity\":0.6012,\"profile_path\":null,\"credit_id\":\"68cc6ef2666a7ee6600a8767\",\"department\":\"Visual
+        Effects\",\"job\":\"Compositing Artist\"},{\"adult\":false,\"gender\":2,\"id\":5697276,\"known_for_department\":\"Visual
+        Effects\",\"name\":\"Koichi Furusawa\",\"original_name\":\"\u53E4\u6FA4\u529F\u4E00\",\"popularity\":0.3439,\"profile_path\":null,\"credit_id\":\"68cc6f29666a7ee6600a8773\",\"department\":\"Visual
+        Effects\",\"job\":\"Compositing Artist\"},{\"adult\":false,\"gender\":2,\"id\":5697279,\"known_for_department\":\"Visual
+        Effects\",\"name\":\"Shoji Yazawa\",\"original_name\":\"\u77E2\u6FA4\u660C\u4E8C\",\"popularity\":0.3495,\"profile_path\":null,\"credit_id\":\"68cc6f9d74c2ed6317bd0e80\",\"department\":\"Visual
+        Effects\",\"job\":\"Compositing Artist\"},{\"adult\":false,\"gender\":1,\"id\":5697280,\"known_for_department\":\"Visual
+        Effects\",\"name\":\"Kanae Hirano\",\"original_name\":\"\u5E73\u91CE\u52A0\u5948\u7D75\",\"popularity\":0.325,\"profile_path\":null,\"credit_id\":\"68cc6ff99f95d334365e8fad\",\"department\":\"Visual
+        Effects\",\"job\":\"Compositing Artist\"},{\"adult\":false,\"gender\":1,\"id\":5697281,\"known_for_department\":\"Visual
+        Effects\",\"name\":\"Kazumi Miyata\",\"original_name\":\"\u5BAE\u7530\u4E00\u7F8E\",\"popularity\":0.3623,\"profile_path\":null,\"credit_id\":\"68cc70412162475474073b04\",\"department\":\"Visual
+        Effects\",\"job\":\"Compositing Artist\"},{\"adult\":false,\"gender\":2,\"id\":5697283,\"known_for_department\":\"Visual
+        Effects\",\"name\":\"Masafumi Awakura\",\"original_name\":\"\u7C9F\u5009\u6B63\u6587\",\"popularity\":0.3752,\"profile_path\":null,\"credit_id\":\"68cc708799135070accf48de\",\"department\":\"Visual
+        Effects\",\"job\":\"Compositing Artist\"},{\"adult\":false,\"gender\":2,\"id\":4196916,\"known_for_department\":\"Visual
+        Effects\",\"name\":\"Tomohiro Nishiyama\",\"original_name\":\"\u897F\u5C71\u670B\u5E83\",\"popularity\":0.6561,\"profile_path\":null,\"credit_id\":\"68cc70af2162475474073b07\",\"department\":\"Visual
+        Effects\",\"job\":\"Compositing Artist\"},{\"adult\":false,\"gender\":2,\"id\":4196893,\"known_for_department\":\"Visual
+        Effects\",\"name\":\"Norikazu Yamaguchi\",\"original_name\":\"\u5C71\u53E3\u5247\u548C\",\"popularity\":0.631,\"profile_path\":null,\"credit_id\":\"68cc70d92d5456b7fb382b74\",\"department\":\"Visual
+        Effects\",\"job\":\"Compositing Artist\"},{\"adult\":false,\"gender\":1,\"id\":5697284,\"known_for_department\":\"Visual
+        Effects\",\"name\":\"Yuki Katsuta\",\"original_name\":\"\u52DD\u7530\u6709\u8A18\",\"popularity\":0.4181,\"profile_path\":null,\"credit_id\":\"68cc710585630fc9564dba52\",\"department\":\"Visual
+        Effects\",\"job\":\"Compositing Artist\"},{\"adult\":false,\"gender\":1,\"id\":5697286,\"known_for_department\":\"Visual
+        Effects\",\"name\":\"Kumiko Idei\",\"original_name\":\"\u51FA\u4E95\u4E45\u7F8E\u5B50\",\"popularity\":0.3679,\"profile_path\":null,\"credit_id\":\"68cc7159740d84496f14942e\",\"department\":\"Visual
+        Effects\",\"job\":\"Compositing Artist\"},{\"adult\":false,\"gender\":2,\"id\":65442,\"known_for_department\":\"Sound\",\"name\":\"Masahiro
+        Ikumi\",\"original_name\":\"\u5E7E\u898B\u96C5\u535A\",\"popularity\":0.3863,\"profile_path\":null,\"credit_id\":\"68cc71a87748c8a338bd0e70\",\"department\":\"Sound\",\"job\":\"Original
+        Music Composer\"},{\"adult\":false,\"gender\":2,\"id\":65440,\"known_for_department\":\"Writing\",\"name\":\"Yoshikazu
+        Takeuchi\",\"original_name\":\"\u7AF9\u5185\u7FA9\u548C\",\"popularity\":0.4681,\"profile_path\":\"/ljHYS4P0etlFmof0pBqZr53tmTw.jpg\",\"credit_id\":\"68cc9bd6288b8dd1ab14951c\",\"department\":\"Writing\",\"job\":\"Novel\"},{\"adult\":false,\"gender\":0,\"id\":1283006,\"known_for_department\":\"Sound\",\"name\":\"Fujio
+        Yamada\",\"original_name\":\"\u5C71\u7530\u5BCC\u4E8C\u7537\",\"popularity\":0.6322,\"profile_path\":null,\"credit_id\":\"68cdbbcab5d34a05e1fe8b86\",\"department\":\"Sound\",\"job\":\"Sound
+        Recordist\"},{\"adult\":false,\"gender\":2,\"id\":2034866,\"known_for_department\":\"Art\",\"name\":\"Park
+        Yong-il\",\"original_name\":\"\uBC15\uC6A9\uC77C\",\"popularity\":0.6666,\"profile_path\":null,\"credit_id\":\"696bb857eafe7e3224f117a0\",\"department\":\"Art\",\"job\":\"Background
+        Designer\"}]},\"watch/providers\":{\"results\":{\"AT\":{\"link\":\"https://www.themoviedb.org/movie/10494-perfect-blue/watch?locale=AT\",\"buy\":[{\"logo_path\":\"/jn6TLbtaTZntTRX9UYucHJvpQx1.png\",\"provider_id\":10,\"provider_name\":\"Amazon
+        Video\",\"display_priority\":5},{\"logo_path\":\"/mjB4eyswPoC0XeJPUd1W1oitOlh.png\",\"provider_id\":20,\"provider_name\":\"maxdome
+        Store\",\"display_priority\":14}],\"rent\":[{\"logo_path\":\"/jn6TLbtaTZntTRX9UYucHJvpQx1.png\",\"provider_id\":10,\"provider_name\":\"Amazon
+        Video\",\"display_priority\":5},{\"logo_path\":\"/mjB4eyswPoC0XeJPUd1W1oitOlh.png\",\"provider_id\":20,\"provider_name\":\"maxdome
+        Store\",\"display_priority\":14}]},\"AU\":{\"link\":\"https://www.themoviedb.org/movie/10494-perfect-blue/watch?locale=AU\",\"flatrate\":[{\"logo_path\":\"/rK1KljqmbvO9HQa1PBFLILWah72.png\",\"provider_id\":8,\"provider_name\":\"Netflix\",\"display_priority\":1},{\"logo_path\":\"/eGUwOOIxcazwEBxqJpSN5sWEu6V.png\",\"provider_id\":1796,\"provider_name\":\"Netflix
+        Standard with Ads\",\"display_priority\":49},{\"logo_path\":\"/qHLLmKo7udRgiSnIASVTwP2IxfJ.png\",\"provider_id\":1968,\"provider_name\":\"Crunchyroll
+        Amazon Channel\",\"display_priority\":79}]},\"BE\":{\"link\":\"https://www.themoviedb.org/movie/10494-perfect-blue/watch?locale=BE\",\"rent\":[{\"logo_path\":\"/qdEGArH3lKfFnAtYXMkSYk5wxuG.png\",\"provider_id\":2,\"provider_name\":\"Apple
+        TV Store\",\"display_priority\":8},{\"logo_path\":\"/aZRENwYILujqs0RVOZutTh0BVGV.png\",\"provider_id\":3,\"provider_name\":\"Google
+        Play Movies\",\"display_priority\":9},{\"logo_path\":\"/jn6TLbtaTZntTRX9UYucHJvpQx1.png\",\"provider_id\":10,\"provider_name\":\"Amazon
+        Video\",\"display_priority\":33}],\"flatrate\":[{\"logo_path\":\"/uFL3c4Cq8M6WoLymlC5Y8bmGytV.png\",\"provider_id\":283,\"provider_name\":\"Crunchyroll\",\"display_priority\":32},{\"logo_path\":\"/qHLLmKo7udRgiSnIASVTwP2IxfJ.png\",\"provider_id\":1968,\"provider_name\":\"Crunchyroll
+        Amazon Channel\",\"display_priority\":40}],\"buy\":[{\"logo_path\":\"/qdEGArH3lKfFnAtYXMkSYk5wxuG.png\",\"provider_id\":2,\"provider_name\":\"Apple
+        TV Store\",\"display_priority\":8},{\"logo_path\":\"/aZRENwYILujqs0RVOZutTh0BVGV.png\",\"provider_id\":3,\"provider_name\":\"Google
+        Play Movies\",\"display_priority\":9},{\"logo_path\":\"/jn6TLbtaTZntTRX9UYucHJvpQx1.png\",\"provider_id\":10,\"provider_name\":\"Amazon
+        Video\",\"display_priority\":33}]},\"BM\":{\"link\":\"https://www.themoviedb.org/movie/10494-perfect-blue/watch?locale=BM\",\"flatrate\":[{\"logo_path\":\"/rK1KljqmbvO9HQa1PBFLILWah72.png\",\"provider_id\":8,\"provider_name\":\"Netflix\",\"display_priority\":0}]},\"CA\":{\"link\":\"https://www.themoviedb.org/movie/10494-perfect-blue/watch?locale=CA\",\"buy\":[{\"logo_path\":\"/qdEGArH3lKfFnAtYXMkSYk5wxuG.png\",\"provider_id\":2,\"provider_name\":\"Apple
+        TV Store\",\"display_priority\":6},{\"logo_path\":\"/fyUUKmDdzpJjSwsXPN4Rpi7jTu5.png\",\"provider_id\":140,\"provider_name\":\"CosmoGo\",\"display_priority\":12}],\"rent\":[{\"logo_path\":\"/qdEGArH3lKfFnAtYXMkSYk5wxuG.png\",\"provider_id\":2,\"provider_name\":\"Apple
+        TV Store\",\"display_priority\":6},{\"logo_path\":\"/fyUUKmDdzpJjSwsXPN4Rpi7jTu5.png\",\"provider_id\":140,\"provider_name\":\"CosmoGo\",\"display_priority\":12}]},\"CH\":{\"link\":\"https://www.themoviedb.org/movie/10494-perfect-blue/watch?locale=CH\",\"flatrate\":[{\"logo_path\":\"/uFL3c4Cq8M6WoLymlC5Y8bmGytV.png\",\"provider_id\":283,\"provider_name\":\"Crunchyroll\",\"display_priority\":42}]},\"DE\":{\"link\":\"https://www.themoviedb.org/movie/10494-perfect-blue/watch?locale=DE\",\"buy\":[{\"logo_path\":\"/jn6TLbtaTZntTRX9UYucHJvpQx1.png\",\"provider_id\":10,\"provider_name\":\"Amazon
+        Video\",\"display_priority\":7},{\"logo_path\":\"/mjB4eyswPoC0XeJPUd1W1oitOlh.png\",\"provider_id\":20,\"provider_name\":\"maxdome
+        Store\",\"display_priority\":18}],\"rent\":[{\"logo_path\":\"/jn6TLbtaTZntTRX9UYucHJvpQx1.png\",\"provider_id\":10,\"provider_name\":\"Amazon
+        Video\",\"display_priority\":7},{\"logo_path\":\"/mjB4eyswPoC0XeJPUd1W1oitOlh.png\",\"provider_id\":20,\"provider_name\":\"maxdome
+        Store\",\"display_priority\":18},{\"logo_path\":\"/iUGee0WhY5ZSBZZuCunNt0K7au2.png\",\"provider_id\":2209,\"provider_name\":\"Freenet
+        meinVOD\",\"display_priority\":126}]},\"DK\":{\"link\":\"https://www.themoviedb.org/movie/10494-perfect-blue/watch?locale=DK\",\"buy\":[{\"logo_path\":\"/c1J9PGGowXwW5AxAaZaGipeFu7U.png\",\"provider_id\":76,\"provider_name\":\"Viaplay\",\"display_priority\":6},{\"logo_path\":\"/872dfVu1biZISJ8rO143CZZutPR.png\",\"provider_id\":35,\"provider_name\":\"Rakuten
+        TV\",\"display_priority\":13},{\"logo_path\":\"/fVuqy8kmzsULoJjc3ROOcurRH7S.png\",\"provider_id\":426,\"provider_name\":\"SF
+        Anytime\",\"display_priority\":16}],\"rent\":[{\"logo_path\":\"/c1J9PGGowXwW5AxAaZaGipeFu7U.png\",\"provider_id\":76,\"provider_name\":\"Viaplay\",\"display_priority\":6},{\"logo_path\":\"/872dfVu1biZISJ8rO143CZZutPR.png\",\"provider_id\":35,\"provider_name\":\"Rakuten
+        TV\",\"display_priority\":13},{\"logo_path\":\"/fVuqy8kmzsULoJjc3ROOcurRH7S.png\",\"provider_id\":426,\"provider_name\":\"SF
+        Anytime\",\"display_priority\":16}],\"flatrate\":[{\"logo_path\":\"/k7iSlvgWzZuO4zU5PcBjhABMuia.png\",\"provider_id\":11,\"provider_name\":\"MUBI\",\"display_priority\":44},{\"logo_path\":\"/w1hl8HszsPf5aAGT0mVY0O6LYP4.png\",\"provider_id\":201,\"provider_name\":\"MUBI
+        Amazon Channel\",\"display_priority\":67}],\"free\":[{\"logo_path\":\"/jIU4Hv5sJpHA4sJILaIW59waUtU.png\",\"provider_id\":443,\"provider_name\":\"Filmstriben\",\"display_priority\":14}]},\"ES\":{\"link\":\"https://www.themoviedb.org/movie/10494-perfect-blue/watch?locale=ES\",\"buy\":[{\"logo_path\":\"/jn6TLbtaTZntTRX9UYucHJvpQx1.png\",\"provider_id\":10,\"provider_name\":\"Amazon
+        Video\",\"display_priority\":33}],\"flatrate\":[{\"logo_path\":\"/lLd9smRmiCLSDT4S419TsyaJ9Qc.png\",\"provider_id\":2735,\"provider_name\":\"Animebox
+        Channel Amazon Channel\",\"display_priority\":91}],\"rent\":[{\"logo_path\":\"/jn6TLbtaTZntTRX9UYucHJvpQx1.png\",\"provider_id\":10,\"provider_name\":\"Amazon
+        Video\",\"display_priority\":33}]},\"FI\":{\"link\":\"https://www.themoviedb.org/movie/10494-perfect-blue/watch?locale=FI\",\"free\":[{\"logo_path\":\"/m7RLkfvAW0GwJLsfMMbc5Z4wB6q.png\",\"provider_id\":496,\"provider_name\":\"Cineasterna\",\"display_priority\":40}],\"buy\":[{\"logo_path\":\"/872dfVu1biZISJ8rO143CZZutPR.png\",\"provider_id\":35,\"provider_name\":\"Rakuten
+        TV\",\"display_priority\":12},{\"logo_path\":\"/q8EUxAMcTw7qjdMKMcTPLl06gum.png\",\"provider_id\":423,\"provider_name\":\"Blockbuster\",\"display_priority\":13},{\"logo_path\":\"/fVuqy8kmzsULoJjc3ROOcurRH7S.png\",\"provider_id\":426,\"provider_name\":\"SF
+        Anytime\",\"display_priority\":14},{\"logo_path\":\"/c1J9PGGowXwW5AxAaZaGipeFu7U.png\",\"provider_id\":76,\"provider_name\":\"Viaplay\",\"display_priority\":33}],\"flatrate\":[{\"logo_path\":\"/k7iSlvgWzZuO4zU5PcBjhABMuia.png\",\"provider_id\":11,\"provider_name\":\"MUBI\",\"display_priority\":48},{\"logo_path\":\"/w1hl8HszsPf5aAGT0mVY0O6LYP4.png\",\"provider_id\":201,\"provider_name\":\"MUBI
+        Amazon Channel\",\"display_priority\":50},{\"logo_path\":\"/ds5Gvv5tN46cuRCkb8zPXZ5UABD.png\",\"provider_id\":1736,\"provider_name\":\"Shadowz
+        Amazon Channel\",\"display_priority\":56}],\"rent\":[{\"logo_path\":\"/872dfVu1biZISJ8rO143CZZutPR.png\",\"provider_id\":35,\"provider_name\":\"Rakuten
+        TV\",\"display_priority\":12},{\"logo_path\":\"/q8EUxAMcTw7qjdMKMcTPLl06gum.png\",\"provider_id\":423,\"provider_name\":\"Blockbuster\",\"display_priority\":13},{\"logo_path\":\"/fVuqy8kmzsULoJjc3ROOcurRH7S.png\",\"provider_id\":426,\"provider_name\":\"SF
+        Anytime\",\"display_priority\":14},{\"logo_path\":\"/c1J9PGGowXwW5AxAaZaGipeFu7U.png\",\"provider_id\":76,\"provider_name\":\"Viaplay\",\"display_priority\":33}]},\"FR\":{\"link\":\"https://www.themoviedb.org/movie/10494-perfect-blue/watch?locale=FR\",\"flatrate\":[{\"logo_path\":\"/uFL3c4Cq8M6WoLymlC5Y8bmGytV.png\",\"provider_id\":283,\"provider_name\":\"Crunchyroll\",\"display_priority\":7},{\"logo_path\":\"/qHLLmKo7udRgiSnIASVTwP2IxfJ.png\",\"provider_id\":1968,\"provider_name\":\"Crunchyroll
+        Amazon Channel\",\"display_priority\":75}]},\"GB\":{\"link\":\"https://www.themoviedb.org/movie/10494-perfect-blue/watch?locale=GB\",\"flatrate\":[{\"logo_path\":\"/rK1KljqmbvO9HQa1PBFLILWah72.png\",\"provider_id\":8,\"provider_name\":\"Netflix\",\"display_priority\":0},{\"logo_path\":\"/eGUwOOIxcazwEBxqJpSN5sWEu6V.png\",\"provider_id\":1796,\"provider_name\":\"Netflix
+        Standard with Ads\",\"display_priority\":84}],\"rent\":[{\"logo_path\":\"/qdEGArH3lKfFnAtYXMkSYk5wxuG.png\",\"provider_id\":2,\"provider_name\":\"Apple
+        TV Store\",\"display_priority\":5},{\"logo_path\":\"/jn6TLbtaTZntTRX9UYucHJvpQx1.png\",\"provider_id\":10,\"provider_name\":\"Amazon
+        Video\",\"display_priority\":8},{\"logo_path\":\"/nNkZ1JKe6vNhzti14KiKEUWHE6H.png\",\"provider_id\":130,\"provider_name\":\"Sky
+        Store\",\"display_priority\":18}],\"buy\":[{\"logo_path\":\"/qdEGArH3lKfFnAtYXMkSYk5wxuG.png\",\"provider_id\":2,\"provider_name\":\"Apple
+        TV Store\",\"display_priority\":5},{\"logo_path\":\"/jn6TLbtaTZntTRX9UYucHJvpQx1.png\",\"provider_id\":10,\"provider_name\":\"Amazon
+        Video\",\"display_priority\":8},{\"logo_path\":\"/nNkZ1JKe6vNhzti14KiKEUWHE6H.png\",\"provider_id\":130,\"provider_name\":\"Sky
+        Store\",\"display_priority\":18}]},\"GG\":{\"link\":\"https://www.themoviedb.org/movie/10494-perfect-blue/watch?locale=GG\",\"rent\":[{\"logo_path\":\"/jn6TLbtaTZntTRX9UYucHJvpQx1.png\",\"provider_id\":10,\"provider_name\":\"Amazon
+        Video\",\"display_priority\":81}],\"buy\":[{\"logo_path\":\"/jn6TLbtaTZntTRX9UYucHJvpQx1.png\",\"provider_id\":10,\"provider_name\":\"Amazon
+        Video\",\"display_priority\":81}],\"flatrate\":[{\"logo_path\":\"/rK1KljqmbvO9HQa1PBFLILWah72.png\",\"provider_id\":8,\"provider_name\":\"Netflix\",\"display_priority\":0}]},\"GI\":{\"link\":\"https://www.themoviedb.org/movie/10494-perfect-blue/watch?locale=GI\",\"flatrate\":[{\"logo_path\":\"/rK1KljqmbvO9HQa1PBFLILWah72.png\",\"provider_id\":8,\"provider_name\":\"Netflix\",\"display_priority\":0}]},\"HK\":{\"link\":\"https://www.themoviedb.org/movie/10494-perfect-blue/watch?locale=HK\",\"ads\":[{\"logo_path\":\"/eJ6QYYiZvSjGHibzaeyjY1rceKJ.png\",\"provider_id\":625,\"provider_name\":\"LINE
+        TV\",\"display_priority\":30}],\"rent\":[{\"logo_path\":\"/qdEGArH3lKfFnAtYXMkSYk5wxuG.png\",\"provider_id\":2,\"provider_name\":\"Apple
+        TV Store\",\"display_priority\":8}],\"buy\":[{\"logo_path\":\"/qdEGArH3lKfFnAtYXMkSYk5wxuG.png\",\"provider_id\":2,\"provider_name\":\"Apple
+        TV Store\",\"display_priority\":8},{\"logo_path\":\"/aZRENwYILujqs0RVOZutTh0BVGV.png\",\"provider_id\":3,\"provider_name\":\"Google
+        Play Movies\",\"display_priority\":14}]},\"IE\":{\"link\":\"https://www.themoviedb.org/movie/10494-perfect-blue/watch?locale=IE\",\"buy\":[{\"logo_path\":\"/qdEGArH3lKfFnAtYXMkSYk5wxuG.png\",\"provider_id\":2,\"provider_name\":\"Apple
+        TV Store\",\"display_priority\":6},{\"logo_path\":\"/nNkZ1JKe6vNhzti14KiKEUWHE6H.png\",\"provider_id\":130,\"provider_name\":\"Sky
+        Store\",\"display_priority\":10},{\"logo_path\":\"/jn6TLbtaTZntTRX9UYucHJvpQx1.png\",\"provider_id\":10,\"provider_name\":\"Amazon
+        Video\",\"display_priority\":42}],\"flatrate\":[{\"logo_path\":\"/rK1KljqmbvO9HQa1PBFLILWah72.png\",\"provider_id\":8,\"provider_name\":\"Netflix\",\"display_priority\":0}],\"rent\":[{\"logo_path\":\"/qdEGArH3lKfFnAtYXMkSYk5wxuG.png\",\"provider_id\":2,\"provider_name\":\"Apple
+        TV Store\",\"display_priority\":6},{\"logo_path\":\"/nNkZ1JKe6vNhzti14KiKEUWHE6H.png\",\"provider_id\":130,\"provider_name\":\"Sky
+        Store\",\"display_priority\":10},{\"logo_path\":\"/jn6TLbtaTZntTRX9UYucHJvpQx1.png\",\"provider_id\":10,\"provider_name\":\"Amazon
+        Video\",\"display_priority\":42}]},\"IT\":{\"link\":\"https://www.themoviedb.org/movie/10494-perfect-blue/watch?locale=IT\",\"rent\":[{\"logo_path\":\"/jn6TLbtaTZntTRX9UYucHJvpQx1.png\",\"provider_id\":10,\"provider_name\":\"Amazon
+        Video\",\"display_priority\":34}],\"flatrate\":[{\"logo_path\":\"/yBiIEHJqOfsGdgz4mlxHln6GNup.png\",\"provider_id\":1895,\"provider_name\":\"Anime
+        Generation Amazon Channel\",\"display_priority\":57}],\"buy\":[{\"logo_path\":\"/jn6TLbtaTZntTRX9UYucHJvpQx1.png\",\"provider_id\":10,\"provider_name\":\"Amazon
+        Video\",\"display_priority\":34}]},\"JP\":{\"link\":\"https://www.themoviedb.org/movie/10494-perfect-blue/watch?locale=JP\",\"buy\":[{\"logo_path\":\"/jn6TLbtaTZntTRX9UYucHJvpQx1.png\",\"provider_id\":10,\"provider_name\":\"Amazon
+        Video\",\"display_priority\":7}],\"flatrate\":[{\"logo_path\":\"/rK1KljqmbvO9HQa1PBFLILWah72.png\",\"provider_id\":8,\"provider_name\":\"Netflix\",\"display_priority\":0},{\"logo_path\":\"/gMZdpavHmxFNnLpMHwVxfqeux2g.png\",\"provider_id\":9,\"provider_name\":\"Amazon
+        Prime Video\",\"display_priority\":1},{\"logo_path\":\"/44uAnmSqvA4yBOdbPWN8YgQHjWm.png\",\"provider_id\":15,\"provider_name\":\"Hulu\",\"display_priority\":5},{\"logo_path\":\"/3DGpCh83CR9lDzyKbNWlmUBexBF.png\",\"provider_id\":84,\"provider_name\":\"U-NEXT\",\"display_priority\":6},{\"logo_path\":\"/eGUwOOIxcazwEBxqJpSN5sWEu6V.png\",\"provider_id\":1796,\"provider_name\":\"Netflix
+        Standard with Ads\",\"display_priority\":24}],\"rent\":[{\"logo_path\":\"/jn6TLbtaTZntTRX9UYucHJvpQx1.png\",\"provider_id\":10,\"provider_name\":\"Amazon
+        Video\",\"display_priority\":7},{\"logo_path\":\"/qdEGArH3lKfFnAtYXMkSYk5wxuG.png\",\"provider_id\":2,\"provider_name\":\"Apple
+        TV Store\",\"display_priority\":8}]},\"KR\":{\"link\":\"https://www.themoviedb.org/movie/10494-perfect-blue/watch?locale=KR\",\"flatrate\":[{\"logo_path\":\"/rK1KljqmbvO9HQa1PBFLILWah72.png\",\"provider_id\":8,\"provider_name\":\"Netflix\",\"display_priority\":0},{\"logo_path\":\"/ppQIS7UMtBwJSspSoGqDR8wO1Gr.png\",\"provider_id\":97,\"provider_name\":\"Watcha\",\"display_priority\":6},{\"logo_path\":\"/eGUwOOIxcazwEBxqJpSN5sWEu6V.png\",\"provider_id\":1796,\"provider_name\":\"Netflix
+        Standard with Ads\",\"display_priority\":26},{\"logo_path\":\"/w4ov8Zx73eu2TjHsDs5EmiuYKA4.png\",\"provider_id\":1883,\"provider_name\":\"TVING\",\"display_priority\":29}]},\"NL\":{\"link\":\"https://www.themoviedb.org/movie/10494-perfect-blue/watch?locale=NL\",\"buy\":[{\"logo_path\":\"/qdEGArH3lKfFnAtYXMkSYk5wxuG.png\",\"provider_id\":2,\"provider_name\":\"Apple
+        TV Store\",\"display_priority\":10},{\"logo_path\":\"/aZRENwYILujqs0RVOZutTh0BVGV.png\",\"provider_id\":3,\"provider_name\":\"Google
+        Play Movies\",\"display_priority\":13},{\"logo_path\":\"/jn6TLbtaTZntTRX9UYucHJvpQx1.png\",\"provider_id\":10,\"provider_name\":\"Amazon
+        Video\",\"display_priority\":35},{\"logo_path\":\"/sLa7ctMpAoKdxIS72mHl7xuhONL.png\",\"provider_id\":697,\"provider_name\":\"meJane\",\"display_priority\":40}],\"rent\":[{\"logo_path\":\"/qdEGArH3lKfFnAtYXMkSYk5wxuG.png\",\"provider_id\":2,\"provider_name\":\"Apple
+        TV Store\",\"display_priority\":10},{\"logo_path\":\"/aZRENwYILujqs0RVOZutTh0BVGV.png\",\"provider_id\":3,\"provider_name\":\"Google
+        Play Movies\",\"display_priority\":13},{\"logo_path\":\"/jn6TLbtaTZntTRX9UYucHJvpQx1.png\",\"provider_id\":10,\"provider_name\":\"Amazon
+        Video\",\"display_priority\":35},{\"logo_path\":\"/sLa7ctMpAoKdxIS72mHl7xuhONL.png\",\"provider_id\":697,\"provider_name\":\"meJane\",\"display_priority\":40}]},\"NO\":{\"link\":\"https://www.themoviedb.org/movie/10494-perfect-blue/watch?locale=NO\",\"free\":[{\"logo_path\":\"/qlprzafQzz41Jvswl7dL8d0W4uY.png\",\"provider_id\":560,\"provider_name\":\"Filmoteket\",\"display_priority\":24},{\"logo_path\":\"/m7RLkfvAW0GwJLsfMMbc5Z4wB6q.png\",\"provider_id\":496,\"provider_name\":\"Cineasterna\",\"display_priority\":39}],\"buy\":[{\"logo_path\":\"/c1J9PGGowXwW5AxAaZaGipeFu7U.png\",\"provider_id\":76,\"provider_name\":\"Viaplay\",\"display_priority\":6},{\"logo_path\":\"/872dfVu1biZISJ8rO143CZZutPR.png\",\"provider_id\":35,\"provider_name\":\"Rakuten
+        TV\",\"display_priority\":13},{\"logo_path\":\"/q8EUxAMcTw7qjdMKMcTPLl06gum.png\",\"provider_id\":423,\"provider_name\":\"Blockbuster\",\"display_priority\":15},{\"logo_path\":\"/fVuqy8kmzsULoJjc3ROOcurRH7S.png\",\"provider_id\":426,\"provider_name\":\"SF
+        Anytime\",\"display_priority\":16}],\"rent\":[{\"logo_path\":\"/c1J9PGGowXwW5AxAaZaGipeFu7U.png\",\"provider_id\":76,\"provider_name\":\"Viaplay\",\"display_priority\":6},{\"logo_path\":\"/872dfVu1biZISJ8rO143CZZutPR.png\",\"provider_id\":35,\"provider_name\":\"Rakuten
+        TV\",\"display_priority\":13},{\"logo_path\":\"/q8EUxAMcTw7qjdMKMcTPLl06gum.png\",\"provider_id\":423,\"provider_name\":\"Blockbuster\",\"display_priority\":15},{\"logo_path\":\"/fVuqy8kmzsULoJjc3ROOcurRH7S.png\",\"provider_id\":426,\"provider_name\":\"SF
+        Anytime\",\"display_priority\":16}],\"flatrate\":[{\"logo_path\":\"/k7iSlvgWzZuO4zU5PcBjhABMuia.png\",\"provider_id\":11,\"provider_name\":\"MUBI\",\"display_priority\":45},{\"logo_path\":\"/w1hl8HszsPf5aAGT0mVY0O6LYP4.png\",\"provider_id\":201,\"provider_name\":\"MUBI
+        Amazon Channel\",\"display_priority\":59}]},\"NZ\":{\"link\":\"https://www.themoviedb.org/movie/10494-perfect-blue/watch?locale=NZ\",\"flatrate\":[{\"logo_path\":\"/rK1KljqmbvO9HQa1PBFLILWah72.png\",\"provider_id\":8,\"provider_name\":\"Netflix\",\"display_priority\":0}]},\"SE\":{\"link\":\"https://www.themoviedb.org/movie/10494-perfect-blue/watch?locale=SE\",\"rent\":[{\"logo_path\":\"/c1J9PGGowXwW5AxAaZaGipeFu7U.png\",\"provider_id\":76,\"provider_name\":\"Viaplay\",\"display_priority\":7},{\"logo_path\":\"/872dfVu1biZISJ8rO143CZZutPR.png\",\"provider_id\":35,\"provider_name\":\"Rakuten
+        TV\",\"display_priority\":14},{\"logo_path\":\"/q8EUxAMcTw7qjdMKMcTPLl06gum.png\",\"provider_id\":423,\"provider_name\":\"Blockbuster\",\"display_priority\":15},{\"logo_path\":\"/fVuqy8kmzsULoJjc3ROOcurRH7S.png\",\"provider_id\":426,\"provider_name\":\"SF
+        Anytime\",\"display_priority\":16},{\"logo_path\":\"/dmt94TXdeHGnA211Lo1tBQO0fXH.png\",\"provider_id\":517,\"provider_name\":\"TriArt
+        Play\",\"display_priority\":21}],\"free\":[{\"logo_path\":\"/m7RLkfvAW0GwJLsfMMbc5Z4wB6q.png\",\"provider_id\":496,\"provider_name\":\"Cineasterna\",\"display_priority\":22}],\"buy\":[{\"logo_path\":\"/c1J9PGGowXwW5AxAaZaGipeFu7U.png\",\"provider_id\":76,\"provider_name\":\"Viaplay\",\"display_priority\":7},{\"logo_path\":\"/872dfVu1biZISJ8rO143CZZutPR.png\",\"provider_id\":35,\"provider_name\":\"Rakuten
+        TV\",\"display_priority\":14},{\"logo_path\":\"/q8EUxAMcTw7qjdMKMcTPLl06gum.png\",\"provider_id\":423,\"provider_name\":\"Blockbuster\",\"display_priority\":15},{\"logo_path\":\"/fVuqy8kmzsULoJjc3ROOcurRH7S.png\",\"provider_id\":426,\"provider_name\":\"SF
+        Anytime\",\"display_priority\":16}],\"flatrate\":[{\"logo_path\":\"/w1hl8HszsPf5aAGT0mVY0O6LYP4.png\",\"provider_id\":201,\"provider_name\":\"MUBI
+        Amazon Channel\",\"display_priority\":50},{\"logo_path\":\"/k7iSlvgWzZuO4zU5PcBjhABMuia.png\",\"provider_id\":11,\"provider_name\":\"MUBI\",\"display_priority\":52},{\"logo_path\":\"/ds5Gvv5tN46cuRCkb8zPXZ5UABD.png\",\"provider_id\":1736,\"provider_name\":\"Shadowz
+        Amazon Channel\",\"display_priority\":59},{\"logo_path\":\"/qfhOpCrVOhUBzS4FU0zz15VElKE.png\",\"provider_id\":435,\"provider_name\":\"Draken
+        Film\",\"display_priority\":71}]},\"TC\":{\"link\":\"https://www.themoviedb.org/movie/10494-perfect-blue/watch?locale=TC\",\"flatrate\":[{\"logo_path\":\"/rK1KljqmbvO9HQa1PBFLILWah72.png\",\"provider_id\":8,\"provider_name\":\"Netflix\",\"display_priority\":0}]},\"TW\":{\"link\":\"https://www.themoviedb.org/movie/10494-perfect-blue/watch?locale=TW\",\"ads\":[{\"logo_path\":\"/eJ6QYYiZvSjGHibzaeyjY1rceKJ.png\",\"provider_id\":625,\"provider_name\":\"LINE
+        TV\",\"display_priority\":30}],\"rent\":[{\"logo_path\":\"/qdEGArH3lKfFnAtYXMkSYk5wxuG.png\",\"provider_id\":2,\"provider_name\":\"Apple
+        TV Store\",\"display_priority\":8},{\"logo_path\":\"/bonc3GQiIbZVG9WyNYEYAI9mqFy.png\",\"provider_id\":159,\"provider_name\":\"Catchplay\",\"display_priority\":15}],\"flatrate\":[{\"logo_path\":\"/rK1KljqmbvO9HQa1PBFLILWah72.png\",\"provider_id\":8,\"provider_name\":\"Netflix\",\"display_priority\":0},{\"logo_path\":\"/bonc3GQiIbZVG9WyNYEYAI9mqFy.png\",\"provider_id\":159,\"provider_name\":\"Catchplay\",\"display_priority\":15}],\"buy\":[{\"logo_path\":\"/qdEGArH3lKfFnAtYXMkSYk5wxuG.png\",\"provider_id\":2,\"provider_name\":\"Apple
+        TV Store\",\"display_priority\":8}]},\"US\":{\"link\":\"https://www.themoviedb.org/movie/10494-perfect-blue/watch?locale=US\",\"flatrate\":[{\"logo_path\":\"/64fLWeSyZ1KQZhIdvTdy4QHeWty.png\",\"provider_id\":1825,\"provider_name\":\"HBO
+        Max Amazon Channel\",\"display_priority\":11},{\"logo_path\":\"/skypuy7SXuugIQeYg0IglmzoKaS.png\",\"provider_id\":1899,\"provider_name\":\"HBO
+        Max\",\"display_priority\":151}],\"buy\":[{\"logo_path\":\"/jn6TLbtaTZntTRX9UYucHJvpQx1.png\",\"provider_id\":10,\"provider_name\":\"Amazon
+        Video\",\"display_priority\":8},{\"logo_path\":\"/qdEGArH3lKfFnAtYXMkSYk5wxuG.png\",\"provider_id\":2,\"provider_name\":\"Apple
+        TV Store\",\"display_priority\":9},{\"logo_path\":\"/aZRENwYILujqs0RVOZutTh0BVGV.png\",\"provider_id\":3,\"provider_name\":\"Google
+        Play Movies\",\"display_priority\":20},{\"logo_path\":\"/5Maob4o5w8oZnNeYpCDyVFD3M7X.png\",\"provider_id\":192,\"provider_name\":\"YouTube\",\"display_priority\":21},{\"logo_path\":\"/wpOt6x0dRxTrIzuBosto4LGd7E9.png\",\"provider_id\":7,\"provider_name\":\"Fandango
+        At Home\",\"display_priority\":37}],\"rent\":[{\"logo_path\":\"/jn6TLbtaTZntTRX9UYucHJvpQx1.png\",\"provider_id\":10,\"provider_name\":\"Amazon
+        Video\",\"display_priority\":8},{\"logo_path\":\"/qdEGArH3lKfFnAtYXMkSYk5wxuG.png\",\"provider_id\":2,\"provider_name\":\"Apple
+        TV Store\",\"display_priority\":9},{\"logo_path\":\"/aZRENwYILujqs0RVOZutTh0BVGV.png\",\"provider_id\":3,\"provider_name\":\"Google
+        Play Movies\",\"display_priority\":20},{\"logo_path\":\"/5Maob4o5w8oZnNeYpCDyVFD3M7X.png\",\"provider_id\":192,\"provider_name\":\"YouTube\",\"display_priority\":21},{\"logo_path\":\"/wpOt6x0dRxTrIzuBosto4LGd7E9.png\",\"provider_id\":7,\"provider_name\":\"Fandango
+        At Home\",\"display_priority\":37}]}}},\"translations\":{\"translations\":[{\"iso_3166_1\":\"US\",\"iso_639_1\":\"en\",\"name\":\"English\",\"english_name\":\"English\",\"data\":{\"homepage\":\"https://gkids.com/films/perfect-blue\",\"overview\":\"Rising
+        pop star Mima Kirigoe quits singing to pursue a career as an actress. After
+        she takes up a role on a popular detective show, her handlers and collaborators
+        begin turning up murdered. Harboring feelings of guilt and haunted by visions
+        of her former self, Mima's reality and fantasy meld into a frenzied paranoia.\",\"runtime\":81,\"tagline\":\"\\\"excuse
+        me... who are you?\\\"\",\"title\":\"Perfect Blue\"}},{\"iso_3166_1\":\"FR\",\"iso_639_1\":\"fr\",\"name\":\"Fran\xE7ais\",\"english_name\":\"French\",\"data\":{\"homepage\":\"\",\"overview\":\"Chanteuse
+        pop tr\xE8s populaire, Mima d\xE9cide d\u2019abandonner la sc\xE8ne pour devenir
+        actrice. Sans regrets, elle quitte son groupe et accepte un petit r\xF4le
+        dans une s\xE9rie TV, d\xE9clenchant ainsi la col\xE8re de ses fans\u2026
+        et plus particuli\xE8rement celle de l\u2019un deux. Le myst\xE9rieux \xAB\_traqueur\_\xBB
+        passe \xE0 l\u2019acte en d\xE9voilant en d\xE9tail la vie de Mima sur Internet,
+        puis en mena\xE7ant ses proches. Des incidents violents se produisent et elle
+        r\xE9alise que son existence se confond dangereusement avec la s\xE9rie dans
+        laquelle elle joue. Mima sombre dans la schizophr\xE9nie tandis que les cadavres
+        s\u2019accumulent autour d\u2019elle\u2026\",\"runtime\":81,\"tagline\":\"La
+        couleur de l'illusion est le perfect blue.\",\"title\":\"Perfect Blue\"}},{\"iso_3166_1\":\"PT\",\"iso_639_1\":\"pt\",\"name\":\"Portugu\xEAs\",\"english_name\":\"Portuguese\",\"data\":{\"homepage\":\"\",\"overview\":\"Neste
+        excelente filme de anima\xE7\xE3o, um thriller que mistura habilmente a atmosfera
+        do film noir com a BD, encontramos uma jovem famosa cantora pop, Mima Kirigoe
+        que, no entanto, decide abandonar a sua bem-sucedida carreira musical para
+        ser actriz. \xC9 uma mudan\xE7a abrupta que faz Mima deixar a sua imagem de
+        adolescente para vestir a pele de uma pessoa mais madura, aos olhos do p\xFAblico.
+        Ela come\xE7a com um pequeno papel num drama de TV, mas depressa ganha popularidade.
+        \xC0 medida que Mima se vai afastando da sua imagem de inocente cantora pop,
+        mais as pessoas \xE0 sua volta v\xE3o sendo mortas, ao mesmo tempo que um
+        site na internet revela todos os detalhes \xEDntimos da vida da jovem actriz...\",\"runtime\":85,\"tagline\":\"\",\"title\":\"\"}},{\"iso_3166_1\":\"DE\",\"iso_639_1\":\"de\",\"name\":\"Deutsch\",\"english_name\":\"German\",\"data\":{\"homepage\":\"https://www.sonypictures.de/filme/perfect-blue\",\"overview\":\"Perfect
+        Blue begleitet Mima Kirigoe, die, um ihre Karriere voranzutreiben, die J-Pop-Gruppe
+        CHAM! verl\xE4sst und sich stattdessen der Schauspielerei widmen will. Entgegen
+        dem Rat ihrer Managerin nimmt sie eine Rolle in einem Krimi an, die sie zwar
+        von dem niedlichen, sauberen Idol-Image befreien soll, ihr aber auch psychisch
+        stark zusetzt. Auf dem Weg nach Hause sieht Mima ein M\xE4dchen, das wie sie
+        aussieht, gekleidet in ihrem Idol-Kost\xFCm, und sich als die \u201Eechte
+        Mima\u201C bezeichnet. Im Internet findet sie eine Seite, die ihre intimsten
+        Gedanken preisgibt. Noch dazu kommen immer aggressiver werdende Briefe von
+        Fans, die sich einfach nicht mit ihrem Image-Wechsel abfinden wollen und sogar
+        beginnen, Mima zu stalken. Sie muss am eigenen Leib feststellen, wie brutal
+        das Filmbusiness ist, und als dann auch noch CHAM! den langersehnten Durchbruch
+        schaffen \u2013 ohne sie \u2013 scheint sich in Mimas Leben nichts mehr am
+        rechten Ort zu finden. Die Realit\xE4t entgleitet ihr mehr und mehr\u2026\",\"runtime\":82,\"tagline\":\"The
+        color of illusion is Perfect Blue\",\"title\":\"Perfect Blue\"}},{\"iso_3166_1\":\"ES\",\"iso_639_1\":\"es\",\"name\":\"Espa\xF1ol\",\"english_name\":\"Spanish\",\"data\":{\"homepage\":\"\",\"overview\":\"Tras
+        a\xF1os siendo una \xEDdolo juvenil que forma parte del exitoso tr\xEDo musical
+        CHAM!, Mima Kirigoe decide abandonar el grupo para perseguir su sue\xF1o de
+        convertirse en actriz. Alentada por su entorno, decide romper con su imagen
+        de ni\xF1a buena y acepta un papel en una serie polic\xEDaca subida de tono,
+        lo que provoca la ira de muchos de sus fans. Pronto descubre que alguien est\xE1
+        escribiendo un blog en internet en el que explica detalles \xEDntimos sobre
+        su vida y adem\xE1s su misterioso acosador pasa a la acci\xF3n amenazando
+        a sus seres queridos. Mientras los cad\xE1veres comienzan a acumularse a su
+        alrededor, la realidad y las alucinaciones se mezclan en un mundo terror\xEDfico
+        en el que no hay lugar para la inocencia y los sue\xF1os se convierten en
+        pesadillas.\",\"runtime\":81,\"tagline\":\"Dime, \xBFqui\xE9n eres t\xFA?\",\"title\":\"Perfect
+        Blue\"}},{\"iso_3166_1\":\"RU\",\"iso_639_1\":\"ru\",\"name\":\"P\u0443\u0441\u0441\u043A\u0438\u0439\",\"english_name\":\"Russian\",\"data\":{\"homepage\":\"\",\"overview\":\"\u041C\u043E\u043B\u043E\u0434\u0430\u044F
+        \u043F\u043E\u043F-\u043F\u0435\u0432\u0438\u0446\u0430 \u041C\u0438\u043C\u0430
+        \u041A\u0438\u0440\u0438\u0433\u043E\u044D \u043F\u044B\u0442\u0430\u0435\u0442\u0441\u044F
+        \u043F\u0435\u0440\u0435\u0439\u0442\u0438 \u0438\u0437 \u043C\u0438\u0440\u0430
+        \u043C\u0443\u0437\u044B\u043A\u0438 \u0432 \u0438\u043D\u0434\u0443\u0441\u0442\u0440\u0438\u044E
+        \u0422\u0412-\u0441\u0435\u0440\u0438\u0430\u043B\u043E\u0432 \u0438 \u043F\u0440\u043E\u0441\u043B\u0430\u0432\u0438\u0442\u044C\u0441\u044F
+        \u043A\u0430\u043A \u0430\u043A\u0442\u0440\u0438\u0441\u0430, \u043D\u043E,
+        \u043F\u043E\u0445\u043E\u0436\u0435, \u0447\u0442\u043E \u043D\u0435 \u0432\u0441\u0435\u043C
+        \u0435\u0451 \u043F\u043E\u043A\u043B\u043E\u043D\u043D\u0438\u043A\u0430\u043C
+        \u043F\u043E\u043D\u0440\u0430\u0432\u0438\u043B\u043E\u0441\u044C \u0442\u0430\u043A\u043E\u0435
+        \u0440\u0435\u0448\u0435\u043D\u0438\u0435, \u0438 \u043D\u0430\u0447\u0430\u043B\u043E\u0441\u044C:
+        \u0441\u0442\u0440\u0430\u043D\u043D\u044B\u0439 \u0442\u0435\u043B\u0435\u0444\u043E\u043D\u043D\u044B\u0439
+        \u0437\u0432\u043E\u043D\u043E\u043A, \u0444\u0430\u043A\u0441, \u043A\u043E\u043D\u0432\u0435\u0440\u0442
+        \u0441\u043E \u0432\u0437\u0440\u044B\u0432\u0447\u0430\u0442\u043A\u043E\u0439...
+        \u041A \u0442\u043E\u043C\u0443 \u0436\u0435 \u0432 \u0438\u043D\u0442\u0435\u0440\u043D\u0435\u0442\u0435
+        \u043E\u0431\u043D\u0430\u0440\u0443\u0436\u0438\u043B\u0430\u0441\u044C \u0441\u0442\u0440\u0430\u043D\u0438\u0447\u043A\u0430
+        \u0441 \u044F\u043A\u043E\u0431\u044B \u0435\u0451 \u0434\u043D\u0435\u0432\u043D\u0438\u043A\u043E\u043C.\",\"runtime\":81,\"tagline\":\"\xAB\u0426\u0432\u0435\u0442
+        \u0438\u043B\u043B\u044E\u0437\u0438\u0438 \u2014 \u0438\u0434\u0435\u0430\u043B\u044C\u043D\u044B\u0439
+        \u0441\u0438\u043D\u0438\u0439\xBB\",\"title\":\"\u0418\u0441\u0442\u0438\u043D\u043D\u0430\u044F
+        \u0433\u0440\u0443\u0441\u0442\u044C\"}},{\"iso_3166_1\":\"IT\",\"iso_639_1\":\"it\",\"name\":\"Italiano\",\"english_name\":\"Italian\",\"data\":{\"homepage\":\"\",\"overview\":\"Di
+        fronte allo scarso successo commerciale, la cantante Mima che deve abbandonare
+        il microcosmo rosa confetto delle idol per essere \\\"rilanciata\\\" come
+        attrice, in un mondo dove invece diventer\xE0 solo carne da macello. Ottiene
+        la parte di una ragazza psicologicamente instabile nel serial Tv \\\"Doppio
+        Legame\\\", ma inizia a ricevere messaggi di minaccia anonimi da parte di
+        un fan otaku che non ha tollerato il cambiamento d'immagine della \\\"sua\\\"
+        Mima. Di l\xEC a poco, una serie di incidenti colpisce il set di lavorazione.
+        La stessa Mima, abituata a essere un mero simulacro, inizia a perdere contatto
+        con la propria identit\xE0. Ma allora: chi \xE8 la vera Mima? Quella che veste
+        gli ingenui costumi della idol? Quella che compare sorridente su Internet?
+        Quella che fa la spesa al supermercato? La ragazza schizofrenica di \\\"Doppio
+        Legame\\\"? L'illusione di se stessa? Oppure solo l'illusione di tutti?\",\"runtime\":81,\"tagline\":\"\",\"title\":\"Perfect
+        Blue\"}},{\"iso_3166_1\":\"CN\",\"iso_639_1\":\"zh\",\"name\":\"\u666E\u901A\u8BDD\",\"english_name\":\"Mandarin\",\"data\":{\"homepage\":\"\",\"overview\":\"\u5F53\u7EA2\u4E09\u4EBA\u5C11\u5973\u5076\u50CF\u56E2\u4F53Charming
+        Bird\u9762\u4E34\u89E3\u6563\uFF0C\u6838\u5FC3\u6210\u5458\u96FE\u8D8A\u672A\u9EBB\u5728\u4E8B\u52A1\u6240\u7684\u5B89\u6392\u4E0B\u4E0D\u5F97\u4E0D\u9000\u51FA\u56E2\u4F53\uFF0C\u8F6C\u578B\u6210\u4E3A\u4E00\u540D\u7535\u89C6\u5267\u6F14\u5458\u3002\u4E07\u4E8B\u5F00\u5934\u96BE\uFF0C\u5BF9\u4E8E\u5076\u50CF\u6B4C\u624B\u8F6C\u578B\u800C\u6765\u7684\u672A\u9EBB\u5C24\u5176\u5982\u6B64\uFF0C\u5979\u5728\u5DE5\u4F5C\u4E2D\u627F\u53D7\u7740\u538B\u529B\uFF0C\u95F7\u95F7\u4E0D\u4E50\u3002\u4E0E\u6B64\u540C\u65F6\uFF0C\u5404\u79CD\u6050\u5413\u4FE1\u4E0D\u65AD\u3001\u7ECF\u7EAA\u4EBA\u7530\u6240\u5148\u751F\u9047\u88AD\u4EE5\u53CA\u4EE5\u81EA\u5DF1\u7684\u53E3\u543B\u5728\u7F51\u7AD9\u4E0A\u5199\u65E5\u8BB0\u7684\u795E\u79D8\u4EBA\u90FD\u8BA9\u672A\u9EBB\u7126\u8651\u4E0D\u5DF2\uFF0C\u604D\u60DA\u95F4\u5979\u751A\u81F3\u770B\u5230\u53E6\u4E00\u4E2A\u81EA\u5DF1\u3002\u672A\u9EBB\u7684\u82E6\u607C\u65E0\u4EBA\u77E5\u6653\uFF0C\u8D2A\u5A6A\u7684\u7530\u6240\u751A\u81F3\u540C\u610F\u5267\u7EC4\u7684\u5267\u672C\uFF0C\u8981\u6C42\u672A\u9EBB\u51FA\u6F14\u4E00\u573A\u5C3A\u5EA6\u6781\u5927\u7684\u5F3A\u66B4\u620F\u3002\u8FD9\u6B21\u6F14\u51FA\u6210\u4E3A\u672A\u9EBB\u6F14\u827A\u4E8B\u4E1A\u7684\u8F6C\u6298\u70B9\uFF0C\u5979\u7684\u51FA\u955C\u7387\u5F00\u59CB\u6500\u5347\uFF0C\u751A\u81F3\u8FD8\u62CD\u6444\u4E86\u88F8\u9732\u7684\u5199\u771F\u3002\u4E0E\u6B64\u76F8\u5BF9\uFF0C\u7535\u89C6\u5267\u7F16\u5267\u6DA9\u8C37\u548C\u66FE\u7ED9\u672A\u9EBB\u62CD\u4E0B\u88F8\u7167\u6444\u5F71\u5E08\u6751\u91CE\u63A5\u8FDE\u9047\u5BB3\u3002\u672A\u9EBB\u7684\u751F\u6D3B\u53D8\u5F97\u6DF7\u4E71\u4E0D\u582A\uFF0C\u771F\u76F8\u7A76\u7ADF\u5982\u4F55\uFF1F\u672C\u7247\u8363\u83B71997\u5E74\u4E9A\u6D32\u5947\u5E7B\u7535\u5F71\u8282\u6700\u4F73\u4E9A\u6D32\u5F71\u7247\u3002\",\"runtime\":0,\"tagline\":\"\u4E0D\u597D\u610F\u601D\u2026\u2026\u8BF7\u95EE\u4F60\u662F\uFF1F\",\"title\":\"\u672A\u9EBB\u7684\u90E8\u5C4B\"}},{\"iso_3166_1\":\"DK\",\"iso_639_1\":\"da\",\"name\":\"Dansk\",\"english_name\":\"Danish\",\"data\":{\"homepage\":\"\",\"overview\":\"Mima
+        er tr\xE6t af sin status som sukkers\xF8dt popidol. Hun stopper sangkarrieren
+        og starter som skuespiller i en barsk kriminalserie. Hendes uskyldige image
+        krakelerer mere og mere ekstremt (bl.a. via n\xF8genbilleder i bladene og
+        gruppevoldt\xE6gt i tv-serien!), og hendes liv forvandles til et paranoiahelvede,
+        hvor hun konstant befinder sig i gr\xE6nselandet mellem fantasi og virkelighed.
+        Efterh\xE5nden hjems\xF8ges hun b\xE5de af sit eget hadefulde popidol alter
+        ego og en sindsforvirret fan, samtidig med at flere personer i hendes omgangskreds
+        brutalt myrdes. Historien er s\xE5 raffineret konstrueret, at man tror, det
+        er l\xF8gn, men hold \xF8jne og \xF8rer \xE5bne - ellers...\",\"runtime\":81,\"tagline\":\"\",\"title\":\"\"}},{\"iso_3166_1\":\"HU\",\"iso_639_1\":\"hu\",\"name\":\"Magyar\",\"english_name\":\"Hungarian\",\"data\":{\"homepage\":\"\",\"overview\":\"\xDCgyn\xF6ke
+        legnagyobb megd\xF6bben\xE9s\xE9re Mima nem csup\xE1n k\xF6zepesen sikeres
+        tini-zenekar\xE1b\xF3l l\xE9p ki, de \xE1rtatlans\xE1got t\xFCkr\xF6z\u0151
+        im\xE1zs\xE1t is h\xE1trahagyja, hogy egy f\xFClledt hangulat\xFA t\xE9v\xE9sorozatban
+        v\xE1llaljon szerepet. A karrierv\xE1lt\xE1st nem minden rajong\xF3ja veszi
+        j\xF3 n\xE9ven. Mim\xE1t hamarosan \xFCld\xF6zni kezdi egy rettenetes figura,
+        r\xE1ad\xE1sul valaki intim r\xE9szleteket k\xF6z\xF6l r\xF3la az Interneten.
+        K\xE9s\u0151bb \xFAj arculat\xE1nak k\xE9t legf\u0151bb alak\xEDt\xF3j\xE1t,
+        egy forgat\xF3k\xF6nyv\xEDr\xF3t \xE9s egy f\xE9nyk\xE9p\xE9szt brut\xE1lisan
+        meggyilkolnak, Mim\xE1t pedig r\xE9gi \xE9nj\xE9nek v\xEDzi\xF3i k\xEDs\xE9rtik.
+        A l\xE1nyon egyre jobban eluralkodik az a sz\xF6rny\u0171 \xE9rz\xE9s, hogy
+        tal\xE1n k\xF6ze lehet a hal\xE1lesetekhez...\",\"runtime\":80,\"tagline\":\"Az
+        ill\xFAzi\xF3 sz\xEDne t\xF6k\xE9letes k\xE9k\",\"title\":\"Perfect Blue\"}},{\"iso_3166_1\":\"JP\",\"iso_639_1\":\"ja\",\"name\":\"\u65E5\u672C\u8A9E\",\"english_name\":\"Japanese\",\"data\":{\"homepage\":\"http://www.madhouse.co.jp/works/1999-1997/works_movie_perfectblue.html\",\"overview\":\"\u30A2\u30A4\u30C9\u30EB\u30B0\u30EB\u30FC\u30D7\u306E\u30C1\u30E3\u30E0\u306B\u6240\u5C5E\u3059\u308B\u9727\u8D8A\u672A\u9EBB\u306F\u7A81\u5982\u30B0\u30EB\u30FC\u30D7\u8131\u9000\u3092\u5BA3\u8A00\u3057\u3001\u5973\u512A\u3078\u306E\u8EE2\u8EAB\u3092\u8A08\u308B\u3002\u30C9\u30E9\u30DE\u51FA\u6F14\u3067\u30EC\u30A4\u30D7\u30B7\u30FC\u30F3\u3092\u6F14\u3058\u3001\u3055\u3089\u306B\u306F\u30D8\u30A2\u30CC\u30FC\u30C9\u306E\u30AA\u30D5\u30A1\u30FC\u304C\u6765\u308B\u306A\u3069\u3001\u30A2\u30A4\u30C9\u30EB\u6642\u4EE3\u304B\u3089\u306F\u8003\u3048\u3089\u308C\u306A\u304B\u3063\u305F\u3088\u3046\u306A\u4ED5\u4E8B\u3092\u3053\u306A\u3057\u3066\u3086\u304F\u672A\u9EBB\u3002\u3057\u304B\u3057\u3001\u672A\u9EBB\u306F\u73FE\u72B6\u3078\u306E\u4E0D\u6E80\u3092\u52DF\u3089\u305B\u3001\u30A2\u30A4\u30C9\u30EB\u6642\u4EE3\u306E\u81EA\u5206\u306E\u5E7B\u5F71\u3055\u3048\u898B\u308B\u3088\u3046\u306B\u306A\u308B\u3002\u305D\u3093\u306A\u7591\u554F\u3092\u62B1\u304F\u4E2D\u3001\u672A\u9EBB\u306F\u30B9\u30C8\u30FC\u30AB\u30FC\u306B\u76E3\u8996\u3055\u308C\u3066\u3044\u308B\u3053\u3068\u306B\u6C17\u3065\u304F\u3002\u307E\u305F\u3001\u672A\u9EBB\u306E\u5468\u8FBA\u3067\u95A2\u4FC2\u8005\u304C\u6B21\u3005\u3068\u6BBA\u3055\u308C\u308B\u4E8B\u4EF6\u304C\u767A\u751F\u3059\u308B\u3002\",\"runtime\":0,\"tagline\":\"\u3082\u3046\u81EA\u5206\u306E\u3053\u3068\u304C\u308F\u304B\u3089\u306A\u3044\u3002\",\"title\":\"\"}},{\"iso_3166_1\":\"IL\",\"iso_639_1\":\"he\",\"name\":\"\u05E2\u05B4\u05D1\u05B0\u05E8\u05B4\u05D9\u05EA\",\"english_name\":\"Hebrew\",\"data\":{\"homepage\":\"\",\"overview\":\"\u05DE\u05E6\u05D9\u05D0\u05D5\u05EA\u05D4
+        \u05E9\u05DC \u05DE\u05D9\u05DE\u05D4, \u05DB\u05D5\u05DB\u05D1\u05EA \u05E4\u05D5\u05E4
+        \u05DC\u05E9\u05E2\u05D1\u05E8 \u05E9\u05DE\u05EA\u05D7\u05D9\u05DC\u05D4
+        \u05D1\u05E7\u05E8\u05D9\u05D9\u05E8\u05EA \u05DE\u05E9\u05D7\u05E7, \u05DE\u05EA\u05D7\u05D9\u05DC\u05D4
+        \u05DC\u05D4\u05EA\u05E2\u05E8\u05E2\u05E8 \u05DB\u05E9\u05DE\u05E2\u05E8\u05D9\u05E5
+        \u05D0\u05D5\u05D1\u05E1\u05E1\u05D9\u05D1\u05D9 \u05DE\u05EA\u05D7\u05D9\u05DC
+        \u05DC\u05E2\u05E7\u05D5\u05D1 \u05D0\u05D7\u05E8\u05D9\u05D4 \u05D5\u05DB\u05E9\u05E8\u05D5\u05D7
+        \u05E9\u05DC \u05D3\u05DE\u05D5\u05EA \u05D4\u05E2\u05D1\u05E8 \u05E9\u05DC\u05D4
+        \u05DE\u05EA\u05D7\u05D9\u05DC\u05D4 \u05DC\u05E8\u05D3\u05D5\u05E3 \u05D0\u05D5\u05EA\u05D4.\",\"runtime\":0,\"tagline\":\"\u05E6\u05D1\u05E2
+        \u05D4\u05D0\u05E9\u05DC\u05D9\u05D4 \u05D4\u05D5\u05D0 \u05DB\u05D7\u05D5\u05DC
+        \u05DE\u05D5\u05E9\u05DC\u05DD\",\"title\":\"\u05DB\u05D7\u05D5\u05DC \u05DE\u05D5\u05E9\u05DC\u05DD\"}},{\"iso_3166_1\":\"TR\",\"iso_639_1\":\"tr\",\"name\":\"T\xFCrk\xE7e\",\"english_name\":\"Turkish\",\"data\":{\"homepage\":\"\",\"overview\":\"\\\"CHAM!\\\"
+        isimli pop\xFCler m\xFCzik grubunun \xFCyesi olan Mima Kirigoe, yeni bir kariyere
+        ad\u0131m atmak i\xE7in \u015Fark\u0131c\u0131l\u0131\u011F\u0131 b\u0131rak\u0131r
+        ve oyunculu\u011Fa ba\u015Flar. Mima\u2019n\u0131n bu karar\u0131 hayranlar\u0131n\u0131n
+        bir k\u0131sm\u0131n\u0131 rahats\u0131z eder. Oynad\u0131\u011F\u0131 filmdeki
+        rolden ve dergilere \xE7\u0131plak pozlar vermesinden sonra Me-Mania lakapl\u0131
+        hayran\u0131n\u0131n tacizleriyle Mima'n\u0131n kariyeri ve \xF6zel ya\u015Fam\u0131
+        par\xE7alanmaya ba\u015Flar. Hayat\u0131 iyice \xE7ekilmez hale gelen, s\xFCrekli
+        rahats\u0131z edilen Mima, bir s\xFCre sonra akl\u0131n\u0131 yitirmeye ba\u015Flayacak
+        ve ger\xE7ekle hayal aras\u0131ndaki ayr\u0131m\u0131 yapamaz hale gelecektir
+        * Black Swan, komple bu filmden apar\u0131lm\u0131\u015F adeta * Satoshi Kon
+        zihinlerin \u0131rz\u0131na ge\xE7meye devam ediyor * Paprika, Tokyo Godfathers
+        gibi ba\u015Far\u0131l\u0131 i\u015Flere imza atm\u0131\u015F olan Satoshi
+        Kon'un \xE7ekti\u011Fi ilk film olma \xF6zelli\u011Fini ta\u015F\u0131yan
+        Perfect Blue, anime t\xFCr\xFC i\xE7inde en ba\u015Far\u0131l\u0131 gerilim
+        filmlerinden biri.\",\"runtime\":0,\"tagline\":\"\",\"title\":\"M\xFCkemmel
+        Mavi\"}},{\"iso_3166_1\":\"BR\",\"iso_639_1\":\"pt\",\"name\":\"Portugu\xEAs\",\"english_name\":\"Portuguese\",\"data\":{\"homepage\":\"\",\"overview\":\"Mima
+        Kirigoe \xE9 membro de uma banda de m\xFAsica pop japonesa (J-Pop), chamada
+        \\\"CHAM!\\\", que decide deixar a banda para se dedicar \xE0 carreira de
+        atriz. Alguns f\xE3s ficam descontentes com a repentina mudan\xE7a de carreira,
+        pois Mima, sendo um \xEDdolo pop, \xE9 vista como uma menina inocente e angelical.
+        Conforme avan\xE7a em sua nova carreira, Mima mergulha em um intenso drama
+        psicol\xF3gico no qual fantasia e realidade se confundem colocando em d\xFAvida
+        sua \xE9tica moral.\",\"runtime\":85,\"tagline\":\"A cor da ilus\xE3o \xE9
+        o azul perfeito\",\"title\":\"Perfect Blue\"}},{\"iso_3166_1\":\"NL\",\"iso_639_1\":\"nl\",\"name\":\"Nederlands\",\"english_name\":\"Dutch\",\"data\":{\"homepage\":\"\",\"overview\":\"Mima
+        Kirigoe is een zangeres die stopt met zingen om te gaan acteren, een beslissing
+        waar haar fans niet blij mee zijn. Geplaagd door twijfel en gekweld door vernederende
+        compromissen, wordt zij gestalked, zelfs in haar dromen, door een alter ego
+        die beweert \\\"de echte Mima\\\" te zijn.\",\"runtime\":81,\"tagline\":\"\",\"title\":\"Pafekuto
+        Buru\"}},{\"iso_3166_1\":\"KR\",\"iso_639_1\":\"ko\",\"name\":\"\uD55C\uAD6D\uC5B4/\uC870\uC120\uB9D0\",\"english_name\":\"Korean\",\"data\":{\"homepage\":\"\",\"overview\":\"\uC544\uC774\uB3CC
+        \uC18C\uB140 \uADF8\uB8F9\uC778 Charm\uC758 \uB9AC\uB354\uC778 \uBBF8\uB9C8\uB294
+        \uBCF8\uACA9\uC801\uC778 \uC5F0\uAE30\uB97C \uC2DC\uC791\uD558\uAE30 \uC704\uD574
+        \uC544\uC774\uB3CC\uC758 \uADF8\uB298\uC744 \uBC97\uC5B4\uB098\uB824\uACE0
+        \uD558\uC9C0\uB9CC,\uCCAB \uCD9C\uC5F0\uC791\uBD80\uD130 \uB09C\uAD00\uC5D0
+        \uBD80\uB52A\uD78C\uB2E4. \uB204\uB4DC \uB4F1\uC744 \uD1B5\uD55C \uACFC\uACA9\uC801\uC778
+        \uD64D\uBCF4\uB85C \uADF8\uB140\uB97C \uB354\uC6B1 \uC54C\uB9AC\uB824\uB294
+        \uC18C\uC18D\uC0AC \uB300\uD45C\uC640 \uBBF8\uB9C8\uB97C \uC9C0\uCF1C\uC8FC\uB824\uACE0
+        \uB178\uB825\uD558\uB294 \uADF8\uB140\uC758 \uB2F4\uB2F9 \uB9E4\uB2C8\uC800\uC758
+        \uAC08\uB4F1. \uADF8\uB9AC\uACE0 \uC544\uC9C1\uAE4C\uC9C0\uB3C4 \uC544\uC774\uB3CC\uB85C\uC11C\uC758
+        \uADF8\uB140\uB97C \uADF8\uB9AC\uC6CC\uD558\uB294 \uD32C\uB4E4. \uADF8 \uBAA8\uB4E0
+        \uAC83\uC758 \uC911\uC2EC\uC5D0 \uC120 \uBBF8\uB9C8\uB294 \uBE44\uB85D \uB300\uC0AC\uB294
+        \uD55C\uB9C8\uB514\uC5D0 \uBD88\uACFC\uD55C \uB2E8\uC5ED\uC774\uC9C0\uB9CC
+        \uADF8\uB798\uB3C4 \uC8FC\uC5B4\uC9C4 \uC5ED\uD560\uC5D0 \uCDA9\uC2E4\uD788
+        \uD558\uAE30 \uC704\uD574 \uB178\uB825\uD55C\uB2E4. \uB4DC\uB77C\uB9C8\uC5D0\uC11C
+        \uAD11\uAE30\uC5B4\uB9B0 \uC0B4\uC778\uC744 \uC800\uC9C0\uB974\uACE0 \uB2E4\uB2C8\uB294
+        \uC18C\uB140 \uC5ED\uD560\uC744 \uB9E1\uC740 \uBBF8\uB9C8\uB294 \uD604\uC2E4\uACFC
+        \uD5C8\uAD6C\uC758 \uACBD\uACC4\uC120\uC5D0\uC11C \uC790\uC2E0\uC744 \uCAD3\uC544\uB2E4\uB2C8\uB358
+        \uC2A4\uD1A0\uCEE4\uB97C \uD574\uCE5C\uB2E4. \uADF8\uB7EC\uB098 \uADF8 \uC77C
+        \uC5ED\uC2DC \uC0AC\uC2E4\uC778\uC9C0 \uD5C8\uAD6C\uC778\uC9C0\uB294 \uBD88\uBD84\uBA85\uD558\uB2E4.
+        \uC774\uC81C \uBBF8\uB9C8\uC758 \uB208\uC5D0\uB294 \uB610 \uB2E4\uB978 \uBBF8\uB9C8\uAC00
+        \uBCF4\uC774\uAE30 \uC2DC\uC791\uD55C\uB2E4. \uC544\uC774\uB3CC \uC2DC\uC808
+        \uADF8\uB300\uB85C\uC758 \uBAA8\uC2B5\uC73C\uB85C \uBBF8\uB9C8\uC758 \uB208
+        \uC55E\uC5D0 \uB098\uD0C0\uB09C \uB610 \uB2E4\uB978 \uBBF8\uB9C8\uB294 \uADF8\uB140\uC5D0\uAC8C
+        \uACFC\uAC70 \uC778\uAE30 \uC2A4\uD0C0\uB85C\uC758 \uD68C\uADC0\uB97C \uAC15\uC694\uD55C\uB2E4.
+        \uB2C8\uAC00 \uB098\uACE0, \uB0B4\uAC00 \uB108\uC57C. \uB77C\uACE0 \uB9D0\uD558\uB294
+        \uB610 \uB2E4\uB978 \uC790\uC544 \uC55E\uC5D0\uC11C \uBBF8\uB9C8\uB294 \uD63C\uB780\uC5D0
+        \uBE60\uC9C4\uB2E4. \uADF8\uB7EC\uB358 \uC911, \uBBF8\uB9C8\uC758 \uC8FC\uBCC0\uC744
+        \uB458\uB7EC\uC2FC \uC0AC\uB78C\uB4E4\uC774 \uD558\uB098 \uB458 \uC0B4\uD574\uB2F9\uD558\uACE0
+        \uBC94\uC778\uC744 \uC54C \uC218 \uC5C6\uB294 \uC0C1\uD669\uC5D0\uC11C \uADF9\uB3C4\uC758
+        \uBD88\uC548\uAC10\uC744 \uB290\uB07C\uB294 \uBBF8\uB9C8\uB294 \uB204\uAD70\uAC00
+        \uB04A\uC784\uC5C6\uC774 \uC790\uC2E0\uC744 \uC9C0\uCF1C\uBCF4\uACE0 \uC788\uB2E4\uB294
+        \uAC83\uC744 \uB290\uB07C\uB294\uB370...\",\"runtime\":0,\"tagline\":\"\uB098\uB294
+        \uD53C\uD574\uC790\uC774\uC790, \uBAA9\uACA9\uC790\uC774\uBA70 \uBC94\uC778\uC774\uB2E4.
+        \uB098\uB294 \uB204\uAD6C\uC778\uAC00?\",\"title\":\"\uD37C\uD399\uD2B8 \uBE14\uB8E8\"}},{\"iso_3166_1\":\"UA\",\"iso_639_1\":\"uk\",\"name\":\"\u0423\u043A\u0440\u0430\u0457\u043D\u0441\u044C\u043A\u0438\u0439\",\"english_name\":\"Ukrainian\",\"data\":{\"homepage\":\"\",\"overview\":\"\u041C\u043E\u043B\u043E\u0434\u0430
+        \u043F\u043E\u043F-\u0456\u0434\u043E\u043B (\u043F\u043E\u043F-\u0441\u043F\u0456\u0432\u0430\u0447\u043A\u0430,
+        \u0432 \u042F\u043F\u043E\u043D\u0456\u0457 \u043D\u0435 \xAB\u0437\u0456\u0440\u043A\u0438\xBB,
+        \u0430 \xAB\u0456\u0434\u043E\u043B\u0438\xBB, \u0437 \u0443\u0441\u0456\u043C\u0430
+        \u043D\u0430\u0441\u043B\u0456\u0434\u043A\u0430\u043C\u0438 \u0437\u043D\u0430\u0447\u0435\u043D\u043D\u044F
+        \u0441\u043B\u043E\u0432\u0430) \u041A\u0456\u0440\u0456\u0433\u043E\u0435
+        \u041C\u0456\u043C\u0430, \u043D\u0430\u043C\u0430\u0433\u0430\u0454\u0442\u044C\u0441\u044F
+        \u043F\u0435\u0440\u0435\u0439\u0442\u0438 \u0437\u0456 \u0441\u0432\u0456\u0442\u0443
+        \u043C\u0443\u0437\u0438\u043A\u0438 \u0432 \u0456\u043D\u0434\u0443\u0441\u0442\u0440\u0456\u044E
+        \u0422\u0411-\u0441\u0435\u0440\u0456\u0430\u043B\u0456\u0432 \u0456 \u0440\u0435\u0430\u043B\u0456\u0437\u0443\u0432\u0430\u0442\u0438\u0441\u044C
+        \u044F\u043A \u0430\u043A\u0442\u043E\u0440\u043A\u0430. \u0410\u043B\u0435,
+        \u0441\u0445\u043E\u0436\u0435, \u043D\u0435 \u0432\u0441\u0456\u043C \u0457\u0457
+        \u043F\u0440\u0438\u0445\u0438\u043B\u044C\u043D\u0438\u043A\u0430\u043C \u0441\u0442\u0430\u043B\u043E
+        \u0434\u043E \u0432\u043F\u043E\u0434\u043E\u0431\u0438 \u0442\u0430\u043A\u0435
+        \u0457\u0457 \u0440\u0456\u0448\u0435\u043D\u043D\u044F, \u0442\u043E\u0436
+        \u2014 \u043F\u043E\u0447\u0430\u043B\u043E\u0441\u044F: \u0434\u0438\u0432\u043D\u0438\u0439
+        \u0442\u0435\u043B\u0435\u0444\u043E\u043D\u043D\u0438\u0439 \u0434\u0437\u0432\u0456\u043D\u043E\u043A,
+        \u0444\u0430\u043A\u0441, \u043B\u0438\u0441\u0442 \u0437 \xAB\u0441\u044E\u0440\u043F\u0440\u0438\u0437\u043E\u043C\xBB.
+        \u0422\u0430 \u0449\u0435 \u0439 \u0432 \u0434\u043E\u0434\u0430\u0447\u0443,
+        \u0432 \u0434\u0440\u0435\u0432\u043D\u044C\u043E\u043C\u0443 \u0456\u043D\u0442\u0435\u0440\u043D\u0435\u0442\u0456
+        \u0447\u0430\u0441\u0456\u0432 \u041D\u0435\u0442\u0441\u043A\u0435\u0439\u043F
+        \u041D\u0430\u0432\u0456\u0433\u0430\u0442\u043E\u0440\u0430 \u0437\u043D\u0430\u0439\u0448\u043B\u0430\u0441\u044F
+        \u0457\u0457 \u0434\u0438\u0432\u043D\u0430 \u043F\u0435\u0440\u0441\u043E\u043D\u0430\u043B\u044C\u043D\u0430
+        \u0441\u0442\u043E\u0440\u0456\u043D\u043A\u0430. \u0410\u043B\u0435 \u0441\u043F\u0456\u0432\u0430\u0447\u043A\u0430
+        \u0442\u0432\u0435\u0440\u0434\u043E \u0432\u0438\u0440\u0456\u0448\u0438\u043B\u0430
+        \u0439\u0442\u0438 \u0434\u043E \u0441\u0432\u043E\u0454\u0457 \u043C\u0435\u0442\u0438,
+        \u0447\u043E\u0433\u043E \u0431 \u0446\u0435 \u0457\u0439 \u043D\u0435 \u0432\u0430\u0440\u0442\u0443\u0432\u0430\u043B\u043E.\",\"runtime\":80,\"tagline\":\"\",\"title\":\"\u0414\u043E\u0441\u043A\u043E\u043D\u0430\u043B\u0430
+        \u0436\u0443\u0440\u0431\u0430\"}},{\"iso_3166_1\":\"PL\",\"iso_639_1\":\"pl\",\"name\":\"Polski\",\"english_name\":\"Polish\",\"data\":{\"homepage\":\"\",\"overview\":\"Mima,
+        s\u0142awna piosenkarka postanawia wypr\xF3bowa\u0107 swoje aktorskie mo\u017Cliwo\u015Bci,
+        w wyniku czego porzuca swoje dotychczasowe zaj\u0119cie. Szybko jednak okazuje
+        si\u0119, \u017Ce praca aktorki nie jest tak\u0105 jak\u0105 sobie wymarzy\u0142a
+        a filmy, w kt\xF3rych gra, przepe\u0142nione s\u0105 seksem i brutalno\u015Bci\u0105.
+        Rozdarta wewn\u0119trznie Mima zaczyna mie\u0107 halucynacje i prze\u015Bladuje
+        j\u0105 przesz\u0142o\u015B\u0107 w osobie wyimaginowanej Mimy piosenkarki.\",\"runtime\":0,\"tagline\":\"\",\"title\":\"Perfect
+        Blue\"}},{\"iso_3166_1\":\"FI\",\"iso_639_1\":\"fi\",\"name\":\"suomi\",\"english_name\":\"Finnish\",\"data\":{\"homepage\":\"\",\"overview\":\"Entinen
+        popt\xE4hti Mima ottaa vastaan roolin elokuvassa. Pian h\xE4nen mielenterveystens\xE4
+        j\xE4rkkyy ja Miman el\xE4m\xE4nhallinta alkaa pett\xE4\xE4. Tilannetta ei
+        helpota menneisyydest\xE4 tuttu stalkkeri, joka yh\xE4 jatkaa h\xE4nen seuraamistaan.\",\"runtime\":82,\"tagline\":\"\",\"title\":\"Perfect
+        Blue\"}},{\"iso_3166_1\":\"TW\",\"iso_639_1\":\"zh\",\"name\":\"\u666E\u901A\u8BDD\",\"english_name\":\"Mandarin\",\"data\":{\"homepage\":\"\",\"overview\":\"\u9727\u8D8A\u672A\u9EBB\u662F\u5973\u5B50\u5076\u50CF\u5718\u9AD4\u300CCHAM\u300D\u4E2D\u7684\u6210\u54E1\u4E4B\u4E00\uFF0C\u4F46\u5728\u516C\u53F8\u7684\u6C7A\u7B56\u4E0B\uFF0C\u55AE\u98DB\u544A\u5225\u821E\u53F0\u6311\u6230\u6F14\u54E1\u4E4B\u8DEF\uFF0C\u4F46\u5979\u537B\u611F\u89BA\u5167\u5FC3\u6709\u8072\u97F3\u6297\u62D2\u9019\u500B\u6C7A\u5B9A\uFF0C\u8996\u70BA\u5979\u70BA\u80CC\u53DB\u8005\u7684\u7C89\u7D72\uFF0C\u5247\u5982\u5F71\u96A8\u5F62\u6050\u5687\u8457\u5979\u3002\u800C\u96A8\u8457\u661F\u904B\u591A\u821B\u7684\u5168\u65B0\u958B\u59CB\uFF0C\u672A\u9EBB\u537B\u89BA\u5F97\u767C\u73FE\u81EA\u5DF1\u7684\u8166\u888B\u6F38\u8DA8\u6DF7\u4E82\uFF0C\u5F77\u5F7F\u6709\u300C\u53E6\u4E00\u500B\u81EA\u5DF1\u300D\u6B63\u5728\u6084\u7136\u5F62\u6210\u3002\u8207\u6B64\u540C\u6642\uFF0C\u8EAB\u908A\u773E\u4EBA\u7ADF\u4E00\u500B\u500B\u6B7B\u65BC\u975E\u547D\u3002\u5728\u9762\u5C0D\u793E\u6703\u58D3\u529B\u548C\u61F8\u6848\u7591\u96F2\u4E4B\u969B\uFF0C\u4E00\u5834\u98A8\u66B4\u5373\u5C07\u767C\u751F\u2026\",\"runtime\":0,\"tagline\":\"\",\"title\":\"\u85CD\u8272\u6050\u61FC\"}},{\"iso_3166_1\":\"GR\",\"iso_639_1\":\"el\",\"name\":\"\u03B5\u03BB\u03BB\u03B7\u03BD\u03B9\u03BA\u03AC\",\"english_name\":\"Greek\",\"data\":{\"homepage\":\"\",\"overview\":\"\",\"runtime\":0,\"tagline\":\"\",\"title\":\"Perfect
+        Blue\"}},{\"iso_3166_1\":\"MX\",\"iso_639_1\":\"es\",\"name\":\"Espa\xF1ol\",\"english_name\":\"Spanish\",\"data\":{\"homepage\":\"\",\"overview\":\"La
+        estrella emergente del pop, Mima, deja de cantar para dedicarse a la actuaci\xF3n.
+        Tras aceptar un papel en una popular serie de detectives, sus contactos y
+        colaboradores comienzan a aparecer asesinados.\",\"runtime\":81,\"tagline\":\"El
+        color de la ilusi\xF3n es el azul perfecto.\",\"title\":\"\"}},{\"iso_3166_1\":\"CZ\",\"iso_639_1\":\"cs\",\"name\":\"\u010Cesk\xFD\",\"english_name\":\"Czech\",\"data\":{\"homepage\":\"\",\"overview\":\"Zp\u011Bva\u010Dka
+        Kirigoe Mima opust\xED sv\xE9 \xFAsp\u011B\u0161n\xE9 hudebn\xED trio a t\u011B\u0161\xED
+        se na skv\u011Blou kari\xE9ru here\u010Dky. Z\xEDsk\xE1 sice vysn\u011Bnou
+        roli, ale jej\xED \u017Eivot se za\u010D\xEDn\xE1 rozpadat. Skute\u010Dnost
+        a halucinace se m\xEDs\xED v hroziv\xE9m sv\u011Bt\u011B, kde nevinnost um\xEDr\xE1
+        a sny se m\u011Bn\xED v no\u010Dn\xED m\u016Fry. Objev\xED se webov\xE1 str\xE1nka,
+        kter\xE1 popisuje nejintimn\u011Bj\u0161\xED detaily Mimina \u017Eivota. Jej\xEDm
+        p\u0159\xE1tel\u016Fm a koleg\u016Fm vyhro\u017Euje nezn\xE1m\xFD \u0161\xEDlenec.
+        Kdy\u017E za\u010Dnou um\xEDrat, propad\xE1 se bezmocn\xE1 a vyd\u011B\u0161en\xE1
+        Mima do nebezpe\u010Dn\xFDch paranoidn\xEDch p\u0159edstav.\",\"runtime\":81,\"tagline\":\"\",\"title\":\"Perfect
+        Blue\"}},{\"iso_3166_1\":\"LT\",\"iso_639_1\":\"lt\",\"name\":\"Lietuvi\u0173\",\"english_name\":\"Lithuanian\",\"data\":{\"homepage\":\"\",\"overview\":\"Perfect
+        Blue - vienas pirm\u0173j\u0173 Japon\u0173 \\\"\u0161yzovos\\\" animacijos
+        meistro Sato\u0161i Kon re\u017Eisuot\u0173 film\u0173. Istorija pasakoja
+        apie jaun\u0105 perspektyvios pop grup\u0117s daininink\u0119 Kirigoe Mima,
+        kuri nusprend\u0117 mesti daininik\u0117s karjer\u0105 ir i\u0161m\u0117ginti
+        j\u0117gas aktoryst\u0117s srityje. Mimos gyvenimas apsiver\u010Dia, kai jai
+        tenka \u017Eudyni\u0173 apsuptos, i\u0161prievartautos merginos vaidmuo mistiniame
+        televizijos detektyve. Realyb\u0117 mimos gyvenime persipina su haliucinacijomis
+        ir ji palaipsniui ima netekti sveiko proto. Istorija kuriama gan greitu tempu
+        Sato\u0161i Kon b\u016Bdingu stiliumi, kur sunku suprasti, kas yra tikra,
+        o kas - ne. Realumas ir haliucinacijos virsta \u012F bauginant\u012F pasaul\u012F,
+        kur nekaltyb\u0117 yra prarandama ir sapnai pavirsta \u012F ko\u0161mar\u0105.\",\"runtime\":0,\"tagline\":\"\",\"title\":\"Absoliutus
+        li\u016Bdesys\"}},{\"iso_3166_1\":\"VN\",\"iso_639_1\":\"vi\",\"name\":\"Ti\u1EBFng
+        Vi\u1EC7t\",\"english_name\":\"Vietnamese\",\"data\":{\"homepage\":\"\",\"overview\":\"M\u1ED9t
+        ca s\u0129 t\u1EEB b\u1ECF ban nh\u1EA1c \u0111\u1EC3 tr\u1EDF th\xE0nh di\u1EC5n
+        vi\xEAn v\xE0 r\u0169 b\u1ECF h\xECnh t\u01B0\u1EE3ng \\\"g\xE1i ngoan\\\"
+        \u0111\u1EC3 v\u01B0\u01A1n xa h\u01A1n trong s\u1EF1 nghi\u1EC7p.\",\"runtime\":0,\"tagline\":\"\",\"title\":\"M\xE0u
+        Xanh \u1EA2o Gi\xE1c\"}},{\"iso_3166_1\":\"HK\",\"iso_639_1\":\"zh\",\"name\":\"\u666E\u901A\u8BDD\",\"english_name\":\"Mandarin\",\"data\":{\"homepage\":\"\",\"overview\":\"\u65E5\u672C\u50B3\u5947\u7D1A\u52D5\u756B\u5927\u5E2B\u4ECA\u654F\u4E00\u9CF4\u9A5A\u4EBA\u4E4B\u4F5C\uFF0C\u63A8\u51FA\u8D85\u904E
+        20 \u5E74\u4ECD\u4E0D\u892A\u8272\u7684\u7D93\u5178\uFF01\u5076\u50CF\u5718\u9AD4\u300CCHAM!
+        \u300D\u6210\u54E1\u4E4B\u4E00\u7684\u9727\u8D8A\u672A\u9EBB\uFF0C\u56E0\u516C\u53F8\u653F\u7B56\u55AE\u98DB\u8E0F\u4E0A\u6F14\u54E1\u4E4B\u8DEF\u3002\u6700\u521D\u53EA\u662F\u50C5\u6709\u4E00\u53E5\u53F0\u8A5E\u7684\u9592\u89D2\uFF0C\u70BA\u5C0B\u6C42\u4E8B\u696D\u7A81\u7834\u800C\u51FA\u6F14\u5F37\u66B4\u6232\u78BC\uFF0C\u751A\u81F3\u62CD\u651D\u5168\u88F8\u5BEB\u771F\u3002\u6614\u65E5\u7684\u6E05\u7D14\u5F62\u8C61\u9010\u9EDE\u9010\u9EDE\u7834\u6EC5\uFF0C\u70BA\u81EA\u5DF1\u7684\u8F49\u8B8A\u53CA\u843D\u5DEE\u56F0\u60D1\u4E0D\u5DF2\u7684\u672A\u9EBB\uFF0C\u751A\u81F3\u958B\u59CB\u51FA\u73FE\u5E7B\u89BA\uFF0C\u5FC3\u4E2D\u5F77\u5F7F\u6709\u300C\u53E6\u4E00\u500B\u81EA\u5DF1\u300D\u5B58\u5728\u3002\u8207\u6B64\u540C\u6642\uFF0C\u672A\u9EBB\u8EAB\u908A\u7684\u5DE5\u4F5C\u4EBA\u54E1\u76F8\u7E7C\u88AB\u6BBA\u5BB3\uFF0C\u81EA\u5076\u50CF\u6642\u671F\u5DF2\u8FF7\u6200\u672A\u9EBB\u7684\u72C2\u71B1\u7C89\u7D72\u4EA6\u51FA\u73FE\u5728\u5979\u9762\u524D\u3002\u7A7F\u68AD\u5E7B\u5883\u8207\u73FE\u5BE6\uFF0C\u4E8B\u4EF6\u7684\u771F\u76F8\u5230\u5E95\u662F\u2026\uFF1F\",\"runtime\":82,\"tagline\":\"\",\"title\":\"\u85CD\u8272\u6050\u61FC\"}},{\"iso_3166_1\":\"IR\",\"iso_639_1\":\"fa\",\"name\":\"\u0641\u0627\u0631\u0633\u06CC\",\"english_name\":\"Persian\",\"data\":{\"homepage\":\"\",\"overview\":\"\",\"runtime\":0,\"tagline\":\"\",\"title\":\"\u0622\u0628\u06CC
+        \u062A\u0645\u0627\u0645\u200C\u0639\u06CC\u0627\u0631\"}},{\"iso_3166_1\":\"TH\",\"iso_639_1\":\"th\",\"name\":\"\u0E20\u0E32\u0E29\u0E32\u0E44\u0E17\u0E22\",\"english_name\":\"Thai\",\"data\":{\"homepage\":\"\",\"overview\":\"\u0E21\u0E34\u0E21\u0E30
+        \u0E44\u0E2D\u0E14\u0E2D\u0E25\u0E2A\u0E32\u0E27\u0E02\u0E27\u0E31\u0E0D\u0E43\u0E08\u0E21\u0E2B\u0E32\u0E0A\u0E19
+        \u0E17\u0E35\u0E48\u0E15\u0E31\u0E14\u0E2A\u0E34\u0E19\u0E43\u0E08\u0E2B\u0E31\u0E19\u0E2B\u0E25\u0E31\u0E07\u0E43\u0E2B\u0E49\u0E01\u0E31\u0E1A\u0E27\u0E07\u0E01\u0E32\u0E23\u0E43\u0E19\u0E0A\u0E48\u0E27\u0E07\u0E17\u0E35\u0E48\u0E01\u0E33\u0E25\u0E31\u0E07\u0E23\u0E38\u0E48\u0E07\u0E16\u0E36\u0E07\u0E02\u0E35\u0E14\u0E2A\u0E38\u0E14
+        \u0E40\u0E1E\u0E37\u0E48\u0E2D\u0E40\u0E14\u0E34\u0E19\u0E40\u0E02\u0E49\u0E32\u0E2A\u0E39\u0E48\u0E40\u0E2A\u0E49\u0E19\u0E17\u0E32\u0E07\u0E19\u0E31\u0E01\u0E41\u0E2A\u0E14\u0E07
+        \u0E41\u0E15\u0E48\u0E0A\u0E35\u0E27\u0E34\u0E15\u0E17\u0E35\u0E48\u0E21\u0E34\u0E21\u0E30\u0E1D\u0E31\u0E19\u0E44\u0E27\u0E49\u0E44\u0E21\u0E48\u0E44\u0E14\u0E49\u0E42\u0E23\u0E22\u0E14\u0E49\u0E27\u0E22\u0E01\u0E25\u0E35\u0E1A\u0E01\u0E38\u0E2B\u0E25\u0E32\u0E1A
+        \u0E40\u0E21\u0E37\u0E48\u0E2D\u0E40\u0E18\u0E2D\u0E40\u0E1C\u0E0A\u0E34\u0E0D\u0E2B\u0E19\u0E49\u0E32\u0E01\u0E31\u0E1A\u0E01\u0E32\u0E23\u0E40\u0E1B\u0E25\u0E35\u0E48\u0E22\u0E19\u0E41\u0E1B\u0E25\u0E07\u0E04\u0E23\u0E31\u0E49\u0E07\u0E43\u0E2B\u0E0D\u0E48\u0E08\u0E19\u0E16\u0E36\u0E07\u0E02\u0E31\u0E49\u0E19\u0E15\u0E49\u0E2D\u0E07\u0E22\u0E2D\u0E21\u0E02\u0E32\u0E22\u0E40\u0E23\u0E37\u0E2D\u0E19\u0E23\u0E48\u0E32\u0E07\u0E40\u0E1E\u0E37\u0E48\u0E2D\u0E41\u0E25\u0E01\u0E01\u0E31\u0E1A\u0E0A\u0E37\u0E48\u0E2D\u0E40\u0E2A\u0E35\u0E22\u0E07\u0E41\u0E25\u0E30\u0E08\u0E38\u0E14\u0E22\u0E37\u0E19\u0E43\u0E19\u0E27\u0E07\u0E01\u0E32\u0E23
+        \u0E0B\u0E36\u0E48\u0E07\u0E19\u0E31\u0E48\u0E19\u0E01\u0E47\u0E2A\u0E23\u0E49\u0E32\u0E07\u0E04\u0E27\u0E32\u0E21\u0E44\u0E21\u0E48\u0E1E\u0E2D\u0E43\u0E08\u0E43\u0E2B\u0E49\u0E01\u0E31\u0E1A\u0E41\u0E1F\u0E19\u0E04\u0E25\u0E31\u0E1A\u0E02\u0E2D\u0E07\u0E40\u0E18\u0E2D\u0E2D\u0E22\u0E48\u0E32\u0E07\u0E21\u0E32\u0E01\",\"runtime\":0,\"tagline\":\"\",\"title\":\"\u0E40\u0E18\u0E2D\u0E01\u0E31\u0E1A\u0E09\u0E31\u0E19\u0E41\u0E25\u0E30\u0E1D\u0E31\u0E19\u0E02\u0E2D\u0E07\u0E40\u0E23\u0E32\"}},{\"iso_3166_1\":\"GE\",\"iso_639_1\":\"ka\",\"name\":\"\u10E5\u10D0\u10E0\u10D7\u10E3\u10DA\u10D8\",\"english_name\":\"Georgian\",\"data\":{\"homepage\":\"\",\"overview\":\"\",\"runtime\":0,\"tagline\":\"\",\"title\":\"\u10ED\u10D4\u10E8\u10DB\u10D0\u10E0\u10D8\u10E2\u10D8
+        \u10E1\u10D4\u10D5\u10D3\u10D0\"}},{\"iso_3166_1\":\"JV\",\"iso_639_1\":\"jv\",\"name\":\"\",\"english_name\":\"Javanese\",\"data\":{\"homepage\":\"\",\"overview\":\"\",\"runtime\":0,\"tagline\":\"\",\"title\":\"\"}},{\"iso_3166_1\":\"RS\",\"iso_639_1\":\"sr\",\"name\":\"Srpski\",\"english_name\":\"Serbian\",\"data\":{\"homepage\":\"\",\"overview\":\"\u041C\u043B\u0430\u0434\u0430
+        \u0458\u0430\u043F\u0430\u043D\u0441\u043A\u0430 \u043F\u0435\u0432\u0430\u0447\u0438\u0446\u0430
+        \u041C\u0438\u043C\u0430 \u041A\u0438\u0440\u0438\u0433\u043E, \u043E\u0434\u043B\u0443\u0447\u0443\u0458\u0435
+        \u0434\u0430 \u0438\u0441\u0442\u0443\u043F\u0438 \u0438\u0437 \u043C\u0443\u0437\u0438\u0447\u043A\u0435
+        \u0433\u0440\u0443\u043F\u0435 \\\"\u0427\u0410\u041C!\\\" \u0438 \u043F\u043E\u0441\u0442\u0430\u043D\u0435
+        \u0433\u043B\u0443\u043C\u0438\u0446\u0430. \u041E\u043D\u0430 \u043F\u043E\u043B\u0430\u043A\u043E
+        \u043F\u043E\u0447\u0438\u045A\u0435 \u0434\u0430 \u043B\u0443\u0434\u0438
+        \u043A\u0430\u0434\u0430 \u043F\u043E\u0447\u043D\u0435 \u0434\u0430 \u0458\u0435
+        \u043F\u0440\u0430\u0442\u0438 \u043E\u043F\u0441\u0435\u0434\u043D\u0443\u0442\u0438
+        \u0444\u0430\u043D \u0438 \u0434\u0443\u0445 \u0438\u0437 \u045A\u0435\u043D\u0435
+        \u043F\u0440\u043E\u0448\u043B\u043E\u0441\u0442\u0438.\",\"runtime\":0,\"tagline\":\"\",\"title\":\"\u0421\u0430\u0432\u0440\u0448\u0435\u043D\u0430
+        \u043F\u043B\u0430\u0432\u0430\"}},{\"iso_3166_1\":\"EE\",\"iso_639_1\":\"et\",\"name\":\"Eesti\",\"english_name\":\"Estonian\",\"data\":{\"homepage\":\"\",\"overview\":\"Lauljanna
+        Mima otsustab lahkuda t\xFCtarlasteasamblist CHAM, et alustada karj\xE4\xE4ri
+        filmin\xE4itlejana. P\xE4rast seda hakkab tema \xFCmber juhtuma veidraid asju
+        ning algab ps\xFChholoogiline m\xE4ng. Kuidas eristada ettekujutatud kaost
+        tegelikkuse \xF5udustest? Kellega see k\xF5ik toimub? Kelle ajus? Kui hulluks
+        on l\xE4inud mitu inimest, kas saab siis nende ps\xFChhoos olla \xFChine?\",\"runtime\":0,\"tagline\":\"\",\"title\":\"\"}},{\"iso_3166_1\":\"NO\",\"iso_639_1\":\"no\",\"name\":\"Norsk\",\"english_name\":\"Norwegian\",\"data\":{\"homepage\":\"\",\"overview\":\"Den
+        fremadstormende popstjernen Mima slutter \xE5 synge for \xE5 satse p\xE5 en
+        skuespillerkarriere. Etter at hun f\xE5r en rolle i et popul\xE6rt detektivprogram,
+        begynner folk i teamet hennes og samarbeidspartnerne hennes \xE5 bli funnet
+        drept. Plaget av skyldf\xF8lelse og hjems\xF8kt av syner av sitt tidligere
+        jeg, glir Mimas virkelighet og fantasi over i en intens paranoiatilstand.\",\"runtime\":0,\"tagline\":\"\",\"title\":\"\"}},{\"iso_3166_1\":\"ES\",\"iso_639_1\":\"ca\",\"name\":\"Catal\xE0\",\"english_name\":\"Catalan\",\"data\":{\"homepage\":\"\",\"overview\":\"La
+        Mima \xE9s la cantant d'un fam\xF3s grup musical japon\xE8s. A causa del frac\xE0s
+        de vendes dels seus discos, el seu m\xE0nager decideix apartar-la del grup
+        i donar-li un paper en una s\xE8rie de televisi\xF3. La Mima cau llavors en
+        una profunda depressi\xF3 que la porta a replantejar-se la seva vida i la
+        seva carrera, per\xF2 la seva crisi s'agreuja quan descobreix que la seva
+        vida est\xE0 a l'abast de qualsevol a Internet i que alg\xFA l'est\xE0 vigilant.
+        Quan la s\xE8rie comen\xE7a a ser emesa per televisi\xF3, comprova que la
+        ficci\xF3 es reprodueix en la seva vida real: somni i realitat es confonen
+        fins al punt de q\xFCestionar-la la seva pr\xF2pia identitat. El desenvolupament
+        dels esdeveniments i la seva pr\xF2pia intu\xEFci\xF3 portaran a la protagonista
+        a un desenlla\xE7 absolutament inesperat.\",\"runtime\":0,\"tagline\":\"\",\"title\":\"\"}},{\"iso_3166_1\":\"SE\",\"iso_639_1\":\"sv\",\"name\":\"svenska\",\"english_name\":\"Swedish\",\"data\":{\"homepage\":\"\",\"overview\":\"Ton\xE5rsidolen
+        och J-popstj\xE4rnan Mima Kirigoe \xF6vertalas av sin manager att testa vingarna
+        som sk\xE5despelare och byta image. Men Mimas fans \xE4r inte glada f\xF6r
+        hennes karri\xE4rbyte, och pl\xF6tsligt blir hon offer f\xF6r s\xE5v\xE4l
+        obehagliga stalkers som n\xE5got \xE4nnu obehagligare - en dubbelg\xE5ngare.\",\"runtime\":0,\"tagline\":\"\",\"title\":\"\"}},{\"iso_3166_1\":\"SA\",\"iso_639_1\":\"ar\",\"name\":\"\u0627\u0644\u0639\u0631\u0628\u064A\u0629\",\"english_name\":\"Arabic\",\"data\":{\"homepage\":\"\",\"overview\":\"\u062A\u062A\u062E\u0644\u0649
+        \u0646\u062C\u0645\u0629 \u0627\u0644\u0628\u0648\u0628 \u200B\u200B\u0627\u0644\u0635\u0627\u0639\u062F\u0629
+        \u0645\u064A\u0645\u0627 \u0643\u064A\u0631\u064A\u063A\u0648\u064A \u0639\u0646
+        \u0627\u0644\u063A\u0646\u0627\u0621 \u0644\u062A\u062A\u062C\u0647 \u0625\u0644\u0649
+        \u0627\u0644\u062A\u0645\u062B\u064A\u0644. \u0628\u0639\u062F \u0623\u0646
+        \u062A\u062A\u0648\u0644\u0649 \u062F\u0648\u0631\u064B\u0627 \u0641\u064A
+        \u0645\u0633\u0644\u0633\u0644 \u0628\u0648\u0644\u064A\u0633\u064A \u0634\u0647\u064A\u0631\u060C
+        \u064A\u0628\u062F\u0623 \u0645\u062F\u064A\u0631\u0648 \u0623\u0639\u0645\u0627\u0644\u0647\u0627
+        \u0648\u0627\u0644\u0645\u062A\u0639\u0627\u0648\u0646\u0648\u0646 \u0645\u0639\u0647\u0627
+        \u0628\u0627\u0644\u0638\u0647\u0648\u0631 \u0645\u0642\u062A\u0648\u0644\u064A\u0646.
+        \u062A\u0634\u0639\u0631 \u0645\u064A\u0645\u0627 \u0628\u0627\u0644\u0630\u0646\u0628
+        \u0648\u062A\u0637\u0627\u0631\u062F\u0647\u0627 \u0631\u0624\u0649 \u0645\u0627\u0636\u064A\u0647\u0627\u060C
+        \u0641\u064A\u0645\u062A\u0632\u062C \u0648\u0627\u0642\u0639\u0647\u0627
+        \u0628\u062E\u064A\u0627\u0644\u0647\u0627 \u0641\u064A \u062D\u0627\u0644\u0629
+        \u0645\u0646 \u0627\u0644\u0647\u0644\u0639 \u0648\u0627\u0644\u0634\u0643
+        \u0627\u0644\u0645\u0631\u0636\u064A\",\"runtime\":0,\"tagline\":\"\",\"title\":\"\"}},{\"iso_3166_1\":\"LV\",\"iso_639_1\":\"lv\",\"name\":\"Latvie\u0161u\",\"english_name\":\"Latvian\",\"data\":{\"homepage\":\"\",\"overview\":\"\",\"runtime\":0,\"tagline\":\"\",\"title\":\"Perfekti
+        zils\"}}]}}"
+    headers:
+      Age:
+      - '11722'
+      Alt-Svc:
+      - h3=":443"; ma=86400
+      Cache-Control:
+      - public, max-age=21104
+      Connection:
+      - keep-alive
+      Content-Type:
+      - application/json;charset=utf-8
+      Date:
+      - Wed, 30 Sep 2026 19:22:11 GMT
+      ETag:
+      - W/"e8f878e1c7dc282e3ef9414d4fbf9b7d"
+      Server:
+      - openresty
+      Transfer-Encoding:
+      - chunked
+      Vary:
+      - accept-encoding
+      - Origin
+      Via:
+      - 1.1 fa544a973edca8926f95609301f23b66.cloudfront.net (CloudFront)
+      X-Amz-Cf-Id:
+      - xQd8D7Tn9s90b5Junq_1lMAqhdkKYPoqMwMesng4_E_OVyP69G-P3A==
+      X-Amz-Cf-Pop:
+      - DUS51-P2
+      X-Cache:
+      - Hit from cloudfront
+      X-Gateway-Cache-Status:
+      - MISS
+      content-length:
+      - '93533'
+      x-az:
+      - us-east-1c
+      x-task-id:
+      - 984b8ce6f73441a58e25072c3d05baef
+    status:
+      code: 200
+      message: OK
+version: 1

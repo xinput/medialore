@@ -1,0 +1,159 @@
+interactions:
+- request:
+    body: '{"grant_type": "client_credentials", "client_id": "REDACTED", "client_secret":
+      "REDACTED"}'
+    headers:
+      Accept:
+      - '*/*'
+      Accept-Encoding:
+      - gzip, deflate
+      Connection:
+      - keep-alive
+      Content-Length:
+      - '134'
+      Content-Type:
+      - application/json
+      User-Agent:
+      - python-requests/2.33.1
+    method: POST
+    uri: https://id.twitch.tv/oauth2/token
+  response:
+    body:
+      string: '{"access_token": "REDACTED", "expires_in": 5510384, "token_type": "bearer"}'
+    headers:
+      Access-Control-Allow-Origin:
+      - '*'
+      Alt-Svc:
+      - h3=":443"; ma=86400
+      Connection:
+      - keep-alive
+      Content-Length:
+      - '93'
+      Content-Type:
+      - application/json
+      Date:
+      - Wed, 30 Sep 2026 22:23:04 GMT
+      Strict-Transport-Security:
+      - max-age=300; includeSubDomains
+      Timing-Allow-Origin:
+      - https://www.twitch.tv
+      Vary:
+      - Accept-Encoding
+      - Origin
+      Via:
+      - 1.1 5619f51558181cd3779e0e94a3028202.cloudfront.net (CloudFront)
+      X-Amz-Cf-Id:
+      - _DRpM0YGnw_DYjOppdKdbFxmoQ0JSyfIkZsmtl39r9ye2wphByuGgA==
+      X-Amz-Cf-Pop:
+      - DUS51-P6
+      X-Cache:
+      - Miss from cloudfront
+    status:
+      code: 200
+      message: OK
+- request:
+    body: query games "GameData" {fields name,cover.image_id,artworks.image_id,url,summary,game_type,first_release_date,total_rating,total_rating_count,genres.name,themes.name,platforms.name,involved_companies.company.name,parent_game.name,parent_game.cover.image_id,remasters.name,remasters.cover.image_id,remakes.name,remakes.cover.image_id,expansions.name,expansions.cover.image_id,standalone_expansions.name,standalone_expansions.cover.image_id,expanded_games.name,expanded_games.cover.image_id,similar_games.name,similar_games.cover.image_id,dlcs.name,dlcs.cover.image_id;where
+      id = 1234;};query game_time_to_beats "TTBData" {fields hastily,normally,completely;where
+      game_id = 1234;};
+    headers:
+      Accept:
+      - '*/*'
+      Accept-Encoding:
+      - gzip, deflate
+      Connection:
+      - keep-alive
+      Content-Length:
+      - '679'
+      User-Agent:
+      - python-requests/2.33.1
+      authorization:
+      - REDACTED
+      client-id:
+      - REDACTED
+    method: POST
+    uri: https://api.igdb.com/v4/multiquery
+  response:
+    body:
+      string: "[\n  {\n    \"name\": \"GameData\",\n    \"result\": [\n      {\n        \"id\":
+        1234,\n        \"cover\": {\n          \"id\": 195392,\n          \"image_id\":
+        \"co46rk\"\n        },\n        \"first_release_date\": 1167177600,\n        \"genres\":
+        [\n          {\n            \"id\": 4,\n            \"name\": \"Fighting\"\n
+        \         }\n        ],\n        \"involved_companies\": [\n          {\n
+        \           \"id\": 228835,\n            \"company\": {\n              \"id\":
+        25663,\n              \"name\": \"NAMCO BANDAI Games Inc.\"\n            }\n
+        \         }\n        ],\n        \"name\": \"Tekken 5: Dark Resurrection Online\",\n
+        \       \"parent_game\": {\n          \"id\": 1235,\n          \"cover\":
+        {\n            \"id\": 195399,\n            \"image_id\": \"co46rr\"\n          },\n
+        \         \"name\": \"Tekken 5: Dark Resurrection\"\n        },\n        \"platforms\":
+        [\n          {\n            \"id\": 9,\n            \"name\": \"PlayStation
+        3\"\n          }\n        ],\n        \"similar_games\": [\n          {\n
+        \           \"id\": 1244,\n            \"cover\": {\n              \"id\":
+        390374,\n              \"image_id\": \"co8d7q\"\n            },\n            \"name\":
+        \"Tekken 3\"\n          },\n          {\n            \"id\": 1247,\n            \"cover\":
+        {\n              \"id\": 544599,\n              \"image_id\": \"cobo7r\"\n
+        \           },\n            \"name\": \"Tekken 6\"\n          },\n          {\n
+        \           \"id\": 1245,\n            \"cover\": {\n              \"id\":
+        544874,\n              \"image_id\": \"cobofe\"\n            },\n            \"name\":
+        \"Tekken 4\"\n          },\n          {\n            \"id\": 1242,\n            \"cover\":
+        {\n              \"id\": 387397,\n              \"image_id\": \"co8ax1\"\n
+        \           },\n            \"name\": \"Tekken\"\n          },\n          {\n
+        \           \"id\": 217590,\n            \"cover\": {\n              \"id\":
+        354215,\n              \"image_id\": \"co7lbb\"\n            },\n            \"name\":
+        \"Tekken 8\"\n          },\n          {\n            \"id\": 1249,\n            \"cover\":
+        {\n              \"id\": 379412,\n              \"image_id\": \"co84r8\"\n
+        \           },\n            \"name\": \"Tekken Tag Tournament\"\n          },\n
+        \         {\n            \"id\": 1243,\n            \"cover\": {\n              \"id\":
+        389548,\n              \"image_id\": \"co8cks\"\n            },\n            \"name\":
+        \"Tekken 2\"\n          },\n          {\n            \"id\": 1566,\n            \"cover\":
+        {\n              \"id\": 213347,\n              \"image_id\": \"co4kmb\"\n
+        \           },\n            \"name\": \"SoulCalibur III\"\n          },\n
+        \         {\n            \"id\": 1565,\n            \"cover\": {\n              \"id\":
+        282894,\n              \"image_id\": \"co62a6\"\n            },\n            \"name\":
+        \"SoulCalibur II\"\n          },\n          {\n            \"id\": 1567,\n
+        \           \"cover\": {\n              \"id\": 434090,\n              \"image_id\":
+        \"co9ay2\"\n            },\n            \"name\": \"SoulCalibur IV\"\n          }\n
+        \       ],\n        \"summary\": \"The PlayStation 3 version of Tekken 5:
+        Dark Resurrection. A few gameplay elements have been changed, including the
+        addition of Jinpachi Mishima as a playable character after beating him in
+        Arcade Mode. Stages from the original Tekken 5 can also be unlocked after
+        completing the PS3 version five times.\",\n        \"themes\": [\n          {\n
+        \           \"id\": 1,\n            \"name\": \"Action\"\n          }\n        ],\n
+        \       \"total_rating\": 91.96824604109571,\n        \"total_rating_count\":
+        5,\n        \"url\": \"https://www.igdb.com/games/tekken-5-dark-resurrection-online\",\n
+        \       \"game_type\": 11\n      }\n    ]\n  },\n  {\n    \"name\": \"TTBData\",\n
+        \   \"result\": [\n      {\n        \"id\": 6914,\n        \"hastily\": 360000,\n
+        \       \"normally\": 360000,\n        \"completely\": 360000\n      }\n    ]\n
+        \ }\n]"
+    headers:
+      Connection:
+      - keep-alive
+      Content-Type:
+      - application/json
+      Date:
+      - Wed, 30 Sep 2026 22:23:05 GMT
+      Via:
+      - 1.1 ca9f3841ca2bd61788b6781e41891042.cloudfront.net (CloudFront)
+      X-Amz-Cf-Id:
+      - 7muLZI2NmThk48OXm2IHIDDZ4aDlobB3BEw8p4PjMwRi9vNGq3HJRg==
+      X-Amz-Cf-Pop:
+      - DUS51-P6
+      X-Amzn-Trace-Id:
+      - Root=1-6abd8bc9-6948344121edc8ae2f9b09ab
+      X-Cache:
+      - Miss from cloudfront
+      X-Pool:
+      - slow
+      content-length:
+      - '3563'
+      x-amz-apigw-id:
+      - EiLHjG1ePHcEPZw=
+      x-amzn-Remapped-Content-Length:
+      - '881'
+      x-amzn-Remapped-Date:
+      - Wed, 30 Sep 2026 22:23:05 GMT
+      x-amzn-RequestId:
+      - b7ef217e-5b79-4cf0-bdf2-51534b86b0da
+    status:
+      code: 200
+      message: OK
+version: 1

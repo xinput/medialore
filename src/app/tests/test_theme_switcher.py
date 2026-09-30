@@ -7,9 +7,12 @@ would leak state into unrelated tests sharing the same page.
 
 import os
 
+import pytest
 from django.contrib.auth import get_user_model
 from django.contrib.staticfiles.testing import StaticLiveServerTestCase
 from playwright.sync_api import expect, sync_playwright
+
+pytestmark = pytest.mark.browser
 
 
 class ThemeSwitcherTest(StaticLiveServerTestCase):

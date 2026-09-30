@@ -1,0 +1,70 @@
+name: CI
+
+# Lint and test every push and pull request. The Release workflow waits for
+# this workflow to succeed on main before it bumps, tags and builds an image.
+#
+# Tests that call live third-party APIs (`network`) or drive a real browser
+# (`browser`) are excluded by pytest.ini, so this run needs no API keys and
+# no Playwright browsers.
+
+on:
+  push:
+    branches:
+      - main
+    paths-ignore:
+      - "**/*.md"
+  pull_request:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v6
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v7
+        with:
+          enable-cache: true
+
+      - name: Install dependencies
+        run: uv sync --locked --group lint --group test
+
+      - name: Check lockfile
+        run: uv lock --check
+
+      - name: Ruff
+        run: uv run ruff check src
+
+      - name: djLint
+        run: uv run djlint --lint src/templates
+
+      - name: Check for missing migrations
+        run: uv run python src/manage.py makemigrations --check --dry-run
+
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v6
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v7
+        with:
+          enable-cache: true
+
+      - name: Install dependencies
+        run: uv sync --locked --group test
+
+      - name: Run tests
+        working-directory: src
+        run: uv run pytest -n auto

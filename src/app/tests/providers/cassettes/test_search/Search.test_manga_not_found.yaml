@@ -1,0 +1,41 @@
+interactions:
+- request:
+    body: '{"search": "", "stype": "title", "perpage": 30, "page": 1, "exclude_genre":
+      ["Adult", "Hentai", "Doujinshi"]}'
+    headers:
+      Accept:
+      - '*/*'
+      Accept-Encoding:
+      - gzip, deflate
+      Connection:
+      - keep-alive
+      Content-Length:
+      - '109'
+      Content-Type:
+      - application/json
+      User-Agent:
+      - python-requests/2.33.1
+    method: POST
+    uri: https://api.mangaupdates.com/v1/series/search
+  response:
+    body:
+      string: "{\n    \"status\": \"exception\",\n    \"reason\": \"Field Validation
+        Error\",\n    \"context\": {\n        \"search\": [\n            {\n                \"index\":
+        0,\n                \"errors\": [\n                    \"\\\"\\\" must have
+        a length between 1 and 400\"\n                ]\n            }\n        ]\n
+        \   }\n}"
+    headers:
+      content-type:
+      - application/json
+      date:
+      - Wed, 30 Sep 2026 22:24:59 GMT
+      server:
+      - envoy
+      transfer-encoding:
+      - chunked
+      x-envoy-upstream-service-time:
+      - '21'
+    status:
+      code: 400
+      message: Bad Request
+version: 1

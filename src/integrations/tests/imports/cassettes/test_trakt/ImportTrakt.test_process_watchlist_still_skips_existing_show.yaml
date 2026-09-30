@@ -1,0 +1,61 @@
+interactions:
+- request:
+    body: null
+    headers:
+      Accept:
+      - '*/*'
+      Accept-Encoding:
+      - gzip, deflate
+      Connection:
+      - keep-alive
+      User-Agent:
+      - python-requests/2.33.1
+    method: GET
+    uri: https://api.themoviedb.org/3/tv/54321?api_key=REDACTED&append_to_response=recommendations%2Cexternal_ids%2Cwatch%2Fproviders%2Ctranslations&language=en
+  response:
+    body:
+      string: '{"adult":false,"backdrop_path":null,"created_by":[],"episode_run_time":[],"first_air_date":"","genres":[],"homepage":"","id":54321,"in_production":false,"languages":[],"last_air_date":null,"last_episode_to_air":null,"name":"The
+        Forbidden Love","next_episode_to_air":null,"networks":[],"number_of_episodes":0,"number_of_seasons":0,"origin_country":[],"original_language":"en","original_name":"The
+        Forbidden Love","overview":"","popularity":0.4334,"poster_path":null,"production_companies":[],"production_countries":[],"seasons":[],"softcore":false,"spoken_languages":[],"status":"Ended","tagline":"","type":"Scripted","vote_average":0.0,"vote_count":0,"recommendations":{"page":1,"results":[],"total_pages":1,"total_results":0},"watch/providers":{"results":{}},"translations":{"translations":[{"iso_3166_1":"US","iso_639_1":"en","name":"English","english_name":"English","data":{"name":"","overview":"","homepage":"","tagline":""}},{"iso_3166_1":"DE","iso_639_1":"de","name":"Deutsch","english_name":"German","data":{"name":"","overview":"","homepage":"","tagline":""}}]},"external_ids":{"imdb_id":null,"freebase_mid":"/m/0w36g43","freebase_id":null,"tvdb_id":null,"tvrage_id":null,"wikidata_id":null,"facebook_id":null,"instagram_id":null,"twitter_id":null}}'
+    headers:
+      Age:
+      - '3743'
+      Alt-Svc:
+      - h3=":443"; ma=86400
+      Cache-Control:
+      - public, max-age=21763
+      Connection:
+      - keep-alive
+      Content-Type:
+      - application/json;charset=utf-8
+      Date:
+      - Wed, 30 Sep 2026 21:34:54 GMT
+      ETag:
+      - W/"17c5bef81f0a8f9c4f58fa152c7c9f0e"
+      Server:
+      - openresty
+      Transfer-Encoding:
+      - chunked
+      Vary:
+      - accept-encoding
+      - Origin
+      Via:
+      - 1.1 672ccfdef8d96b8bfc26646386cb4488.cloudfront.net (CloudFront)
+      X-Amz-Cf-Id:
+      - lHkq6uurvXyC30duPKHCAfh2jLC3bk20vYRGzd8ug6RslIo5otL0Ww==
+      X-Amz-Cf-Pop:
+      - DUS51-P2
+      X-Cache:
+      - Hit from cloudfront
+      X-Gateway-Cache-Status:
+      - MISS
+      content-length:
+      - '1258'
+      x-az:
+      - us-east-1a
+      x-task-id:
+      - 57307174067f4bf69e1a9e2e7ca2eb94
+    status:
+      code: 200
+      message: OK
+version: 1

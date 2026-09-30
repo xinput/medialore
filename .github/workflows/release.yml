@@ -1,15 +1,17 @@
 name: Release
 
-# Auto-releases every push to main: bumps the patch version, tags it, creates
-# a GitHub release, and triggers the Docker image build/publish. Replaces the
-# manual "bump version -> tag -> release via UI" dance done by hand before.
+# Auto-releases every push to main that passes CI: bumps the patch version,
+# tags it, creates a GitHub release, and triggers the Docker image
+# build/publish. Replaces the manual "bump version -> tag -> release via UI"
+# dance done by hand before.
 
 on:
-  push:
-    branches:
-      - main
-    paths-ignore:
-      - "**/*.md"
+  # Runs only after CI (lint + tests) passed for a push to main, so a broken
+  # commit never gets tagged or shipped as an image.
+  workflow_run:
+    workflows: ["CI"]
+    types: [completed]
+    branches: [main]
 
 permissions:
   contents: write
@@ -26,7 +28,9 @@ jobs:
     # is kept as a safety net in case the push credential ever changes.
     if: |
       github.repository == 'xinput/almanac' &&
-      !startsWith(github.event.head_commit.message, 'chore: bump version')
+      github.event.workflow_run.conclusion == 'success' &&
+      github.event.workflow_run.event == 'push' &&
+      !startsWith(github.event.workflow_run.head_commit.message, 'chore: bump version')
     # Moved off ubuntu-latest while GitHub-hosted minutes/billing are
     # blocked. Self-hosted's base image doesn't ship git/gh CLI the way
     # GitHub-hosted runners do, so the next step installs whichever is
@@ -54,6 +58,9 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v6
         with:
+          # Release exactly the commit CI tested. If main moved on meanwhile,
+          # the bump push below fails and the newer commit's run releases.
+          ref: ${{ github.event.workflow_run.head_sha }}
           fetch-depth: 0
 
       - name: Bump version

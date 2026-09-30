@@ -105,22 +105,51 @@ uv run zensical serve
 
 ## Testing
 
-Install Playwright browsers before running integration tests:
-
-```bash
-uv run playwright install
-```
-
-Run the Django test suite from the `src` directory:
+Run the test suite with pytest from the `src` directory:
 
 ```bash
 cd src
-uv run manage.py test --parallel
+uv run pytest -n auto
 ```
 
-To run tests for a specific app or test module, pass the test label after `test`:
+To run one app or test module, pass its path:
 
 ```bash
 cd src
-uv run manage.py test app.tests --parallel
+uv run pytest app/tests/views/test_crud.py
 ```
+
+Tests never reach the internet during a normal run:
+
+- Every test replays its third-party HTTP traffic (TMDB, TVDB, MAL, IGDB and the other providers) from a VCR cassette. The cassettes live in `cassettes/` directories next to the test modules and are committed. API keys and issued tokens are replaced by `REDACTED` when a cassette is recorded.
+- Outbound network access is blocked for the whole run, so a request that is missing from a cassette fails immediately instead of reaching a live API.
+- The AniBridge anime mapping file (about 9 MB) is never downloaded. Every test starts with a small subset of it cached, from `src/app/tests/mock_data/anibridge_mappings.json`.
+
+See `src/conftest.py` for the details.
+
+When a test makes a new or different HTTP request, record its cassette against the live APIs:
+
+```bash
+cd src
+uv run pytest --record-mode=once app/tests/views/test_crud.py
+```
+
+`once` only records tests that have no cassette yet. To refresh an existing cassette, delete its file first. Commit new cassettes together with the test. If a test needs an AniBridge mapping entry that the subset does not have, add it from the [AniBridge release](https://github.com/anibridge/anibridge-mappings/releases) to the fixture file.
+
+Two groups of tests are excluded from the default run:
+
+- `network` tests talk to a live API on purpose, without a cassette.
+- `browser` tests drive a real Chromium through Playwright.
+
+Run them explicitly with `-m`:
+
+```bash
+cd src
+uv run pytest -m network
+uv run playwright install chromium
+uv run pytest -m browser
+```
+
+## Continuous integration
+
+The `CI` workflow (`.github/workflows/ci.yml`) runs on every push and pull request to `main`. It runs `ruff` on `src`, `djlint`, the missing-migrations check and the default pytest run. The `Release` workflow only starts after `CI` succeeds on `main`, so a failing commit is never tagged or published as an image.

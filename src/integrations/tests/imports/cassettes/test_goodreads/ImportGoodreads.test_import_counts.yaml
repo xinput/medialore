@@ -1,0 +1,403 @@
+interactions:
+- request:
+    body: '{"query": "\n        query SearchBooks($query: String!, $per_page: Int!,
+      $page: Int!) {\n          search(\n            query: $query,\n            query_type:
+      \"Book\",\n            per_page: $per_page,\n            page: $page,\n          )
+      {\n            results\n          }\n        }\n        ", "variables": {"query":
+      "=\"\"", "per_page": 24, "page": 1}}'
+    headers:
+      Accept:
+      - '*/*'
+      Accept-Encoding:
+      - gzip, deflate
+      Connection:
+      - keep-alive
+      Content-Length:
+      - '361'
+      Content-Type:
+      - application/json
+      User-Agent:
+      - python-requests/2.33.1
+      authorization:
+      - REDACTED
+    method: POST
+    uri: https://api.hardcover.app/v1/graphql
+  response:
+    body:
+      string: '{"data":{"search":{"results":{"facet_counts":[],"found":0,"hits":[],"out_of":2620338,"page":1,"request_params":{"collection_name":"Book_production_1760914612","first_q":"=\"\"","per_page":24,"q":"=\"\""},"search_cutoff":false,"search_time_ms":0}}}}'
+    headers:
+      Cache-Control:
+      - no-cache
+      Content-Type:
+      - application/json; charset=utf-8
+      Date:
+      - Wed, 30 Sep 2026 22:34:51 GMT
+      Ratelimit:
+      - '"Free (JWT)";r=2;t=0, "daily";r=2718;t=5108'
+      Ratelimit-Policy:
+      - '"Free (JWT)";q=60;w=60;burst=5, "daily";q=5000;w=86400'
+      Referrer-Policy:
+      - strict-origin-when-cross-origin
+      Strict-Transport-Security:
+      - max-age=63072000; includeSubDomains
+      Transfer-Encoding:
+      - chunked
+      Vary:
+      - Accept, Accept-Encoding, Origin
+      X-Content-Type-Options:
+      - nosniff
+      X-Frame-Options:
+      - SAMEORIGIN
+      X-Permitted-Cross-Domain-Policies:
+      - none
+      X-Ratelimit-Daily-Limit:
+      - '5000'
+      X-Ratelimit-Daily-Remaining:
+      - '2718'
+      X-Ratelimit-Daily-Reset:
+      - '1790812800'
+      X-Ratelimit-Limit:
+      - '5'
+      X-Ratelimit-Remaining:
+      - '2'
+      X-Ratelimit-Reset:
+      - '1790807692'
+      X-Request-Id:
+      - b77b4ac1-d3ca-42a1-9150-63e2bad2aa73
+      X-Runtime:
+      - '0.062488'
+      X-Xss-Protection:
+      - '0'
+      content-length:
+      - '248'
+    status:
+      code: 200
+      message: OK
+- request:
+    body: '{"query": "\n        query SearchBooks($query: String!, $per_page: Int!,
+      $page: Int!) {\n          search(\n            query: $query,\n            query_type:
+      \"Book\",\n            per_page: $per_page,\n            page: $page,\n          )
+      {\n            results\n          }\n        }\n        ", "variables": {"query":
+      "Ghosts of the Tristan Basin (Powder Mage, #0.8)", "per_page": 24, "page": 1}}'
+    headers:
+      Accept:
+      - '*/*'
+      Accept-Encoding:
+      - gzip, deflate
+      Connection:
+      - keep-alive
+      Content-Length:
+      - '403'
+      Content-Type:
+      - application/json
+      User-Agent:
+      - python-requests/2.33.1
+      authorization:
+      - REDACTED
+    method: POST
+    uri: https://api.hardcover.app/v1/graphql
+  response:
+    body:
+      string: '{"data":{"search":{"results":{"facet_counts":[],"found":1,"hits":[{"document":{"activities_count":12,"alternative_titles":["Ghosts
+        of the Tristan Basin","Ghosts of the Tristan Basin: A Powder Mage Novella"],"author_names":["Brian
+        McClellan"],"book_category_id":1,"compilation":false,"content_warnings":[],"contribution_specializations":[],"contribution_types":["Author"],"contributions":[{"author":{"id":237896,"image":{"color":"#94784a","color_name":"Gray","height":500,"id":35769,"url":"https://assets.hardcover.app/authors/237896/10672331-L.jpg","width":377},"name":"Brian
+        McClellan","slug":"brian-mcclellan"},"contribution":"Author","contributor_role_blurb":"","contributor_role_id":1,"contributor_role_name":"Author","contributor_specialization_blurb":null,"contributor_specialization_id":null,"contributor_specialization_name":null,"primary":true}],"cover_color":"Black","featured_series":{"collection":false,"details":"0.8","featured":true,"id":377249,"position":0.8,"series":{"books_count":34,"id":2962,"name":"Powder
+        Mage","primary_books_count":3,"slug":"powder-mage"},"unreleased":false},"featured_series_position":0.8,"genres":["Fantasy","War"],"has_audiobook":true,"has_ebook":false,"id":"460262","image":{"color":"#47220a","color_name":"Black","height":500,"id":3941015,"url":"https://assets.hardcover.app/edition/30411613/c31659d48c336bdcc36d86b42435bf8746822d83.jpeg","width":313},"isbns":["0996232346","9780996232340","1230000916059"],"lists_count":12,"moods":[],"pages":90,"prompts_count":0,"rating":4.092592592592593,"ratings_count":27,"release_date":"2016-02-16","release_year":2016,"reviews_count":1,"series_ids":[2962],"series_names":["Powder
+        Mage"],"slug":"ghosts-of-the-tristan-basin","subtitle":"A Powder Mage Novella","tags":[],"title":"Ghosts
+        of the Tristan Basin","users_count":71,"users_read_count":43},"highlight":{"alternative_titles":[{"matched_tokens":["Ghosts","of","the","Tristan","Basin"],"snippet":"<mark>Ghosts</mark>
+        <mark>of</mark> <mark>the</mark> <mark>Tristan</mark> <mark>Basin</mark>"},{"matched_tokens":["Ghosts","of","the","Tristan","Basin","Powder","Mage"],"snippet":"<mark>Ghosts</mark>
+        <mark>of</mark> <mark>the</mark> <mark>Tristan</mark> <mark>Basin</mark>:
+        A <mark>Powder</mark> <mark>Mage</mark> Novella"}],"series_names":[{"matched_tokens":["Powder","Mage"],"snippet":"<mark>Powder</mark>
+        <mark>Mage</mark>"}],"title":{"matched_tokens":["Ghosts","of","the","Tristan","Basin"],"snippet":"<mark>Ghosts</mark>
+        <mark>of</mark> <mark>the</mark> <mark>Tristan</mark> <mark>Basin</mark>"}},"highlights":[{"field":"alternative_titles","indices":[1,0],"matched_tokens":[["Ghosts","of","the","Tristan","Basin","Powder","Mage"],["Ghosts","of","the","Tristan","Basin"]],"snippets":["<mark>Ghosts</mark>
+        <mark>of</mark> <mark>the</mark> <mark>Tristan</mark> <mark>Basin</mark>:
+        A <mark>Powder</mark> <mark>Mage</mark> Novella","<mark>Ghosts</mark> <mark>of</mark>
+        <mark>the</mark> <mark>Tristan</mark> <mark>Basin</mark>"]},{"field":"title","matched_tokens":["Ghosts","of","the","Tristan","Basin"],"snippet":"<mark>Ghosts</mark>
+        <mark>of</mark> <mark>the</mark> <mark>Tristan</mark> <mark>Basin</mark>"},{"field":"series_names","indices":[0],"matched_tokens":[["Powder","Mage"]],"snippets":["<mark>Powder</mark>
+        <mark>Mage</mark>"]}],"text_match":4051058211686449163,"text_match_info":{"best_field_score":"7730930450432","best_field_weight":1,"fields_matched":3,"num_tokens_dropped":1,"score":"4051058211686449163","tokens_matched":7,"typo_prefix_score":0}}],"out_of":2620338,"page":1,"request_params":{"collection_name":"Book_production_1760914612","first_q":"Ghosts
+        of the Tristan Basin (Powder Mage, #0.8)","per_page":24,"q":"Ghosts of the
+        Tristan Basin (Powder Mage, #0.8)"},"search_cutoff":false,"search_time_ms":150}}}}'
+    headers:
+      Cache-Control:
+      - max-age=0, private, must-revalidate
+      Content-Type:
+      - application/json; charset=utf-8
+      Date:
+      - Wed, 30 Sep 2026 22:34:52 GMT
+      Etag:
+      - W/"4cfa76bfdbcf16e1c2080edfe3267a0a"
+      Ratelimit:
+      - '"Free (JWT)";r=1;t=0, "daily";r=2717;t=5108'
+      Ratelimit-Policy:
+      - '"Free (JWT)";q=60;w=60;burst=5, "daily";q=5000;w=86400'
+      Referrer-Policy:
+      - strict-origin-when-cross-origin
+      Strict-Transport-Security:
+      - max-age=63072000; includeSubDomains
+      Vary:
+      - Accept, Origin
+      X-Content-Type-Options:
+      - nosniff
+      X-Frame-Options:
+      - SAMEORIGIN
+      X-Permitted-Cross-Domain-Policies:
+      - none
+      X-Ratelimit-Daily-Limit:
+      - '5000'
+      X-Ratelimit-Daily-Remaining:
+      - '2717'
+      X-Ratelimit-Daily-Reset:
+      - '1790812800'
+      X-Ratelimit-Limit:
+      - '5'
+      X-Ratelimit-Remaining:
+      - '1'
+      X-Ratelimit-Reset:
+      - '1790807692'
+      X-Request-Id:
+      - 41f0d7b5-e342-4b0e-a867-319d260368d2
+      X-Runtime:
+      - '0.178246'
+      X-Xss-Protection:
+      - '0'
+      content-length:
+      - '3766'
+    status:
+      code: 200
+      message: OK
+- request:
+    body: '{"query": "\n        query SearchBooks($query: String!, $per_page: Int!,
+      $page: Int!) {\n          search(\n            query: $query,\n            query_type:
+      \"Book\",\n            per_page: $per_page,\n            page: $page,\n          )
+      {\n            results\n          }\n        }\n        ", "variables": {"query":
+      "=\"9780756404734\"", "per_page": 24, "page": 1}}'
+    headers:
+      Accept:
+      - '*/*'
+      Accept-Encoding:
+      - gzip, deflate
+      Connection:
+      - keep-alive
+      Content-Length:
+      - '374'
+      Content-Type:
+      - application/json
+      User-Agent:
+      - python-requests/2.33.1
+      authorization:
+      - REDACTED
+    method: POST
+    uri: https://api.hardcover.app/v1/graphql
+  response:
+    body:
+      string: "{\"data\":{\"search\":{\"results\":{\"facet_counts\":[],\"found\":1,\"hits\":[{\"document\":{\"activities_count\":2812,\"alternative_titles\":[\"Strach
+        m\xFAdreho mu\u017Ea\",\"La paura del saggio\",\"The Wise Man's Fear\",\"Viisaan
+        miehen pelko\",\"By Patrick Rothfuss The Wise Man's Fear: The Kingk\",\"La
+        Peur du Sage 2: Chronique du Tueur de Roi 2.2\",\"La Peur du Sage 1: Chronique
+        du Tueur de Roi 2.1\",\"The Wise Man's Fear: The Kingkiller Chronicle: Book
+        2\",\"El temor de un hombre sabio\",\"A b\xF6lcs ember f\xE9lelme\",\"La Peur
+        du sage - seconde partie\",\"La Peur du sage - Premi\xE8re partie\",\"La Peur
+        du sage, seconde partie\",\"Bilge Adam\u0131n Korkusu\",\"Die Furcht des Weisen
+        2\",\"O Temor do s\xE1bio\",\"La Peur du sage - Premi\xE8re partie: Chronique
+        du Tueur de Roi\",\"\u0421\u0442\u0440\u0430\u0445\u0438 \u043C\u0443\u0434\u0440\u0435\u0446\u0430
+        - \u041A\u043D\u0438\u0433\u0430 2\",\"El temor d'un home savi\",\"Wise Man's
+        Fear\",\"De angst van de wijze\",\"\u0421\u0442\u0440\u0430\u0445\u0438 \u043C\u0443\u0434\u0440\u0435\u0446\u0430
+        - \u041A\u043D\u0438\u0433\u0430 1\",\"Targa mehe hirm II raamat\",\"A Wise
+        Man\u2019s Fear\",\"O Medo do Homem S\xE1bio - Parte 2\",\"Die Furcht des
+        Weisen - 1 & 2: Sonderausgabe\",\"Die Furcht des Weisen 1\",\"En vis mans
+        fruktan #1\",\"En vis mans fruktan, del 2\",\"O temor do s\xE1bio\",\"O Medo
+        do Homem S\xE1bio - Parte 1\",\"Teama \xCEn\u021Beleptului\"],\"author_names\":[\"Patrick
+        Rothfuss\"],\"book_category_id\":1,\"compilation\":false,\"content_warnings\":[\"Sexual
+        content\",\"Violence\",\"Murder\"],\"contribution_specializations\":[],\"contribution_types\":[\"Author\"],\"contributions\":[{\"author\":{\"id\":142979,\"image\":{\"color\":\"#b4b7a9\",\"color_name\":\"Beige\",\"height\":408,\"id\":33505,\"url\":\"https://assets.hardcover.app/authors/142979/6691222-L.jpg\",\"width\":306},\"name\":\"Patrick
+        Rothfuss\",\"slug\":\"patrick-rothfuss\"},\"contribution\":\"Author\",\"contributor_role_blurb\":\"\",\"contributor_role_id\":1,\"contributor_role_name\":\"Author\",\"contributor_specialization_blurb\":null,\"contributor_specialization_id\":null,\"contributor_specialization_name\":null,\"primary\":true}],\"cover_color\":\"Purple\",\"description\":\"My
+        name is Kvothe.\\nI have stolen princesses back from sleeping barrow kings.
+        I burned down the town of Trebon. I have spent the night with Felurian and
+        left with both my sanity and my life. I was expelled from the University at
+        a younger age than most people are allowed in. I tread paths by moonlight
+        that others fear to speak of during day. I have talked to Gods, loved women,
+        and written songs that make the minstrels weep.\\nYou may have heard of me.\\n\\nSo
+        begins the tale of a hero told from his own point of view \u2014 a story unequaled
+        in fantasy literature. Now in The Wise Man's Fear, an escalating rivalry with
+        a powerful member of the nobility forces Kvothe to leave the University and
+        seek his fortune abroad. Adrift, penniless, and alone, he travels to Vintas,
+        where he quickly becomes entangled in the politics of courtly society. While
+        attempting to curry favor with a powerful noble, Kvothe uncovers an assassination
+        attempt, comes into conflict with a rival arcanist, and leads a group of mercenaries
+        into the wild, in an attempt to solve the mystery of who (or what) is waylaying
+        travelers on the King's Road.\\n\\nAll the while, Kvothe searches for answers,
+        attempting to uncover the truth about the mysterious Amyr, the Chandrian,
+        and the death of his parents. Along the way, Kvothe is put on trial by the
+        legendary Adem mercenaries, is forced to reclaim the honor of the Edema Ruh,
+        and travels into the Fae realm. There he meets Felurian, the faerie woman
+        no man can resist, and who no man has ever survived ... until Kvothe.\\n\\nIn
+        The Wise Man's Fear, Kvothe takes his first steps on the path of the hero
+        and learns how difficult life can be when a man becomes a legend in his own
+        time.\",\"featured_series\":{\"collection\":false,\"details\":\"2\",\"featured\":true,\"id\":3133,\"position\":2.0,\"series\":{\"books_count\":20,\"id\":988,\"name\":\"The
+        Kingkiller Chronicle\",\"primary_books_count\":2,\"slug\":\"the-kingkiller-chronicle\"},\"unreleased\":false},\"featured_series_position\":2.0,\"genres\":[\"Fantasy\",\"Adventure\",\"High
+        Fantasy\",\"Epic\",\"Magic\"],\"has_audiobook\":true,\"has_ebook\":true,\"id\":\"381332\",\"image\":{\"color\":\"#67847d\",\"color_name\":\"Purple\",\"height\":2775,\"id\":6818569,\"url\":\"https://assets.hardcover.app/edition/1842039/b82cc5dd-45a2-49d6-972c-f48168aa6e90.jpg\",\"width\":1715},\"isbns\":[\"805512857X\",\"9788055128573\",\"150127208X\",\"9781501272080\",\"9525802116\",\"9789525802115\",\"0575088079\",\"9780575088078\",\"1423389417\",\"9781423389415\",\"1473214645\",\"9781473214644\",\"8401352339\",\"9788401352331\",\"1469259265\",\"9781469259260\",\"9636895198\",\"9789636895198\",\"8834717791\",\"9788834717790\",\"2352946581\",\"9782352946588\",\"8499899617\",\"9788499899619\",\"2352945984\",\"9782352945987\",\"2352946042\",\"9782352946045\",\"1423389433\",\"9781423389439\",\"0575099569\",\"9780575099562\",\"6053751596\",\"9786053751595\",\"0756404738\",\"9780756404734\",\"6073122578\",\"9786073117845\",\"1101485167\",\"9781101485163\",\"0756407303\",\"9780756407308\",\"110148702X\",\"9781101487020\",\"1423389387\",\"9781423389385\",\"9636899347\",\"9789636899349\",\"3608102272\",\"9783608102277\",\"8580410665\",\"9788580410662\",\"5699616454\",\"9785699616459\",\"0756407915\",\"9780756407919\",\"1611066565\",\"9781611066562\",\"840138804X\",\"9788401388040\",\"8834727282\",\"9788834727287\",\"1423389425\",\"9781423389422\",\"9022550605\",\"9789022550601\",\"8401352835\",\"9788401352836\",\"5699605819\",\"9785699605811\",\"0575081414\",\"9780575081413\",\"1409165000\",\"9781409165002\",\"9985325222\",\"9789985325223\",\"0575081422\",\"9780575081420\",\"0756407125\",\"9780756407124\",\"9892342062\",\"9789892342061\",\"1423389409\",\"9781423389408\",\"0575081430\",\"9780575081437\",\"1399619217\",\"9781399619219\",\"1473223725\",\"9781473223721\",\"3608939288\",\"9783608939286\",\"3867179611\",\"9783608102260\",\"8804744502\",\"9788804744504\",\"9176910504\",\"9789176910504\",\"1101486406\",\"9781101486405\",\"9176910512\",\"9789176910511\",\"8852083464\",\"9788852083464\",\"0575117931\",\"9780575117938\",\"1423389395\",\"9781423389392\",\"8467245808\",\"9788467245806\",\"8580410320\",\"9788580410327\",\"8401387752\",\"9788401387753\",\"9892342054\",\"9789892342054\",\"9022563480\",\"9789022563489\",\"8401339634\",\"9788401339639\",\"6066095110\",\"9786066095112\",\"0804169616\",\"9780804169615\"],\"lists_count\":1155,\"moods\":[\"Adventurous\",\"mysterious\",\"dark\",\"emotional\",\"tense\",\"funny\",\"challenging\",\"lighthearted\",\"reflective\",\"inspiring\"],\"pages\":1007,\"prompts_count\":3,\"rating\":4.45714842228282,\"ratings_count\":2567,\"release_date\":\"2011-01-01\",\"release_year\":2011,\"reviews_count\":153,\"series_ids\":[988],\"series_names\":[\"The
+        Kingkiller Chronicle\"],\"slug\":\"the-wise-mans-fear\",\"subtitle\":\"A novella
+        in English and Spanish\",\"tags\":[\"A mix driven\",\"Strong Character Development\",\"Unloveable
+        Characters\",\"Not Diverse Characters\",\"Loveable Characters\",\"Diverse
+        Characters\",\"Weak Character Development\",\"Character driven\",\"Plot driven\",\"adventurous\"],\"title\":\"The
+        Wise Man's Fear\",\"users_count\":4172,\"users_read_count\":3310},\"highlight\":{\"isbns\":[{\"matched_tokens\":[],\"snippet\":\"805512857X\"},{\"matched_tokens\":[],\"snippet\":\"9788055128573\"},{\"matched_tokens\":[],\"snippet\":\"150127208X\"},{\"matched_tokens\":[],\"snippet\":\"9781501272080\"},{\"matched_tokens\":[],\"snippet\":\"9525802116\"},{\"matched_tokens\":[],\"snippet\":\"9789525802115\"},{\"matched_tokens\":[],\"snippet\":\"0575088079\"},{\"matched_tokens\":[],\"snippet\":\"9780575088078\"},{\"matched_tokens\":[],\"snippet\":\"1423389417\"},{\"matched_tokens\":[],\"snippet\":\"9781423389415\"},{\"matched_tokens\":[],\"snippet\":\"1473214645\"},{\"matched_tokens\":[],\"snippet\":\"9781473214644\"},{\"matched_tokens\":[],\"snippet\":\"8401352339\"},{\"matched_tokens\":[],\"snippet\":\"9788401352331\"},{\"matched_tokens\":[],\"snippet\":\"1469259265\"},{\"matched_tokens\":[],\"snippet\":\"9781469259260\"},{\"matched_tokens\":[],\"snippet\":\"9636895198\"},{\"matched_tokens\":[],\"snippet\":\"9789636895198\"},{\"matched_tokens\":[],\"snippet\":\"8834717791\"},{\"matched_tokens\":[],\"snippet\":\"9788834717790\"},{\"matched_tokens\":[],\"snippet\":\"2352946581\"},{\"matched_tokens\":[],\"snippet\":\"9782352946588\"},{\"matched_tokens\":[],\"snippet\":\"8499899617\"},{\"matched_tokens\":[],\"snippet\":\"9788499899619\"},{\"matched_tokens\":[],\"snippet\":\"2352945984\"},{\"matched_tokens\":[],\"snippet\":\"9782352945987\"},{\"matched_tokens\":[],\"snippet\":\"2352946042\"},{\"matched_tokens\":[],\"snippet\":\"9782352946045\"},{\"matched_tokens\":[],\"snippet\":\"1423389433\"},{\"matched_tokens\":[],\"snippet\":\"9781423389439\"},{\"matched_tokens\":[],\"snippet\":\"0575099569\"},{\"matched_tokens\":[],\"snippet\":\"9780575099562\"},{\"matched_tokens\":[],\"snippet\":\"6053751596\"},{\"matched_tokens\":[],\"snippet\":\"9786053751595\"},{\"matched_tokens\":[],\"snippet\":\"0756404738\"},{\"matched_tokens\":[\"9780756404734\"],\"snippet\":\"<mark>9780756404734</mark>\"},{\"matched_tokens\":[],\"snippet\":\"6073122578\"},{\"matched_tokens\":[],\"snippet\":\"9786073117845\"},{\"matched_tokens\":[],\"snippet\":\"1101485167\"},{\"matched_tokens\":[],\"snippet\":\"9781101485163\"},{\"matched_tokens\":[],\"snippet\":\"0756407303\"},{\"matched_tokens\":[],\"snippet\":\"9780756407308\"},{\"matched_tokens\":[],\"snippet\":\"110148702X\"},{\"matched_tokens\":[],\"snippet\":\"9781101487020\"},{\"matched_tokens\":[],\"snippet\":\"1423389387\"},{\"matched_tokens\":[],\"snippet\":\"9781423389385\"},{\"matched_tokens\":[],\"snippet\":\"9636899347\"},{\"matched_tokens\":[],\"snippet\":\"9789636899349\"},{\"matched_tokens\":[],\"snippet\":\"3608102272\"},{\"matched_tokens\":[],\"snippet\":\"9783608102277\"},{\"matched_tokens\":[],\"snippet\":\"8580410665\"},{\"matched_tokens\":[],\"snippet\":\"9788580410662\"},{\"matched_tokens\":[],\"snippet\":\"5699616454\"},{\"matched_tokens\":[],\"snippet\":\"9785699616459\"},{\"matched_tokens\":[],\"snippet\":\"0756407915\"},{\"matched_tokens\":[],\"snippet\":\"9780756407919\"},{\"matched_tokens\":[],\"snippet\":\"1611066565\"},{\"matched_tokens\":[],\"snippet\":\"9781611066562\"},{\"matched_tokens\":[],\"snippet\":\"840138804X\"},{\"matched_tokens\":[],\"snippet\":\"9788401388040\"},{\"matched_tokens\":[],\"snippet\":\"8834727282\"},{\"matched_tokens\":[],\"snippet\":\"9788834727287\"},{\"matched_tokens\":[],\"snippet\":\"1423389425\"},{\"matched_tokens\":[],\"snippet\":\"9781423389422\"},{\"matched_tokens\":[],\"snippet\":\"9022550605\"},{\"matched_tokens\":[],\"snippet\":\"9789022550601\"},{\"matched_tokens\":[],\"snippet\":\"8401352835\"},{\"matched_tokens\":[],\"snippet\":\"9788401352836\"},{\"matched_tokens\":[],\"snippet\":\"5699605819\"},{\"matched_tokens\":[],\"snippet\":\"9785699605811\"},{\"matched_tokens\":[],\"snippet\":\"0575081414\"},{\"matched_tokens\":[],\"snippet\":\"9780575081413\"},{\"matched_tokens\":[],\"snippet\":\"1409165000\"},{\"matched_tokens\":[],\"snippet\":\"9781409165002\"},{\"matched_tokens\":[],\"snippet\":\"9985325222\"},{\"matched_tokens\":[],\"snippet\":\"9789985325223\"},{\"matched_tokens\":[],\"snippet\":\"0575081422\"},{\"matched_tokens\":[],\"snippet\":\"9780575081420\"},{\"matched_tokens\":[],\"snippet\":\"0756407125\"},{\"matched_tokens\":[],\"snippet\":\"9780756407124\"},{\"matched_tokens\":[],\"snippet\":\"9892342062\"},{\"matched_tokens\":[],\"snippet\":\"9789892342061\"},{\"matched_tokens\":[],\"snippet\":\"1423389409\"},{\"matched_tokens\":[],\"snippet\":\"9781423389408\"},{\"matched_tokens\":[],\"snippet\":\"0575081430\"},{\"matched_tokens\":[],\"snippet\":\"9780575081437\"},{\"matched_tokens\":[],\"snippet\":\"1399619217\"},{\"matched_tokens\":[],\"snippet\":\"9781399619219\"},{\"matched_tokens\":[],\"snippet\":\"1473223725\"},{\"matched_tokens\":[],\"snippet\":\"9781473223721\"},{\"matched_tokens\":[],\"snippet\":\"3608939288\"},{\"matched_tokens\":[],\"snippet\":\"9783608939286\"},{\"matched_tokens\":[],\"snippet\":\"3867179611\"},{\"matched_tokens\":[],\"snippet\":\"9783608102260\"},{\"matched_tokens\":[],\"snippet\":\"8804744502\"},{\"matched_tokens\":[],\"snippet\":\"9788804744504\"},{\"matched_tokens\":[],\"snippet\":\"9176910504\"},{\"matched_tokens\":[],\"snippet\":\"9789176910504\"},{\"matched_tokens\":[],\"snippet\":\"1101486406\"},{\"matched_tokens\":[],\"snippet\":\"9781101486405\"},{\"matched_tokens\":[],\"snippet\":\"9176910512\"},{\"matched_tokens\":[],\"snippet\":\"9789176910511\"},{\"matched_tokens\":[],\"snippet\":\"8852083464\"},{\"matched_tokens\":[],\"snippet\":\"9788852083464\"},{\"matched_tokens\":[],\"snippet\":\"0575117931\"},{\"matched_tokens\":[],\"snippet\":\"9780575117938\"},{\"matched_tokens\":[],\"snippet\":\"1423389395\"},{\"matched_tokens\":[],\"snippet\":\"9781423389392\"},{\"matched_tokens\":[],\"snippet\":\"8467245808\"},{\"matched_tokens\":[],\"snippet\":\"9788467245806\"},{\"matched_tokens\":[],\"snippet\":\"8580410320\"},{\"matched_tokens\":[],\"snippet\":\"9788580410327\"},{\"matched_tokens\":[],\"snippet\":\"8401387752\"},{\"matched_tokens\":[],\"snippet\":\"9788401387753\"},{\"matched_tokens\":[],\"snippet\":\"9892342054\"},{\"matched_tokens\":[],\"snippet\":\"9789892342054\"},{\"matched_tokens\":[],\"snippet\":\"9022563480\"},{\"matched_tokens\":[],\"snippet\":\"9789022563489\"},{\"matched_tokens\":[],\"snippet\":\"8401339634\"},{\"matched_tokens\":[],\"snippet\":\"9788401339639\"},{\"matched_tokens\":[],\"snippet\":\"6066095110\"},{\"matched_tokens\":[],\"snippet\":\"9786066095112\"},{\"matched_tokens\":[],\"snippet\":\"0804169616\"},{\"matched_tokens\":[],\"snippet\":\"9780804169615\"}]},\"highlights\":[{\"field\":\"isbns\",\"indices\":[35],\"matched_tokens\":[[\"9780756404734\"]],\"snippets\":[\"<mark>9780756404734</mark>\"]}],\"text_match\":100005,\"text_match_info\":{\"best_field_score\":\"48\",\"best_field_weight\":212,\"fields_matched\":5,\"num_tokens_dropped\":1,\"score\":\"100005\",\"tokens_matched\":0,\"typo_prefix_score\":255}}],\"out_of\":2620338,\"page\":1,\"request_params\":{\"collection_name\":\"Book_production_1760914612\",\"first_q\":\"=\\\"9780756404734\\\"\",\"per_page\":24,\"q\":\"=\\\"9780756404734\\\"\"},\"search_cutoff\":false,\"search_time_ms\":1}}}}"
+    headers:
+      Cache-Control:
+      - max-age=0, private, must-revalidate
+      Content-Type:
+      - application/json; charset=utf-8
+      Date:
+      - Wed, 30 Sep 2026 22:34:52 GMT
+      Etag:
+      - W/"6848d420d0acecf8c7e9dc08b0cf54dc"
+      Ratelimit:
+      - '"Free (JWT)";r=1;t=0, "daily";r=2716;t=5107'
+      Ratelimit-Policy:
+      - '"Free (JWT)";q=60;w=60;burst=5, "daily";q=5000;w=86400'
+      Referrer-Policy:
+      - strict-origin-when-cross-origin
+      Strict-Transport-Security:
+      - max-age=63072000; includeSubDomains
+      Vary:
+      - Accept, Origin
+      X-Content-Type-Options:
+      - nosniff
+      X-Frame-Options:
+      - SAMEORIGIN
+      X-Permitted-Cross-Domain-Policies:
+      - none
+      X-Ratelimit-Daily-Limit:
+      - '5000'
+      X-Ratelimit-Daily-Remaining:
+      - '2716'
+      X-Ratelimit-Daily-Reset:
+      - '1790812800'
+      X-Ratelimit-Limit:
+      - '5'
+      X-Ratelimit-Remaining:
+      - '1'
+      X-Ratelimit-Reset:
+      - '1790807693'
+      X-Request-Id:
+      - 6bd535d6-3acf-4de5-a578-9fade24ea86f
+      X-Runtime:
+      - '0.046599'
+      X-Xss-Protection:
+      - '0'
+      content-length:
+      - '13051'
+    status:
+      code: 200
+      message: OK
+- request:
+    body: '{"query": "\n        query SearchBooks($query: String!, $per_page: Int!,
+      $page: Int!) {\n          search(\n            query: $query,\n            query_type:
+      \"Book\",\n            per_page: $per_page,\n            page: $page,\n          )
+      {\n            results\n          }\n        }\n        ", "variables": {"query":
+      "White Sand, Volume 3 (White Sand, #3)", "per_page": 24, "page": 1}}'
+    headers:
+      Accept:
+      - '*/*'
+      Accept-Encoding:
+      - gzip, deflate
+      Connection:
+      - keep-alive
+      Content-Length:
+      - '393'
+      Content-Type:
+      - application/json
+      User-Agent:
+      - python-requests/2.33.1
+      authorization:
+      - REDACTED
+    method: POST
+    uri: https://api.hardcover.app/v1/graphql
+  response:
+    body:
+      string: "{\"data\":{\"search\":{\"results\":{\"facet_counts\":[],\"found\":1,\"hits\":[{\"document\":{\"activities_count\":192,\"alternative_titles\":[\"White
+        Sand, Volume 3\",\"Brandon Sanderson's White Sand Vol 3 Original Graphic Novel\",\"Brandon
+        Sanderson's White Sand, Vol. 3\",\"White Sand Volume 3\",\"White Sand, Tome
+        3\",\"White Sand: Volume Three\",\"White Sand: Volume 3\",\"Bia\u0142y Piasek
+        3\"],\"author_names\":[\"Brandon Sanderson\",\"Rik Hoskin\",\"Fritz Casas\"],\"book_category_id\":4,\"compilation\":false,\"content_warnings\":[],\"contribution_specializations\":[],\"contribution_types\":[\"Author\",\"Artist\"],\"contributions\":[{\"author\":{\"id\":204214,\"image\":{\"color\":\"#6f1c0f\",\"color_name\":\"Brown\",\"height\":1000,\"id\":6948605,\"url\":\"https://assets.hardcover.app/author/204214/aa7250c9-0529-4c95-882f-6c9975634b21.jpg\",\"width\":1000},\"name\":\"Brandon
+        Sanderson\",\"slug\":\"brandon-sanderson\"},\"contribution\":\"Author\",\"contributor_role_blurb\":\"\",\"contributor_role_id\":1,\"contributor_role_name\":\"Author\",\"contributor_specialization_blurb\":null,\"contributor_specialization_id\":null,\"contributor_specialization_name\":null,\"primary\":true},{\"author\":{\"id\":255180,\"image\":{\"color\":\"#9a8464\",\"color_name\":\"Gray\",\"height\":1113,\"id\":5474240,\"url\":\"https://assets.hardcover.app/author/255180/e3b1b76a-8f5a-47c1-a878-d01676c6a548.jpeg\",\"width\":884},\"name\":\"Rik
+        Hoskin\",\"slug\":\"rik-hoskin\"},\"contribution\":\"Author\",\"contributor_role_blurb\":\"\",\"contributor_role_id\":1,\"contributor_role_name\":\"Author\",\"contributor_specialization_blurb\":null,\"contributor_specialization_id\":null,\"contributor_specialization_name\":null,\"primary\":true},{\"author\":{\"id\":271954,\"image\":{},\"name\":\"Fritz
+        Casas\",\"slug\":\"fritz-casas\"},\"contribution\":\"Artist\",\"contributor_role_blurb\":null,\"contributor_role_id\":null,\"contributor_role_name\":null,\"contributor_specialization_blurb\":null,\"contributor_specialization_id\":null,\"contributor_specialization_name\":null,\"primary\":false}],\"cover_color\":\"Brown\",\"description\":\"Underpowered
+        and overwhelmed, Kenton tries to hold the Sand Masters together as forces
+        political and personal conspire against them. Now, in one final push, Kenton
+        must tap the most dangerous depths of his own abilities to combat the enemies
+        within his own guild, and discover the truth behind the ambush that killed
+        his father and almost destroyed the Sand Masters for good.\",\"featured_series\":{\"collection\":false,\"details\":\"3\",\"featured\":true,\"id\":4002,\"position\":3.0,\"series\":{\"books_count\":7,\"id\":1052,\"name\":\"White
+        Sand\",\"primary_books_count\":3,\"slug\":\"white-sand\"},\"unreleased\":false},\"featured_series_position\":3.0,\"genres\":[\"Fantasy\",\"Young
+        Adult\",\"Adventure\",\"Science Fiction\",\"Comics\"],\"has_audiobook\":true,\"has_ebook\":true,\"id\":\"429355\",\"image\":{\"color\":\"#91671f\",\"color_name\":\"Brown\",\"height\":500,\"id\":4156891,\"url\":\"https://assets.hardcover.app/edition/30560998/af9a90c5161658c6a5610bf1130acd63171b418d.jpeg\",\"width\":333},\"isbns\":[\"1524110078\",\"9781524110079\",\"1524112933\",\"9781524112936\",\"2380380597\",\"9782380380590\",\"9798200818365\",\"1648813445\",\"9781648813443\",\"152411006X\",\"9781524110062\",\"8366712222\",\"9788366712225\"],\"lists_count\":116,\"moods\":[\"Adventurous\",\"tense\"],\"pages\":160,\"prompts_count\":0,\"rating\":3.52760736196319,\"ratings_count\":163,\"release_date\":\"2019-01-01\",\"release_year\":2019,\"reviews_count\":12,\"series_ids\":[1052,5497],\"series_names\":[\"White
+        Sand\",\"The Cosmere\"],\"slug\":\"white-sand-vol-3\",\"tags\":[\"Diverse
+        Characters\",\"Strong Character Development\",\"A mix driven\",\"Loveable
+        Characters\",\"Unloveable Characters\",\"Plot driven\",\"Weak Character Development\",\"#ALL#\",\"read\"],\"title\":\"White
+        Sand, Vol. 3\",\"users_count\":484,\"users_read_count\":307},\"highlight\":{\"alternative_titles\":[{\"matched_tokens\":[\"White\",\"Sand\",\"Volume\",\"3\"],\"snippet\":\"<mark>White</mark>
+        <mark>Sand</mark>, <mark>Volume</mark> <mark>3</mark>\"},{\"matched_tokens\":[\"White\",\"Sand\",\"3\"],\"snippet\":\"Brandon
+        Sanderson's <mark>White</mark> <mark>Sand</mark> Vol <mark>3</mark> Original
+        Graphic Novel\"},{\"matched_tokens\":[\"White\",\"Sand\",\"3\"],\"snippet\":\"Brandon
+        Sanderson's <mark>White</mark> <mark>Sand</mark>, Vol. <mark>3</mark>\"},{\"matched_tokens\":[\"White\",\"Sand\",\"Volume\",\"3\"],\"snippet\":\"<mark>White</mark>
+        <mark>Sand</mark> <mark>Volume</mark> <mark>3</mark>\"},{\"matched_tokens\":[\"White\",\"Sand\",\"3\"],\"snippet\":\"<mark>White</mark>
+        <mark>Sand</mark>, Tome <mark>3</mark>\"},{\"matched_tokens\":[\"White\",\"Sand\",\"Volume\"],\"snippet\":\"<mark>White</mark>
+        <mark>Sand</mark>: <mark>Volume</mark> Three\"},{\"matched_tokens\":[\"White\",\"Sand\",\"Volume\",\"3\"],\"snippet\":\"<mark>White</mark>
+        <mark>Sand</mark>: <mark>Volume</mark> <mark>3</mark>\"},{\"matched_tokens\":[\"3\"],\"snippet\":\"Bia\u0142y
+        Piasek <mark>3</mark>\"}],\"series_names\":[{\"matched_tokens\":[\"White\",\"Sand\"],\"snippet\":\"<mark>White</mark>
+        <mark>Sand</mark>\"},{\"matched_tokens\":[],\"snippet\":\"The Cosmere\"}],\"title\":{\"matched_tokens\":[\"White\",\"Sand\",\"3\"],\"snippet\":\"<mark>White</mark>
+        <mark>Sand</mark>, Vol. <mark>3</mark>\"}},\"highlights\":[{\"field\":\"alternative_titles\",\"indices\":[0,3,6,5,4],\"matched_tokens\":[[\"White\",\"Sand\",\"Volume\",\"3\"],[\"White\",\"Sand\",\"Volume\",\"3\"],[\"White\",\"Sand\",\"Volume\",\"3\"],[\"White\",\"Sand\",\"Volume\"],[\"White\",\"Sand\",\"3\"]],\"snippets\":[\"<mark>White</mark>
+        <mark>Sand</mark>, <mark>Volume</mark> <mark>3</mark>\",\"<mark>White</mark>
+        <mark>Sand</mark> <mark>Volume</mark> <mark>3</mark>\",\"<mark>White</mark>
+        <mark>Sand</mark>: <mark>Volume</mark> <mark>3</mark>\",\"<mark>White</mark>
+        <mark>Sand</mark>: <mark>Volume</mark> Three\",\"<mark>White</mark> <mark>Sand</mark>,
+        Tome <mark>3</mark>\"]},{\"field\":\"title\",\"matched_tokens\":[\"White\",\"Sand\",\"3\"],\"snippet\":\"<mark>White</mark>
+        <mark>Sand</mark>, Vol. <mark>3</mark>\"},{\"field\":\"series_names\",\"indices\":[0],\"matched_tokens\":[[\"White\",\"Sand\"]],\"snippets\":[\"<mark>White</mark>
+        <mark>Sand</mark>\"]}],\"text_match\":4051058212223320075,\"text_match_info\":{\"best_field_score\":\"7730930712576\",\"best_field_weight\":1,\"fields_matched\":3,\"num_tokens_dropped\":0,\"score\":\"4051058212223320075\",\"tokens_matched\":7,\"typo_prefix_score\":0}}],\"out_of\":2620338,\"page\":1,\"request_params\":{\"collection_name\":\"Book_production_1760914612\",\"first_q\":\"White
+        Sand, Volume 3 (White Sand, #3)\",\"per_page\":24,\"q\":\"White Sand, Volume
+        3 (White Sand, #3)\"},\"search_cutoff\":false,\"search_time_ms\":5}}}}"
+    headers:
+      Cache-Control:
+      - max-age=0, private, must-revalidate
+      Content-Type:
+      - application/json; charset=utf-8
+      Date:
+      - Wed, 30 Sep 2026 22:34:52 GMT
+      Etag:
+      - W/"cf3713b90c275c7f67bba553ef128745"
+      Ratelimit:
+      - '"Free (JWT)";r=0;t=1, "daily";r=2715;t=5107'
+      Ratelimit-Policy:
+      - '"Free (JWT)";q=60;w=60;burst=5, "daily";q=5000;w=86400'
+      Referrer-Policy:
+      - strict-origin-when-cross-origin
+      Strict-Transport-Security:
+      - max-age=63072000; includeSubDomains
+      Vary:
+      - Accept, Origin
+      X-Content-Type-Options:
+      - nosniff
+      X-Frame-Options:
+      - SAMEORIGIN
+      X-Permitted-Cross-Domain-Policies:
+      - none
+      X-Ratelimit-Daily-Limit:
+      - '5000'
+      X-Ratelimit-Daily-Remaining:
+      - '2715'
+      X-Ratelimit-Daily-Reset:
+      - '1790812800'
+      X-Ratelimit-Limit:
+      - '5'
+      X-Ratelimit-Remaining:
+      - '0'
+      X-Ratelimit-Reset:
+      - '1790807694'
+      X-Request-Id:
+      - 5c596c3d-aa93-4d8d-8ddc-9164d8ff21cc
+      X-Runtime:
+      - '0.042059'
+      X-Xss-Protection:
+      - '0'
+      content-length:
+      - '6189'
+    status:
+      code: 200
+      message: OK
+version: 1

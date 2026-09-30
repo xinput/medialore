@@ -1,0 +1,48 @@
+interactions:
+- request:
+    body: null
+    headers:
+      Accept:
+      - '*/*'
+      Accept-Encoding:
+      - gzip, deflate
+      Connection:
+      - keep-alive
+      User-Agent:
+      - python-requests/2.33.1
+      x-mal-client-id:
+      - REDACTED
+    method: GET
+    uri: https://api.myanimelist.net/v2/anime?fields=media_type&limit=24&q=q
+  response:
+    body:
+      string: '{"message":"invalid q","error":"bad_request"}'
+    headers:
+      Akamai-Cache-Status:
+      - NotCacheable from child
+      Alt-Svc:
+      - h3=":443"; ma=93600,h3-29=":443"; ma=93600
+      Cache-Control:
+      - max-age=0, no-cache, no-store
+      Connection:
+      - keep-alive
+      Content-Length:
+      - '45'
+      Content-Type:
+      - application/json; charset=UTF-8
+      Date:
+      - Wed, 30 Sep 2026 22:24:53 GMT
+      Expires:
+      - Wed, 30 Sep 2026 22:24:53 GMT
+      Pragma:
+      - no-cache
+      Strict-Transport-Security:
+      - max-age=63072000; includeSubDomains; preload
+      Vary:
+      - Content-Length,Accept-Encoding
+      X-Robots-Tag:
+      - noindex,nofollow
+    status:
+      code: 400
+      message: Bad Request
+version: 1

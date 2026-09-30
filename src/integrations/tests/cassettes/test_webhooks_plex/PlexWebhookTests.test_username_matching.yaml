@@ -1,0 +1,690 @@
+interactions:
+- request:
+    body: null
+    headers:
+      Accept:
+      - '*/*'
+      Accept-Encoding:
+      - gzip, deflate
+      Connection:
+      - keep-alive
+      User-Agent:
+      - python-requests/2.33.1
+    method: GET
+    uri: https://api.themoviedb.org/3/movie/123?api_key=REDACTED&append_to_response=recommendations%2Cexternal_ids%2Ccredits%2Cwatch%2Fproviders%2Ctranslations&language=en
+  response:
+    body:
+      string: "{\"adult\":false,\"backdrop_path\":\"/jOuCWdh0BE6XPu2Vpjl08wDAeFz.jpg\",\"belongs_to_collection\":null,\"budget\":4000000,\"genres\":[{\"id\":12,\"name\":\"Adventure\"},{\"id\":16,\"name\":\"Animation\"},{\"id\":14,\"name\":\"Fantasy\"}],\"homepage\":\"\",\"id\":123,\"imdb_id\":\"tt0077869\",\"origin_country\":[\"GB\",\"US\"],\"original_language\":\"en\",\"original_title\":\"The
+        Lord of the Rings\",\"overview\":\"Young Hobbit Frodo Baggins is thrown into
+        an amazing adventure when he's tasked with destroying the One Ring, created
+        by the dark lord Sauron. Frodo must travel in a small fellowship of nine warriors
+        and accomplices. But it won't be an easy journey for the Fellowship of the
+        Ring, on the ultimate quest to rid Middle-earth of evil.\",\"popularity\":7.2125,\"poster_path\":\"/liW0mjvTyLs7UCumaHhx3PpU4VT.jpg\",\"production_companies\":[{\"id\":286,\"logo_path\":null,\"name\":\"Fantasy
+        Films\",\"origin_country\":\"US\"},{\"id\":4921,\"logo_path\":null,\"name\":\"Bakshi
+        Productions\",\"origin_country\":\"US\"},{\"id\":141322,\"logo_path\":null,\"name\":\"Saul
+        Zaentz Film Productions\",\"origin_country\":\"\"}],\"production_countries\":[{\"iso_3166_1\":\"GB\",\"name\":\"United
+        Kingdom\"},{\"iso_3166_1\":\"US\",\"name\":\"United States of America\"},{\"iso_3166_1\":\"ES\",\"name\":\"Spain\"}],\"release_date\":\"1978-11-15\",\"revenue\":30477175,\"runtime\":132,\"softcore\":false,\"spoken_languages\":[{\"english_name\":\"English\",\"iso_639_1\":\"en\",\"name\":\"English\"}],\"status\":\"Released\",\"tagline\":\"Fantasy...beyond
+        your imagination.\",\"title\":\"The Lord of the Rings\",\"video\":false,\"vote_average\":6.6,\"vote_count\":1093,\"recommendations\":{\"page\":1,\"results\":[{\"adult\":false,\"backdrop_path\":\"/6G73mNyooWAEQTpckPSnFxFoNmc.jpg\",\"id\":121,\"title\":\"The
+        Lord of the Rings: The Two Towers\",\"original_title\":\"The Lord of the Rings:
+        The Two Towers\",\"overview\":\"Frodo Baggins and the other members of the
+        Fellowship continue on their sacred quest to destroy the One Ring--but on
+        separate paths. Their destinies lie at two towers--Orthanc Tower in Isengard,
+        where the corrupt wizard Saruman awaits, and Sauron's fortress at Barad-dur,
+        deep within the dark lands of Mordor.\",\"poster_path\":\"/5VTN0pR8gcqV3EPUHHfMGnJYN9L.jpg\",\"media_type\":\"movie\",\"original_language\":\"en\",\"genre_ids\":[12,14,28],\"popularity\":38.9089,\"release_date\":\"2002-12-18\",\"softcore\":false,\"video\":false,\"vote_average\":8.429,\"vote_count\":24655},{\"adult\":false,\"backdrop_path\":\"/oiwc338EoBgS4sEI2ixAny4KQKg.jpg\",\"id\":120,\"title\":\"The
+        Lord of the Rings: The Fellowship of the Ring\",\"original_title\":\"The Lord
+        of the Rings: The Fellowship of the Ring\",\"overview\":\"Young hobbit Frodo
+        Baggins, after inheriting a mysterious ring from his uncle Bilbo, must leave
+        his home in order to keep it from falling into the hands of its evil creator.
+        Along the way, a fellowship is formed to protect the ringbearer and make sure
+        that the ring arrives at its final destination: Mt. Doom, the only place where
+        it can be destroyed.\",\"poster_path\":\"/6oom5QYQ2yQTMJIbnvbkBL9cHo6.jpg\",\"media_type\":\"movie\",\"original_language\":\"en\",\"genre_ids\":[12,14,28],\"popularity\":50.4023,\"release_date\":\"2001-12-18\",\"softcore\":false,\"video\":false,\"vote_average\":8.446,\"vote_count\":28457},{\"adult\":false,\"backdrop_path\":\"/5ZYxL6k4ZHrEmrFvmY4HZVzerxG.jpg\",\"id\":57158,\"title\":\"The
+        Hobbit: The Desolation of Smaug\",\"original_title\":\"The Hobbit: The Desolation
+        of Smaug\",\"overview\":\"The Dwarves, Bilbo and Gandalf have successfully
+        escaped the Misty Mountains, and Bilbo has gained the One Ring. They all continue
+        their journey to get their gold back from the Dragon, Smaug.\",\"poster_path\":\"/xQYiXsheRCDBA39DOrmaw1aSpbk.jpg\",\"media_type\":\"movie\",\"original_language\":\"en\",\"genre_ids\":[14,12,28],\"popularity\":26.6717,\"release_date\":\"2013-12-11\",\"softcore\":false,\"video\":false,\"vote_average\":7.578,\"vote_count\":14618},{\"adult\":false,\"backdrop_path\":\"/3UbaCMmqOd7mca4Y5DOzY2ZVTyX.jpg\",\"id\":122917,\"title\":\"The
+        Hobbit: The Battle of the Five Armies\",\"original_title\":\"The Hobbit: The
+        Battle of the Five Armies\",\"overview\":\"Following Smaug's attack on Laketown,
+        Bilbo and the dwarves try to defend Erebor's mountain of treasure from others
+        who claim it: the men of the ruined Laketown and the elves of Mirkwood. Meanwhile
+        an army of Orcs led by Azog the Defiler is marching on Erebor, fueled by the
+        rise of the dark lord Sauron. Dwarves, elves and men must unite, and the hope
+        for Middle-Earth falls into Bilbo's hands.\",\"poster_path\":\"/xT98tLqatZPQApyRmlPL12LtiWp.jpg\",\"media_type\":\"movie\",\"original_language\":\"en\",\"genre_ids\":[28,12,14],\"popularity\":34.6492,\"release_date\":\"2014-12-10\",\"softcore\":false,\"video\":false,\"vote_average\":7.337,\"vote_count\":15802},{\"adult\":false,\"backdrop_path\":\"/ctiw6FZK4N36LmkjSklWEbuvlq9.jpg\",\"id\":122,\"title\":\"The
+        Lord of the Rings: The Return of the King\",\"original_title\":\"The Lord
+        of the Rings: The Return of the King\",\"overview\":\"As armies mass for a
+        final battle that will decide the fate of the world--and powerful, ancient
+        forces of Light and Dark compete to determine the outcome--one member of the
+        Fellowship of the Ring is revealed as the noble heir to the throne of the
+        Kings of Men. Yet, the sole hope for triumph over evil lies with a brave hobbit,
+        Frodo, who, accompanied by his loyal friend Sam and the hideous, wretched
+        Gollum, ventures deep into the very dark heart of Mordor on his seemingly
+        impossible quest to destroy the Ring of Power.\u200B\",\"poster_path\":\"/rCzpDGLbOoPwLjy3OAm5NUPOTrC.jpg\",\"media_type\":\"movie\",\"original_language\":\"en\",\"genre_ids\":[12,14,28],\"popularity\":51.2022,\"release_date\":\"2003-12-17\",\"softcore\":false,\"video\":false,\"vote_average\":8.506,\"vote_count\":27456},{\"adult\":false,\"backdrop_path\":\"/xyXmtuvsoM5J3yNad0nvcetpBdY.jpg\",\"id\":49051,\"title\":\"The
+        Hobbit: An Unexpected Journey\",\"original_title\":\"The Hobbit: An Unexpected
+        Journey\",\"overview\":\"Bilbo Baggins, a hobbit enjoying his quiet life,
+        is swept into an epic quest by Gandalf the Grey and thirteen dwarves who seek
+        to reclaim their mountain home from Smaug, the dragon.\",\"poster_path\":\"/yHA9Fc37VmpUA5UncTxxo3rTGVA.jpg\",\"media_type\":\"movie\",\"original_language\":\"en\",\"genre_ids\":[12,14,28],\"popularity\":29.24,\"release_date\":\"2012-12-12\",\"softcore\":false,\"video\":false,\"vote_average\":7.383,\"vote_count\":20120},{\"adult\":false,\"backdrop_path\":\"/tuDhEdza074bA497bO9WFEPs6O6.jpg\",\"id\":411,\"title\":\"The
+        Chronicles of Narnia: The Lion, the Witch and the Wardrobe\",\"original_title\":\"The
+        Chronicles of Narnia: The Lion, the Witch and the Wardrobe\",\"overview\":\"Four
+        kids travel through a wardrobe to the land of Narnia and learn of their destiny
+        to free it with the guidance of a mystical lion.\",\"poster_path\":\"/iREd0rNCjYdf5Ar0vfaW32yrkm.jpg\",\"media_type\":\"movie\",\"original_language\":\"en\",\"genre_ids\":[12,10751,14],\"popularity\":29.0471,\"release_date\":\"2005-12-07\",\"softcore\":false,\"video\":false,\"vote_average\":7.144,\"vote_count\":11798},{\"adult\":false,\"backdrop_path\":\"/ie8OSgIHEl6yQiGJ90dsyBWOpQA.jpg\",\"id\":839033,\"title\":\"The
+        Lord of the Rings: The War of the Rohirrim\",\"original_title\":\"The Lord
+        of the Rings: The War of the Rohirrim\",\"overview\":\"A sudden attack by
+        Wulf, a clever and traitorous lord of Rohan seeking vengeance for the death
+        of his father, forces Helm Hammerhand, the King of Rohan, and his people to
+        make a daring last stand in the ancient stronghold of the Hornburg.\",\"poster_path\":\"/23WCoDo6wzBfzbX7BGTNwVUqZfi.jpg\",\"media_type\":\"movie\",\"original_language\":\"en\",\"genre_ids\":[16,14,12,28],\"popularity\":15.4185,\"release_date\":\"2024-12-05\",\"softcore\":false,\"video\":false,\"vote_average\":6.5,\"vote_count\":952},{\"adult\":false,\"backdrop_path\":\"/aTGvZ3F8QnAD8cPpJRaaqRRxFK6.jpg\",\"id\":68735,\"title\":\"Warcraft\",\"original_title\":\"Warcraft\",\"overview\":\"The
+        peaceful realm of Azeroth stands on the brink of war as its civilization faces
+        a fearsome race of invaders: orc warriors fleeing their dying home to colonize
+        another. As a portal opens to connect the two worlds, one army faces destruction
+        and the other faces extinction. From opposing sides, two heroes are set on
+        a collision course that will decide the fate of their family, their people,
+        and their home.\",\"poster_path\":\"/eGi5aoxaZveqNLtE7BZJCuWwR3G.jpg\",\"media_type\":\"movie\",\"original_language\":\"en\",\"genre_ids\":[28,12,14],\"popularity\":16.508,\"release_date\":\"2016-05-25\",\"softcore\":false,\"video\":false,\"vote_average\":6.421,\"vote_count\":7499},{\"adult\":false,\"backdrop_path\":\"/lIruQxRCxw5ZI3CmBL6VxwpKtUe.jpg\",\"id\":2310,\"title\":\"Beowulf\",\"original_title\":\"Beowulf\",\"overview\":\"A
+        6th-century Scandinavian warrior named Beowulf embarks on a mission to slay
+        the man-like ogre, Grendel.\",\"poster_path\":\"/7QsWYyJAV97N9jOh21pdRIqJeJq.jpg\",\"media_type\":\"movie\",\"original_language\":\"en\",\"genre_ids\":[12,28,16],\"popularity\":9.2498,\"release_date\":\"2007-11-05\",\"softcore\":false,\"video\":false,\"vote_average\":5.924,\"vote_count\":3168},{\"adult\":false,\"backdrop_path\":\"/lDQ7Dh3dEL46K3B7RB6hFoOHXc5.jpg\",\"id\":21290,\"title\":\"Strings\",\"original_title\":\"Strings\",\"overview\":\"The
+        story of Prince Hal who sets out to avenge his dead father against the city's
+        rivals, the Zeriths, little knowing it was his wicked uncle Nezo who is the
+        real killer, with his own designs on the throne.\",\"poster_path\":\"/lJJ5ePSlmx3BZ8jFPndboIA60iH.jpg\",\"media_type\":\"movie\",\"original_language\":\"en\",\"genre_ids\":[12,16,18,14],\"popularity\":2.4295,\"release_date\":\"2004-10-24\",\"softcore\":false,\"video\":false,\"vote_average\":6.6,\"vote_count\":89},{\"adult\":false,\"backdrop_path\":\"/4l7m47yw32qDKadL7Pt3zPEyR7N.jpg\",\"id\":63686,\"title\":\"Thor:
+        Tales of Asgard\",\"original_title\":\"Thor: Tales of Asgard\",\"overview\":\"Hungry
+        for adventure, Thor secretly embarks on the journey of a lifetime, joined
+        by his loyal brother Loki, whose budding sorcery equips him with just enough
+        magic to conjure up trouble, along with the Warriors Three - a band of boastful
+        travelers reluctant to set sail on any adventure that might actually be dangerous.
+        But what starts out as a harmless treasure hunt quickly turns deadly, and
+        Thor must now prove himself worthy of the destiny he covets by saving Asgard
+        itself.\",\"poster_path\":\"/nM2rBqEMrAFiNFHXKWOhUgdKK45.jpg\",\"media_type\":\"movie\",\"original_language\":\"en\",\"genre_ids\":[12,16,28],\"popularity\":2.2643,\"release_date\":\"2011-05-16\",\"softcore\":false,\"video\":false,\"vote_average\":6.3,\"vote_count\":197},{\"adult\":false,\"backdrop_path\":\"/tMOukv9bSjVW2AMevSmkU5l9sGb.jpg\",\"id\":15035,\"title\":\"Fire
+        and Ice\",\"original_title\":\"Fire and Ice\",\"overview\":\"The villainous
+        Nekron and his mother, Queen Juliana, plot against the human race from their
+        frigid fortress. Creating mass destruction with huge glaciers, mother and
+        son incur the wrath of Larn, a warrior whose entire village was destroyed
+        by ice. When Nekron's underlings kidnap the beautiful Princess Teegra, Larn
+        sets out to rescue her, assisted by the fierce and enigmatic Darkwolf.\",\"poster_path\":\"/qj7j4vbdQKW8JXjyFHpIJlFrbmY.jpg\",\"media_type\":\"movie\",\"original_language\":\"en\",\"genre_ids\":[16,14,878,12],\"popularity\":5.4822,\"release_date\":\"1983-03-25\",\"softcore\":false,\"video\":false,\"vote_average\":6.7,\"vote_count\":373},{\"adult\":false,\"backdrop_path\":\"/6cXwjZTHRSFTgEvNdnKUw93Pnv6.jpg\",\"id\":403510,\"title\":\"Tom
+        and Jerry: Back to Oz\",\"original_title\":\"Tom and Jerry: Back to Oz\",\"overview\":\"After
+        capturing the good witch, the villainous King Gnome creates havoc throughout
+        Oz as he needs Dorothy's ruby slippers to take control of the Emerald City.
+        So, it is up to Tom and Jerry to save the land of Oz!\",\"poster_path\":\"/kilE7AJV1gEecTzW51XNi8YHBvs.jpg\",\"media_type\":\"movie\",\"original_language\":\"en\",\"genre_ids\":[16,35,10751,14,12],\"popularity\":4.5973,\"release_date\":\"2016-06-21\",\"softcore\":false,\"video\":false,\"vote_average\":6.0,\"vote_count\":68},{\"adult\":false,\"backdrop_path\":\"/eTzdSb3YCFZvyzicBalPJ9O0zzJ.jpg\",\"id\":16220,\"title\":\"Wizards\",\"original_title\":\"Wizards\",\"overview\":\"After
+        the death of his mother, evil mutant wizard Blackwolf discovers long-lost
+        military technologies. Full of ego and ambition, Blackwolf claims his mother's
+        throne, assembles an army, and sets out to brainwash and conquer Earth. Meanwhile,
+        Blackwolf's gentle twin brother, the bearded sage Avatar, calls upon his own
+        magical abilities to foil Blackwolf's plans for world domination \u2014 even
+        if it means eliminating his own flesh and blood.\",\"poster_path\":\"/jeAxoYepnVirGe0H7pmwviSZYul.jpg\",\"media_type\":\"movie\",\"original_language\":\"en\",\"genre_ids\":[16,14,878],\"popularity\":2.6186,\"release_date\":\"1977-02-09\",\"softcore\":false,\"video\":false,\"vote_average\":6.193,\"vote_count\":254},{\"adult\":false,\"backdrop_path\":\"/hvZmzx6ekvbPQo8F4bcARwS91FU.jpg\",\"id\":33821,\"title\":\"Pinocchio\",\"original_title\":\"Pinocchio\",\"overview\":\"The
+        enchanted story of Pinocchio.\",\"poster_path\":\"/gOiT5YjhS7nQGoPOhaEaaEwjBxS.jpg\",\"media_type\":\"movie\",\"original_language\":\"en\",\"genre_ids\":[12,18,14],\"popularity\":2.1574,\"release_date\":\"2009-11-01\",\"softcore\":false,\"video\":false,\"vote_average\":6.1,\"vote_count\":102},{\"adult\":false,\"backdrop_path\":\"/cHSWE4nW0VyoTDHGgTEwFIDuEUq.jpg\",\"id\":16174,\"title\":\"Snow
+        Queen\",\"original_title\":\"Snow Queen\",\"overview\":\"Since a bitter winter
+        storm stole the life of Gerda's mother, she and her father have sadly continued
+        to run the remote hotel they call home. Lonely and isolated, Gerda's only
+        joy is Kai, the handsome bellboy. A mysterious guest with an icy stare arrives
+        at the hotel one night, wrapped in fur and diamonds. By daybreak, the \\\"Snow
+        Queen\\\" has vanished with Kai! Gerda embarks on a journey of morphing seasons,
+        fantastical creatures, and long-frozen mysteries in a desperate quest to find
+        her stolen love.\",\"poster_path\":\"/qufo7G0OTQs1hMtO7B5axnCdm4E.jpg\",\"media_type\":\"movie\",\"original_language\":\"en\",\"genre_ids\":[12,10751,14,878,10770],\"popularity\":2.9979,\"release_date\":\"2002-12-07\",\"softcore\":false,\"video\":false,\"vote_average\":6.1,\"vote_count\":79},{\"adult\":false,\"backdrop_path\":\"/jS3u87nfPAgtT1RLYaw7fMWWJoj.jpg\",\"id\":1114873,\"title\":\"Riddle
+        of Fire\",\"original_title\":\"Riddle of Fire\",\"overview\":\"Three mischievous
+        children embark on a woodland odyssey when their mother sends them on an errand.\",\"poster_path\":\"/yjBbl4iLk3Zj5erRq4FjlyyTrWu.jpg\",\"media_type\":\"movie\",\"original_language\":\"en\",\"genre_ids\":[14,12,35],\"popularity\":2.9236,\"release_date\":\"2024-03-21\",\"softcore\":false,\"video\":false,\"vote_average\":7.263,\"vote_count\":56},{\"adult\":false,\"backdrop_path\":\"/cClWTo3ftVXvV1sF8vlLuWfnlph.jpg\",\"id\":674,\"title\":\"Harry
+        Potter and the Goblet of Fire\",\"original_title\":\"Harry Potter and the
+        Goblet of Fire\",\"overview\":\"When his name emerges from the Goblet of Fire,
+        Harry Potter becomes a competitor in a grueling battle for glory among three
+        wizarding schools. Signs of Voldemort's return emerge as Harry's friends help
+        him prepare for the Triwizard Tournament.\",\"poster_path\":\"/fECBtHlr0RB3foNHDiCBXeg9Bv9.jpg\",\"media_type\":\"movie\",\"original_language\":\"en\",\"genre_ids\":[12,14],\"popularity\":44.4831,\"release_date\":\"2005-11-16\",\"softcore\":false,\"video\":false,\"vote_average\":7.802,\"vote_count\":22685},{\"adult\":false,\"backdrop_path\":\"/c9d0Mp6sWdneRp85etaW3jz6KMg.jpg\",\"id\":25132,\"title\":\"Shorts\",\"original_title\":\"Shorts\",\"overview\":\"A
+        young boy's discovery of a colorful, wish-granting rock causes chaos in the
+        suburban town of Black Falls when jealous kids and scheming adults alike set
+        out to get their hands on it.\",\"poster_path\":\"/mgVuriiCXK1cGoXzZD7kO9w28DF.jpg\",\"media_type\":\"movie\",\"original_language\":\"en\",\"genre_ids\":[10751,14,35,12,878],\"popularity\":3.4441,\"release_date\":\"2009-08-21\",\"softcore\":false,\"video\":false,\"vote_average\":5.9,\"vote_count\":339}],\"total_pages\":9,\"total_results\":164},\"external_ids\":{\"imdb_id\":\"tt0077869\",\"wikidata_id\":\"Q378913\",\"facebook_id\":null,\"instagram_id\":null,\"twitter_id\":null},\"credits\":{\"cast\":[{\"adult\":false,\"gender\":2,\"id\":16270,\"known_for_department\":\"Acting\",\"name\":\"Christopher
+        Guard\",\"original_name\":\"Christopher Guard\",\"popularity\":1.1573,\"profile_path\":\"/9fiBRqKot5xXngtjQGJq0CdZvYp.jpg\",\"cast_id\":1,\"character\":\"Frodo
+        (voice)\",\"credit_id\":\"52fe421bc3a36847f80047df\",\"order\":0},{\"adult\":false,\"gender\":2,\"id\":16271,\"known_for_department\":\"Acting\",\"name\":\"William
+        Squire\",\"original_name\":\"William Squire\",\"popularity\":1.2478,\"profile_path\":\"/k3HPWslxIahGKovuQLgvk3CuB8i.jpg\",\"cast_id\":2,\"character\":\"Gandalf
+        (voice)\",\"credit_id\":\"52fe421bc3a36847f80047e3\",\"order\":1},{\"adult\":false,\"gender\":2,\"id\":16272,\"known_for_department\":\"Acting\",\"name\":\"Michael
+        Scholes\",\"original_name\":\"Michael Scholes\",\"popularity\":0.6924,\"profile_path\":null,\"cast_id\":3,\"character\":\"Sam
+        (voice)\",\"credit_id\":\"52fe421bc3a36847f80047e7\",\"order\":2},{\"adult\":false,\"gender\":2,\"id\":5049,\"known_for_department\":\"Acting\",\"name\":\"John
+        Hurt\",\"original_name\":\"John Hurt\",\"popularity\":4.9292,\"profile_path\":\"/bjNSzt1d7uK3q5PbtFXUJrRt4qg.jpg\",\"cast_id\":4,\"character\":\"Aragorn
+        (voice)\",\"credit_id\":\"52fe421bc3a36847f80047eb\",\"order\":3},{\"adult\":false,\"gender\":2,\"id\":16273,\"known_for_department\":\"Acting\",\"name\":\"Simon
+        Chandler\",\"original_name\":\"Simon Chandler\",\"popularity\":1.7323,\"profile_path\":\"/uqiDrIp84VEJY3vPCr95Cxp4mKY.jpg\",\"cast_id\":5,\"character\":\"Merry
+        (voice)\",\"credit_id\":\"52fe421bc3a36847f80047ef\",\"order\":4},{\"adult\":false,\"gender\":2,\"id\":16274,\"known_for_department\":\"Acting\",\"name\":\"Dominic
+        Guard\",\"original_name\":\"Dominic Guard\",\"popularity\":0.9717,\"profile_path\":\"/nR90H8aL1CFi4FkofgfI5Shn2Zy.jpg\",\"cast_id\":6,\"character\":\"Pippin
+        (voice)\",\"credit_id\":\"52fe421bc3a36847f80047f3\",\"order\":5},{\"adult\":false,\"gender\":2,\"id\":16380,\"known_for_department\":\"Acting\",\"name\":\"Michael
+        Graham Cox\",\"original_name\":\"Michael Graham Cox\",\"popularity\":0.7292,\"profile_path\":\"/oALXq1Y6wtdj3ArdmAwYRvAn5XX.jpg\",\"cast_id\":8,\"character\":\"Boromir
+        (voice)\",\"credit_id\":\"52fe421bc3a36847f80047fb\",\"order\":6},{\"adult\":false,\"gender\":2,\"id\":6,\"known_for_department\":\"Acting\",\"name\":\"Anthony
+        Daniels\",\"original_name\":\"Anthony Daniels\",\"popularity\":2.2577,\"profile_path\":\"/c876ZM5ObwYgXksrRWNNrL9KeZg.jpg\",\"cast_id\":9,\"character\":\"Legolas
+        (voice)\",\"credit_id\":\"52fe421bc3a36847f80047ff\",\"order\":7},{\"adult\":false,\"gender\":2,\"id\":16381,\"known_for_department\":\"Acting\",\"name\":\"David
+        Buck\",\"original_name\":\"David Buck\",\"popularity\":1.0615,\"profile_path\":\"/ruU1fqPWT4lvaBTyrUlne1H2Dkz.jpg\",\"cast_id\":10,\"character\":\"Gimli
+        (voice)\",\"credit_id\":\"52fe421bc3a36847f8004803\",\"order\":8},{\"adult\":false,\"gender\":2,\"id\":16275,\"known_for_department\":\"Acting\",\"name\":\"Norman
+        Bird\",\"original_name\":\"Norman Bird\",\"popularity\":1.3058,\"profile_path\":\"/gWimNB9CRJvE24vOeJbLpkxOi4q.jpg\",\"cast_id\":7,\"character\":\"Bilbo
+        (voice)\",\"credit_id\":\"52fe421bc3a36847f80047f7\",\"order\":9},{\"adult\":false,\"gender\":2,\"id\":16382,\"known_for_department\":\"Acting\",\"name\":\"Peter
+        Woodthorpe\",\"original_name\":\"Peter Woodthorpe\",\"popularity\":1.3152,\"profile_path\":null,\"cast_id\":11,\"character\":\"Gollum
+        (voice)\",\"credit_id\":\"52fe421bc3a36847f8004807\",\"order\":10},{\"adult\":false,\"gender\":2,\"id\":16383,\"known_for_department\":\"Acting\",\"name\":\"Fraser
+        Kerr\",\"original_name\":\"Fraser Kerr\",\"popularity\":0.9653,\"profile_path\":null,\"cast_id\":12,\"character\":\"Saruman
+        (voice)\",\"credit_id\":\"52fe421bc3a36847f800480b\",\"order\":11},{\"adult\":false,\"gender\":2,\"id\":694,\"known_for_department\":\"Acting\",\"name\":\"Philip
+        Stone\",\"original_name\":\"Philip Stone\",\"popularity\":1.3862,\"profile_path\":\"/l9riEGDgSK1NkVDUN6fn1TaXdpy.jpg\",\"cast_id\":27,\"character\":\"Theoden
+        (voice)\",\"credit_id\":\"595421379251412b2303e467\",\"order\":12},{\"adult\":false,\"gender\":2,\"id\":10029,\"known_for_department\":\"Acting\",\"name\":\"Andr\xE9
+        Morell\",\"original_name\":\"Andr\xE9 Morell\",\"popularity\":1.2607,\"profile_path\":\"/nY3VaLwWhGNfxQx63Y6TXEe8GFL.jpg\",\"cast_id\":13,\"character\":\"Elrond
+        (voice)\",\"credit_id\":\"52fe421bc3a36847f800480f\",\"order\":13},{\"adult\":false,\"gender\":1,\"id\":55688,\"known_for_department\":\"Acting\",\"name\":\"Annette
+        Crosbie\",\"original_name\":\"Annette Crosbie\",\"popularity\":1.8763,\"profile_path\":\"/1ZuyTZbVJRfJ6HxxHL0XcL9GKYo.jpg\",\"cast_id\":26,\"character\":\"Galadriel
+        (voice)\",\"credit_id\":\"595420ccc3a36809c6040323\",\"order\":14},{\"adult\":false,\"gender\":2,\"id\":111330,\"known_for_department\":\"Acting\",\"name\":\"Michael
+        Deacon\",\"original_name\":\"Michael Deacon\",\"popularity\":0.5498,\"profile_path\":null,\"cast_id\":28,\"character\":\"Wormtongue
+        (voice)\",\"credit_id\":\"595421989251412b31040a9f\",\"order\":15},{\"adult\":false,\"gender\":2,\"id\":101512,\"known_for_department\":\"Acting\",\"name\":\"John
+        Westbrook\",\"original_name\":\"John Westbrook\",\"popularity\":1.2684,\"profile_path\":\"/bbklKcfuwhxT7pTxzeTaUag5Nst.jpg\",\"cast_id\":29,\"character\":\"Treebeard
+        (voice)\",\"credit_id\":\"595421a8c3a3683526022249\",\"order\":16},{\"adult\":false,\"gender\":2,\"id\":12828,\"known_for_department\":\"Acting\",\"name\":\"Alan
+        Tilvern\",\"original_name\":\"Alan Tilvern\",\"popularity\":1.3552,\"profile_path\":\"/6S1WHKzfLw02fFKjiN9LpvYM4XU.jpg\",\"cast_id\":25,\"character\":\"Innkeeper
+        (voice)\",\"credit_id\":\"595420b5c3a36814ae0439be\",\"order\":17},{\"adult\":false,\"gender\":2,\"id\":12659,\"known_for_department\":\"Acting\",\"name\":\"Billy
+        Barty\",\"original_name\":\"Billy Barty\",\"popularity\":2.2904,\"profile_path\":\"/b8Q8bD1AaXFDBpAg4pDBkb7Z1Nh.jpg\",\"cast_id\":30,\"character\":\"Character
+        Actor (voice)\",\"credit_id\":\"5b1bf71fc3a36848f20250e7\",\"order\":18},{\"adult\":false,\"gender\":2,\"id\":127193,\"known_for_department\":\"Acting\",\"name\":\"Jerry
+        Maren\",\"original_name\":\"Jerry Maren\",\"popularity\":1.0668,\"profile_path\":\"/rgqSqrVkCsUpKccZ9gemgZIEiXZ.jpg\",\"cast_id\":31,\"character\":\"Character
+        Actor (voice)\",\"credit_id\":\"5b1bf7390e0a26764e0085d4\",\"order\":19},{\"adult\":false,\"gender\":2,\"id\":114232,\"known_for_department\":\"Acting\",\"name\":\"Chuck
+        Hayward\",\"original_name\":\"Chuck Hayward\",\"popularity\":1.3775,\"profile_path\":\"/zFpLbqFN3CU2r0fTo247WjXQ1hw.jpg\",\"cast_id\":32,\"character\":\"Character
+        Actor (voice)\",\"credit_id\":\"5baeb42192514150f105c5ff\",\"order\":20},{\"adult\":false,\"gender\":2,\"id\":18889,\"known_for_department\":\"Crew\",\"name\":\"Mic
+        Rodgers\",\"original_name\":\"Mic Rodgers\",\"popularity\":1.1764,\"profile_path\":\"/zGhWhiTfzeSzfKt9kK4Bk6ZS0xn.jpg\",\"cast_id\":43,\"character\":\"Character
+        Actor (voice)\",\"credit_id\":\"5fef3b95140bad003ca4f4e7\",\"order\":21},{\"adult\":false,\"gender\":2,\"id\":141450,\"known_for_department\":\"Acting\",\"name\":\"Mel
+        Smith\",\"original_name\":\"Mel Smith\",\"popularity\":1.5385,\"profile_path\":\"/vynnJ4jWZvGRClXTN4kFQqTEIdn.jpg\",\"cast_id\":44,\"character\":\"Character
+        Actor (voice)\",\"credit_id\":\"61df63372811a10019b5e491\",\"order\":22},{\"adult\":false,\"gender\":2,\"id\":1710769,\"known_for_department\":\"Acting\",\"name\":\"Peter
+        Risch\",\"original_name\":\"Peter Risch\",\"popularity\":0.6957,\"profile_path\":null,\"cast_id\":66,\"character\":\"Character
+        Actor (voice)\",\"credit_id\":\"6692e7e37c5e81bc1c00f8b8\",\"order\":23}],\"crew\":[{\"adult\":false,\"gender\":2,\"id\":2027,\"known_for_department\":\"Sound\",\"name\":\"Leonard
+        Rosenman\",\"original_name\":\"Leonard Rosenman\",\"popularity\":0.9999,\"profile_path\":\"/f3hxgLgST2hfFkjkiP9hdCcWkj9.jpg\",\"credit_id\":\"52fe421bc3a36847f8004839\",\"department\":\"Sound\",\"job\":\"Original
+        Music Composer\"},{\"adult\":false,\"gender\":2,\"id\":16384,\"known_for_department\":\"Directing\",\"name\":\"Ralph
+        Bakshi\",\"original_name\":\"Ralph Bakshi\",\"popularity\":1.9022,\"profile_path\":\"/16QlhXfXKQ3WeTVussYQRMYIUTk.jpg\",\"credit_id\":\"52fe421bc3a36847f8004815\",\"department\":\"Directing\",\"job\":\"Director\"},{\"adult\":false,\"gender\":2,\"id\":16390,\"known_for_department\":\"Editing\",\"name\":\"Donald
+        W. Ernst\",\"original_name\":\"Donald W. Ernst\",\"popularity\":0.6003,\"profile_path\":null,\"credit_id\":\"52fe421bc3a36847f8004845\",\"department\":\"Editing\",\"job\":\"Editor\"},{\"adult\":false,\"gender\":1,\"id\":16387,\"known_for_department\":\"Production\",\"name\":\"Nancy
+        Eichler\",\"original_name\":\"Nancy Eichler\",\"popularity\":0.4671,\"profile_path\":null,\"credit_id\":\"52fe421bc3a36847f800482d\",\"department\":\"Production\",\"job\":\"Producer\"},{\"adult\":false,\"gender\":2,\"id\":16389,\"known_for_department\":\"Directing\",\"name\":\"Timothy
+        Galfas\",\"original_name\":\"Timothy Galfas\",\"popularity\":0.5336,\"profile_path\":null,\"credit_id\":\"52fe421bc3a36847f800483f\",\"department\":\"Camera\",\"job\":\"Director
+        of Photography\"},{\"adult\":false,\"gender\":2,\"id\":16386,\"known_for_department\":\"Writing\",\"name\":\"Peter
+        S. Beagle\",\"original_name\":\"Peter S. Beagle\",\"popularity\":0.77,\"profile_path\":\"/gdDJxicktXYYkaeGVHjTnIi4Wm5.jpg\",\"credit_id\":\"52fe421bc3a36847f8004827\",\"department\":\"Writing\",\"job\":\"Screenplay\"},{\"adult\":false,\"gender\":2,\"id\":1310,\"known_for_department\":\"Production\",\"name\":\"Saul
+        Zaentz\",\"original_name\":\"Saul Zaentz\",\"popularity\":0.9193,\"profile_path\":null,\"credit_id\":\"52fe421bc3a36847f8004833\",\"department\":\"Production\",\"job\":\"Producer\"},{\"adult\":false,\"gender\":2,\"id\":129,\"known_for_department\":\"Writing\",\"name\":\"J.
+        R. R. Tolkien\",\"original_name\":\"J. R. R. Tolkien\",\"popularity\":1.7644,\"profile_path\":\"/U2bwiLRz8HfVXN4JJGpZBVDMRu.jpg\",\"credit_id\":\"52fe421bc3a36847f800481b\",\"department\":\"Writing\",\"job\":\"Novel\"},{\"adult\":false,\"gender\":0,\"id\":16385,\"known_for_department\":\"Writing\",\"name\":\"Chris
+        Conkling\",\"original_name\":\"Chris Conkling\",\"popularity\":0.4896,\"profile_path\":null,\"credit_id\":\"52fe421bc3a36847f8004821\",\"department\":\"Writing\",\"job\":\"Screenplay\"},{\"adult\":false,\"gender\":0,\"id\":1237485,\"known_for_department\":\"Directing\",\"name\":\"John
+        Sparey\",\"original_name\":\"John Sparey\",\"popularity\":0.6015,\"profile_path\":null,\"credit_id\":\"652a1a161f3e6001399e006f\",\"department\":\"Directing\",\"job\":\"Assistant
+        Director\"},{\"adult\":false,\"gender\":0,\"id\":1447559,\"known_for_department\":\"Visual
+        Effects\",\"name\":\"Micki Zurcher\",\"original_name\":\"Micki Zurcher\",\"popularity\":0.4689,\"profile_path\":null,\"credit_id\":\"553ad3c7925141651800bf86\",\"department\":\"Visual
+        Effects\",\"job\":\"Animation Manager\"},{\"adult\":false,\"gender\":2,\"id\":60250,\"known_for_department\":\"Art\",\"name\":\"Barry
+        E. Jackson\",\"original_name\":\"Barry E. Jackson\",\"popularity\":0.5366,\"profile_path\":null,\"credit_id\":\"55614af1c3a3681f96000a59\",\"department\":\"Visual
+        Effects\",\"job\":\"Animation Manager\"},{\"adult\":false,\"gender\":0,\"id\":1989410,\"known_for_department\":\"Sound\",\"name\":\"Bill
+        Mumford\",\"original_name\":\"Bill Mumford\",\"popularity\":0.378,\"profile_path\":null,\"credit_id\":\"65f4dc57e039f1017d022a92\",\"department\":\"Sound\",\"job\":\"Sound
+        Re-Recording Mixer\"},{\"adult\":false,\"gender\":0,\"id\":1446531,\"known_for_department\":\"Sound\",\"name\":\"Bob
+        Minkler\",\"original_name\":\"Bob Minkler\",\"popularity\":0.5541,\"profile_path\":null,\"credit_id\":\"65f4dc4c3fe1600164c46026\",\"department\":\"Sound\",\"job\":\"Sound
+        Re-Recording Mixer\"},{\"adult\":false,\"gender\":2,\"id\":1447322,\"known_for_department\":\"Art\",\"name\":\"Lenord
+        Robinson\",\"original_name\":\"Lenord Robinson\",\"popularity\":0.7073,\"profile_path\":null,\"credit_id\":\"65f4db84d4d5090149a9fcf6\",\"department\":\"Visual
+        Effects\",\"job\":\"Key Animation\"},{\"adult\":false,\"gender\":0,\"id\":4595377,\"known_for_department\":\"Visual
+        Effects\",\"name\":\"Paul Smith\",\"original_name\":\"Paul Smith\",\"popularity\":0.2921,\"profile_path\":null,\"credit_id\":\"65f4dbb43fe160014ac45fb6\",\"department\":\"Visual
+        Effects\",\"job\":\"Key Animation\"},{\"adult\":false,\"gender\":2,\"id\":1451645,\"known_for_department\":\"Art\",\"name\":\"Hank
+        Tucker\",\"original_name\":\"Hank Tucker\",\"popularity\":0.6678,\"profile_path\":null,\"credit_id\":\"65f4dbca3fe160017dc45f3f\",\"department\":\"Visual
+        Effects\",\"job\":\"Key Animation\"},{\"adult\":false,\"gender\":2,\"id\":4595375,\"known_for_department\":\"Visual
+        Effects\",\"name\":\"Frank Gonzales\",\"original_name\":\"Frank Gonzales\",\"popularity\":0.3475,\"profile_path\":null,\"credit_id\":\"65f4db610f2fbd0164c01026\",\"department\":\"Visual
+        Effects\",\"job\":\"Key Animation\"},{\"adult\":false,\"gender\":0,\"id\":1696504,\"known_for_department\":\"Visual
+        Effects\",\"name\":\"Carl Bell\",\"original_name\":\"Carl Bell\",\"popularity\":0.4515,\"profile_path\":null,\"credit_id\":\"65f4dae43fe160014ac45f4a\",\"department\":\"Visual
+        Effects\",\"job\":\"Key Animation\"},{\"adult\":false,\"gender\":2,\"id\":87169,\"known_for_department\":\"Writing\",\"name\":\"Steven
+        E. Gordon\",\"original_name\":\"Steven E. Gordon\",\"popularity\":0.8324,\"profile_path\":\"/5Y2YSf1atpDVFsgGFRDKqsONRVV.jpg\",\"credit_id\":\"65f4db413009aa017e0fc67f\",\"department\":\"Visual
+        Effects\",\"job\":\"Key Animation\"},{\"adult\":false,\"gender\":0,\"id\":1262709,\"known_for_department\":\"Visual
+        Effects\",\"name\":\"Chrystal Russell\",\"original_name\":\"Chrystal Russell\",\"popularity\":0.3327,\"profile_path\":null,\"credit_id\":\"65f4db8e06f9840149c670d1\",\"department\":\"Visual
+        Effects\",\"job\":\"Key Animation\"},{\"adult\":false,\"gender\":2,\"id\":149100,\"known_for_department\":\"Visual
+        Effects\",\"name\":\"Irven Spence\",\"original_name\":\"Irven Spence\",\"popularity\":0.6256,\"profile_path\":null,\"credit_id\":\"65f4dbbf0f2fbd0164c01052\",\"department\":\"Visual
+        Effects\",\"job\":\"Key Animation\"},{\"adult\":false,\"gender\":2,\"id\":93298,\"known_for_department\":\"Directing\",\"name\":\"Ed
+        Wexler\",\"original_name\":\"Ed Wexler\",\"popularity\":0.7332,\"profile_path\":null,\"credit_id\":\"65f4dbd50f2fbd0164c01060\",\"department\":\"Visual
+        Effects\",\"job\":\"Key Animation\"},{\"adult\":false,\"gender\":0,\"id\":4595372,\"known_for_department\":\"Visual
+        Effects\",\"name\":\"Jesus Cortes\",\"original_name\":\"Jesus Cortes\",\"popularity\":0.33,\"profile_path\":null,\"credit_id\":\"65f4db03eb14fa017cb926c8\",\"department\":\"Visual
+        Effects\",\"job\":\"Key Animation\"},{\"adult\":false,\"gender\":0,\"id\":4595373,\"known_for_department\":\"Visual
+        Effects\",\"name\":\"Lillian Evans\",\"original_name\":\"Lillian Evans\",\"popularity\":0.314,\"profile_path\":null,\"credit_id\":\"65f4db1ea4af8f014b01c62d\",\"department\":\"Visual
+        Effects\",\"job\":\"Key Animation\"},{\"adult\":false,\"gender\":2,\"id\":2036880,\"known_for_department\":\"Sound\",\"name\":\"Sam
+        F. Shaw\",\"original_name\":\"Sam F. Shaw\",\"popularity\":0.5818,\"profile_path\":null,\"credit_id\":\"65f4dc15eb14fa0163b9271b\",\"department\":\"Sound\",\"job\":\"Sound
+        Designer\"},{\"adult\":false,\"gender\":2,\"id\":81538,\"known_for_department\":\"Art\",\"name\":\"Wayne
+        Fitzgerald\",\"original_name\":\"Wayne Fitzgerald\",\"popularity\":0.6884,\"profile_path\":null,\"credit_id\":\"65f4dc88eb14fa0163b9274c\",\"department\":\"Art\",\"job\":\"Title
+        Designer\"},{\"adult\":false,\"gender\":0,\"id\":55229,\"known_for_department\":\"Sound\",\"name\":\"Bill
+        Varney\",\"original_name\":\"Bill Varney\",\"popularity\":0.7515,\"profile_path\":null,\"credit_id\":\"65f4dc433fe160017dc45f8c\",\"department\":\"Sound\",\"job\":\"Sound
+        Re-Recording Mixer\"},{\"adult\":false,\"gender\":0,\"id\":1115298,\"known_for_department\":\"Writing\",\"name\":\"Bruce
+        Woodside\",\"original_name\":\"Bruce Woodside\",\"popularity\":0.6173,\"profile_path\":null,\"credit_id\":\"65f4dbe2156cc7016460b385\",\"department\":\"Visual
+        Effects\",\"job\":\"Key Animation\"},{\"adult\":false,\"gender\":0,\"id\":4595376,\"known_for_department\":\"Visual
+        Effects\",\"name\":\"Sean Joyce\",\"original_name\":\"Sean Joyce\",\"popularity\":0.3228,\"profile_path\":null,\"credit_id\":\"65f4db7ae039f10164022999\",\"department\":\"Visual
+        Effects\",\"job\":\"Key Animation\"},{\"adult\":false,\"gender\":2,\"id\":1455558,\"known_for_department\":\"Visual
+        Effects\",\"name\":\"Dale Baer\",\"original_name\":\"Dale Baer\",\"popularity\":0.5258,\"profile_path\":\"/iHCvkQstvqM2qW8duoYgLLSmKtp.jpg\",\"credit_id\":\"5f7ada7c09191b00388ad6dc\",\"department\":\"Visual
+        Effects\",\"job\":\"Key Animation\"},{\"adult\":false,\"gender\":0,\"id\":2803964,\"known_for_department\":\"Visual
+        Effects\",\"name\":\"Craig Armstrong\",\"original_name\":\"Craig Armstrong\",\"popularity\":0.3514,\"profile_path\":null,\"credit_id\":\"5f7ada53944a570037cf8560\",\"department\":\"Visual
+        Effects\",\"job\":\"Key Animation\"},{\"adult\":false,\"gender\":0,\"id\":1989422,\"known_for_department\":\"Sound\",\"name\":\"Dan
+        Sharp\",\"original_name\":\"Dan Sharp\",\"popularity\":0.6454,\"profile_path\":null,\"credit_id\":\"5f7ad9b5da10f000347a8b11\",\"department\":\"Sound\",\"job\":\"Assistant
+        Sound Editor\"},{\"adult\":false,\"gender\":0,\"id\":2803966,\"known_for_department\":\"Visual
+        Effects\",\"name\":\"Brenda Banks\",\"original_name\":\"Brenda Banks\",\"popularity\":0.3953,\"profile_path\":null,\"credit_id\":\"5f7ada933e2ec80037d4f242\",\"department\":\"Visual
+        Effects\",\"job\":\"Key Animation\"},{\"adult\":false,\"gender\":0,\"id\":2115777,\"known_for_department\":\"Sound\",\"name\":\"Carl
+        Lewis\",\"original_name\":\"Carl Lewis\",\"popularity\":0.4663,\"profile_path\":null,\"credit_id\":\"5f7ad99a021cee00363a7707\",\"department\":\"Sound\",\"job\":\"Assistant
+        Sound Editor\"},{\"adult\":false,\"gender\":0,\"id\":2803963,\"known_for_department\":\"Visual
+        Effects\",\"name\":\"Christopher D. Andrews\",\"original_name\":\"Christopher
+        D. Andrews\",\"popularity\":0.282,\"profile_path\":null,\"credit_id\":\"5f7ada19da10f000347a8be2\",\"department\":\"Visual
+        Effects\",\"job\":\"Animation\"},{\"adult\":false,\"gender\":0,\"id\":1300919,\"known_for_department\":\"Editing\",\"name\":\"Peter
+        Kirby\",\"original_name\":\"Peter Kirby\",\"popularity\":0.5507,\"profile_path\":null,\"credit_id\":\"5f7ad94f3429ff0038b68194\",\"department\":\"Editing\",\"job\":\"Editor\"},{\"adult\":false,\"gender\":2,\"id\":12579,\"known_for_department\":\"Camera\",\"name\":\"Phil
+        Bray\",\"original_name\":\"Phil Bray\",\"popularity\":0.6207,\"profile_path\":null,\"credit_id\":\"5f7ad9dcfdfc9f0038ae162e\",\"department\":\"Camera\",\"job\":\"Still
+        Photographer\"},{\"adult\":false,\"gender\":0,\"id\":2803962,\"known_for_department\":\"Art\",\"name\":\"Marcia
+        Adams\",\"original_name\":\"Marcia Adams\",\"popularity\":0.3185,\"profile_path\":null,\"credit_id\":\"5f7ad9f4021cee00363a77c0\",\"department\":\"Art\",\"job\":\"Painter\"},{\"adult\":false,\"gender\":2,\"id\":143948,\"known_for_department\":\"Directing\",\"name\":\"Sam
+        Jaimes\",\"original_name\":\"Sam Jaimes\",\"popularity\":0.7968,\"profile_path\":\"/rTSZE57unW9nloyjPmjschQ4FIw.jpg\",\"credit_id\":\"69035a721e8d3720bae9962e\",\"department\":\"Visual
+        Effects\",\"job\":\"Animation\"},{\"adult\":false,\"gender\":2,\"id\":573776,\"known_for_department\":\"Visual
+        Effects\",\"name\":\"Manuel Perez\",\"original_name\":\"Manuel Perez\",\"popularity\":0.7692,\"profile_path\":null,\"credit_id\":\"69035a9ef3086f2d25196922\",\"department\":\"Visual
+        Effects\",\"job\":\"Animation\"},{\"adult\":false,\"gender\":0,\"id\":2738007,\"known_for_department\":\"Visual
+        Effects\",\"name\":\"Joe Roman\",\"original_name\":\"Joe Roman\",\"popularity\":0.4513,\"profile_path\":null,\"credit_id\":\"69035ab11aba24c2d49a7b54\",\"department\":\"Visual
+        Effects\",\"job\":\"Animation\"},{\"adult\":false,\"gender\":2,\"id\":78615,\"known_for_department\":\"Directing\",\"name\":\"Phil
+        Roman\",\"original_name\":\"Phil Roman\",\"popularity\":1.0406,\"profile_path\":\"/irUtPMujYScvYCfeVXHMAJ3iX8T.jpg\",\"credit_id\":\"69035ac1c364b4f273eab9b0\",\"department\":\"Visual
+        Effects\",\"job\":\"Animation\"},{\"adult\":false,\"gender\":2,\"id\":1208544,\"known_for_department\":\"Visual
+        Effects\",\"name\":\"Martin Taras\",\"original_name\":\"Martin Taras\",\"popularity\":0.5654,\"profile_path\":null,\"credit_id\":\"69035ad41aba24c2d49a7b57\",\"department\":\"Visual
+        Effects\",\"job\":\"Animation\"},{\"adult\":false,\"gender\":2,\"id\":1233785,\"known_for_department\":\"Directing\",\"name\":\"Tom
+        Tataranowicz\",\"original_name\":\"Tom Tataranowicz\",\"popularity\":0.5291,\"profile_path\":null,\"credit_id\":\"69604a769347ebdc6cf3fcdc\",\"department\":\"Visual
+        Effects\",\"job\":\"Animation\"},{\"adult\":false,\"gender\":0,\"id\":3051708,\"known_for_department\":\"Visual
+        Effects\",\"name\":\"James A. Davis\",\"original_name\":\"James A. Davis\",\"popularity\":0.3517,\"profile_path\":null,\"credit_id\":\"6a09818c310ed73d971e6b88\",\"department\":\"Visual
+        Effects\",\"job\":\"Key Animation\"}]},\"watch/providers\":{\"results\":{\"AD\":{\"link\":\"https://www.themoviedb.org/movie/123-the-lord-of-the-rings/watch?locale=AD\",\"flatrate\":[{\"logo_path\":\"/hO4tZhtSJ7VrVnJusimkY3MltSx.png\",\"provider_id\":2623,\"provider_name\":\"Artiflix\",\"display_priority\":33}]},\"AE\":{\"link\":\"https://www.themoviedb.org/movie/123-the-lord-of-the-rings/watch?locale=AE\",\"flatrate\":[{\"logo_path\":\"/hO4tZhtSJ7VrVnJusimkY3MltSx.png\",\"provider_id\":2623,\"provider_name\":\"Artiflix\",\"display_priority\":27}]},\"AG\":{\"link\":\"https://www.themoviedb.org/movie/123-the-lord-of-the-rings/watch?locale=AG\",\"flatrate\":[{\"logo_path\":\"/hO4tZhtSJ7VrVnJusimkY3MltSx.png\",\"provider_id\":2623,\"provider_name\":\"Artiflix\",\"display_priority\":19}]},\"AL\":{\"link\":\"https://www.themoviedb.org/movie/123-the-lord-of-the-rings/watch?locale=AL\",\"flatrate\":[{\"logo_path\":\"/hO4tZhtSJ7VrVnJusimkY3MltSx.png\",\"provider_id\":2623,\"provider_name\":\"Artiflix\",\"display_priority\":33}]},\"AO\":{\"link\":\"https://www.themoviedb.org/movie/123-the-lord-of-the-rings/watch?locale=AO\",\"buy\":[{\"logo_path\":\"/aZRENwYILujqs0RVOZutTh0BVGV.png\",\"provider_id\":3,\"provider_name\":\"Google
+        Play Movies\",\"display_priority\":2}]},\"AR\":{\"link\":\"https://www.themoviedb.org/movie/123-the-lord-of-the-rings/watch?locale=AR\",\"flatrate\":[{\"logo_path\":\"/hO4tZhtSJ7VrVnJusimkY3MltSx.png\",\"provider_id\":2623,\"provider_name\":\"Artiflix\",\"display_priority\":55}]},\"AT\":{\"link\":\"https://www.themoviedb.org/movie/123-the-lord-of-the-rings/watch?locale=AT\",\"flatrate\":[{\"logo_path\":\"/hO4tZhtSJ7VrVnJusimkY3MltSx.png\",\"provider_id\":2623,\"provider_name\":\"Artiflix\",\"display_priority\":152}],\"buy\":[{\"logo_path\":\"/jn6TLbtaTZntTRX9UYucHJvpQx1.png\",\"provider_id\":10,\"provider_name\":\"Amazon
+        Video\",\"display_priority\":5},{\"logo_path\":\"/qdEGArH3lKfFnAtYXMkSYk5wxuG.png\",\"provider_id\":2,\"provider_name\":\"Apple
+        TV Store\",\"display_priority\":6},{\"logo_path\":\"/aZRENwYILujqs0RVOZutTh0BVGV.png\",\"provider_id\":3,\"provider_name\":\"Google
+        Play Movies\",\"display_priority\":8}]},\"AU\":{\"link\":\"https://www.themoviedb.org/movie/123-the-lord-of-the-rings/watch?locale=AU\",\"rent\":[{\"logo_path\":\"/jn6TLbtaTZntTRX9UYucHJvpQx1.png\",\"provider_id\":10,\"provider_name\":\"Amazon
+        Video\",\"display_priority\":14}],\"flatrate\":[{\"logo_path\":\"/hO4tZhtSJ7VrVnJusimkY3MltSx.png\",\"provider_id\":2623,\"provider_name\":\"Artiflix\",\"display_priority\":100}],\"buy\":[{\"logo_path\":\"/qdEGArH3lKfFnAtYXMkSYk5wxuG.png\",\"provider_id\":2,\"provider_name\":\"Apple
+        TV Store\",\"display_priority\":13},{\"logo_path\":\"/jn6TLbtaTZntTRX9UYucHJvpQx1.png\",\"provider_id\":10,\"provider_name\":\"Amazon
+        Video\",\"display_priority\":14},{\"logo_path\":\"/aZRENwYILujqs0RVOZutTh0BVGV.png\",\"provider_id\":3,\"provider_name\":\"Google
+        Play Movies\",\"display_priority\":15},{\"logo_path\":\"/5Maob4o5w8oZnNeYpCDyVFD3M7X.png\",\"provider_id\":192,\"provider_name\":\"YouTube\",\"display_priority\":22}]},\"AZ\":{\"link\":\"https://www.themoviedb.org/movie/123-the-lord-of-the-rings/watch?locale=AZ\",\"flatrate\":[{\"logo_path\":\"/hO4tZhtSJ7VrVnJusimkY3MltSx.png\",\"provider_id\":2623,\"provider_name\":\"Artiflix\",\"display_priority\":12}],\"buy\":[{\"logo_path\":\"/aZRENwYILujqs0RVOZutTh0BVGV.png\",\"provider_id\":3,\"provider_name\":\"Google
+        Play Movies\",\"display_priority\":4}]},\"BA\":{\"link\":\"https://www.themoviedb.org/movie/123-the-lord-of-the-rings/watch?locale=BA\",\"flatrate\":[{\"logo_path\":\"/hO4tZhtSJ7VrVnJusimkY3MltSx.png\",\"provider_id\":2623,\"provider_name\":\"Artiflix\",\"display_priority\":35}]},\"BB\":{\"link\":\"https://www.themoviedb.org/movie/123-the-lord-of-the-rings/watch?locale=BB\",\"flatrate\":[{\"logo_path\":\"/hO4tZhtSJ7VrVnJusimkY3MltSx.png\",\"provider_id\":2623,\"provider_name\":\"Artiflix\",\"display_priority\":31}]},\"BE\":{\"link\":\"https://www.themoviedb.org/movie/123-the-lord-of-the-rings/watch?locale=BE\",\"buy\":[{\"logo_path\":\"/qdEGArH3lKfFnAtYXMkSYk5wxuG.png\",\"provider_id\":2,\"provider_name\":\"Apple
+        TV Store\",\"display_priority\":8},{\"logo_path\":\"/aZRENwYILujqs0RVOZutTh0BVGV.png\",\"provider_id\":3,\"provider_name\":\"Google
+        Play Movies\",\"display_priority\":9},{\"logo_path\":\"/jn6TLbtaTZntTRX9UYucHJvpQx1.png\",\"provider_id\":10,\"provider_name\":\"Amazon
+        Video\",\"display_priority\":33}],\"flatrate\":[{\"logo_path\":\"/hO4tZhtSJ7VrVnJusimkY3MltSx.png\",\"provider_id\":2623,\"provider_name\":\"Artiflix\",\"display_priority\":60}]},\"BF\":{\"link\":\"https://www.themoviedb.org/movie/123-the-lord-of-the-rings/watch?locale=BF\",\"buy\":[{\"logo_path\":\"/aZRENwYILujqs0RVOZutTh0BVGV.png\",\"provider_id\":3,\"provider_name\":\"Google
+        Play Movies\",\"display_priority\":1}]},\"BG\":{\"link\":\"https://www.themoviedb.org/movie/123-the-lord-of-the-rings/watch?locale=BG\",\"buy\":[{\"logo_path\":\"/qdEGArH3lKfFnAtYXMkSYk5wxuG.png\",\"provider_id\":2,\"provider_name\":\"Apple
+        TV Store\",\"display_priority\":5}],\"flatrate\":[{\"logo_path\":\"/hO4tZhtSJ7VrVnJusimkY3MltSx.png\",\"provider_id\":2623,\"provider_name\":\"Artiflix\",\"display_priority\":28}]},\"BH\":{\"link\":\"https://www.themoviedb.org/movie/123-the-lord-of-the-rings/watch?locale=BH\",\"flatrate\":[{\"logo_path\":\"/hO4tZhtSJ7VrVnJusimkY3MltSx.png\",\"provider_id\":2623,\"provider_name\":\"Artiflix\",\"display_priority\":36}]},\"BM\":{\"link\":\"https://www.themoviedb.org/movie/123-the-lord-of-the-rings/watch?locale=BM\",\"flatrate\":[{\"logo_path\":\"/hO4tZhtSJ7VrVnJusimkY3MltSx.png\",\"provider_id\":2623,\"provider_name\":\"Artiflix\",\"display_priority\":33}]},\"BO\":{\"link\":\"https://www.themoviedb.org/movie/123-the-lord-of-the-rings/watch?locale=BO\",\"flatrate\":[{\"logo_path\":\"/hO4tZhtSJ7VrVnJusimkY3MltSx.png\",\"provider_id\":2623,\"provider_name\":\"Artiflix\",\"display_priority\":38}]},\"BR\":{\"link\":\"https://www.themoviedb.org/movie/123-the-lord-of-the-rings/watch?locale=BR\",\"flatrate\":[{\"logo_path\":\"/hO4tZhtSJ7VrVnJusimkY3MltSx.png\",\"provider_id\":2623,\"provider_name\":\"Artiflix\",\"display_priority\":89}]},\"BS\":{\"link\":\"https://www.themoviedb.org/movie/123-the-lord-of-the-rings/watch?locale=BS\",\"flatrate\":[{\"logo_path\":\"/hO4tZhtSJ7VrVnJusimkY3MltSx.png\",\"provider_id\":2623,\"provider_name\":\"Artiflix\",\"display_priority\":32}]},\"BY\":{\"link\":\"https://www.themoviedb.org/movie/123-the-lord-of-the-rings/watch?locale=BY\",\"flatrate\":[{\"logo_path\":\"/hO4tZhtSJ7VrVnJusimkY3MltSx.png\",\"provider_id\":2623,\"provider_name\":\"Artiflix\",\"display_priority\":13}],\"buy\":[{\"logo_path\":\"/aZRENwYILujqs0RVOZutTh0BVGV.png\",\"provider_id\":3,\"provider_name\":\"Google
+        Play Movies\",\"display_priority\":3}]},\"BZ\":{\"link\":\"https://www.themoviedb.org/movie/123-the-lord-of-the-rings/watch?locale=BZ\",\"buy\":[{\"logo_path\":\"/aZRENwYILujqs0RVOZutTh0BVGV.png\",\"provider_id\":3,\"provider_name\":\"Google
+        Play Movies\",\"display_priority\":6}],\"flatrate\":[{\"logo_path\":\"/hO4tZhtSJ7VrVnJusimkY3MltSx.png\",\"provider_id\":2623,\"provider_name\":\"Artiflix\",\"display_priority\":17}]},\"CA\":{\"link\":\"https://www.themoviedb.org/movie/123-the-lord-of-the-rings/watch?locale=CA\",\"rent\":[{\"logo_path\":\"/qdEGArH3lKfFnAtYXMkSYk5wxuG.png\",\"provider_id\":2,\"provider_name\":\"Apple
+        TV Store\",\"display_priority\":6},{\"logo_path\":\"/aZRENwYILujqs0RVOZutTh0BVGV.png\",\"provider_id\":3,\"provider_name\":\"Google
+        Play Movies\",\"display_priority\":7},{\"logo_path\":\"/fyUUKmDdzpJjSwsXPN4Rpi7jTu5.png\",\"provider_id\":140,\"provider_name\":\"CosmoGo\",\"display_priority\":12},{\"logo_path\":\"/5Maob4o5w8oZnNeYpCDyVFD3M7X.png\",\"provider_id\":192,\"provider_name\":\"YouTube\",\"display_priority\":34},{\"logo_path\":\"/jn6TLbtaTZntTRX9UYucHJvpQx1.png\",\"provider_id\":10,\"provider_name\":\"Amazon
+        Video\",\"display_priority\":55}],\"flatrate\":[{\"logo_path\":\"/hO4tZhtSJ7VrVnJusimkY3MltSx.png\",\"provider_id\":2623,\"provider_name\":\"Artiflix\",\"display_priority\":139}],\"buy\":[{\"logo_path\":\"/qdEGArH3lKfFnAtYXMkSYk5wxuG.png\",\"provider_id\":2,\"provider_name\":\"Apple
+        TV Store\",\"display_priority\":6},{\"logo_path\":\"/aZRENwYILujqs0RVOZutTh0BVGV.png\",\"provider_id\":3,\"provider_name\":\"Google
+        Play Movies\",\"display_priority\":7},{\"logo_path\":\"/fyUUKmDdzpJjSwsXPN4Rpi7jTu5.png\",\"provider_id\":140,\"provider_name\":\"CosmoGo\",\"display_priority\":12},{\"logo_path\":\"/5Maob4o5w8oZnNeYpCDyVFD3M7X.png\",\"provider_id\":192,\"provider_name\":\"YouTube\",\"display_priority\":34},{\"logo_path\":\"/jn6TLbtaTZntTRX9UYucHJvpQx1.png\",\"provider_id\":10,\"provider_name\":\"Amazon
+        Video\",\"display_priority\":55}]},\"CH\":{\"link\":\"https://www.themoviedb.org/movie/123-the-lord-of-the-rings/watch?locale=CH\",\"flatrate\":[{\"logo_path\":\"/hO4tZhtSJ7VrVnJusimkY3MltSx.png\",\"provider_id\":2623,\"provider_name\":\"Artiflix\",\"display_priority\":72}],\"buy\":[{\"logo_path\":\"/omviag2i66PzB1VqDc48pbwTC8Z.png\",\"provider_id\":150,\"provider_name\":\"blue
+        TV\",\"display_priority\":5},{\"logo_path\":\"/qdEGArH3lKfFnAtYXMkSYk5wxuG.png\",\"provider_id\":2,\"provider_name\":\"Apple
+        TV Store\",\"display_priority\":6},{\"logo_path\":\"/aZRENwYILujqs0RVOZutTh0BVGV.png\",\"provider_id\":3,\"provider_name\":\"Google
+        Play Movies\",\"display_priority\":7},{\"logo_path\":\"/jn6TLbtaTZntTRX9UYucHJvpQx1.png\",\"provider_id\":10,\"provider_name\":\"Amazon
+        Video\",\"display_priority\":73}]},\"CI\":{\"link\":\"https://www.themoviedb.org/movie/123-the-lord-of-the-rings/watch?locale=CI\",\"flatrate\":[{\"logo_path\":\"/hO4tZhtSJ7VrVnJusimkY3MltSx.png\",\"provider_id\":2623,\"provider_name\":\"Artiflix\",\"display_priority\":31}]},\"CL\":{\"link\":\"https://www.themoviedb.org/movie/123-the-lord-of-the-rings/watch?locale=CL\",\"buy\":[{\"logo_path\":\"/jn6TLbtaTZntTRX9UYucHJvpQx1.png\",\"provider_id\":10,\"provider_name\":\"Amazon
+        Video\",\"display_priority\":55}],\"flatrate\":[{\"logo_path\":\"/hO4tZhtSJ7VrVnJusimkY3MltSx.png\",\"provider_id\":2623,\"provider_name\":\"Artiflix\",\"display_priority\":66}]},\"CM\":{\"link\":\"https://www.themoviedb.org/movie/123-the-lord-of-the-rings/watch?locale=CM\",\"flatrate\":[{\"logo_path\":\"/hO4tZhtSJ7VrVnJusimkY3MltSx.png\",\"provider_id\":2623,\"provider_name\":\"Artiflix\",\"display_priority\":10}]},\"CO\":{\"link\":\"https://www.themoviedb.org/movie/123-the-lord-of-the-rings/watch?locale=CO\",\"buy\":[{\"logo_path\":\"/jn6TLbtaTZntTRX9UYucHJvpQx1.png\",\"provider_id\":10,\"provider_name\":\"Amazon
+        Video\",\"display_priority\":56}],\"flatrate\":[{\"logo_path\":\"/hO4tZhtSJ7VrVnJusimkY3MltSx.png\",\"provider_id\":2623,\"provider_name\":\"Artiflix\",\"display_priority\":67}]},\"CR\":{\"link\":\"https://www.themoviedb.org/movie/123-the-lord-of-the-rings/watch?locale=CR\",\"flatrate\":[{\"logo_path\":\"/hO4tZhtSJ7VrVnJusimkY3MltSx.png\",\"provider_id\":2623,\"provider_name\":\"Artiflix\",\"display_priority\":38}]},\"CV\":{\"link\":\"https://www.themoviedb.org/movie/123-the-lord-of-the-rings/watch?locale=CV\",\"flatrate\":[{\"logo_path\":\"/hO4tZhtSJ7VrVnJusimkY3MltSx.png\",\"provider_id\":2623,\"provider_name\":\"Artiflix\",\"display_priority\":19}]},\"CY\":{\"link\":\"https://www.themoviedb.org/movie/123-the-lord-of-the-rings/watch?locale=CY\",\"flatrate\":[{\"logo_path\":\"/hO4tZhtSJ7VrVnJusimkY3MltSx.png\",\"provider_id\":2623,\"provider_name\":\"Artiflix\",\"display_priority\":16}]},\"CZ\":{\"link\":\"https://www.themoviedb.org/movie/123-the-lord-of-the-rings/watch?locale=CZ\",\"flatrate\":[{\"logo_path\":\"/hO4tZhtSJ7VrVnJusimkY3MltSx.png\",\"provider_id\":2623,\"provider_name\":\"Artiflix\",\"display_priority\":40}],\"buy\":[{\"logo_path\":\"/qdEGArH3lKfFnAtYXMkSYk5wxuG.png\",\"provider_id\":2,\"provider_name\":\"Apple
+        TV Store\",\"display_priority\":5}]},\"DE\":{\"link\":\"https://www.themoviedb.org/movie/123-the-lord-of-the-rings/watch?locale=DE\",\"flatrate\":[{\"logo_path\":\"/hO4tZhtSJ7VrVnJusimkY3MltSx.png\",\"provider_id\":2623,\"provider_name\":\"Artiflix\",\"display_priority\":218}],\"buy\":[{\"logo_path\":\"/qdEGArH3lKfFnAtYXMkSYk5wxuG.png\",\"provider_id\":2,\"provider_name\":\"Apple
+        TV Store\",\"display_priority\":5},{\"logo_path\":\"/jn6TLbtaTZntTRX9UYucHJvpQx1.png\",\"provider_id\":10,\"provider_name\":\"Amazon
+        Video\",\"display_priority\":7},{\"logo_path\":\"/aZRENwYILujqs0RVOZutTh0BVGV.png\",\"provider_id\":3,\"provider_name\":\"Google
+        Play Movies\",\"display_priority\":9},{\"logo_path\":\"/5Maob4o5w8oZnNeYpCDyVFD3M7X.png\",\"provider_id\":192,\"provider_name\":\"YouTube\",\"display_priority\":10},{\"logo_path\":\"/f1uWfExJA6DSAvuTL0YJ9Kyftfg.png\",\"provider_id\":178,\"provider_name\":\"MagentaTV\",\"display_priority\":15},{\"logo_path\":\"/kWgg0b4wHDr4pwSyOXVK8nAsNKB.png\",\"provider_id\":1993,\"provider_name\":\"Videoload\",\"display_priority\":103}]},\"DK\":{\"link\":\"https://www.themoviedb.org/movie/123-the-lord-of-the-rings/watch?locale=DK\",\"flatrate\":[{\"logo_path\":\"/hO4tZhtSJ7VrVnJusimkY3MltSx.png\",\"provider_id\":2623,\"provider_name\":\"Artiflix\",\"display_priority\":51}],\"buy\":[{\"logo_path\":\"/c1J9PGGowXwW5AxAaZaGipeFu7U.png\",\"provider_id\":76,\"provider_name\":\"Viaplay\",\"display_priority\":6},{\"logo_path\":\"/qdEGArH3lKfFnAtYXMkSYk5wxuG.png\",\"provider_id\":2,\"provider_name\":\"Apple
+        TV Store\",\"display_priority\":7},{\"logo_path\":\"/jn6TLbtaTZntTRX9UYucHJvpQx1.png\",\"provider_id\":10,\"provider_name\":\"Amazon
+        Video\",\"display_priority\":47}]},\"DO\":{\"link\":\"https://www.themoviedb.org/movie/123-the-lord-of-the-rings/watch?locale=DO\",\"flatrate\":[{\"logo_path\":\"/hO4tZhtSJ7VrVnJusimkY3MltSx.png\",\"provider_id\":2623,\"provider_name\":\"Artiflix\",\"display_priority\":38}]},\"DZ\":{\"link\":\"https://www.themoviedb.org/movie/123-the-lord-of-the-rings/watch?locale=DZ\",\"flatrate\":[{\"logo_path\":\"/hO4tZhtSJ7VrVnJusimkY3MltSx.png\",\"provider_id\":2623,\"provider_name\":\"Artiflix\",\"display_priority\":33}]},\"EC\":{\"link\":\"https://www.themoviedb.org/movie/123-the-lord-of-the-rings/watch?locale=EC\",\"flatrate\":[{\"logo_path\":\"/hO4tZhtSJ7VrVnJusimkY3MltSx.png\",\"provider_id\":2623,\"provider_name\":\"Artiflix\",\"display_priority\":39}]},\"EE\":{\"link\":\"https://www.themoviedb.org/movie/123-the-lord-of-the-rings/watch?locale=EE\",\"buy\":[{\"logo_path\":\"/qdEGArH3lKfFnAtYXMkSYk5wxuG.png\",\"provider_id\":2,\"provider_name\":\"Apple
+        TV Store\",\"display_priority\":5}],\"flatrate\":[{\"logo_path\":\"/hO4tZhtSJ7VrVnJusimkY3MltSx.png\",\"provider_id\":2623,\"provider_name\":\"Artiflix\",\"display_priority\":32}]},\"EG\":{\"link\":\"https://www.themoviedb.org/movie/123-the-lord-of-the-rings/watch?locale=EG\",\"flatrate\":[{\"logo_path\":\"/hO4tZhtSJ7VrVnJusimkY3MltSx.png\",\"provider_id\":2623,\"provider_name\":\"Artiflix\",\"display_priority\":42}]},\"ES\":{\"link\":\"https://www.themoviedb.org/movie/123-the-lord-of-the-rings/watch?locale=ES\",\"flatrate\":[{\"logo_path\":\"/hO4tZhtSJ7VrVnJusimkY3MltSx.png\",\"provider_id\":2623,\"provider_name\":\"Artiflix\",\"display_priority\":85}],\"buy\":[{\"logo_path\":\"/jn6TLbtaTZntTRX9UYucHJvpQx1.png\",\"provider_id\":10,\"provider_name\":\"Amazon
+        Video\",\"display_priority\":33}]},\"FI\":{\"link\":\"https://www.themoviedb.org/movie/123-the-lord-of-the-rings/watch?locale=FI\",\"flatrate\":[{\"logo_path\":\"/hO4tZhtSJ7VrVnJusimkY3MltSx.png\",\"provider_id\":2623,\"provider_name\":\"Artiflix\",\"display_priority\":59}],\"buy\":[{\"logo_path\":\"/qdEGArH3lKfFnAtYXMkSYk5wxuG.png\",\"provider_id\":2,\"provider_name\":\"Apple
+        TV Store\",\"display_priority\":9},{\"logo_path\":\"/c1J9PGGowXwW5AxAaZaGipeFu7U.png\",\"provider_id\":76,\"provider_name\":\"Viaplay\",\"display_priority\":33},{\"logo_path\":\"/jn6TLbtaTZntTRX9UYucHJvpQx1.png\",\"provider_id\":10,\"provider_name\":\"Amazon
+        Video\",\"display_priority\":52}]},\"FJ\":{\"link\":\"https://www.themoviedb.org/movie/123-the-lord-of-the-rings/watch?locale=FJ\",\"flatrate\":[{\"logo_path\":\"/hO4tZhtSJ7VrVnJusimkY3MltSx.png\",\"provider_id\":2623,\"provider_name\":\"Artiflix\",\"display_priority\":18}]},\"FR\":{\"link\":\"https://www.themoviedb.org/movie/123-the-lord-of-the-rings/watch?locale=FR\",\"flatrate\":[{\"logo_path\":\"/hO4tZhtSJ7VrVnJusimkY3MltSx.png\",\"provider_id\":2623,\"provider_name\":\"Artiflix\",\"display_priority\":98}],\"buy\":[{\"logo_path\":\"/aZRENwYILujqs0RVOZutTh0BVGV.png\",\"provider_id\":3,\"provider_name\":\"Google
+        Play Movies\",\"display_priority\":9},{\"logo_path\":\"/5Maob4o5w8oZnNeYpCDyVFD3M7X.png\",\"provider_id\":192,\"provider_name\":\"YouTube\",\"display_priority\":14},{\"logo_path\":\"/51fX3l4yElitnfui0IkbMUmfmgF.png\",\"provider_id\":58,\"provider_name\":\"Canal
+        VOD\",\"display_priority\":17},{\"logo_path\":\"/jn6TLbtaTZntTRX9UYucHJvpQx1.png\",\"provider_id\":10,\"provider_name\":\"Amazon
+        Video\",\"display_priority\":36}]},\"GB\":{\"link\":\"https://www.themoviedb.org/movie/123-the-lord-of-the-rings/watch?locale=GB\",\"buy\":[{\"logo_path\":\"/qdEGArH3lKfFnAtYXMkSYk5wxuG.png\",\"provider_id\":2,\"provider_name\":\"Apple
+        TV Store\",\"display_priority\":5},{\"logo_path\":\"/jn6TLbtaTZntTRX9UYucHJvpQx1.png\",\"provider_id\":10,\"provider_name\":\"Amazon
+        Video\",\"display_priority\":8},{\"logo_path\":\"/aZRENwYILujqs0RVOZutTh0BVGV.png\",\"provider_id\":3,\"provider_name\":\"Google
+        Play Movies\",\"display_priority\":17},{\"logo_path\":\"/nNkZ1JKe6vNhzti14KiKEUWHE6H.png\",\"provider_id\":130,\"provider_name\":\"Sky
+        Store\",\"display_priority\":18},{\"logo_path\":\"/5Maob4o5w8oZnNeYpCDyVFD3M7X.png\",\"provider_id\":192,\"provider_name\":\"YouTube\",\"display_priority\":23}],\"flatrate\":[{\"logo_path\":\"/gMZdpavHmxFNnLpMHwVxfqeux2g.png\",\"provider_id\":9,\"provider_name\":\"Amazon
+        Prime Video\",\"display_priority\":1},{\"logo_path\":\"/tpwTT1FpWqLLhxUfAuDavIXDDfI.png\",\"provider_id\":2100,\"provider_name\":\"Amazon
+        Prime Video with Ads\",\"display_priority\":96},{\"logo_path\":\"/hO4tZhtSJ7VrVnJusimkY3MltSx.png\",\"provider_id\":2623,\"provider_name\":\"Artiflix\",\"display_priority\":166}],\"rent\":[{\"logo_path\":\"/jn6TLbtaTZntTRX9UYucHJvpQx1.png\",\"provider_id\":10,\"provider_name\":\"Amazon
+        Video\",\"display_priority\":8}]},\"GF\":{\"link\":\"https://www.themoviedb.org/movie/123-the-lord-of-the-rings/watch?locale=GF\",\"flatrate\":[{\"logo_path\":\"/hO4tZhtSJ7VrVnJusimkY3MltSx.png\",\"provider_id\":2623,\"provider_name\":\"Artiflix\",\"display_priority\":32}]},\"GG\":{\"link\":\"https://www.themoviedb.org/movie/123-the-lord-of-the-rings/watch?locale=GG\",\"buy\":[{\"logo_path\":\"/jn6TLbtaTZntTRX9UYucHJvpQx1.png\",\"provider_id\":10,\"provider_name\":\"Amazon
+        Video\",\"display_priority\":81}],\"flatrate\":[{\"logo_path\":\"/gMZdpavHmxFNnLpMHwVxfqeux2g.png\",\"provider_id\":119,\"provider_name\":\"Amazon
+        Prime Video\",\"display_priority\":1},{\"logo_path\":\"/hO4tZhtSJ7VrVnJusimkY3MltSx.png\",\"provider_id\":2623,\"provider_name\":\"Artiflix\",\"display_priority\":85}],\"rent\":[{\"logo_path\":\"/jn6TLbtaTZntTRX9UYucHJvpQx1.png\",\"provider_id\":10,\"provider_name\":\"Amazon
+        Video\",\"display_priority\":81}]},\"GH\":{\"link\":\"https://www.themoviedb.org/movie/123-the-lord-of-the-rings/watch?locale=GH\",\"flatrate\":[{\"logo_path\":\"/hO4tZhtSJ7VrVnJusimkY3MltSx.png\",\"provider_id\":2623,\"provider_name\":\"Artiflix\",\"display_priority\":21}]},\"GI\":{\"link\":\"https://www.themoviedb.org/movie/123-the-lord-of-the-rings/watch?locale=GI\",\"flatrate\":[{\"logo_path\":\"/hO4tZhtSJ7VrVnJusimkY3MltSx.png\",\"provider_id\":2623,\"provider_name\":\"Artiflix\",\"display_priority\":33}]},\"GQ\":{\"link\":\"https://www.themoviedb.org/movie/123-the-lord-of-the-rings/watch?locale=GQ\",\"flatrate\":[{\"logo_path\":\"/hO4tZhtSJ7VrVnJusimkY3MltSx.png\",\"provider_id\":2623,\"provider_name\":\"Artiflix\",\"display_priority\":19}]},\"GR\":{\"link\":\"https://www.themoviedb.org/movie/123-the-lord-of-the-rings/watch?locale=GR\",\"flatrate\":[{\"logo_path\":\"/hO4tZhtSJ7VrVnJusimkY3MltSx.png\",\"provider_id\":2623,\"provider_name\":\"Artiflix\",\"display_priority\":32}],\"buy\":[{\"logo_path\":\"/qdEGArH3lKfFnAtYXMkSYk5wxuG.png\",\"provider_id\":2,\"provider_name\":\"Apple
+        TV Store\",\"display_priority\":5}]},\"GT\":{\"link\":\"https://www.themoviedb.org/movie/123-the-lord-of-the-rings/watch?locale=GT\",\"flatrate\":[{\"logo_path\":\"/hO4tZhtSJ7VrVnJusimkY3MltSx.png\",\"provider_id\":2623,\"provider_name\":\"Artiflix\",\"display_priority\":38}]},\"HK\":{\"link\":\"https://www.themoviedb.org/movie/123-the-lord-of-the-rings/watch?locale=HK\",\"buy\":[{\"logo_path\":\"/qdEGArH3lKfFnAtYXMkSYk5wxuG.png\",\"provider_id\":2,\"provider_name\":\"Apple
+        TV Store\",\"display_priority\":8}],\"flatrate\":[{\"logo_path\":\"/hO4tZhtSJ7VrVnJusimkY3MltSx.png\",\"provider_id\":2623,\"provider_name\":\"Artiflix\",\"display_priority\":43}]},\"HR\":{\"link\":\"https://www.themoviedb.org/movie/123-the-lord-of-the-rings/watch?locale=HR\",\"buy\":[{\"logo_path\":\"/aZRENwYILujqs0RVOZutTh0BVGV.png\",\"provider_id\":3,\"provider_name\":\"Google
+        Play Movies\",\"display_priority\":5}]},\"HU\":{\"link\":\"https://www.themoviedb.org/movie/123-the-lord-of-the-rings/watch?locale=HU\",\"buy\":[{\"logo_path\":\"/qdEGArH3lKfFnAtYXMkSYk5wxuG.png\",\"provider_id\":2,\"provider_name\":\"Apple
+        TV Store\",\"display_priority\":5}],\"flatrate\":[{\"logo_path\":\"/hO4tZhtSJ7VrVnJusimkY3MltSx.png\",\"provider_id\":2623,\"provider_name\":\"Artiflix\",\"display_priority\":36}]},\"ID\":{\"link\":\"https://www.themoviedb.org/movie/123-the-lord-of-the-rings/watch?locale=ID\",\"flatrate\":[{\"logo_path\":\"/hO4tZhtSJ7VrVnJusimkY3MltSx.png\",\"provider_id\":2623,\"provider_name\":\"Artiflix\",\"display_priority\":46}],\"buy\":[{\"logo_path\":\"/qdEGArH3lKfFnAtYXMkSYk5wxuG.png\",\"provider_id\":2,\"provider_name\":\"Apple
+        TV Store\",\"display_priority\":7}]},\"IE\":{\"link\":\"https://www.themoviedb.org/movie/123-the-lord-of-the-rings/watch?locale=IE\",\"flatrate\":[{\"logo_path\":\"/hO4tZhtSJ7VrVnJusimkY3MltSx.png\",\"provider_id\":2623,\"provider_name\":\"Artiflix\",\"display_priority\":61}],\"buy\":[{\"logo_path\":\"/qdEGArH3lKfFnAtYXMkSYk5wxuG.png\",\"provider_id\":2,\"provider_name\":\"Apple
+        TV Store\",\"display_priority\":6},{\"logo_path\":\"/aZRENwYILujqs0RVOZutTh0BVGV.png\",\"provider_id\":3,\"provider_name\":\"Google
+        Play Movies\",\"display_priority\":8},{\"logo_path\":\"/nNkZ1JKe6vNhzti14KiKEUWHE6H.png\",\"provider_id\":130,\"provider_name\":\"Sky
+        Store\",\"display_priority\":10},{\"logo_path\":\"/jn6TLbtaTZntTRX9UYucHJvpQx1.png\",\"provider_id\":10,\"provider_name\":\"Amazon
+        Video\",\"display_priority\":42}]},\"IL\":{\"link\":\"https://www.themoviedb.org/movie/123-the-lord-of-the-rings/watch?locale=IL\",\"flatrate\":[{\"logo_path\":\"/hO4tZhtSJ7VrVnJusimkY3MltSx.png\",\"provider_id\":2623,\"provider_name\":\"Artiflix\",\"display_priority\":34}],\"buy\":[{\"logo_path\":\"/qdEGArH3lKfFnAtYXMkSYk5wxuG.png\",\"provider_id\":2,\"provider_name\":\"Apple
+        TV Store\",\"display_priority\":24}]},\"IN\":{\"link\":\"https://www.themoviedb.org/movie/123-the-lord-of-the-rings/watch?locale=IN\",\"flatrate\":[{\"logo_path\":\"/hO4tZhtSJ7VrVnJusimkY3MltSx.png\",\"provider_id\":2623,\"provider_name\":\"Artiflix\",\"display_priority\":82}],\"buy\":[{\"logo_path\":\"/aZRENwYILujqs0RVOZutTh0BVGV.png\",\"provider_id\":3,\"provider_name\":\"Google
+        Play Movies\",\"display_priority\":8},{\"logo_path\":\"/5Maob4o5w8oZnNeYpCDyVFD3M7X.png\",\"provider_id\":192,\"provider_name\":\"YouTube\",\"display_priority\":11}]},\"IQ\":{\"link\":\"https://www.themoviedb.org/movie/123-the-lord-of-the-rings/watch?locale=IQ\",\"flatrate\":[{\"logo_path\":\"/hO4tZhtSJ7VrVnJusimkY3MltSx.png\",\"provider_id\":2623,\"provider_name\":\"Artiflix\",\"display_priority\":35}]},\"IS\":{\"link\":\"https://www.themoviedb.org/movie/123-the-lord-of-the-rings/watch?locale=IS\",\"flatrate\":[{\"logo_path\":\"/hO4tZhtSJ7VrVnJusimkY3MltSx.png\",\"provider_id\":2623,\"provider_name\":\"Artiflix\",\"display_priority\":37}]},\"IT\":{\"link\":\"https://www.themoviedb.org/movie/123-the-lord-of-the-rings/watch?locale=IT\",\"flatrate\":[{\"logo_path\":\"/hO4tZhtSJ7VrVnJusimkY3MltSx.png\",\"provider_id\":2623,\"provider_name\":\"Artiflix\",\"display_priority\":94}],\"buy\":[{\"logo_path\":\"/jn6TLbtaTZntTRX9UYucHJvpQx1.png\",\"provider_id\":10,\"provider_name\":\"Amazon
+        Video\",\"display_priority\":34}]},\"JM\":{\"link\":\"https://www.themoviedb.org/movie/123-the-lord-of-the-rings/watch?locale=JM\",\"flatrate\":[{\"logo_path\":\"/hO4tZhtSJ7VrVnJusimkY3MltSx.png\",\"provider_id\":2623,\"provider_name\":\"Artiflix\",\"display_priority\":31}]},\"JO\":{\"link\":\"https://www.themoviedb.org/movie/123-the-lord-of-the-rings/watch?locale=JO\",\"flatrate\":[{\"logo_path\":\"/hO4tZhtSJ7VrVnJusimkY3MltSx.png\",\"provider_id\":2623,\"provider_name\":\"Artiflix\",\"display_priority\":37}]},\"JP\":{\"link\":\"https://www.themoviedb.org/movie/123-the-lord-of-the-rings/watch?locale=JP\",\"rent\":[{\"logo_path\":\"/jn6TLbtaTZntTRX9UYucHJvpQx1.png\",\"provider_id\":10,\"provider_name\":\"Amazon
+        Video\",\"display_priority\":7}],\"flatrate\":[{\"logo_path\":\"/hO4tZhtSJ7VrVnJusimkY3MltSx.png\",\"provider_id\":2623,\"provider_name\":\"Artiflix\",\"display_priority\":77}],\"buy\":[{\"logo_path\":\"/jn6TLbtaTZntTRX9UYucHJvpQx1.png\",\"provider_id\":10,\"provider_name\":\"Amazon
+        Video\",\"display_priority\":7}]},\"KE\":{\"link\":\"https://www.themoviedb.org/movie/123-the-lord-of-the-rings/watch?locale=KE\",\"flatrate\":[{\"logo_path\":\"/hO4tZhtSJ7VrVnJusimkY3MltSx.png\",\"provider_id\":2623,\"provider_name\":\"Artiflix\",\"display_priority\":21}]},\"KR\":{\"link\":\"https://www.themoviedb.org/movie/123-the-lord-of-the-rings/watch?locale=KR\",\"flatrate\":[{\"logo_path\":\"/hO4tZhtSJ7VrVnJusimkY3MltSx.png\",\"provider_id\":2623,\"provider_name\":\"Artiflix\",\"display_priority\":35}]},\"KW\":{\"link\":\"https://www.themoviedb.org/movie/123-the-lord-of-the-rings/watch?locale=KW\",\"flatrate\":[{\"logo_path\":\"/hO4tZhtSJ7VrVnJusimkY3MltSx.png\",\"provider_id\":2623,\"provider_name\":\"Artiflix\",\"display_priority\":38}]},\"LB\":{\"link\":\"https://www.themoviedb.org/movie/123-the-lord-of-the-rings/watch?locale=LB\",\"flatrate\":[{\"logo_path\":\"/hO4tZhtSJ7VrVnJusimkY3MltSx.png\",\"provider_id\":2623,\"provider_name\":\"Artiflix\",\"display_priority\":34}]},\"LC\":{\"link\":\"https://www.themoviedb.org/movie/123-the-lord-of-the-rings/watch?locale=LC\",\"flatrate\":[{\"logo_path\":\"/hO4tZhtSJ7VrVnJusimkY3MltSx.png\",\"provider_id\":2623,\"provider_name\":\"Artiflix\",\"display_priority\":19}]},\"LI\":{\"link\":\"https://www.themoviedb.org/movie/123-the-lord-of-the-rings/watch?locale=LI\",\"flatrate\":[{\"logo_path\":\"/hO4tZhtSJ7VrVnJusimkY3MltSx.png\",\"provider_id\":2623,\"provider_name\":\"Artiflix\",\"display_priority\":39}]},\"LT\":{\"link\":\"https://www.themoviedb.org/movie/123-the-lord-of-the-rings/watch?locale=LT\",\"flatrate\":[{\"logo_path\":\"/hO4tZhtSJ7VrVnJusimkY3MltSx.png\",\"provider_id\":2623,\"provider_name\":\"Artiflix\",\"display_priority\":33}],\"buy\":[{\"logo_path\":\"/qdEGArH3lKfFnAtYXMkSYk5wxuG.png\",\"provider_id\":2,\"provider_name\":\"Apple
+        TV Store\",\"display_priority\":5}]},\"LU\":{\"link\":\"https://www.themoviedb.org/movie/123-the-lord-of-the-rings/watch?locale=LU\",\"buy\":[{\"logo_path\":\"/aZRENwYILujqs0RVOZutTh0BVGV.png\",\"provider_id\":3,\"provider_name\":\"Google
+        Play Movies\",\"display_priority\":6}],\"flatrate\":[{\"logo_path\":\"/hO4tZhtSJ7VrVnJusimkY3MltSx.png\",\"provider_id\":2623,\"provider_name\":\"Artiflix\",\"display_priority\":23}]},\"LV\":{\"link\":\"https://www.themoviedb.org/movie/123-the-lord-of-the-rings/watch?locale=LV\",\"buy\":[{\"logo_path\":\"/qdEGArH3lKfFnAtYXMkSYk5wxuG.png\",\"provider_id\":2,\"provider_name\":\"Apple
+        TV Store\",\"display_priority\":5}],\"flatrate\":[{\"logo_path\":\"/hO4tZhtSJ7VrVnJusimkY3MltSx.png\",\"provider_id\":2623,\"provider_name\":\"Artiflix\",\"display_priority\":32}]},\"LY\":{\"link\":\"https://www.themoviedb.org/movie/123-the-lord-of-the-rings/watch?locale=LY\",\"flatrate\":[{\"logo_path\":\"/hO4tZhtSJ7VrVnJusimkY3MltSx.png\",\"provider_id\":2623,\"provider_name\":\"Artiflix\",\"display_priority\":33}]},\"MA\":{\"link\":\"https://www.themoviedb.org/movie/123-the-lord-of-the-rings/watch?locale=MA\",\"flatrate\":[{\"logo_path\":\"/hO4tZhtSJ7VrVnJusimkY3MltSx.png\",\"provider_id\":2623,\"provider_name\":\"Artiflix\",\"display_priority\":33}]},\"MC\":{\"link\":\"https://www.themoviedb.org/movie/123-the-lord-of-the-rings/watch?locale=MC\",\"flatrate\":[{\"logo_path\":\"/hO4tZhtSJ7VrVnJusimkY3MltSx.png\",\"provider_id\":2623,\"provider_name\":\"Artiflix\",\"display_priority\":32}]},\"MD\":{\"link\":\"https://www.themoviedb.org/movie/123-the-lord-of-the-rings/watch?locale=MD\",\"flatrate\":[{\"logo_path\":\"/hO4tZhtSJ7VrVnJusimkY3MltSx.png\",\"provider_id\":2623,\"provider_name\":\"Artiflix\",\"display_priority\":32}]},\"ME\":{\"link\":\"https://www.themoviedb.org/movie/123-the-lord-of-the-rings/watch?locale=ME\",\"flatrate\":[{\"logo_path\":\"/hO4tZhtSJ7VrVnJusimkY3MltSx.png\",\"provider_id\":2623,\"provider_name\":\"Artiflix\",\"display_priority\":13}]},\"MK\":{\"link\":\"https://www.themoviedb.org/movie/123-the-lord-of-the-rings/watch?locale=MK\",\"flatrate\":[{\"logo_path\":\"/hO4tZhtSJ7VrVnJusimkY3MltSx.png\",\"provider_id\":2623,\"provider_name\":\"Artiflix\",\"display_priority\":33}]},\"ML\":{\"link\":\"https://www.themoviedb.org/movie/123-the-lord-of-the-rings/watch?locale=ML\",\"buy\":[{\"logo_path\":\"/aZRENwYILujqs0RVOZutTh0BVGV.png\",\"provider_id\":3,\"provider_name\":\"Google
+        Play Movies\",\"display_priority\":2}],\"flatrate\":[{\"logo_path\":\"/hO4tZhtSJ7VrVnJusimkY3MltSx.png\",\"provider_id\":2623,\"provider_name\":\"Artiflix\",\"display_priority\":11}]},\"MT\":{\"link\":\"https://www.themoviedb.org/movie/123-the-lord-of-the-rings/watch?locale=MT\",\"flatrate\":[{\"logo_path\":\"/hO4tZhtSJ7VrVnJusimkY3MltSx.png\",\"provider_id\":2623,\"provider_name\":\"Artiflix\",\"display_priority\":32}]},\"MU\":{\"link\":\"https://www.themoviedb.org/movie/123-the-lord-of-the-rings/watch?locale=MU\",\"buy\":[{\"logo_path\":\"/qdEGArH3lKfFnAtYXMkSYk5wxuG.png\",\"provider_id\":2,\"provider_name\":\"Apple
+        TV Store\",\"display_priority\":11}],\"flatrate\":[{\"logo_path\":\"/hO4tZhtSJ7VrVnJusimkY3MltSx.png\",\"provider_id\":2623,\"provider_name\":\"Artiflix\",\"display_priority\":20}]},\"MX\":{\"link\":\"https://www.themoviedb.org/movie/123-the-lord-of-the-rings/watch?locale=MX\",\"flatrate\":[{\"logo_path\":\"/hO4tZhtSJ7VrVnJusimkY3MltSx.png\",\"provider_id\":2623,\"provider_name\":\"Artiflix\",\"display_priority\":82}],\"buy\":[{\"logo_path\":\"/jn6TLbtaTZntTRX9UYucHJvpQx1.png\",\"provider_id\":10,\"provider_name\":\"Amazon
+        Video\",\"display_priority\":8},{\"logo_path\":\"/zTJg0WVErBkcJv4S9FkQRUyXjnq.png\",\"provider_id\":167,\"provider_name\":\"Claro
+        video\",\"display_priority\":21}]},\"MY\":{\"link\":\"https://www.themoviedb.org/movie/123-the-lord-of-the-rings/watch?locale=MY\",\"flatrate\":[{\"logo_path\":\"/hO4tZhtSJ7VrVnJusimkY3MltSx.png\",\"provider_id\":2623,\"provider_name\":\"Artiflix\",\"display_priority\":38}]},\"MZ\":{\"link\":\"https://www.themoviedb.org/movie/123-the-lord-of-the-rings/watch?locale=MZ\",\"flatrate\":[{\"logo_path\":\"/hO4tZhtSJ7VrVnJusimkY3MltSx.png\",\"provider_id\":2623,\"provider_name\":\"Artiflix\",\"display_priority\":22}],\"buy\":[{\"logo_path\":\"/qdEGArH3lKfFnAtYXMkSYk5wxuG.png\",\"provider_id\":2,\"provider_name\":\"Apple
+        TV Store\",\"display_priority\":12}]},\"NE\":{\"link\":\"https://www.themoviedb.org/movie/123-the-lord-of-the-rings/watch?locale=NE\",\"flatrate\":[{\"logo_path\":\"/hO4tZhtSJ7VrVnJusimkY3MltSx.png\",\"provider_id\":2623,\"provider_name\":\"Artiflix\",\"display_priority\":31}]},\"NG\":{\"link\":\"https://www.themoviedb.org/movie/123-the-lord-of-the-rings/watch?locale=NG\",\"flatrate\":[{\"logo_path\":\"/hO4tZhtSJ7VrVnJusimkY3MltSx.png\",\"provider_id\":2623,\"provider_name\":\"Artiflix\",\"display_priority\":36}]},\"NI\":{\"link\":\"https://www.themoviedb.org/movie/123-the-lord-of-the-rings/watch?locale=NI\",\"flatrate\":[{\"logo_path\":\"/hO4tZhtSJ7VrVnJusimkY3MltSx.png\",\"provider_id\":2623,\"provider_name\":\"Artiflix\",\"display_priority\":21}]},\"NL\":{\"link\":\"https://www.themoviedb.org/movie/123-the-lord-of-the-rings/watch?locale=NL\",\"buy\":[{\"logo_path\":\"/qdEGArH3lKfFnAtYXMkSYk5wxuG.png\",\"provider_id\":2,\"provider_name\":\"Apple
+        TV Store\",\"display_priority\":10},{\"logo_path\":\"/aZRENwYILujqs0RVOZutTh0BVGV.png\",\"provider_id\":3,\"provider_name\":\"Google
+        Play Movies\",\"display_priority\":13},{\"logo_path\":\"/jn6TLbtaTZntTRX9UYucHJvpQx1.png\",\"provider_id\":10,\"provider_name\":\"Amazon
+        Video\",\"display_priority\":35}],\"flatrate\":[{\"logo_path\":\"/hO4tZhtSJ7VrVnJusimkY3MltSx.png\",\"provider_id\":2623,\"provider_name\":\"Artiflix\",\"display_priority\":72}]},\"NO\":{\"link\":\"https://www.themoviedb.org/movie/123-the-lord-of-the-rings/watch?locale=NO\",\"buy\":[{\"logo_path\":\"/c1J9PGGowXwW5AxAaZaGipeFu7U.png\",\"provider_id\":76,\"provider_name\":\"Viaplay\",\"display_priority\":6},{\"logo_path\":\"/qdEGArH3lKfFnAtYXMkSYk5wxuG.png\",\"provider_id\":2,\"provider_name\":\"Apple
+        TV Store\",\"display_priority\":7},{\"logo_path\":\"/jn6TLbtaTZntTRX9UYucHJvpQx1.png\",\"provider_id\":10,\"provider_name\":\"Amazon
+        Video\",\"display_priority\":48}],\"flatrate\":[{\"logo_path\":\"/hO4tZhtSJ7VrVnJusimkY3MltSx.png\",\"provider_id\":2623,\"provider_name\":\"Artiflix\",\"display_priority\":51}]},\"NZ\":{\"link\":\"https://www.themoviedb.org/movie/123-the-lord-of-the-rings/watch?locale=NZ\",\"buy\":[{\"logo_path\":\"/qdEGArH3lKfFnAtYXMkSYk5wxuG.png\",\"provider_id\":2,\"provider_name\":\"Apple
+        TV Store\",\"display_priority\":7},{\"logo_path\":\"/aZRENwYILujqs0RVOZutTh0BVGV.png\",\"provider_id\":3,\"provider_name\":\"Google
+        Play Movies\",\"display_priority\":8},{\"logo_path\":\"/jn6TLbtaTZntTRX9UYucHJvpQx1.png\",\"provider_id\":10,\"provider_name\":\"Amazon
+        Video\",\"display_priority\":56}],\"flatrate\":[{\"logo_path\":\"/hO4tZhtSJ7VrVnJusimkY3MltSx.png\",\"provider_id\":2623,\"provider_name\":\"Artiflix\",\"display_priority\":60}]},\"OM\":{\"link\":\"https://www.themoviedb.org/movie/123-the-lord-of-the-rings/watch?locale=OM\",\"flatrate\":[{\"logo_path\":\"/hO4tZhtSJ7VrVnJusimkY3MltSx.png\",\"provider_id\":2623,\"provider_name\":\"Artiflix\",\"display_priority\":37}]},\"PA\":{\"link\":\"https://www.themoviedb.org/movie/123-the-lord-of-the-rings/watch?locale=PA\",\"flatrate\":[{\"logo_path\":\"/hO4tZhtSJ7VrVnJusimkY3MltSx.png\",\"provider_id\":2623,\"provider_name\":\"Artiflix\",\"display_priority\":38}]},\"PE\":{\"link\":\"https://www.themoviedb.org/movie/123-the-lord-of-the-rings/watch?locale=PE\",\"flatrate\":[{\"logo_path\":\"/hO4tZhtSJ7VrVnJusimkY3MltSx.png\",\"provider_id\":2623,\"provider_name\":\"Artiflix\",\"display_priority\":41}]},\"PF\":{\"link\":\"https://www.themoviedb.org/movie/123-the-lord-of-the-rings/watch?locale=PF\",\"flatrate\":[{\"logo_path\":\"/hO4tZhtSJ7VrVnJusimkY3MltSx.png\",\"provider_id\":2623,\"provider_name\":\"Artiflix\",\"display_priority\":17}]},\"PG\":{\"link\":\"https://www.themoviedb.org/movie/123-the-lord-of-the-rings/watch?locale=PG\",\"buy\":[{\"logo_path\":\"/aZRENwYILujqs0RVOZutTh0BVGV.png\",\"provider_id\":3,\"provider_name\":\"Google
+        Play Movies\",\"display_priority\":1}]},\"PH\":{\"link\":\"https://www.themoviedb.org/movie/123-the-lord-of-the-rings/watch?locale=PH\",\"buy\":[{\"logo_path\":\"/aZRENwYILujqs0RVOZutTh0BVGV.png\",\"provider_id\":3,\"provider_name\":\"Google
+        Play Movies\",\"display_priority\":8}],\"flatrate\":[{\"logo_path\":\"/hO4tZhtSJ7VrVnJusimkY3MltSx.png\",\"provider_id\":2623,\"provider_name\":\"Artiflix\",\"display_priority\":40}]},\"PL\":{\"link\":\"https://www.themoviedb.org/movie/123-the-lord-of-the-rings/watch?locale=PL\",\"flatrate\":[{\"logo_path\":\"/hO4tZhtSJ7VrVnJusimkY3MltSx.png\",\"provider_id\":2623,\"provider_name\":\"Artiflix\",\"display_priority\":64}],\"buy\":[{\"logo_path\":\"/qdEGArH3lKfFnAtYXMkSYk5wxuG.png\",\"provider_id\":2,\"provider_name\":\"Apple
+        TV Store\",\"display_priority\":5},{\"logo_path\":\"/jn6TLbtaTZntTRX9UYucHJvpQx1.png\",\"provider_id\":10,\"provider_name\":\"Amazon
+        Video\",\"display_priority\":27}]},\"PS\":{\"link\":\"https://www.themoviedb.org/movie/123-the-lord-of-the-rings/watch?locale=PS\",\"flatrate\":[{\"logo_path\":\"/hO4tZhtSJ7VrVnJusimkY3MltSx.png\",\"provider_id\":2623,\"provider_name\":\"Artiflix\",\"display_priority\":32}]},\"PT\":{\"link\":\"https://www.themoviedb.org/movie/123-the-lord-of-the-rings/watch?locale=PT\",\"flatrate\":[{\"logo_path\":\"/hO4tZhtSJ7VrVnJusimkY3MltSx.png\",\"provider_id\":2623,\"provider_name\":\"Artiflix\",\"display_priority\":48}]},\"QA\":{\"link\":\"https://www.themoviedb.org/movie/123-the-lord-of-the-rings/watch?locale=QA\",\"flatrate\":[{\"logo_path\":\"/hO4tZhtSJ7VrVnJusimkY3MltSx.png\",\"provider_id\":2623,\"provider_name\":\"Artiflix\",\"display_priority\":38}]},\"RO\":{\"link\":\"https://www.themoviedb.org/movie/123-the-lord-of-the-rings/watch?locale=RO\",\"flatrate\":[{\"logo_path\":\"/hO4tZhtSJ7VrVnJusimkY3MltSx.png\",\"provider_id\":2623,\"provider_name\":\"Artiflix\",\"display_priority\":33}]},\"RS\":{\"link\":\"https://www.themoviedb.org/movie/123-the-lord-of-the-rings/watch?locale=RS\",\"flatrate\":[{\"logo_path\":\"/hO4tZhtSJ7VrVnJusimkY3MltSx.png\",\"provider_id\":2623,\"provider_name\":\"Artiflix\",\"display_priority\":35}]},\"RU\":{\"link\":\"https://www.themoviedb.org/movie/123-the-lord-of-the-rings/watch?locale=RU\",\"flatrate\":[{\"logo_path\":\"/hO4tZhtSJ7VrVnJusimkY3MltSx.png\",\"provider_id\":2623,\"provider_name\":\"Artiflix\",\"display_priority\":37}]},\"SA\":{\"link\":\"https://www.themoviedb.org/movie/123-the-lord-of-the-rings/watch?locale=SA\",\"flatrate\":[{\"logo_path\":\"/hO4tZhtSJ7VrVnJusimkY3MltSx.png\",\"provider_id\":2623,\"provider_name\":\"Artiflix\",\"display_priority\":39}]},\"SC\":{\"link\":\"https://www.themoviedb.org/movie/123-the-lord-of-the-rings/watch?locale=SC\",\"flatrate\":[{\"logo_path\":\"/hO4tZhtSJ7VrVnJusimkY3MltSx.png\",\"provider_id\":2623,\"provider_name\":\"Artiflix\",\"display_priority\":19}]},\"SE\":{\"link\":\"https://www.themoviedb.org/movie/123-the-lord-of-the-rings/watch?locale=SE\",\"buy\":[{\"logo_path\":\"/qdEGArH3lKfFnAtYXMkSYk5wxuG.png\",\"provider_id\":2,\"provider_name\":\"Apple
+        TV Store\",\"display_priority\":6},{\"logo_path\":\"/c1J9PGGowXwW5AxAaZaGipeFu7U.png\",\"provider_id\":76,\"provider_name\":\"Viaplay\",\"display_priority\":7},{\"logo_path\":\"/jn6TLbtaTZntTRX9UYucHJvpQx1.png\",\"provider_id\":10,\"provider_name\":\"Amazon
+        Video\",\"display_priority\":38}],\"flatrate\":[{\"logo_path\":\"/hO4tZhtSJ7VrVnJusimkY3MltSx.png\",\"provider_id\":2623,\"provider_name\":\"Artiflix\",\"display_priority\":62}]},\"SG\":{\"link\":\"https://www.themoviedb.org/movie/123-the-lord-of-the-rings/watch?locale=SG\",\"buy\":[{\"logo_path\":\"/qdEGArH3lKfFnAtYXMkSYk5wxuG.png\",\"provider_id\":2,\"provider_name\":\"Apple
+        TV Store\",\"display_priority\":8}],\"flatrate\":[{\"logo_path\":\"/hO4tZhtSJ7VrVnJusimkY3MltSx.png\",\"provider_id\":2623,\"provider_name\":\"Artiflix\",\"display_priority\":39}]},\"SI\":{\"link\":\"https://www.themoviedb.org/movie/123-the-lord-of-the-rings/watch?locale=SI\",\"flatrate\":[{\"logo_path\":\"/hO4tZhtSJ7VrVnJusimkY3MltSx.png\",\"provider_id\":2623,\"provider_name\":\"Artiflix\",\"display_priority\":36}],\"buy\":[{\"logo_path\":\"/qdEGArH3lKfFnAtYXMkSYk5wxuG.png\",\"provider_id\":2,\"provider_name\":\"Apple
+        TV Store\",\"display_priority\":24}]},\"SK\":{\"link\":\"https://www.themoviedb.org/movie/123-the-lord-of-the-rings/watch?locale=SK\",\"flatrate\":[{\"logo_path\":\"/hO4tZhtSJ7VrVnJusimkY3MltSx.png\",\"provider_id\":2623,\"provider_name\":\"Artiflix\",\"display_priority\":46}],\"buy\":[{\"logo_path\":\"/qdEGArH3lKfFnAtYXMkSYk5wxuG.png\",\"provider_id\":2,\"provider_name\":\"Apple
+        TV Store\",\"display_priority\":6}]},\"SM\":{\"link\":\"https://www.themoviedb.org/movie/123-the-lord-of-the-rings/watch?locale=SM\",\"flatrate\":[{\"logo_path\":\"/hO4tZhtSJ7VrVnJusimkY3MltSx.png\",\"provider_id\":2623,\"provider_name\":\"Artiflix\",\"display_priority\":33}]},\"SN\":{\"link\":\"https://www.themoviedb.org/movie/123-the-lord-of-the-rings/watch?locale=SN\",\"flatrate\":[{\"logo_path\":\"/hO4tZhtSJ7VrVnJusimkY3MltSx.png\",\"provider_id\":2623,\"provider_name\":\"Artiflix\",\"display_priority\":19}]},\"SV\":{\"link\":\"https://www.themoviedb.org/movie/123-the-lord-of-the-rings/watch?locale=SV\",\"flatrate\":[{\"logo_path\":\"/hO4tZhtSJ7VrVnJusimkY3MltSx.png\",\"provider_id\":2623,\"provider_name\":\"Artiflix\",\"display_priority\":38}]},\"TC\":{\"link\":\"https://www.themoviedb.org/movie/123-the-lord-of-the-rings/watch?locale=TC\",\"flatrate\":[{\"logo_path\":\"/hO4tZhtSJ7VrVnJusimkY3MltSx.png\",\"provider_id\":2623,\"provider_name\":\"Artiflix\",\"display_priority\":18}]},\"TD\":{\"link\":\"https://www.themoviedb.org/movie/123-the-lord-of-the-rings/watch?locale=TD\",\"flatrate\":[{\"logo_path\":\"/hO4tZhtSJ7VrVnJusimkY3MltSx.png\",\"provider_id\":2623,\"provider_name\":\"Artiflix\",\"display_priority\":11}]},\"TH\":{\"link\":\"https://www.themoviedb.org/movie/123-the-lord-of-the-rings/watch?locale=TH\",\"flatrate\":[{\"logo_path\":\"/hO4tZhtSJ7VrVnJusimkY3MltSx.png\",\"provider_id\":2623,\"provider_name\":\"Artiflix\",\"display_priority\":37}]},\"TN\":{\"link\":\"https://www.themoviedb.org/movie/123-the-lord-of-the-rings/watch?locale=TN\",\"flatrate\":[{\"logo_path\":\"/hO4tZhtSJ7VrVnJusimkY3MltSx.png\",\"provider_id\":2623,\"provider_name\":\"Artiflix\",\"display_priority\":34}]},\"TR\":{\"link\":\"https://www.themoviedb.org/movie/123-the-lord-of-the-rings/watch?locale=TR\",\"flatrate\":[{\"logo_path\":\"/hO4tZhtSJ7VrVnJusimkY3MltSx.png\",\"provider_id\":2623,\"provider_name\":\"Artiflix\",\"display_priority\":34}],\"buy\":[{\"logo_path\":\"/qdEGArH3lKfFnAtYXMkSYk5wxuG.png\",\"provider_id\":2,\"provider_name\":\"Apple
+        TV Store\",\"display_priority\":7}]},\"TT\":{\"link\":\"https://www.themoviedb.org/movie/123-the-lord-of-the-rings/watch?locale=TT\",\"flatrate\":[{\"logo_path\":\"/hO4tZhtSJ7VrVnJusimkY3MltSx.png\",\"provider_id\":2623,\"provider_name\":\"Artiflix\",\"display_priority\":20}]},\"TW\":{\"link\":\"https://www.themoviedb.org/movie/123-the-lord-of-the-rings/watch?locale=TW\",\"flatrate\":[{\"logo_path\":\"/hO4tZhtSJ7VrVnJusimkY3MltSx.png\",\"provider_id\":2623,\"provider_name\":\"Artiflix\",\"display_priority\":43}],\"buy\":[{\"logo_path\":\"/qdEGArH3lKfFnAtYXMkSYk5wxuG.png\",\"provider_id\":2,\"provider_name\":\"Apple
+        TV Store\",\"display_priority\":8}]},\"TZ\":{\"link\":\"https://www.themoviedb.org/movie/123-the-lord-of-the-rings/watch?locale=TZ\",\"buy\":[{\"logo_path\":\"/aZRENwYILujqs0RVOZutTh0BVGV.png\",\"provider_id\":3,\"provider_name\":\"Google
+        Play Movies\",\"display_priority\":16}],\"flatrate\":[{\"logo_path\":\"/hO4tZhtSJ7VrVnJusimkY3MltSx.png\",\"provider_id\":2623,\"provider_name\":\"Artiflix\",\"display_priority\":37}]},\"UA\":{\"link\":\"https://www.themoviedb.org/movie/123-the-lord-of-the-rings/watch?locale=UA\",\"buy\":[{\"logo_path\":\"/aZRENwYILujqs0RVOZutTh0BVGV.png\",\"provider_id\":3,\"provider_name\":\"Google
+        Play Movies\",\"display_priority\":3}],\"flatrate\":[{\"logo_path\":\"/hO4tZhtSJ7VrVnJusimkY3MltSx.png\",\"provider_id\":2623,\"provider_name\":\"Artiflix\",\"display_priority\":15}]},\"UG\":{\"link\":\"https://www.themoviedb.org/movie/123-the-lord-of-the-rings/watch?locale=UG\",\"flatrate\":[{\"logo_path\":\"/hO4tZhtSJ7VrVnJusimkY3MltSx.png\",\"provider_id\":2623,\"provider_name\":\"Artiflix\",\"display_priority\":22}]},\"US\":{\"link\":\"https://www.themoviedb.org/movie/123-the-lord-of-the-rings/watch?locale=US\",\"flatrate\":[{\"logo_path\":\"/hO4tZhtSJ7VrVnJusimkY3MltSx.png\",\"provider_id\":2623,\"provider_name\":\"Artiflix\",\"display_priority\":355}],\"buy\":[{\"logo_path\":\"/jn6TLbtaTZntTRX9UYucHJvpQx1.png\",\"provider_id\":10,\"provider_name\":\"Amazon
+        Video\",\"display_priority\":8},{\"logo_path\":\"/qdEGArH3lKfFnAtYXMkSYk5wxuG.png\",\"provider_id\":2,\"provider_name\":\"Apple
+        TV Store\",\"display_priority\":9},{\"logo_path\":\"/aZRENwYILujqs0RVOZutTh0BVGV.png\",\"provider_id\":3,\"provider_name\":\"Google
+        Play Movies\",\"display_priority\":20},{\"logo_path\":\"/5Maob4o5w8oZnNeYpCDyVFD3M7X.png\",\"provider_id\":192,\"provider_name\":\"YouTube\",\"display_priority\":21},{\"logo_path\":\"/wpOt6x0dRxTrIzuBosto4LGd7E9.png\",\"provider_id\":7,\"provider_name\":\"Fandango
+        At Home\",\"display_priority\":37}],\"rent\":[{\"logo_path\":\"/jn6TLbtaTZntTRX9UYucHJvpQx1.png\",\"provider_id\":10,\"provider_name\":\"Amazon
+        Video\",\"display_priority\":8},{\"logo_path\":\"/qdEGArH3lKfFnAtYXMkSYk5wxuG.png\",\"provider_id\":2,\"provider_name\":\"Apple
+        TV Store\",\"display_priority\":9},{\"logo_path\":\"/aZRENwYILujqs0RVOZutTh0BVGV.png\",\"provider_id\":3,\"provider_name\":\"Google
+        Play Movies\",\"display_priority\":20},{\"logo_path\":\"/5Maob4o5w8oZnNeYpCDyVFD3M7X.png\",\"provider_id\":192,\"provider_name\":\"YouTube\",\"display_priority\":21},{\"logo_path\":\"/wpOt6x0dRxTrIzuBosto4LGd7E9.png\",\"provider_id\":7,\"provider_name\":\"Fandango
+        At Home\",\"display_priority\":37}]},\"UY\":{\"link\":\"https://www.themoviedb.org/movie/123-the-lord-of-the-rings/watch?locale=UY\",\"flatrate\":[{\"logo_path\":\"/hO4tZhtSJ7VrVnJusimkY3MltSx.png\",\"provider_id\":2623,\"provider_name\":\"Artiflix\",\"display_priority\":38}]},\"VE\":{\"link\":\"https://www.themoviedb.org/movie/123-the-lord-of-the-rings/watch?locale=VE\",\"flatrate\":[{\"logo_path\":\"/hO4tZhtSJ7VrVnJusimkY3MltSx.png\",\"provider_id\":2623,\"provider_name\":\"Artiflix\",\"display_priority\":35}]},\"XK\":{\"link\":\"https://www.themoviedb.org/movie/123-the-lord-of-the-rings/watch?locale=XK\",\"flatrate\":[{\"logo_path\":\"/hO4tZhtSJ7VrVnJusimkY3MltSx.png\",\"provider_id\":2623,\"provider_name\":\"Artiflix\",\"display_priority\":12}]},\"YE\":{\"link\":\"https://www.themoviedb.org/movie/123-the-lord-of-the-rings/watch?locale=YE\",\"flatrate\":[{\"logo_path\":\"/hO4tZhtSJ7VrVnJusimkY3MltSx.png\",\"provider_id\":2623,\"provider_name\":\"Artiflix\",\"display_priority\":33}]},\"ZA\":{\"link\":\"https://www.themoviedb.org/movie/123-the-lord-of-the-rings/watch?locale=ZA\",\"flatrate\":[{\"logo_path\":\"/hO4tZhtSJ7VrVnJusimkY3MltSx.png\",\"provider_id\":2623,\"provider_name\":\"Artiflix\",\"display_priority\":34}],\"buy\":[{\"logo_path\":\"/qdEGArH3lKfFnAtYXMkSYk5wxuG.png\",\"provider_id\":2,\"provider_name\":\"Apple
+        TV Store\",\"display_priority\":4}]},\"ZM\":{\"link\":\"https://www.themoviedb.org/movie/123-the-lord-of-the-rings/watch?locale=ZM\",\"flatrate\":[{\"logo_path\":\"/hO4tZhtSJ7VrVnJusimkY3MltSx.png\",\"provider_id\":2623,\"provider_name\":\"Artiflix\",\"display_priority\":20}]},\"ZW\":{\"link\":\"https://www.themoviedb.org/movie/123-the-lord-of-the-rings/watch?locale=ZW\",\"flatrate\":[{\"logo_path\":\"/hO4tZhtSJ7VrVnJusimkY3MltSx.png\",\"provider_id\":2623,\"provider_name\":\"Artiflix\",\"display_priority\":11}],\"buy\":[{\"logo_path\":\"/aZRENwYILujqs0RVOZutTh0BVGV.png\",\"provider_id\":3,\"provider_name\":\"Google
+        Play Movies\",\"display_priority\":2}]}}},\"translations\":{\"translations\":[{\"iso_3166_1\":\"US\",\"iso_639_1\":\"en\",\"name\":\"English\",\"english_name\":\"English\",\"data\":{\"homepage\":\"\",\"overview\":\"Young
+        Hobbit Frodo Baggins is thrown into an amazing adventure when he's tasked
+        with destroying the One Ring, created by the dark lord Sauron. Frodo must
+        travel in a small fellowship of nine warriors and accomplices. But it won't
+        be an easy journey for the Fellowship of the Ring, on the ultimate quest to
+        rid Middle-earth of evil.\",\"runtime\":132,\"tagline\":\"Fantasy...beyond
+        your imagination.\",\"title\":\"\"}},{\"iso_3166_1\":\"DE\",\"iso_639_1\":\"de\",\"name\":\"Deutsch\",\"english_name\":\"German\",\"data\":{\"homepage\":\"\",\"overview\":\"Der
+        junge Hobbit Frodo Beutlin bekommt von Gandalf die Aufgabe, den Einen Ring
+        zu zerst\xF6ren, der die Macht des Dunklen Herrschers Sauron enth\xE4lt. Frodo
+        schlie\xDFt sich der Gemeinschaft des Rings an, zu der auch seine Freunde
+        Sam, Merry und Pippin, der Grenzg\xE4nger Aragorn, der Krieger Boromir, der
+        Elf Legolas, der Zwerg Gimli und Gandalf der Graue geh\xF6ren. Die Gemeinschaft
+        bricht nach Bruchtal auf, wird aber von den Schwarzen Reitern verfolgt. Sie
+        durchqueren die gef\xE4hrlichen Zwergenminen von Moria, treffen auf den undurchschaubaren
+        Gollum und k\xE4mpfen in der Schlacht von Helms Klamm.\",\"runtime\":132,\"tagline\":\"\",\"title\":\"Der
+        Herr der Ringe\"}},{\"iso_3166_1\":\"ES\",\"iso_639_1\":\"es\",\"name\":\"Espa\xF1ol\",\"english_name\":\"Spanish\",\"data\":{\"homepage\":\"\",\"overview\":\"Adaptaci\xF3n
+        en dibujos animados de la extraordinaria novela de Tolkien, centrada en la
+        primera mitad de la trilog\xEDa: \\\"The Fellowhip of the Ring\\\" y la primera
+        parte de \\\"The Two Towers\\\". En la Tierra Media, desde las verdes praderas
+        de la Comarca, Frodo Bols\xF3n, sobrino de Bilbo Bols\xF3n, se embarca en
+        una larga y peligrosa aventura para evitar que un anillo m\xE1gico que perteneci\xF3
+        a su t\xEDo caiga ahora en poder del malvado Sauron, due\xF1o de Mordor.\",\"runtime\":135,\"tagline\":\"\",\"title\":\"El
+        Se\xF1or de los Anillos\"}},{\"iso_3166_1\":\"IT\",\"iso_639_1\":\"it\",\"name\":\"Italiano\",\"english_name\":\"Italian\",\"data\":{\"homepage\":\"http://ralphbakshi.com/films.php?film=thelordoftherings\",\"overview\":\"Ambiziosa
+        versione in animazione della saga (1954-55) di John Ronald Reuel Tolkien.
+        Giovane hobbit della Terra di Mezzo deve gettare nel fuoco della montagna
+        l'anello malefico del Signore delle Tenebre. Mille difficolt\xE0 lo attendono.\",\"runtime\":132,\"tagline\":\"Un'avventura
+        al di l\xE0 della tua immaginazione.\",\"title\":\"Il Signore degli Anelli\"}},{\"iso_3166_1\":\"FR\",\"iso_639_1\":\"fr\",\"name\":\"Fran\xE7ais\",\"english_name\":\"French\",\"data\":{\"homepage\":\"\",\"overview\":\"Dans
+        les Terres du Milieu, l'Anneau unique forg\xE9 par Sauron le mal\xE9fique
+        pour dominer les hommes, les elfes et les nains est tomb\xE9 par inadvertance
+        dans les mains de Frodon, paisible hobbit. Ce n'est qu'une question de temps
+        avant que les sinistres Cavaliers Noirs, les Servants de l'Anneau, retrouvent
+        sa trace. Sous la direction de Gandalf le magicien, une exp\xE9dition est
+        alors mont\xE9e avec pour mission une t\xE2che quasi-impossible : d\xE9truire
+        l'Anneau, en le jetant dans le feu de la Montagne du Destin, au coeur du territoire
+        de l'ennemi...\",\"runtime\":0,\"tagline\":\"\",\"title\":\"Le Seigneur des
+        anneaux\"}},{\"iso_3166_1\":\"SE\",\"iso_639_1\":\"sv\",\"name\":\"svenska\",\"english_name\":\"Swedish\",\"data\":{\"homepage\":\"\",\"overview\":\"Det
+        magiska och sp\xE4nnande \xE4ventyret fr\xE5n J.R.R. Tolkiens f\xE5r riktigt
+        liv, i denna f\xE4ngslande klassiska ber\xE4ttelse om landet Midg\xE5rd, och
+        de sm\xE5 hoberna, hj\xE4ltar och trollkarlar som ska skydda det. N\xE4r en
+        farlig och kraftfull ring kommer i h\xE4nderna p\xE5 hoben Frodo startar ett
+        hissnade \xE4ventyr. F\xF6lj med och tr\xE4ffa trollkarlen Gandalf, \xE4lvor,
+        dv\xE4rgar och krigare n\xE4r det startar sin kamp att f\xF6rsvara Midg\xE5rd
+        som h\xE4xm\xE4staren vill f\xF6rst\xF6ra landet. Med alla dessa otroliga
+        figurer och \xE4ventyr kommer Sagan om ringen att f\xF6rtrolla hela familjen.\",\"runtime\":133,\"tagline\":\"\",\"title\":\"Sagan
+        om ringen\"}},{\"iso_3166_1\":\"NL\",\"iso_639_1\":\"nl\",\"name\":\"Nederlands\",\"english_name\":\"Dutch\",\"data\":{\"homepage\":\"\",\"overview\":\"Een
+        groep reizigers van verschillende rassen probeert met de hulp van een magische
+        ring de slechte Sauron en zijn legers te verslaan, die uit is op de macht
+        over het gehele Middle Earth. Gebaseerd op \\\"The Hobbit\\\" en de \\\"Lord
+        of the Rings\\\"-trilogie van J.R.R. Tolkien.\",\"runtime\":132,\"tagline\":\"\",\"title\":\"\"}},{\"iso_3166_1\":\"CZ\",\"iso_639_1\":\"cs\",\"name\":\"\u010Cesk\xFD\",\"english_name\":\"Czech\",\"data\":{\"homepage\":\"\",\"overview\":\"Mlad\xFD
+        hobit Frodo Pytl\xEDk dostane od Gandalfa, p\u0159\xEDtele jeho str\xFDce
+        Bilba Pytl\xEDka, n\xE1ro\u010Dn\xFD \xFAkol zni\u010Dit magick\xFD Jeden
+        prsten, v n\u011Bm\u017E se skr\xFDv\xE1 moc Temn\xE9ho p\xE1na Saurona, kterou
+        m\u016F\u017Ee ovl\xE1dnout celou St\u0159edozem a v\u0161echny zotro\u010Dit.
+        \ Frodo bude muset spolu se sv\xFDmi spole\u010Dn\xEDky prok\xE1zat, \u017Ee
+        moc p\u0159\xE1telstv\xED a odvahy dok\xE1\u017Ee \xFAsp\u011B\u0161n\u011B
+        \u010Delit i t\u011Bm nejni\u010Div\u011Bj\u0161\xEDm sil\xE1m temnoty.\",\"runtime\":132,\"tagline\":\"\",\"title\":\"P\xE1n
+        prsten\u016F\"}},{\"iso_3166_1\":\"RU\",\"iso_639_1\":\"ru\",\"name\":\"P\u0443\u0441\u0441\u043A\u0438\u0439\",\"english_name\":\"Russian\",\"data\":{\"homepage\":\"\",\"overview\":\"\u0425\u0440\u043E\u043D\u0438\u043A\u0430
+        \u0412\u0435\u043B\u0438\u043A\u043E\u0439 \u0432\u043E\u0439\u043D\u044B
+        \u0437\u0430 \u041A\u043E\u043B\u044C\u0446\u043E, \u0434\u043B\u0438\u0432\u0448\u0435\u0439\u0441\u044F
+        \u043D\u0435 \u043E\u0434\u043D\u0443 \u0442\u044B\u0441\u044F\u0447\u0443
+        \u043B\u0435\u0442. \u0422\u043E\u0442, \u043A\u0442\u043E \u0432\u043B\u0430\u0434\u0435\u043B
+        \u041A\u043E\u043B\u044C\u0446\u043E\u043C, \u043F\u043E\u043B\u0443\u0447\u0430\u043B
+        \u0432\u043B\u0430\u0441\u0442\u044C \u043D\u0430\u0434 \u0432\u0441\u0435\u043C\u0438
+        \u0436\u0438\u0432\u044B\u043C\u0438 \u0442\u0432\u0430\u0440\u044F\u043C\u0438,
+        \u043D\u043E \u0431\u044B\u043B \u043E\u0431\u044F\u0437\u0430\u043D \u0441\u043B\u0443\u0436\u0438\u0442\u044C
+        \u0437\u043B\u0443. \u0425\u043E\u0431\u0431\u0438\u0442 \u0424\u0440\u043E\u0434\u043E
+        \u043F\u0440\u0438\u0437\u0432\u0430\u043D \u0443\u043D\u0438\u0447\u0442\u043E\u0436\u0438\u0442\u044C
+        \u041A\u043E\u043B\u044C\u0446\u043E. \u041E\u043D \u043E\u0442\u043F\u0440\u0430\u0432\u0438\u043B\u0441\u044F
+        \u0437\u0430 \u043D\u0438\u043C \u0432 \u041C\u043E\u0440\u0434\u043E\u0440
+        \u0438 \u043D\u0430 \u043E\u0433\u043D\u0435\u043D\u043D\u0443\u044E \u0413\u043E\u0440\u0443
+        \u0421\u0443\u0434\u044C\u0431\u044B \u0432\u043C\u0435\u0441\u0442\u0435
+        \u0441 \u0441\u043E\u044E\u0437\u043D\u0438\u043A\u0430\u043C\u0438 - \u044D\u043B\u044C\u0444\u0430\u043C\u0438,
+        \u0433\u043D\u043E\u043C\u0430\u043C\u0438, \u043B\u044E\u0434\u044C\u043C\u0438
+        \u0438 \u0445\u043E\u0431\u0431\u0438\u0442\u0430\u043C\u0438.\",\"runtime\":132,\"tagline\":\"\xAB\u0417\u0430
+        \u043F\u0440\u0435\u0434\u0435\u043B\u0430\u043C\u0438 \u0432\u0430\u0448\u0435\u0433\u043E
+        \u0432\u043E\u043E\u0431\u0440\u0430\u0436\u0435\u043D\u0438\u044F\xBB\",\"title\":\"\u0412\u043B\u0430\u0441\u0442\u0435\u043B\u0438\u043D
+        \u043A\u043E\u043B\u0435\u0446\"}},{\"iso_3166_1\":\"HU\",\"iso_639_1\":\"hu\",\"name\":\"Magyar\",\"english_name\":\"Hungarian\",\"data\":{\"homepage\":\"\",\"overview\":\"J.R.R.
+        Tolkien ma m\xE1r klasszikus fantasy-reg\xE9ny\xE9nek 1978-as rajzfilmv\xE1ltozat\xE1ban
+        egy vesz\xE9lyes \xE9s var\xE1zser\u0151vel b\xEDr\xF3 gy\u0171r\u0171 ker\xFCl
+        egy k\xF6z\xE9pf\xF6ldei hobbithoz, Frod\xF3hoz, aki csak Gandalf var\xE1zsl\xF3t\xF3l
+        \xE9rtes\xFCl arr\xF3l, hogy a n\xE1la lev\u0151 gy\u0171r\u0171 a gonosz
+        kez\xE9be jutva a j\xF3s\xE1g teljes pusztul\xE1s\xE1t okozhatja. Ez\xE9rt
+        Frodo a var\xE1zsl\xF3 tan\xE1cs\xE1nak engedelmeskedve felkerekedik, hogy
+        megsemmis\xEDtse a gy\u0171r\u0171t. Ezzel kezdet\xE9t veszi Frod\xF3 hihetetlen
+        kalandjainak sora, amelyre elk\xEDs\xE9rik a t\xFCnd\xE9k, a t\xF6rp\xF6k,
+        \xE9s a lovagok is, hogy k\xF6z\xF6s er\u0151vel \xF3vj\xE1k meg f\xF6ldj\xFCket
+        a gonosz fenyeget\xE9seit\u0151l.\",\"runtime\":0,\"tagline\":\"\",\"title\":\"A
+        Gy\u0171r\u0171k Ura\"}},{\"iso_3166_1\":\"IL\",\"iso_639_1\":\"he\",\"name\":\"\u05E2\u05B4\u05D1\u05B0\u05E8\u05B4\u05D9\u05EA\",\"english_name\":\"Hebrew\",\"data\":{\"homepage\":\"\",\"overview\":\"\u05DE\u05E1\u05E2\u05DD
+        \u05E9\u05DC \u05D7\u05D1\u05D5\u05E8\u05EA \u05D0\u05D7\u05D5\u05D5\u05EA
+        \u05D4\u05D8\u05D1\u05E2\u05EA \u05D1\u05E8\u05D0\u05E9\u05D5\u05EA \u05D4\u05D4\u05D5\u05D1\u05D9\u05D8
+        \u05E4\u05E8\u05D5\u05D3\u05D5 \u05DC\u05D4\u05E9\u05DE\u05D9\u05D3 \u05D0\u05EA
+        \u05D4-\\\"\u05D8\u05D1\u05E2\u05EA \u05D4\u05D0\u05D7\u05EA\\\" \u05D5\u05D0\u05D9\u05EA\u05D4
+        \u05D0\u05EA \u05D0\u05D3\u05D5\u05DF \u05D4\u05D0\u05D5\u05E4\u05DC \u05E1\u05D0\u05D5\u05E8\u05D5\u05DF.\",\"runtime\":0,\"tagline\":\"\",\"title\":\"\u05E9\u05E8
+        \u05D4\u05D8\u05D1\u05E2\u05D5\u05EA\"}},{\"iso_3166_1\":\"DK\",\"iso_639_1\":\"da\",\"name\":\"Dansk\",\"english_name\":\"Danish\",\"data\":{\"homepage\":\"\",\"overview\":\"Fjernt
+        fra alverdens ondskab bor de sm\xE5 hobitter. De elsker god mad, fester og
+        ro og orden. Men m\xF8rke kr\xE6fter lurer mod \xF8st. Den onde fyrste Sauron
+        samler sine troppe og planl\xE6gger at underl\xE6gge sig s\xE5vel hobitter
+        som mennesker, dv\xE6rge og elvere. Det eneste han mangler er en magisk ring
+        til n\xE6rmest tilf\xE6ldigt kommer i hobitten Frodos besiddelse. Det bliver
+        nu Frodos opgave at drage ind i hjertet af fjendeland for der at tilintetg\xF8re
+        den farlige ring i flammerne ved Mount Doom. Men Sauron har andre planer og
+        det bliver en farefuld f\xE6rd fuld af eventyr og r\xE6dsel for Frodo og hans
+        f\xF8lgesvende. Filmen d\xE6kker f\xF8rste og halvdelen af andet bind af Tolkiens
+        fantastiske fort\xE6lling.\",\"runtime\":0,\"tagline\":\"\",\"title\":\"Ringenes
+        herre\"}},{\"iso_3166_1\":\"PT\",\"iso_639_1\":\"pt\",\"name\":\"Portugu\xEAs\",\"english_name\":\"Portuguese\",\"data\":{\"homepage\":\"\",\"overview\":\"Aventura
+        m\xE1gica do cl\xE1ssico de fantasia de J.R.R. Tolkien ganha vida neste brilhante
+        conto animado da encantada terra Middle Earth, e de um bravo bando de gnomos,
+        her\xF3is e feiticeiros que se decidem a proteg\xEA-la! Quando um perigoso
+        e poderoso Anel m\xE1gico cai nas suas m\xE3os, um pequeno gnomo chamado Frodo
+        v\xEA-se envolvido numa gigantesca aventura! Agora, junta-te a ele, ao poderoso
+        m\xE1gico Gandalf e a um corajoso bando de duendes, an\xF5es e guerreiros,
+        quando eles se decidem a defender a sua terra encantada do malvado feiticeiro
+        que a quer destruir. Passado numa m\xEDstica era de magia, monstros e her\xF3is
+        inveros\xEDmeis em incr\xEDveis jornadas, O Senhor dos An\xE9is vai enfeiti\xE7ar
+        toda a sua fam\xEDlia!\",\"runtime\":133,\"tagline\":\"\",\"title\":\"O Senhor
+        dos An\xE9is\"}},{\"iso_3166_1\":\"PL\",\"iso_639_1\":\"pl\",\"name\":\"Polski\",\"english_name\":\"Polish\",\"data\":{\"homepage\":\"\",\"overview\":\"Frodo
+        Baggins z o\u015Bmioma towarzyszami wyrusza do Mordoru, gdzie ma zniszczy\u0107
+        Jedyny Pier\u015Bcie\u0144. Od powodzenia misji zale\u017C\u0105 losy ca\u0142ego
+        \u015Ar\xF3dziemia.\",\"runtime\":0,\"tagline\":\"\",\"title\":\"W\u0142adca
+        Pier\u015Bcieni\"}},{\"iso_3166_1\":\"FI\",\"iso_639_1\":\"fi\",\"name\":\"suomi\",\"english_name\":\"Finnish\",\"data\":{\"homepage\":\"\",\"overview\":\"Taru
+        sormusten herrasta on J.R.R. Tolkienin maailmankuulu, taianomainen satu hobiteista,
+        haltijoista, k\xE4\xE4pi\xF6ist\xE4 ja Mustasta Lordista. Hobittien sankarilla
+        Frodo Reppulilla on hallussaan sormus, joka antaa haltijalleen vallan hallita
+        kaikkia el\xE4vi\xE4 olentoja.Mutta koska sormus lopulta tuhoaa kantajansa,
+        l\xE4htee Frodo ihmisten, haltijoiden ja k\xE4\xE4pi\xF6iden saattamana matkalle
+        Mustan Lordin maahan heitt\xE4\xE4kseen sormuksen takaisin Tuomiovuorella
+        sijaitsevaan sulatusuuniin... L\xE4hde Frodon ja h\xE4nen yst\xE4viens\xE4
+        kanssa j\xE4nnitt\xE4v\xE4lle matkalle!\",\"runtime\":132,\"tagline\":\"\",\"title\":\"Taru
+        sormusten herrasta\"}},{\"iso_3166_1\":\"GR\",\"iso_639_1\":\"el\",\"name\":\"\u03B5\u03BB\u03BB\u03B7\u03BD\u03B9\u03BA\u03AC\",\"english_name\":\"Greek\",\"data\":{\"homepage\":\"\",\"overview\":\"\u038C\u03C4\u03B1\u03BD
+        \u03AD\u03BD\u03B1 \u03B5\u03C0\u03B9\u03BA\u03AF\u03BD\u03B4\u03C5\u03BD\u03BF,
+        \u03C3\u03BA\u03BF\u03C4\u03B5\u03B9\u03BD\u03CC \u03B4\u03B1\u03C7\u03C4\u03C5\u03BB\u03AF\u03B4\u03B9
+        \u03AD\u03C1\u03C7\u03B5\u03C4\u03B1\u03B9 \u03C3\u03C4\u03B7\u03BD \u03BA\u03B1\u03C4\u03BF\u03C7\u03AE
+        \u03C4\u03BF\u03C5, \u03BF \u03B3\u03B5\u03BD\u03BD\u03B1\u03AF\u03BF\u03C2
+        \u03A7\u03CC\u03BC\u03C0\u03B9\u03C4 \u03BC\u03B5 \u03C4\u03BF \u03CC\u03BD\u03BF\u03BC\u03B1
+        \u03A6\u03C1\u03CC\u03BD\u03C4\u03BF \u03BE\u03B5\u03BA\u03B9\u03BD\u03AC\u03B5\u03B9
+        \u03AD\u03BD\u03B1 \u03B5\u03C0\u03B9\u03BA\u03CC \u03C4\u03B1\u03BE\u03AF\u03B4\u03B9.
+        \u03A3\u03C4\u03B7\u03BD \u03B4\u03B9\u03B1\u03B4\u03C1\u03BF\u03BC\u03AE
+        \u03C4\u03BF\u03BD \u03C3\u03C5\u03BD\u03BF\u03B4\u03B5\u03CD\u03BF\u03C5\u03BD
+        \u03BF \u03C0\u03B1\u03BD\u03AF\u03C3\u03C7\u03C5\u03C1\u03BF\u03C2 \u039C\u03AC\u03B3\u03BF\u03C2
+        \u0393\u03BA\u03AC\u03BD\u03C4\u03B1\u03BB\u03C6 \u03BA\u03B1\u03B9 \u03B8\u03B1\u03C1\u03C1\u03B1\u03BB\u03AD\u03B1
+        \u03BE\u03C9\u03C4\u03B9\u03BA\u03AC \u03BA\u03B1\u03B9 \u03CC\u03BB\u03BF\u03B9
+        \u03BC\u03B1\u03B6\u03AF \u03C5\u03C0\u03B5\u03C1\u03B1\u03C3\u03C0\u03AF\u03B6\u03BF\u03BD\u03C4\u03B1\u03B9
+        \u03C4\u03B7\u03BD \u03C7\u03CE\u03C1\u03B1 \u03C4\u03BF\u03C5\u03C2 \u03B1\u03C0\u03CC
+        \u03C4\u03B7\u03BD \u03A3\u03BA\u03BF\u03C4\u03B5\u03B9\u03BD\u03AE \u0394\u03CD\u03BD\u03B1\u03BC\u03B7
+        \u03C0\u03BF\u03C5 \u03C0\u03C1\u03BF\u03C3\u03C0\u03B1\u03B8\u03B5\u03AF
+        \u03BD\u03B1 \u03C4\u03BF\u03C5\u03C2 \u03C5\u03C0\u03BF\u03C4\u03AC\u03BE\u03B5\u03B9.\",\"runtime\":0,\"tagline\":\"\u0388\u03BB\u03B1
+        \u03C3\u03C4\u03B7 \u039C\u03AD\u03C3\u03B7 \u0393\u03B7, \u03AD\u03BD\u03B1\u03BD
+        \u03BA\u03CC\u03C3\u03BC\u03BF \u03C0\u03AD\u03C1\u03B1 \u03B1\u03C0\u03CC
+        \u03C4\u03B1 \u03B1\u03C0\u03CE\u03C4\u03B5\u03C1\u03B1 \u03AC\u03BA\u03C1\u03B1
+        \u03C4\u03B7\u03C2 \u03C6\u03B1\u03BD\u03C4\u03B1\u03C3\u03AF\u03B1\u03C2
+        \u03C3\u03BF\u03C5.\",\"title\":\"\u039F \u0386\u03C1\u03C7\u03BF\u03BD\u03C4\u03B1\u03C2
+        \u03C4\u03C9\u03BD \u0394\u03B1\u03C7\u03C4\u03C5\u03BB\u03B9\u03B4\u03B9\u03CE\u03BD\"}},{\"iso_3166_1\":\"BR\",\"iso_639_1\":\"pt\",\"name\":\"Portugu\xEAs\",\"english_name\":\"Portuguese\",\"data\":{\"homepage\":\"\",\"overview\":\"Na
+        terra pac\xEDfica do Condado, um Hobbit chamado Frodo Bolseiro recebe do seu
+        tio um Anel m\xE1gico, capaz de decidir o futuro da Terra-M\xE9dia. Assim
+        Frodo ter\xE1 de embarcar numa jornada \xE9pica para destruir o Anel, antes
+        que o senhor do escuro Sauron possa recuperar-la.\",\"runtime\":132,\"tagline\":\"Fantasia...
+        al\xE9m da sua imagina\xE7\xE3o\",\"title\":\"O Senhor dos An\xE9is\"}},{\"iso_3166_1\":\"CN\",\"iso_639_1\":\"zh\",\"name\":\"\u666E\u901A\u8BDD\",\"english_name\":\"Mandarin\",\"data\":{\"homepage\":\"\",\"overview\":\"\u3000\u3000\u8FD9\u90E8\u5F71\u7247\u6539\u7F16\u81EA\u4E00\u90E8\u5168\u7403\u77E5\u540D\u7684\u5C0F\u8BF4\u300A\u6307\u73AF\u738B\u300B\uFF08The
+        Lord of the Rings\uFF09\u3002\u5B83\u51FA\u81EA\u540D\u4F5C\u5BB6J.R.R. Tolkien\u4E4B\u624B\uFF0C\u7531\u4E09\u4E2A\u5404\u81EA\u72EC\u7ACB\u800C\u53C8\u76F8\u4E92\u5173\u8054\u7684\u6545\u4E8B\u7EC4\u6210\u3002\u8FD9\u90E8\u5C0F\u8BF4\u81F3\u5C11\u5DF2\u67091\u4EBF5\u767E\u4E07\u4EBA\u901A\u8BFB\u8FC7\uFF0C\u800C\u6D4F\u89C8\u8FC7\u7684\u66F4\u662F\u4E0D\u8BA1\u5176\u6570\uFF0C\u53EF\u4EE5\u8BF4\u5B83\u662F\u8FD1100\u5E74\u6765\u5C11\u6709\u7684\u4E00\u90E8\u7ECF\u5178\u5DE8\u4F5C\u3002\u8FD1\u51E0\u5341\u5E74\u6765\uFF0C\u8FD9\u4E00\u6545\u4E8B\u66FE\u591A\u6B21\u88AB\u642C\u4E0A\u94F6\u5E55\u4F46\u5747\u672A\u83B7\u5F97\u8F83\u5927\u7684\u6210\u529F\uFF0C\u53EA\u67091979\u5E74\u62CD\u6444\u7684\u52A8\u753B\u7248\u624D\u83B7\u5F97\u4E86\u4E00\u70B9\u70B9\u597D\u8BC4\u3002\u8FD9\u90E8\u7247\u5B50\u4F5C\u4E3A70\u5E74\u4EE3\u7684\u52A8\u753B\u5927\u4F5C\uFF0C\u753B\u8D28\u7B97\u662F\u6BD4\u8F83\u4E0D\u9519\u4E86\u3002\u5176\u98CE\u683C\u4E0E\u8FEA\u65AF\u5C3C\u81EA\u662F\u5927\u4E0D\u76F8\u540C\uFF0C\u4F3C\u4E4E\u6709\u70B9\u4E2D\u56FD\u6C34\u58A8\u7684\u5F71\u5B50\u3002\\r
+        \u3000\u3000\u7F51\u4E0A\u5F71\u8BC4\u534F\u4F1A(OFCS)\u5F71\u53F2\u767E\u90E8\u52A8\u753B\u4F73\u7247\u4E4B90\",\"runtime\":0,\"tagline\":\"\",\"title\":\"\u6307\u73AF\u738B\u52A8\u753B\u7248\"}},{\"iso_3166_1\":\"SK\",\"iso_639_1\":\"sk\",\"name\":\"Sloven\u010Dina\",\"english_name\":\"Slovak\",\"data\":{\"homepage\":\"\",\"overview\":\"Mlad\xFD
+        hobit Frodo Bubl\xEDk dostane od Gandalfa, priate\u013Ea jeho str\xFDka Bilba
+        Bubl\xEDka, n\xE1ro\u010Dn\xFA \xFAloha zni\u010Di\u0165 magick\xFD prste\u0148,
+        v ktorom sa skr\xFDva moc Temn\xE9ho p\xE1na Saurona, a pomocou ktor\xE9ho
+        m\xF4\u017Ee ovl\xE1dnu\u0165 cel\xFA Stredozem a v\u0161etky zotro\u010Di\u0165.
+        Frodo bude musie\u0165 spolu so svojimi spolo\u010Dn\xEDkmi preuk\xE1za\u0165,
+        \u017Ee moc priate\u013Estva a odvahy dok\xE1\u017Ee \xFAspe\u0161ne \u010Deli\u0165
+        aj t\xFDm najni\u010Divej\u0161\xEDm sil\xE1m temnoty.\",\"runtime\":132,\"tagline\":\"\",\"title\":\"P\xE1n
+        prste\u0148ov\"}},{\"iso_3166_1\":\"BG\",\"iso_639_1\":\"bg\",\"name\":\"\u0431\u044A\u043B\u0433\u0430\u0440\u0441\u043A\u0438
+        \u0435\u0437\u0438\u043A\",\"english_name\":\"Bulgarian\",\"data\":{\"homepage\":\"\",\"overview\":\"\u041A\u043E\u0433\u0430\u0442\u043E
+        \u0432 \u0440\u044A\u0446\u0435\u0442\u0435 \u043C\u0443 \u043F\u043E\u043F\u0430\u0434\u0430
+        \u043E\u043F\u0430\u0441\u0435\u043D \u0438 \u0438\u0437\u043A\u043B\u044E\u0447\u0438\u0442\u0435\u043B\u043D\u043E
+        \u043C\u043E\u0433\u044A\u0449 \u0432\u044A\u043B\u0448\u0435\u0431\u0435\u043D
+        \u043F\u0440\u044A\u0441\u0442\u0435\u043D, \u0445\u043E\u0431\u0438\u0442\u044A\u0442
+        \u0424\u0440\u043E\u0434\u043E \u0441\u0435 \u0432\u043F\u0443\u0441\u043A\u0430
+        \u0432 \u043D\u0430\u0439-\u0433\u043E\u043B\u044F\u043C\u043E\u0442\u043E
+        \u043F\u0440\u0438\u043A\u043B\u044E\u0447\u0435\u043D\u0438\u0435 \u043D\u0430
+        \u0436\u0438\u0432\u043E\u0442\u0430 \u0441\u0438. \u041A\u044A\u043C \u043D\u0435\u0433\u043E
+        \u0441\u0435 \u043F\u0440\u0438\u0441\u044A\u0435\u0434\u0438\u043D\u044F\u0432\u0430\u0442
+        \u043C\u043E\u0433\u044A\u0449\u0438\u044F\u0442 \u0432\u044A\u043B\u0448\u0435\u0431\u043D\u0438\u043A
+        \u0413\u0430\u043D\u0434\u0430\u043B\u0444 \u0438 \u043D\u044F\u043A\u043E\u043B\u043A\u043E
+        \u0431\u0435\u0437\u0441\u0442\u0440\u0430\u0448\u043D\u0438 \u0435\u043B\u0444\u0438,
+        \u0434\u0436\u0443\u0434\u0436\u0435\u0442\u0430 \u0438 \u0432\u043E\u0438\u043D\u0438,
+        \u043A\u043E\u0438\u0442\u043E \u0442\u0440\u044F\u0431\u0432\u0430 \u0434\u0430
+        \u043F\u0440\u0435\u0434\u043F\u0430\u0437\u044F\u0442 \u0441\u0432\u043E\u044F\u0442\u0430
+        \u0432\u044A\u043B\u0448\u0435\u0431\u043D\u0430 \u0441\u0442\u0440\u0430\u043D\u0430
+        \u043E\u0442 \u0437\u043B\u0438\u044F \u043C\u0430\u0433\u044C\u043E\u0441\u043D\u0438\u043A,
+        \u0437\u0430\u0440\u0435\u043A\u044A\u043B \u0441\u0435 \u0434\u0430 \u044F
+        \u043F\u043E\u0433\u0443\u0431\u0438.\",\"runtime\":128,\"tagline\":\"\u0424\u0430\u043D\u0442\u0430\u0437\u0438\u044F...
+        \u043E\u0442\u0432\u044A\u0434 \u0432\u044A\u043E\u0431\u0440\u0430\u0436\u0435\u043D\u0438\u0435\u0442\u043E.\",\"title\":\"\u0412\u043B\u0430\u0441\u0442\u0435\u043B\u0438\u043D\u044A\u0442
+        \u043D\u0430 \u043F\u0440\u044A\u0441\u0442\u0435\u043D\u0438\u0442\u0435\"}},{\"iso_3166_1\":\"KR\",\"iso_639_1\":\"ko\",\"name\":\"\uD55C\uAD6D\uC5B4/\uC870\uC120\uB9D0\",\"english_name\":\"Korean\",\"data\":{\"homepage\":\"\",\"overview\":\"\uD638\uBE57
+        \uC678\uC5D0 \uB9C8\uBC95\uC0AC, \uC694\uC815, \uB09C\uC7C1\uC774, \uC778\uAC04\uC744
+        \uBE44\uB86F\uD574 \uAC01\uC885 \uAD34\uBB3C\uACFC \uC2E0\uBE44\uD55C \uC120\uC778\uB4E4\uC774
+        \uB4F1\uC7A5\uD55C\uB2E4. \uD638\uBE57\uC740 60\u223C120\u339D\uC815\uB3C4\uC758
+        \uC791\uC740 \uBAB8\uC9D1\uC5D0 \uB178\uB780\uC0C9, \uB179\uC0C9 \uC637\uC744
+        \uC990\uACA8 \uC785\uACE0 \uB9DE\uB2E5\uB728\uB9AC\uACE0 \uC2F6\uC9C0 \uC54A\uC740
+        \uC0C1\uB300\uAC00 \uBB34\uB9AC\uB97C \uC9C0\uC5B4 \uC811\uADFC\uD558\uBA74
+        \uC2E0\uC18D\uD558\uAC8C \uC18C\uB9AC \uC5C6\uC774 \uC0AC\uB77C\uC9C0\uB294
+        \uAE30\uC220\uC744 \uAC16\uACE0 \uC788\uB294 \uBE44\uBC94\uD55C \uC885\uC871\uC774\uB2E4.
+        \uC774\uC57C\uAE30\uB294 \uD638\uBE57\uC871\uC758 \uBD80\uC790\uC778 \uBE4C\uBCF4\uC758
+        111\uBC88\uC9F8 \uC0DD\uC77C\uB85C\uBD80\uD130 \uC2DC\uC791\uD55C\uB2E4\",\"runtime\":0,\"tagline\":\"\",\"title\":\"\uB85C\uB4DC
+        \uC624\uBE0C \uB9C1\uC2A4\"}},{\"iso_3166_1\":\"NO\",\"iso_639_1\":\"no\",\"name\":\"Norsk\",\"english_name\":\"Norwegian\",\"data\":{\"homepage\":\"\",\"overview\":\"Animasjonsfilm
+        basert p\xE5 Tolkiens fantasib\xF8ker Hobbitten og Ringenes herre. Hobbitene
+        dras inn i kampen om herskerringen for \xE5 f\xE5 slutt p\xE5 Saurons makt
+        over Midtg\xE5rd. Dettte er en adapsjon av f\xF8rste halvdel av J.R.R. Tolkiens
+        Ringenes herre.\",\"runtime\":0,\"tagline\":\"\",\"title\":\"\"}},{\"iso_3166_1\":\"IR\",\"iso_639_1\":\"fa\",\"name\":\"\u0641\u0627\u0631\u0633\u06CC\",\"english_name\":\"Persian\",\"data\":{\"homepage\":\"\",\"overview\":\"\u06CC\u0627\u0631\u0627\u0646
+        \u062D\u0644\u0642\u0647 \u0628\u0627 \u0647\u0645 \u0645\u062A\u062D\u062F
+        \u0634\u062F\u0647 \u0648 \u0633\u0641\u0631\u06CC \u0631\u0627 \u0628\u0631\u0627\u06CC
+        \u0646\u0627\u0628\u0648\u062F\u06CC \u062D\u0644\u0642\u0647 \u0622\u063A\u0627\u0632
+        \u0645\u06CC\u200C\u06A9\u0646\u0646\u062F\u060C \u062A\u0627 \u0633\u0631\u0632\u0645\u06CC\u0646
+        \u0645\u06CC\u0627\u0646\u0647 \u0631\u0627 \u0627\u0632 \u0686\u0646\u06AF\u0627\u0644
+        \u0633\u0627\u0631\u0648\u0646 \u0646\u062C\u0627\u062A \u062F\u0647\u0646\u062F\u2026\",\"runtime\":0,\"tagline\":\"\",\"title\":\"\u0627\u0631\u0628\u0627\u0628
+        \u062D\u0644\u0642\u0647\u200C\u0647\u0627\"}},{\"iso_3166_1\":\"UA\",\"iso_639_1\":\"uk\",\"name\":\"\u0423\u043A\u0440\u0430\u0457\u043D\u0441\u044C\u043A\u0438\u0439\",\"english_name\":\"Ukrainian\",\"data\":{\"homepage\":\"\",\"overview\":\"\u041F\u043E\u0434\u0456\u0457
+        \u0432\u0456\u0434\u0431\u0443\u0432\u0430\u044E\u0442\u044C\u0441\u044F \u0432
+        \u0421\u0435\u0440\u0435\u0434\u0437\u0435\u043C\u2019\u0457, \u0443 \u043D\u044C\u043E\u043C\u0443
+        \u0439\u0434\u0435\u0442\u044C\u0441\u044F \u043F\u0440\u043E \u0433\u0440\u0443\u043F\u0443
+        \u0437 \u043B\u044E\u0434\u0435\u0439, \u0435\u043B\u044C\u0444\u0456\u0432,
+        \u0433\u043D\u043E\u043C\u0456\u0432, \u0433\u043E\u0431\u0431\u0456\u0442\u0456\u0432
+        \u0456 \u043C\u0430\u0433\u0430, \u044F\u043A\u0438\u0439 \u043E\u0431\u2019\u0454\u0434\u043D\u0430\u0432
+        \u0457\u0445. \u0423 \u043D\u0438\u0445 \u043E\u0434\u043D\u0430 \u043C\u0435\u0442\u0430
+        \u2014 \u0437\u043D\u0438\u0449\u0438\u0442\u0438 \u041F\u0435\u0440\u0441\u0442\u0435\u043D\u044C
+        \u0412\u043B\u0430\u0434\u0438, \u044F\u043A\u0438\u0439 \u0431\u0443\u0432
+        \u0441\u0442\u0432\u043E\u0440\u0435\u043D\u0438\u0439 \u0442\u0435\u043C\u043D\u0438\u043C
+        \u0432\u043E\u043B\u043E\u0434\u0430\u0440\u0435\u043C \u0421\u0430\u0443\u0440\u043E\u043D\u043E\u043C,
+        \u0456 \u0432\u043F\u0435\u0432\u043D\u0438\u0442\u0438\u0441\u044C, \u0449\u043E
+        \u043F\u0435\u0440\u0441\u0442\u0435\u043D\u044C \u0431\u0456\u043B\u044C\u0448\u0435
+        \u043D\u0456\u043A\u043E\u043B\u0438 \u043D\u0435 \u0432\u043E\u0437\u0437\u2019\u0454\u0434\u043D\u0430\u0454\u0442\u044C\u0441\u044F
+        \u0437\u0456 \u0441\u0432\u043E\u0457\u043C \u0412\u043E\u043B\u043E\u0434\u0430\u0440\u0435\u043C.\",\"runtime\":132,\"tagline\":\"\",\"title\":\"\u0412\u043E\u043B\u043E\u0434\u0430\u0440
+        \u043F\u0435\u0440\u0441\u043D\u0456\u0432\"}},{\"iso_3166_1\":\"MX\",\"iso_639_1\":\"es\",\"name\":\"Espa\xF1ol\",\"english_name\":\"Spanish\",\"data\":{\"homepage\":\"\",\"overview\":\"En
+        la Tierra Media, desde las verdes praderas de la Comarca, Frodo Bols\xF3n,
+        sobrino de Bilbo Bols\xF3n, se embarca en una larga y peligrosa aventura para
+        evitar que un anillo m\xE1gico que perteneci\xF3 a su t\xEDo caiga ahora en
+        poder del malvado Sauron, Se\xF1or de Mordor, quien pretende usar su poder
+        para someter a todos los pueblos libres. Adaptaci\xF3n animada de la extraordinaria
+        novela de Tolkien. Se centra en \\\"La comunidad del anillo\\\" y casi toda
+        la historia de \\\"Las dos torres\\\".\",\"runtime\":0,\"tagline\":\"\",\"title\":\"El
+        Se\xF1or de los Anillos\"}},{\"iso_3166_1\":\"JP\",\"iso_639_1\":\"ja\",\"name\":\"\u65E5\u672C\u8A9E\",\"english_name\":\"Japanese\",\"data\":{\"homepage\":\"\",\"overview\":\"\u7F8E\u3057\u3044\u7DD1\u306B\u5305\u307E\u308C\u305F\u5C0F\u3055\u306A\u6751\u3002\u3053\u306E\u6751\u306B\u4F4F\u3080\u30DB\u30D3\u30C3\u30C8\u65CF\u306E\u30D5\u30ED\u30C9\u306F\u3001\u81EA\u5206\u304C\u6301\u3064\u6307\u8F2A\u304C\u5168\u5B87\u5B99\u3092\u6EC5\u307C\u3059\u307B\u3069\u306E\u9B54\u529B\u3092\u6301\u3064\u3068\u77E5\u308A\u3001\u3053\u306E\u6307\u8F2A\u3092\u5C01\u5370\u3059\u308B\u305F\u3081\u3001\u4EF2\u9593\u3068\u3068\u3082\u306B\u9065\u304B\u5F7C\u65B9\u306E\u706B\u5C71\u3092\u76EE\u6307\u3057\u5192\u967A\u306E\u65C5\u306B\u51FA\u767A\u3059\u308B\u3002\u9B54\u6CD5\u4F7F\u3044\u30AC\u30F3\u30C0\u30EB\u30D5\u3084\u5996\u7CBE\u30A8\u30EB\u30D5\u306E\u529B\u3092\u501F\u308A\u306A\u304C\u3089\u65C5\u3092\u7D9A\u3051\u308B\u30D5\u30ED\u30C9\u3060\u3063\u305F\u304C\u3001\u6307\u8F2A\u3092\u72D9\u3046\u51A5\u738B\u30B5\u30A6\u30ED\u30F3\u306E\u8FFD\u6483\u306A\u3069\u5E7E\u591A\u306E\u5371\u967A\u304C\u8972\u3044\u304B\u304B\u308B!\",\"runtime\":133,\"tagline\":\"\",\"title\":\"\u6307\u8F2A\u7269\u8A9E\"}},{\"iso_3166_1\":\"CA\",\"iso_639_1\":\"fr\",\"name\":\"Fran\xE7ais\",\"english_name\":\"French\",\"data\":{\"homepage\":\"\",\"overview\":\"Dans
+        les Terres du Milieu, l'Anneau unique forg\xE9 par Sauron le mal\xE9fique
+        pour dominer les hommes, les elfes et les nains est tomb\xE9 par inadvertance
+        dans les mains de Frodon, paisible hobbit. Ce n'est qu'une question de temps
+        avant que les sinistres Cavaliers Noirs, les Servants de l'Anneau, retrouvent
+        sa trace. Sous la direction de Gandalf le magicien, une exp\xE9dition est
+        alors mont\xE9e avec pour mission une t\xE2che quasi-impossible : d\xE9truire
+        l'Anneau, en le jetant dans le feu de la Montagne du Destin, au coeur du territoire
+        de l'ennemi...\",\"runtime\":132,\"tagline\":\"Fantaisie... au-del\xE0 de
+        votre imagination\",\"title\":\"Le Seigneur des Anneaux\"}},{\"iso_3166_1\":\"HR\",\"iso_639_1\":\"hr\",\"name\":\"Hrvatski\",\"english_name\":\"Croatian\",\"data\":{\"homepage\":\"\",\"overview\":\"Na
+        rasko\u0161noj zabavi proslave svog 111. ro\u0111endana u njihovom selu u
+        pokrajini Shire, hobit Bilbo Baggins (glas N. Birda) svom ne\u0107aku Frodu
+        (glas C. Guarda) povjeri prsten te napusti mjesto. Zbunjenom Frodu mudri \u010Darobnjak
+        Gandalf (glas W. Squirea) ubrzo otkrije da je rije\u010D o izuzetno vrijednom
+        ali i opasnom prstenu izra\u0111enom u davno vrijeme. Prsten posjeduje iznimnu
+        snagu koja iz ljudi izvla\u010Di najgore osobine, koja mo\u017Ee poslu\u017Eiti
+        samo u zle svrhe te koja onog tko posjeduje prsten pretvara u pohlepnog egoista
+        i zlo\u010Dinca. Preostala dva prstena u vlasni\u0161tvu su vladara tame Saurona
+        koji stoluje u Mordoru i koji se uz pomo\u0107 svog ortaka, Gandalfova kolege
+        Sarumana (glas F. Kerra), \u017Eeli domo\u0107i i tre\u0107eg prstena i tako
+        zavladati Me\u0111uzemljem. Stoga Frodo, Gandalf i Frodova hobitska dru\u017Eina
+        odlu\u010De krenuti na dug put te u planinama Mordora uni\u0161titi prsten.\",\"runtime\":0,\"tagline\":\"Animirana
+        adaptacija prvog i polovice drugog romana trilogije \\\"Gospodar prstenova\\\".\",\"title\":\"Gospodar
+        prstenova\"}},{\"iso_3166_1\":\"ES\",\"iso_639_1\":\"ca\",\"name\":\"Catal\xE0\",\"english_name\":\"Catalan\",\"data\":{\"homepage\":\"\",\"overview\":\"Adaptaci\xF3
+        en dibuixos animats de l'extraordin\xE0ria novel\xB7la de Tolkien, centrada
+        a la primera meitat de la trilogia: \\\"The Fellowship of the Ring\\\" i la
+        primera part de \\\"The Two Towers\\\". A la Terra Mitja, des de les verdes
+        praderies de la Comarca, Frodo Bols\xF3n, nebot de Bilbo Bols\xF3n, s'embarca
+        en una llarga i perillosa aventura per evitar que un anell m\xE0gic que va
+        pert\xE0nyer al seu oncle caigui ara en poder del malvat Sauron, propietari
+        de Mordor.\",\"runtime\":0,\"tagline\":\"\",\"title\":\"El Senyor dels Anells\"}},{\"iso_3166_1\":\"TR\",\"iso_639_1\":\"tr\",\"name\":\"T\xFCrk\xE7e\",\"english_name\":\"Turkish\",\"data\":{\"homepage\":\"\",\"overview\":\"Frodo
+        olarak bilinen gen\xE7 bir Hobbit, Karanl\u0131k Lord Sauron taraf\u0131ndan
+        yarat\u0131lan Tek Y\xFCz\xFCk'\xFC yok etme g\xF6revine atand\u0131\u011F\u0131nda
+        inan\u0131lmaz bir maceraya at\u0131ld\u0131. Gandelf, Aragorn ve Boromir
+        dahil olmak \xFCzere \xFC\xE7 sava\u015F\xE7\u0131 ile g\xF6revlendirildi.
+        Ama Y\xFCz\xFCk Karde\u015Fli\u011Fi i\xE7in kolay bir yolculuk olmayacak.\",\"runtime\":132,\"tagline\":\"\",\"title\":\"Y\xFCz\xFCklerin
+        Efendisi\"}},{\"iso_3166_1\":\"VN\",\"iso_639_1\":\"vi\",\"name\":\"Ti\u1EBFng
+        Vi\u1EC7t\",\"english_name\":\"Vietnamese\",\"data\":{\"homepage\":\"\",\"overview\":\"\",\"runtime\":0,\"tagline\":\"\",\"title\":\"Ch\xFAa
+        T\u1EC3 C\u1EE7a Nh\u1EEFng Chi\u1EBFc Nh\u1EABn\"}},{\"iso_3166_1\":\"TH\",\"iso_639_1\":\"th\",\"name\":\"\u0E20\u0E32\u0E29\u0E32\u0E44\u0E17\u0E22\",\"english_name\":\"Thai\",\"data\":{\"homepage\":\"\",\"overview\":\"\u0E01\u0E25\u0E38\u0E48\u0E21\u0E1E\u0E31\u0E19\u0E18\u0E21\u0E34\u0E15\u0E23\u0E41\u0E2B\u0E48\u0E07\u0E41\u0E2B\u0E27\u0E19\u0E2D\u0E2D\u0E01\u0E40\u0E14\u0E34\u0E19\u0E17\u0E32\u0E07\u0E40\u0E1E\u0E37\u0E48\u0E2D\u0E17\u0E33\u0E25\u0E32\u0E22\u0E41\u0E2B\u0E27\u0E19\u0E40\u0E2D\u0E01\u0E41\u0E25\u0E30\u0E22\u0E38\u0E15\u0E34\u0E01\u0E32\u0E23\u0E04\u0E23\u0E2D\u0E07\u0E23\u0E32\u0E0A\u0E22\u0E4C\u0E02\u0E2D\u0E07\u0E0B\u0E32\u0E23\u0E2D\u0E19\u0E40\u0E2B\u0E19\u0E37\u0E2D\u0E21\u0E34\u0E14\u0E40\u0E14\u0E34\u0E25\u0E40\u0E2D\u0E34\u0E23\u0E4C\u0E18\",\"runtime\":0,\"tagline\":\"\",\"title\":\"\u0E28\u0E36\u0E01\u0E0A\u0E34\u0E07\u0E41\u0E2B\u0E27\u0E19\u0E27\u0E34\u0E40\u0E28\u0E29\"}},{\"iso_3166_1\":\"HK\",\"iso_639_1\":\"zh\",\"name\":\"\u666E\u901A\u8BDD\",\"english_name\":\"Mandarin\",\"data\":{\"homepage\":\"\",\"overview\":\"\u9019\u90E8\u5F71\u7247\u6539\u7DE8\u81EA\u4E00\u90E8\u5168\u7403\u77E5\u540D\u7684\u5C0F\u8AAC\u300A\u9B54\u6212\u300B\uFF08The
+        Lord of the Rings\uFF09\u3002\u5B83\u51FA\u81EA\u540D\u4F5C\u5BB6 J.R. R.Tolkien
+        \u4E4B\u624B\uFF0C\u7531\u4E09\u500B\u5404\u81EA\u7368\u7ACB\u800C\u53C8\u76F8\u4E92\u95DC\u806F\u7684\u6545\u4E8B\u7D44\u6210\u3002\u9019\u90E8\u5C0F\u8AAC\u81F3\u5C11\u5DF2\u6709
+        1 \u5104 5 \u767E\u842C\u4EBA\u901A\u8B80\u904E\uFF0C\u800C\u700F\u89BD\u904E\u7684\u66F4\u662F\u4E0D\u8A08\u5176\u6578\uFF0C\u53EF\u4EE5\u8AAC\u5B83\u662F\u8FD1
+        100 \u5E74\u4F86\u5C11\u6709\u7684\u4E00\u90E8\u7D93\u5178\u9245\u4F5C\u3002\u8FD1\u5E7E\u5341\u5E74\u4F86\uFF0C\u9019\u4E00\u6545\u4E8B\u66FE\u591A\u6B21\u88AB\u642C\u4E0A\u9280\u5E55\u4F46\u5747\u672A\u7372\u5F97\u8F03\u5927\u7684\u6210\u529F\uFF0C\u53EA\u6709
+        1979 \u5E74\u62CD\u651D\u7684\u52D5\u756B\u7248\u624D\u7372\u5F97\u4E86\u4E00\u9EDE\u9EDE\u597D\u8A55\u3002\u9019\u90E8\u7247\u5B50\u4F5C\u70BA
+        70 \u5E74\u4EE3\u7684\u52D5\u756B\u5927\u4F5C\uFF0C\u756B\u8CEA\u7B97\u662F\u6BD4\u8F03\u4E0D\u932F\u4E86\u3002\u5176\u98A8\u683C\u8207\u8FEA\u65AF\u5C3C\u81EA\u662F\u5927\u4E0D\u76F8\u540C\uFF0C\u4F3C\u4E4E\u6709\u9EDE\u4E2D\u570B\u6C34\u58A8\u7684\u5F71\u5B50\u3002\\r
+        \u7DB2\u4E0A\u5F71\u8A55\u5354\u6703 (OFCS) \u5F71\u53F2\u767E\u90E8\u52D5\u756B\u4F73\u7247\u4E4B
+        90\",\"runtime\":0,\"tagline\":\"\",\"title\":\"\u6307\u74B0\u738B\u52D5\u756B\u7248\"}},{\"iso_3166_1\":\"SI\",\"iso_639_1\":\"sl\",\"name\":\"Sloven\u0161\u010Dina\",\"english_name\":\"Slovenian\",\"data\":{\"homepage\":\"\",\"overview\":\"Mladi
+        hobit Frodo Bogataj se znajde na osupljivi pustolov\u0161\u010Dini, ko ga
+        zadol\u017Eijo, da uni\u010Di Edini prstan, ki ga je ustvaril temni vladar
+        Sauron. Spremlja ga devet tovari\u0161ev, odlo\u010Denih, da bodo Srednji
+        svet oteli zla, vendar pot \u0161e zdale\u010D ne bo lahka.\",\"runtime\":0,\"tagline\":\"Fantazija,
+        kakr\u0161ne si ne morete zamisliti\",\"title\":\"Gospodar prstanov\"}}]}}"
+    headers:
+      Age:
+      - '11338'
+      Alt-Svc:
+      - h3=":443"; ma=86400
+      Cache-Control:
+      - public, max-age=23181
+      Connection:
+      - keep-alive
+      Content-Type:
+      - application/json;charset=utf-8
+      Date:
+      - Wed, 30 Sep 2026 19:30:20 GMT
+      ETag:
+      - W/"cb6bd11193f5430d5298d4a6990bb9de"
+      Server:
+      - openresty
+      Transfer-Encoding:
+      - chunked
+      Vary:
+      - accept-encoding
+      - Origin
+      Via:
+      - 1.1 8080d8bfc581f6befaaa7736f6d0003e.cloudfront.net (CloudFront)
+      X-Amz-Cf-Id:
+      - 2W0vVE1nGvFciuOsy3WpUrfUySdwMd9VjEftcmHPqL_zPPP8Pnoi-A==
+      X-Amz-Cf-Pop:
+      - DUS51-P2
+      X-Cache:
+      - Hit from cloudfront
+      X-Gateway-Cache-Status:
+      - MISS
+      content-length:
+      - '99481'
+      x-az:
+      - us-east-1a
+      x-task-id:
+      - bfd66c02117841bfb26e6259a77e1f1e
+    status:
+      code: 200
+      message: OK
+version: 1

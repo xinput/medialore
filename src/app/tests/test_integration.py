@@ -1,10 +1,13 @@
 import os
 from datetime import date
 
+import pytest
 from django.contrib.auth import get_user_model
 from django.contrib.staticfiles.testing import StaticLiveServerTestCase
 from django.utils import timezone
 from playwright.sync_api import expect, sync_playwright
+
+pytestmark = pytest.mark.browser
 
 
 class IntegrationTest(StaticLiveServerTestCase):

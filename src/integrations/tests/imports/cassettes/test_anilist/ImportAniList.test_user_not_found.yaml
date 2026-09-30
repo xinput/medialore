@@ -1,0 +1,79 @@
+interactions:
+- request:
+    body: '{"query": "\n        query ($userName: String){\n            anime: MediaListCollection(userName:
+      $userName, type: ANIME) {\n                lists {\n                    isCustomList\n                    entries
+      {\n                        media{\n                            title {\n                                userPreferred\n                            }\n                            coverImage
+      {\n                                large\n                            }\n                            idMal\n                            chapters\n                            episodes\n                        }\n                        status\n                        score(format:
+      POINT_10_DECIMAL)\n                        progress\n                        startedAt
+      {\n                            year\n                            month\n                            day\n                        }\n                        completedAt
+      {\n                            year\n                            month\n                            day\n                        }\n                        updatedAt\n                        repeat\n                        notes\n                    }\n                }\n            }\n            manga:
+      MediaListCollection(userName: $userName, type: MANGA) {\n                lists
+      {\n                    isCustomList\n                    entries {\n                        media{\n                            title
+      {\n                                userPreferred\n                            }\n                            coverImage
+      {\n                                large\n                            }\n                            idMal\n                        }\n                        status\n                        score(format:
+      POINT_10_DECIMAL)\n                        progress\n                        startedAt
+      {\n                            year\n                            month\n                            day\n                        }\n                        completedAt
+      {\n                            year\n                            month\n                            day\n                        }\n                        updatedAt\n                        repeat\n                        notes\n                    }\n                }\n            }\n        }\n        ",
+      "variables": {"userName": "fhdsufdsu"}}'
+    headers:
+      Accept:
+      - application/json
+      Accept-Encoding:
+      - gzip, deflate
+      Connection:
+      - keep-alive
+      Content-Length:
+      - '2384'
+      Content-Type:
+      - application/json
+      User-Agent:
+      - python-requests/2.33.1
+    method: POST
+    uri: https://graphql.anilist.co/
+  response:
+    body:
+      string: '{"errors":[{"message":"User not found","status":404,"locations":[{"line":3,"column":13}]},{"message":"User
+        not found","status":404,"locations":[{"line":37,"column":13}]}],"data":{"anime":null,"manga":null}}'
+    headers:
+      Access-Control-Allow-Headers:
+      - Authorization,Accept,DNT,X-CustomHeader,Keep-Alive,User-Agent,X-Requested-With,If-Modified-Since,Cache-Control,Content-Type,Content-Range,Range
+      Access-Control-Allow-Methods:
+      - GET, POST, OPTIONS
+      Access-Control-Allow-Origin:
+      - '*'
+      Access-Control-Expose-Headers:
+      - X-RateLimit-Limit, X-RateLimit-Remaining, X-RateLimit-Reset, Content-Length,
+        Content-Range
+      CF-RAY:
+      - a436b2767ba9f80d-DUS
+      Cache-Control:
+      - no-cache, private
+      Connection:
+      - keep-alive
+      Content-Type:
+      - application/json
+      Date:
+      - Wed, 30 Sep 2026 22:34:48 GMT
+      Nel:
+      - '{"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}'
+      Report-To:
+      - '{"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=msqgnByNynhfCZE7aBYl4jpMuvZrzoLKDaz9SN4zQXQ2%2FqButFdzZjXT5sXA8SXEWcjZHuUlNlA%2BjIJ07xBvtsKvcm5O0Q2UrtZVYypRAhgrKNZFInqCbEzTaptU3HL%2BmNSbYA%3D%3D"}]}'
+      Server:
+      - cloudflare
+      Set-Cookie:
+      - laravel_session=EGu4B1QyjXvoNMBjRgPHpwKFRxeWonldJCUbju07; expires=Thu, 01-Oct-2026
+        10:34:48 GMT; Max-Age=43200; path=/; httponly
+      Transfer-Encoding:
+      - chunked
+      X-RateLimit-Limit:
+      - '30'
+      X-RateLimit-Remaining:
+      - '29'
+      cf-cache-status:
+      - DYNAMIC
+      content-length:
+      - '206'
+    status:
+      code: 404
+      message: Not Found
+version: 1

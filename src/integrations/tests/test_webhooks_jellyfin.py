@@ -485,6 +485,7 @@ class JellyfinWebhookTests(TestCase):
         """
         mock_tv_with_seasons.return_value = {
             "title": "Test Show",
+            "title_en": "",
             "image": "http://example.com/image.jpg",
             "season/1": {
                 "image": "http://example.com/image.jpg",
