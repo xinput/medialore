@@ -5,6 +5,8 @@ from django.utils import timezone
 import app
 from app.models import MediaTypes, Sources, Status
 
+from .episodes import seconds_since_duplicate_play
+
 logger = logging.getLogger(__name__)
 
 
@@ -81,30 +83,22 @@ class AnimeEpisodeWebhookMixin:
         episode_item = related_season.get_episode_item(episode_number, season_metadata)
 
         now = timezone.now().replace(second=0, microsecond=0)
-        latest_episode = (
-            app.models.AnimeEpisode.objects.filter(
-                item=episode_item,
-                related_season=related_season,
-            )
-            .order_by("-end_date")
-            .first()
+        time_diff = seconds_since_duplicate_play(
+            app.models.AnimeEpisode,
+            episode_item,
+            related_season,
+            now,
         )
-
-        # check for duplicate episode records,
-        # sometimes webhooks are triggered multiple times #689
-        if latest_episode and latest_episode.end_date:
-            time_diff = abs((now - latest_episode.end_date).total_seconds())
-            threshold = 5
-            if time_diff < threshold:
-                logger.info(
-                    "Skipping duplicate anime episode record "
-                    "(time difference: %d seconds): %s S%02dE%02d",
-                    time_diff,
-                    season_metadata["title"],
-                    season_number,
-                    episode_number,
-                )
-                return
+        if time_diff is not None:
+            logger.info(
+                "Skipping duplicate anime episode record "
+                "(time difference: %d seconds): %s S%02dE%02d",
+                time_diff,
+                season_metadata["title"],
+                season_number,
+                episode_number,
+            )
+            return
 
         related_season.watch(episode_number, now)
         logger.info(

@@ -7,6 +7,8 @@ from app.models import MediaTypes, Sources, Status
 from app.providers import anime_mappings
 from app.providers import tvdb as tvdb_provider
 
+from .episodes import seconds_since_duplicate_play
+
 logger = logging.getLogger(__name__)
 
 
@@ -244,33 +246,22 @@ class TVWebhookMixin:
 
         if self._is_played(payload):
             now = timezone.now().replace(second=0, microsecond=0)
-            latest_episode = (
-                app.models.Episode.objects.filter(
-                    item=episode_item,
-                    related_season=season_instance,
-                )
-                .order_by("-end_date")
-                .first()
+            time_diff = seconds_since_duplicate_play(
+                app.models.Episode,
+                episode_item,
+                season_instance,
+                now,
             )
-
-            should_create = True
-            # check for duplicate episode records,
-            # sometimes webhooks are triggered multiple times #689
-            if latest_episode and latest_episode.end_date:
-                time_diff = abs((now - latest_episode.end_date).total_seconds())
-                threshold = 5
-                if time_diff < threshold:
-                    should_create = False
-                    logger.info(
-                        "Skipping duplicate episode record "
-                        "(time difference: %d seconds): %s S%02dE%02d",
-                        time_diff,
-                        tv_metadata["title"],
-                        season_number,
-                        episode_number,
-                    )
-
-            if should_create:
+            if time_diff is not None:
+                logger.info(
+                    "Skipping duplicate episode record "
+                    "(time difference: %d seconds): %s S%02dE%02d",
+                    time_diff,
+                    tv_metadata["title"],
+                    season_number,
+                    episode_number,
+                )
+            else:
                 app.models.Episode.objects.create(
                     item=episode_item,
                     related_season=season_instance,

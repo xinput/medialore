@@ -570,6 +570,49 @@ class JellyfinWebhookTests(TestCase):
             ).exists(),
         )
 
+    @patch("app.providers.tmdb.tv_with_seasons")
+    @patch("app.models.providers.services.get_media_metadata")
+    def test_duplicate_tv_play_within_5_seconds_is_skipped(
+        self,
+        mock_get_metadata,
+        mock_tv_with_seasons,
+    ):
+        """A second "played" webhook moments later doesn't record a second play."""
+        metadata = {
+            "title": "Test Show",
+            "title_en": "",
+            "image": "http://example.com/image.jpg",
+            "max_progress": 2,
+            "details": {"seasons": 1},
+            "related": {
+                "seasons": [
+                    {"season_number": 1, "image": "http://example.com/image.jpg"},
+                ],
+            },
+            "season/1": {
+                "image": "http://example.com/image.jpg",
+                "episodes": [{"episode_number": 1}, {"episode_number": 2}],
+            },
+        }
+        mock_tv_with_seasons.return_value = metadata
+        mock_get_metadata.return_value = metadata
+        payload = {
+            "Event": "Stop",
+            "Item": {"UserData": {"Played": True}},
+        }
+
+        processor = JellyfinWebhookProcessor()
+        processor._handle_tv_episode("126", 1, 1, payload, self.user)
+        processor._handle_tv_episode("126", 1, 1, payload, self.user)
+
+        self.assertEqual(
+            Episode.objects.filter(
+                related_season__user=self.user,
+                item__media_id="126",
+            ).count(),
+            1,
+        )
+
     @patch("app.providers.services.get_media_metadata")
     def test_rewatch_via_anime_webhook_does_not_refire_completion_toast(
         self,
