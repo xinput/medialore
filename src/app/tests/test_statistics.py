@@ -556,6 +556,19 @@ class StatisticsDateFilteringTests(TestCase):
         # Should include the spanning movie
         self.assertIn(spanning_item.id, movie_ids)
 
+    def test_date_range_keeps_anime_episode_prefetch(self):
+        """Date-filtered anime querysets read their date rollups without queries."""
+        start_date = datetime.datetime(2025, 2, 1, 0, 0, tzinfo=datetime.UTC)
+        end_date = datetime.datetime(2025, 2, 28, 0, 0, tzinfo=datetime.UTC)
+
+        user_media, _ = statistics.get_user_media(self.user, start_date, end_date)
+        anime_seasons = list(user_media[MediaTypes.ANIME_SEASON.value])
+        anime_series = list(user_media[MediaTypes.ANIME_SERIES.value])
+
+        with self.assertNumQueries(0):
+            for media in anime_seasons + anime_series:
+                _ = media.start_date, media.end_date
+
     def test_animeseries_episode_end_date_in_range_included(self):
         """AnimeSeries with a watched episode end_date inside the range is included."""
         start_date = datetime.datetime(2025, 2, 1, 0, 0, tzinfo=datetime.UTC)

@@ -82,7 +82,9 @@ def _get_property_dated_queryset(model, user, start_date, end_date, prefetch_fie
         for media in queryset
         if _media_in_date_range(media, start_date, end_date)
     ]
-    return model.objects.filter(id__in=matching_ids)
+    # Keep the prefetch: the date rollups read every episode, so dropping it
+    # costs a query per property access.
+    return queryset.filter(id__in=matching_ids)
 
 
 def get_user_media(user, start_date, end_date):

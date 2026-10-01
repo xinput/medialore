@@ -313,7 +313,8 @@
     </div>
 
     <!-- Media Timeline Section -->
-    <div class="bg-surface-raised rounded-lg p-6 max-w-[calc(100svw-4rem)]">
+    <div id="media-timeline"
+         class="bg-surface-raised rounded-lg p-6 max-w-[calc(100svw-4rem)]">
       <h2 class="text-xl font-semibold mb-6 md:mb-10">Media Timeline</h2>
 
       {% if timeline %}
@@ -385,6 +386,16 @@
             {% endfor %}
           </div>
         </div>
+        {% if timeline_has_more %}
+          <div class="flex justify-center mt-12">
+            <a href="{% querystring timeline="all" %}#media-timeline"
+               hx-get="{% querystring timeline="all" %}"
+               hx-select="#media-timeline"
+               hx-target="#media-timeline"
+               hx-swap="outerHTML"
+               class="px-4 py-2 rounded-md bg-accent text-on-accent hover:bg-accent-strong transition-colors">Load all</a>
+          </div>
+        {% endif %}
       {% else %}
         <div class="flex flex-col items-center justify-center py-16">
           <div class="bg-surface-input rounded-full p-4 w-16 h-16 mx-auto mb-4 flex items-center justify-center">

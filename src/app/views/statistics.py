@@ -11,6 +11,9 @@ from users.models import (
     DateFormatChoices,
 )
 
+# Months of the media timeline shown before the user asks for all of them
+TIMELINE_PREVIEW_MONTHS = 3
+
 
 @require_GET
 def statistics(request):
@@ -59,6 +62,12 @@ def statistics(request):
         status_distribution,
     )
     timeline = stats.get_timeline(user_media)
+    timeline_has_more = (
+        request.GET.get("timeline") != "all"
+        and len(timeline) > TIMELINE_PREVIEW_MONTHS
+    )
+    if timeline_has_more:
+        timeline = dict(list(timeline.items())[:TIMELINE_PREVIEW_MONTHS])
 
     activity_data = stats.get_activity_data(request.user, start_date, end_date)
 
@@ -73,6 +82,7 @@ def statistics(request):
         "status_distribution": status_distribution,
         "status_pie_chart_data": status_pie_chart_data,
         "timeline": timeline,
+        "timeline_has_more": timeline_has_more,
         "date_format_values": DateFormatChoices.values,
     }
 
