@@ -114,6 +114,9 @@ def home(request):
         context = {
             "media_list": media_list,
             "home_status": status_to_load,
+            # Home shows Planning as a horizontal rail; appended cards need
+            # the same fixed widths
+            "rail": status_to_load == Status.PLANNING.value,
         }
         return render(request, "app/components/home_grid.html", context)
 

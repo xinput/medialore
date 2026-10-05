@@ -37,7 +37,7 @@
     {% include "app/components/now_playing.html" with now_playing=now_playing %}
 
     {% for section in home_sections %}
-      {% include "app/components/home_section.html" with section=section %}
+      {% include "app/components/home_section.html" with section=section rail=True %}
     {% endfor %}
   </div>
 {% endblock content %}

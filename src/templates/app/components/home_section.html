@@ -14,11 +14,12 @@
   {% if section.media_list.items %}
     <div class="space-y-4">
       <div id="media-grid-{{ section.id }}"
-           class="{% if section.key == Status.IN_PROGRESS.value %}grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4{% else %}media-grid{% endif %}">
-        {% include "app/components/home_grid.html" with media_list=section.media_list home_status=section.key %}
+           class="{% if section.key == Status.IN_PROGRESS.value %}grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4{% elif rail %}no-scrollbar -mx-4 flex snap-x snap-mandatory scroll-px-4 gap-3 overflow-x-auto px-4 pb-1 lg:mx-0 lg:scroll-px-0 lg:px-0{% else %}media-grid{% endif %}">
+        {% include "app/components/home_grid.html" with media_list=section.media_list home_status=section.key rail=rail %}
       </div>
 
-      {% if section.media_list.total > items_limit %}
+      {# on Home the rail's "See all" link replaces the View all button #}
+      {% if section.media_list.total > items_limit and not rail or section.media_list.total > items_limit and not section.link_to_full_page %}
         <div id="load-more-area-{{ section.id }}" class="mt-5 flex justify-center">
           {% if section.link_to_full_page %}
             <a href="{% url 'recently_watched' %}" class="btn-secondary">View all ({{ section.media_list.total }})</a>

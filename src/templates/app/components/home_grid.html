@@ -3,16 +3,18 @@
 {% for media in media_list.items %}
   {% with recent_episode=media.last_watched_episode %}
     {% with instance_id=recent_episode.id|default:media.id %}
-      <article class="{% if home_status == Status.IN_PROGRESS.value %}card relative flex min-w-0 gap-3 p-3{% else %}group relative flex min-w-0 flex-col{% endif %}"
+      {# rail: Recently watched shows two episode stills per phone screen, Planning three posters #}
+      <article class="{% if home_status == Status.IN_PROGRESS.value %}card relative flex min-w-0 gap-3 p-3{% else %}group relative flex min-w-0 flex-col{% if rail %} shrink-0 snap-start{% if home_status == 'recently_watched' %} w-[44%] sm:w-64 lg:w-72{% else %} w-[29%] sm:w-36 lg:w-40{% endif %}{% endif %}{% endif %}"
                x-data="{ trackOpen: false, listsOpen: false, historyOpen: false, menuOpen: false }">
 
         {% if home_status == Status.IN_PROGRESS.value %}
           {# Continue card: poster left, progress controls right #}
           <a href="{{ media.item|media_url }}" class="w-16 shrink-0 self-start">
             <img alt="{{ media|display_title:request.user }}"
-                 class="lazyload aspect-2/3 w-full rounded-lg bg-surface-hover {% if media.item.image != IMG_NONE %}object-cover{% endif %}"
-                 data-src="{{ media.item.image }}"
-                 src="{{ IMG_NONE }}">
+                 class="aspect-2/3 w-full rounded-lg bg-surface-hover {% if media.item.image != IMG_NONE %}object-cover{% endif %}"
+                 src="{{ media.item.image|image_or_placeholder }}"
+                 loading="lazy"
+                 decoding="async">
           </a>
           <div class="flex min-w-0 flex-1 flex-col">
             <div class="flex items-start justify-between gap-2">
@@ -54,10 +56,26 @@
           {# Poster card: Recently watched and Planning #}
           <div class="relative">
             <a href="{{ media.item|media_url }}" class="block">
-              <img alt="{{ media|display_title:request.user }}"
-                   class="lazyload aspect-2/3 w-full rounded-xl bg-surface-hover {% if media.item.image != IMG_NONE %}object-cover{% endif %}"
-                   data-src="{{ media.item.image }}"
-                   src="{{ IMG_NONE }}">
+              {% if home_status == "recently_watched" and recent_episode and recent_episode.item.image != IMG_NONE %}
+                {# the last watched episode's still, so the episode is recognisable #}
+                <img alt="{{ recent_episode.item.title }}"
+                     class="aspect-video w-full rounded-xl bg-surface-hover object-cover"
+                     src="{{ recent_episode.item.image }}"
+                     loading="lazy"
+                     decoding="async">
+              {% elif home_status == "recently_watched" %}
+                <img alt="{{ media|display_title:request.user }}"
+                     class="aspect-video w-full rounded-xl bg-surface-hover {% if media.item.image != IMG_NONE %}object-cover object-[50%_25%]{% endif %}"
+                     src="{{ media.item.image|image_or_placeholder }}"
+                     loading="lazy"
+                     decoding="async">
+              {% else %}
+                <img alt="{{ media|display_title:request.user }}"
+                     class="aspect-2/3 w-full rounded-xl bg-surface-hover {% if media.item.image != IMG_NONE %}object-cover{% endif %}"
+                     src="{{ media.item.image|image_or_placeholder }}"
+                     loading="lazy"
+                     decoding="async">
+              {% endif %}
             </a>
 
             {% if media.next_event and not media.next_event.is_max_datetime %}
@@ -127,7 +145,7 @@
                 {% endcomment %}
                 {% with episode_title=media.last_watched_episode_title %}
                   <a href="{{ media.item|media_url }}"
-                     class="block truncate text-[13px] font-semibold text-primary hover:text-accent"
+                     class="line-clamp-2 block text-[13px] font-semibold leading-snug text-primary hover:text-accent"
                      title="S{{ media.item.season_number }}{{ media.item.media_type|short_unit }}{{ media.last_watched_episode_number }}{% if episode_title %} • {{ episode_title }}{% endif %}">
                     S{{ media.item.season_number }}{{ media.item.media_type|short_unit }}{{ media.last_watched_episode_number }}
                     {% if episode_title %}• {{ episode_title }}{% endif %}

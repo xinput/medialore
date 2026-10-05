@@ -1,5 +1,6 @@
 from unittest.mock import MagicMock, patch
 
+from django.conf import settings
 from django.contrib.auth import get_user_model
 from django.test import TestCase, override_settings
 from django.urls import reverse
@@ -748,3 +749,20 @@ class ReadablePluralTests(TestCase):
             app_tags.media_type_readable_plural(MediaTypes.ANIME.value),
             "Anime",
         )
+
+
+class ImageOrPlaceholderTests(TestCase):
+    """Tests for the image_or_placeholder filter."""
+
+    def test_missing_image_uses_local_placeholder(self):
+        """Test IMG_NONE and empty values map to the local placeholder file."""
+        for value in (settings.IMG_NONE, "", None):
+            with self.subTest(value=value):
+                self.assertTrue(
+                    app_tags.image_or_placeholder(value).endswith("img/no-image.svg"),
+                )
+
+    def test_real_image_is_kept(self):
+        """Test a real poster URL passes through unchanged."""
+        url = "https://image.tmdb.org/t/p/w500/poster.jpg"
+        self.assertEqual(app_tags.image_or_placeholder(url), url)

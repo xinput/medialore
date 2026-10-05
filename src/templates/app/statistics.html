@@ -342,9 +342,10 @@
                         <div class="shrink-0 order-0">
                           <a href="{{ media.item|media_url }}">
                             <img alt="{{ media.item|display_title:request.user }}"
-                                 class="lazyload w-16 h-24 rounded-md bg-surface-input {% if media.item.image != IMG_NONE %}object-cover{% endif %} hover:opacity-80 transition-opacity"
-                                 src="{{ IMG_NONE }}"
-                                 data-src="{{ media.item.image }}">
+                                 class="w-16 h-24 rounded-md bg-surface-input {% if media.item.image != IMG_NONE %}object-cover{% endif %} hover:opacity-80 transition-opacity"
+                                 src="{{ media.item.image|image_or_placeholder }}"
+                                 loading="lazy"
+                                 decoding="async">
                           </a>
                         </div>
                         <div class="flex-1 min-w-0">

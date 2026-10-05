@@ -6,9 +6,10 @@
     <div class="shrink-0 relative">
       <a href="{{ item|media_url }}">
         <img alt="{{ title }}"
-             class="lazyload w-16 h-24 object-cover rounded shadow-md bg-surface-input"
-             data-src="{{ item.image }}"
-             src="{{ IMG_NONE }}">
+             class="w-16 h-24 object-cover rounded shadow-md bg-surface-input"
+             src="{{ item.image|image_or_placeholder }}"
+             loading="lazy"
+             decoding="async">
       </a>
     </div>
 

@@ -5,9 +5,10 @@
      target="_blank"
      class="relative w-full flex-1">
     <img alt="{{ cast.name }}"
-         class="lazyload absolute inset-0 w-full h-full bg-surface-input transition-opacity duration-300 {% if cast.image != IMG_NONE %}object-cover{% endif %}"
-         src="{{ IMG_NONE }}"
-         data-src="{{ cast.image }}">
+         class="absolute inset-0 w-full h-full bg-surface-input transition-opacity duration-300 {% if cast.image != IMG_NONE %}object-cover{% endif %}"
+         src="{{ cast.image|image_or_placeholder }}"
+         loading="lazy"
+         decoding="async">
     <div class="absolute inset-0 bg-black/40 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-200">
       <div class="p-2.5 bg-accent text-on-accent rounded-full hover:bg-accent-strong hover:scale-110 transition-all duration-200"
            title="Open TMDB page for {{ cast.name }}">

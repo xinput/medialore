@@ -1,5 +1,6 @@
 from unittest.mock import patch
 
+from django.conf import settings
 from django.contrib.auth import get_user_model
 from django.test import TestCase
 from django.urls import reverse
@@ -866,6 +867,21 @@ class HomeViewTests(TestCase):
 
         self.assertContains(response, f'href="{reverse("recently_watched")}"')
         self.assertNotContains(response, "load_status=recently_watched")
+
+
+    def test_home_rails_and_no_remote_placeholder(self):
+        """Test Recently watched and Planning render as rails without IMG_NONE.
+
+        Images used to start with IMG_NONE (a TMDB-hosted file the browser
+        often cannot load) until lazysizes swapped in the real poster, so
+        every page change flashed broken-image icons.
+        """
+        response = self.client.get(reverse("home"))
+        content = response.content.decode()
+
+        self.assertIn("snap-x", content)
+        self.assertNotIn(f'src="{settings.IMG_NONE}"', content)
+        self.assertIn('loading="lazy"', content)
 
 
 class RecentlyWatchedPageViewTests(TestCase):

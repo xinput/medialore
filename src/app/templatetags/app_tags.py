@@ -3,6 +3,7 @@ from pathlib import Path
 
 from django import template
 from django.conf import settings
+from django.templatetags.static import static
 from django.urls import reverse
 from django.utils import formats, timezone
 from django.utils.dateparse import parse_date
@@ -322,6 +323,18 @@ def natural_day(datetime, user):
         return f"Tomorrow {formatted_time}"
 
     return f"{formatted_date} {formatted_time}"
+
+
+@register.filter
+def image_or_placeholder(url):
+    """Return the image URL, or the local placeholder for items without one.
+
+    IMG_NONE points at an image on TMDB's site, which the browser often
+    cannot load (it shows as a broken image), so use a local file instead.
+    """
+    if not url or url == settings.IMG_NONE:
+        return static("img/no-image.svg")
+    return url
 
 
 @register.filter

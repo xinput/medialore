@@ -5,9 +5,10 @@
   <div class="relative">
     <a href="{{ item|media_url }}" class="block">
       <img alt="{{ title }}"
-           class="lazyload w-full {% if from_grid %}aspect-2/3{% else %}aspect-2/3 sm:aspect-auto sm:h-48{% endif %} rounded-xl bg-surface-hover {% if item.image != IMG_NONE %}object-cover{% endif %}"
-           data-src="{{ item.image }}"
-           src="{{ IMG_NONE }}">
+           class="w-full {% if from_grid %}aspect-2/3{% else %}aspect-2/3 sm:aspect-auto sm:h-48{% endif %} rounded-xl bg-surface-hover {% if item.image != IMG_NONE %}object-cover{% endif %}"
+           src="{{ item.image|image_or_placeholder }}"
+           loading="lazy"
+           decoding="async">
     </a>
     {% with user=target_user|default:user %}
       <div class="pointer-events-none absolute inset-x-2 top-2 flex items-start justify-between gap-1">
