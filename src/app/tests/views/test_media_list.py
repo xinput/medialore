@@ -7,6 +7,7 @@ from django.urls import reverse
 from app.models import (
     Anime,
     AnimeSeries,
+    Game,
     Item,
     MediaTypes,
     Movie,
@@ -334,3 +335,39 @@ class MediaListViewTests(TestCase):
         self.assertEqual(response.status_code, 200)
         self.assertContains(response, "value: 'animeseries'")
         self.assertNotContains(response, "value: 'anime'")
+
+
+class MediaListUnitlessTypesTests(TestCase):
+    """Media types without a progress unit (TV, games) must still render."""
+
+    def setUp(self):
+        """Create a user with an in-progress game that has progress."""
+        self.credentials = {"username": "test", "password": "12345"}
+        self.user = get_user_model().objects.create_user(**self.credentials)
+        self.client.login(**self.credentials)
+        item = Item.objects.create(
+            media_id="1942",
+            source=Sources.MANUAL.value,
+            media_type=MediaTypes.GAME.value,
+            title="Unitless Game",
+            image="http://example.com/image.jpg",
+        )
+        Game.objects.create(
+            item=item,
+            user=self.user,
+            status=Status.IN_PROGRESS.value,
+            progress=120,
+        )
+
+    def test_in_progress_game_list_renders(self):
+        """Test the grid renders an in-progress card for a type with no unit.
+
+        The card's progress caption used long_unit, which raised KeyError
+        for TV and games and turned the whole library page into a 500.
+        """
+        response = self.client.get(
+            reverse("medialist", args=[self.user.username, MediaTypes.GAME.value]),
+        )
+
+        self.assertEqual(response.status_code, 200)
+        self.assertContains(response, "Unitless Game")

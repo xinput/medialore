@@ -202,16 +202,24 @@ def sample_search(media_type):
     return config.get_sample_search_url(media_type)
 
 
+def _unit_or_empty(media_type, *, short):
+    """Return the unit, or "" for types without one (TV, movies, games)."""
+    try:
+        return config.get_unit(media_type, short=short) or ""
+    except KeyError:
+        return ""
+
+
 @register.filter
 def short_unit(media_type):
     """Return the short unit for the media type."""
-    return config.get_unit(media_type, short=True)
+    return _unit_or_empty(media_type, short=True)
 
 
 @register.filter
 def long_unit(media_type):
     """Return the long unit for the media type."""
-    return config.get_unit(media_type, short=False)
+    return _unit_or_empty(media_type, short=False)
 
 
 @register.filter

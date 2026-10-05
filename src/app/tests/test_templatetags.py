@@ -705,3 +705,23 @@ class ReleaseDayTests(TestCase):
     def test_empty_value(self):
         """Test a missing date renders as an empty string."""
         self.assertEqual(app_tags.release_day(None), "")
+
+
+class UnitFilterTests(TestCase):
+    """Tests for the unit filters on media types without a unit."""
+
+    def test_types_without_unit_return_empty_string(self):
+        """Test TV, movies and games render no unit instead of raising."""
+        for media_type in (
+            MediaTypes.TV.value,
+            MediaTypes.MOVIE.value,
+            MediaTypes.GAME.value,
+        ):
+            with self.subTest(media_type=media_type):
+                self.assertEqual(app_tags.short_unit(media_type), "")
+                self.assertEqual(app_tags.long_unit(media_type), "")
+
+    def test_types_with_unit_keep_it(self):
+        """Test seasons still render their episode unit."""
+        self.assertEqual(app_tags.short_unit(MediaTypes.SEASON.value), "E")
+        self.assertEqual(app_tags.long_unit(MediaTypes.SEASON.value), "Episode")
