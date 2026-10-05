@@ -2,6 +2,7 @@ from datetime import UTC, datetime
 from pathlib import Path
 from unittest.mock import patch
 
+import requests
 from django.contrib.auth import get_user_model
 from django.test import TestCase
 from django.utils import timezone
@@ -126,6 +127,31 @@ class SeasonModel(TestCase):
             end_date=datetime(2023, 6, 2, 0, 0, tzinfo=UTC),
         )
         Episode.save_base(episode)
+
+    def test_next_episode_follows_progress(self):
+        """Test the next episode is the one after the last watched episode."""
+        self.episodes_metadata[2]["name"] = "The One with the Thumb"
+
+        self.assertEqual(
+            self.season.next_episode,
+            {"number": 3, "title": "The One with the Thumb"},
+        )
+
+    def test_next_episode_without_title(self):
+        """Test the number still shows when the provider has no episode name."""
+        self.assertEqual(self.season.next_episode, {"number": 3, "title": None})
+
+    def test_next_episode_none_after_last_episode(self):
+        """Test there is no next episode once the last one is watched."""
+        del self.episodes_metadata[2:]
+
+        self.assertIsNone(self.season.next_episode)
+
+    def test_next_episode_survives_provider_errors(self):
+        """Test a failing metadata call hides the line instead of failing Home."""
+        self.mock_get_metadata.side_effect = requests.exceptions.ConnectionError
+
+        self.assertIsNone(self.season.next_episode)
 
     def test_season_progress(self):
         """Test the progress property of the Season model."""

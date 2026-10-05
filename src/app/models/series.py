@@ -5,6 +5,7 @@ lives in SeriesMixin, SeasonMixin and EpisodeMixin.
 """
 
 import logging
+from functools import cached_property
 
 import requests
 from django.conf import settings
@@ -756,8 +757,16 @@ class SeasonMixin:
         """
         if episode is None:
             return None
+        season_metadata = self._season_metadata(episode.item.episode_number)
+        for ep in season_metadata.get("episodes", []):
+            if ep["episode_number"] == episode.item.episode_number:
+                return ep.get("name") or ep.get("title")
+        return None
+
+    def _season_metadata(self, episode_number=None):
+        """Return the provider's (cached) season metadata, or {} on failure."""
         try:
-            season_metadata = providers.services.get_media_metadata(
+            return providers.services.get_media_metadata(
                 self.item.media_type,
                 self.item.media_id,
                 self.item.source,
@@ -768,17 +777,42 @@ class SeasonMixin:
             providers.services.ProviderAPIError,
         ):
             logger.warning(
-                "Failed to fetch episode title for %s S%sE%s",
+                "Failed to fetch season metadata for %s S%sE%s",
                 self.item.title,
                 self.item.season_number,
-                episode.item.episode_number,
+                episode_number,
                 exc_info=True,
             )
+            return {}
+
+    @cached_property
+    def next_episode(self):
+        """Return {"number", "title"} of the episode after the current one.
+
+        Shown on the Home "Continue" card. Uses the first episode in the
+        provider's list after the current progress, so gaps in numbering
+        are handled. None when the season is not in progress, the provider
+        lists no further episode, or the metadata cannot be loaded.
+        """
+        if self.status != Status.IN_PROGRESS.value:
             return None
-        for ep in season_metadata.get("episodes", []):
-            if ep["episode_number"] == episode.item.episode_number:
-                return ep.get("name") or ep.get("title")
-        return None
+        current = self.progress
+        upcoming = sorted(
+            (
+                ep
+                for ep in self._season_metadata().get("episodes", [])
+                if ep.get("episode_number") is not None
+                and ep["episode_number"] > current
+            ),
+            key=lambda ep: ep["episode_number"],
+        )
+        if not upcoming:
+            return None
+        episode = upcoming[0]
+        return {
+            "number": episode["episode_number"],
+            "title": episode.get("name") or episode.get("title") or None,
+        }
 
     @property
     def start_date(self):
