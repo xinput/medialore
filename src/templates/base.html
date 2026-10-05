@@ -252,6 +252,9 @@
                   <a href="{{ search_url }}"
                      class="grid h-11 w-11 place-items-center rounded-xl border border-border text-secondary"
                      aria-label="Search">{% include "app/icons/magnifying-glass.svg" with classes="w-5 h-5" %}</a>
+                {% elif not user.is_authenticated %}
+                  <a href="{% url 'account_login' %}?next={{ request.path|urlencode }}"
+                     class="btn-secondary">Sign in</a>
                 {% endif %}
               </header>
             {% endblock mobile_topbar %}

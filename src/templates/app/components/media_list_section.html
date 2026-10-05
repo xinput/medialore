@@ -23,11 +23,11 @@
     <input type="hidden" name="layout" x-model="layout">
   </form>
 
-  <div class="flex flex-col md:flex-row gap-4 mb-6">
+  <div class="mb-5 flex flex-col gap-3 md:flex-row md:items-center">
     <!-- Search -->
     <div class="relative grow">
       <input placeholder="Search {{ media_type_plural }} in {% if target_user != request.user %}{{ target_user.username }}'s {% else %}your {% endif %}list..."
-             class="w-full py-2 pl-10 pr-4 bg-surface-input rounded-md text-primary focus:outline-none focus:ring-2 focus:ring-accent appearance-none"
+             class="h-11 w-full appearance-none rounded-[10px] border border-border bg-surface-raised pl-10 pr-4 text-primary placeholder-faint focus:border-accent focus:outline-none md:h-10"
              type="text"
              x-model="search"
              hx-get="{% url 'medialist' target_user.username media_type %}"
@@ -35,58 +35,25 @@
              {% if media_list %} hx-target="{{ layout_class }}" {% else %} hx-target="#empty_list_{{ media_type }}" {% endif %}
              hx-include="#filter-form-{{ media_type }}"
              hx-indicator="#search-indicator-{{ media_type }}">
-      {% include "app/icons/magnifying-glass.svg" with classes="w-6 h-6 absolute left-3 top-1/2 transform -translate-y-1/2 text-muted" %}
+      {% include "app/icons/magnifying-glass.svg" with classes="w-[18px] h-[18px] absolute left-3 top-1/2 transform -translate-y-1/2 text-faint" %}
       <div id="search-indicator-{{ media_type }}"
            class="htmx-indicator absolute right-3 top-1/2 transform -translate-y-1/2">
         <div class="animate-spin rounded-full h-4 w-4 border-b-2 border-accent"></div>
       </div>
     </div>
 
-    <div class="flex gap-2 flex-wrap">
-      <!-- Filter by Status -->
-      <div class="relative" x-data="{ open: false }">
-        <button class="flex items-center px-4 py-2 bg-surface-input rounded-md hover:bg-surface-hover transition-colors cursor-pointer"
-                @click="open = !open"
-                type="button">
-          {% include "app/icons/funnel.svg" with classes="w-4 h-4 mr-2" %}
-          <span x-text="statusLabels[status] || status"></span>
-          {% include "app/icons/chevron-down.svg" with classes="w-4 h-4 ml-2" %}
-        </button>
-
-        <div class="absolute z-10 mt-2 py-1 w-48 bg-surface-input rounded-md shadow-lg overflow-hidden border border-border"
-             x-cloak
-             x-show="open"
-             @click.outside="open = false"
-             x-transition:enter="transition ease-out duration-100"
-             x-transition:enter-start="transform opacity-0 scale-95"
-             x-transition:enter-end="transform opacity-100 scale-100"
-             x-transition:leave="transition ease-in duration-75"
-             x-transition:leave-start="transform opacity-100 scale-100"
-             x-transition:leave-end="transform opacity-0 scale-95">
-          {% for value, label in status_choices %}
-            <button hx-get="{% url 'medialist' target_user.username media_type %}"
-                    {% if media_list %} hx-target="{{ layout_class }}" {% else %} hx-target="#empty_list_{{ media_type }}" {% endif %}
-                    hx-include="#filter-form-{{ media_type }}"
-                    hx-indicator="#loading-indicator-{{ media_type }}"
-                    class="block w-full px-4 py-2 text-left text-sm transition-colors cursor-pointer"
-                    :class="status === '{{ value }}' ? 'bg-accent text-on-accent font-medium' : 'text-secondary hover:bg-surface-hover hover:text-primary'"
-                    @click="status = '{{ value }}'; open = false"
-                    type="button">{{ label }}</button>
-          {% endfor %}
-        </div>
-      </div>
-
+    <div class="flex flex-wrap gap-2">
       <!-- Sort by -->
       <div class="relative" x-data="{ open: false }">
-        <button class="flex items-center px-4 py-2 bg-surface-input rounded-md hover:bg-surface-hover transition-colors cursor-pointer"
+        <button class="btn-secondary h-11 md:h-10"
                 @click="open = !open"
                 type="button">
-          {% include "app/icons/arrows-up-down.svg" with classes="w-4 h-4 mr-2" %}
+          {% include "app/icons/arrows-up-down.svg" with classes="w-4 h-4" %}
           <span x-text="sortLabels[sort] || sort"></span>
-          {% include "app/icons/chevron-down.svg" with classes="w-4 h-4 ml-2" %}
+          {% include "app/icons/chevron-down.svg" with classes="w-4 h-4 text-muted" %}
         </button>
 
-        <div class="absolute z-10 mt-2 py-1 w-48 bg-surface-input rounded-md shadow-lg overflow-hidden border border-border"
+        <div class="absolute right-0 z-10 mt-2 w-52 overflow-hidden rounded-xl border border-border bg-surface-raised py-1 shadow-xl md:left-0 md:right-auto"
              x-cloak
              x-show="open"
              @click.outside="open = false"
@@ -102,7 +69,7 @@
                     hx-include="#filter-form-{{ media_type }}"
                     hx-indicator="#loading-indicator-{{ media_type }}"
                     class="block w-full px-4 py-2 text-left text-sm transition-colors cursor-pointer"
-                    :class="sort === '{{ value }}' ? 'bg-accent text-on-accent font-medium' : 'text-secondary hover:bg-surface-hover hover:text-primary'"
+                    :class="sort === '{{ value }}' ? 'bg-accent-soft text-accent font-semibold' : 'text-secondary hover:bg-surface-hover hover:text-primary'"
                     @click="sort = '{{ value }}'; open = false"
                     type="button">{{ label }}</button>
           {% endfor %}
@@ -110,24 +77,41 @@
       </div>
 
       <!-- Layout Toggle -->
-      <div class="flex rounded-md overflow-hidden border border-border">
+      <div class="segmented h-11 md:h-10" role="group" aria-label="Layout">
         <a :href="`{% url 'medialist' target_user.username media_type %}?${search ? 'search=' + search + '&' : ''}${status !== 'all' ? 'status=' + status + '&' : ''}${sort !== 'score' ? 'sort=' + sort + '&' : ''}layout=grid`"
-           class="p-2 cursor-pointer"
-           :class="layout === 'grid' ? 'bg-accent text-on-accent' : 'bg-surface-input hover:bg-surface-hover'"
+           class="grid cursor-pointer place-items-center !px-2"
+           :class="layout === 'grid' && 'is-active'"
            title="Grid View"
-           @click="layout = 'grid'">{% include "app/icons/four-square.svg" with classes="w-5 h-5" %}</a>
+           @click="layout = 'grid'">{% include "app/icons/four-square.svg" with classes="w-[18px] h-[18px]" %}</a>
         <a :href="`{% url 'medialist' target_user.username media_type %}?${search ? 'search=' + search + '&' : ''}${status !== 'all' ? 'status=' + status + '&' : ''}${sort !== 'score' ? 'sort=' + sort + '&' : ''}layout=table`"
-           class="p-2 cursor-pointer"
-           :class="layout === 'table' ? 'bg-accent text-on-accent' : 'bg-surface-input hover:bg-surface-hover'"
+           class="grid cursor-pointer place-items-center !px-2"
+           :class="layout === 'table' && 'is-active'"
            title="Table View"
-           @click="layout = 'table'">{% include "app/icons/table.svg" with classes="w-5 h-5" %}</a>
+           @click="layout = 'table'">{% include "app/icons/table.svg" with classes="w-[18px] h-[18px]" %}</a>
       </div>
+    </div>
+  </div>
+
+  <!-- Filter by Status -->
+  <div class="-mx-4 mb-5 overflow-x-auto px-4 sm:mx-0 sm:px-0">
+    <div class="segmented" role="group" aria-label="Status">
+      {% for value, label in status_choices %}
+        <button hx-get="{% url 'medialist' target_user.username media_type %}"
+                {% if media_list %} hx-target="{{ layout_class }}" {% else %} hx-target="#empty_list_{{ media_type }}" {% endif %}
+                hx-include="#filter-form-{{ media_type }}"
+                hx-indicator="#loading-indicator-{{ media_type }}"
+                class="cursor-pointer"
+                :class="status === '{{ value }}' && 'is-active'"
+                :aria-pressed="(status === '{{ value }}').toString()"
+                @click="status = '{{ value }}'"
+                type="button">{{ label }}</button>
+      {% endfor %}
     </div>
   </div>
 
   {% if not media_list %}
     <div id="empty_list_{{ media_type }}"
-         class="flex flex-col items-center justify-center py-16 bg-surface-raised rounded-lg">
+         class="card flex flex-col items-center justify-center py-14">
       <div class="text-center max-w-md mx-auto p-6">
         <div class="bg-surface-input rounded-full p-4 w-16 h-16 mx-auto mb-4 flex items-center justify-center">
           {% include "app/icons/edit.svg" with classes="w-8 h-8 text-muted" %}
@@ -144,8 +128,8 @@
   {% elif current_layout == "grid" %}
     <div class="media-grid" id="media-grid-{{ media_type }}">{% include "app/components/media_grid_items.html" %}</div>
   {% else %}
-    <div class="bg-surface-raised p-4 rounded-lg overflow-hidden max-w-[calc(100svw-4rem)] overflow-x-scroll">
-      <table class="w-full bg-surface-raised">
+    <div class="card overflow-x-auto p-2 sm:p-4">
+      <table class="w-full min-w-[640px]">
         <thead class="text-left text-muted text-sm">
           <tr>
             <th class="p-2 w-15"></th>

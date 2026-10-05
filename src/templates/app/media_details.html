@@ -11,21 +11,29 @@
 {% endblock title %}
 
 {% block content %}
-  {# Top section #}
-  <div class="flex flex-col md:flex-row gap-8 md:gap-10 mb-12 md:mb-8">
-    <div class="w-full md:w-1/4 max-w-[250px] mx-auto md:mx-0">
+  {# Top section: hero with a blurred poster backdrop #}
+  <section class="relative isolate -mx-4 -mt-1 mb-10 overflow-hidden px-4 pt-6 pb-6 md:flex md:gap-10 lg:mx-0 lg:mt-0 lg:rounded-3xl lg:border lg:border-border lg:p-8">
+    {% if media.image != IMG_NONE %}
+      <img src="{{ media.image }}"
+           alt=""
+           aria-hidden="true"
+           class="absolute inset-0 -z-20 h-full w-full scale-125 object-cover opacity-40 blur-2xl">
+    {% endif %}
+    <div class="absolute inset-0 -z-10 bg-linear-to-b from-canvas/30 via-canvas/80 to-canvas lg:bg-linear-to-r lg:from-canvas/70 lg:via-canvas/85">
+    </div>
+    <div class="mx-auto mb-6 w-full max-w-[180px] md:mx-0 md:mb-0 md:w-1/4 md:max-w-[220px] md:shrink-0">
       <img alt="{{ media.title }}"
-           class="w-full rounded-lg shadow-lg bg-surface-raised object-cover"
+           class="w-full rounded-2xl bg-surface-raised object-cover shadow-2xl"
            src="{{ media.image }}">
 
       <div x-data="{ trackOpen: false }">
-        <button class="mt-4 p-3 rounded-lg w-full flex items-center text-white transition duration-300 cursor-pointer {% if user_medias %}bg-accent hover:bg-accent-strong{% else %}bg-surface-hover hover:bg-border{% endif %}"
+        <button class="mt-4 h-11 w-full {% if user_medias %}btn-primary{% else %}btn-secondary bg-surface-raised{% endif %}"
                 hx-get="{% media_view_url 'track_modal' media %}"
                 hx-vals='{"return_url": "{{ request.get_full_path|urlencode }}", "instance_id": "{{ current_instance.id }}"}'
                 hx-target="#{% component_id 'track' media current_instance.id %}"
                 hx-trigger="click"
                 @click="trackOpen = true">
-          <div class="flex-1 text-center font-medium">
+          <div>
             {% if user_medias %}
               {{ current_instance.status|media_status_readable }}
             {% else %}
@@ -33,8 +41,7 @@
             {% endif %}
           </div>
 
-          <div class="h-5 mx-2 border-l border-white/30"></div>
-          {% include "app/icons/edit.svg" with classes="w-5 h-5 shrink-0" %}
+          {% include "app/icons/edit.svg" with classes="w-4 h-4 shrink-0" %}
         </button>
 
         {# Track Modal #}
@@ -52,22 +59,24 @@
     </div>
 
     {# Media details #}
-    <div class="md:w-3/4">
+    <div class="min-w-0 md:flex-1">
+      <div class="eyebrow mb-1 text-center md:text-start">
+        {{ media.media_type|media_type_readable }} · {{ media.source|source_readable }}
+      </div>
       {% if media.media_type == MediaTypes.SEASON.value or media.media_type == MediaTypes.ANIME_SEASON.value %}
-        <h2 class="text-xl font-semibold cursor-pointer hover:text-accent transition-colors duration-200 mb-2 text-muted text-center md:text-start">
+        <h2 class="mb-1 text-center text-lg font-semibold text-muted transition-colors hover:text-accent md:text-start">
           <a href="{% url 'media_details' source=media.source media_type=media.media_type|parent_media_type media_id=media.media_id title=media.title|slug %}">{{ media.title }}</a>
         </h2>
 
         <div class="flex flex-col md:flex-row gap-y-4 md:gap-y-0 items-center justify-between mb-6">
-          <h1 class="text-3xl font-bold">{{ media.season_title }}</h1>
+          <h1 class="page-title lg:text-[40px]">{{ media.season_title }}</h1>
 
           {# Season dropdown #}
           <div class="relative"
                x-data="{ open: false }"
                @click.away="open = false"
                @keydown.escape.window="open = false">
-            <button @click="open = !open"
-                    class="flex items-center space-x-2 px-4 py-2 bg-surface-input hover:bg-surface-hover rounded-md transition-colors duration-200 cursor-pointer">
+            <button @click="open = !open" class="btn-secondary bg-surface-raised/70">
               <span class="text-sm font-medium">{{ media.season_title }}</span>
               <div class="w-4 h-4" :class="{ 'rotate-180': open }">{% include "app/icons/chevron-down.svg" %}</div>
             </button>
@@ -78,7 +87,7 @@
                  x-transition:leave="transition ease-in duration-150"
                  x-transition:leave-start="opacity-100 transform scale-100"
                  x-transition:leave-end="opacity-0 transform scale-95"
-                 class="absolute right-1/2 md:right-0 translate-x-1/2 md:translate-x-0 mt-2 w-64 bg-surface-raised rounded-md shadow-lg overflow-hidden z-10">
+                 class="absolute right-1/2 z-10 mt-2 w-64 translate-x-1/2 overflow-hidden rounded-xl border border-border bg-surface-raised shadow-xl md:right-0 md:translate-x-0">
               <div class="max-h-[300px] overflow-y-auto">
                 {% for tv_season in tv.related.seasons %}
                   <a href="{% url 'season_details' source=media.source media_type=media.media_type|parent_media_type media_id=media.media_id title=media.title|slug season_number=tv_season.season_number %}"
@@ -100,15 +109,21 @@
           </div>
         </div>
       {% else %}
-        <h1 class="text-3xl font-bold mb-4 text-center md:text-start">{{ media.title }}</h1>
+        <h1 class="page-title mb-4 text-center md:text-start lg:text-[40px]">{{ media.title }}</h1>
       {% endif %}
 
       {# Genres #}
-      <div class="flex flex-wrap gap-2 mb-4">
-        {% for genre in media.genres %}
-          <span class="px-3 py-1 bg-violet-600 text-white rounded-full text-sm">{{ genre }}</span>
-        {% endfor %}
+      <div class="mb-4 flex flex-wrap justify-center gap-2 md:justify-start">
+        {% for genre in media.genres %}<span class="chip">{{ genre }}</span>{% endfor %}
       </div>
+
+      {# Inline progress for items in progress, same control as the Home cards #}
+      {% if current_instance and current_instance.status == Status.IN_PROGRESS.value and media_type != MediaTypes.TV.value and media_type != MediaTypes.ANIME_SERIES.value and media_type != MediaTypes.MOVIE.value %}
+        <div id="progress-{{ current_instance.item.media_type }}-{{ current_instance.id }}"
+             class="card mb-5 max-w-md px-4 py-3">
+          {% include "app/components/progress_changer.html" with media=current_instance user=user csrf_token=csrf_token MediaTypes=MediaTypes only %}
+        </div>
+      {% endif %}
 
       {# Description #}
       <div class="mb-6">
@@ -147,9 +162,9 @@
       </div>
 
       {# Source score #}
-      <div class="flex flex-wrap gap-4">
+      <div class="flex flex-wrap justify-center gap-3 md:justify-start">
         {% if media.score_count is not None %}
-          <div class="bg-surface-raised p-3 rounded-lg w-[120px]">
+          <div class="card w-[120px] p-3">
             <h3 class="text-xs font-semibold text-muted mb-1 text-center">{{ media.source|upper }} SCORE</h3>
             <div class="flex items-center justify-center">
               {% include "app/icons/star.svg" with classes="w-5 h-5 mr-1.5 text-star fill-star" %}
@@ -171,7 +186,7 @@
                class="relative">
             <!-- Rating display -->
             <div @click="showRatingPopup = !showRatingPopup"
-                 class="bg-surface-raised p-3 rounded-lg w-[120px] cursor-pointer">
+                 class="card w-[120px] cursor-pointer p-3 hover:border-accent">
               <h3 class="text-xs font-semibold text-muted mb-1 text-center">YOUR SCORE</h3>
               <div class="flex items-center justify-center">
                 {% include "app/icons/star.svg" with classes="w-5 h-5 mr-1.5 text-star fill-star" %}
@@ -191,7 +206,7 @@
             <!-- Rating popup -->
             <div x-show="showRatingPopup"
                  @click.outside="showRatingPopup = false; isHovering = false"
-                 class="absolute left-0 top-full mt-2 p-3 bg-surface-raised rounded-lg shadow-lg z-10 w-[250px] border border-border"
+                 class="absolute left-0 top-full z-10 mt-2 w-[250px] rounded-xl border border-border bg-surface-raised p-3 shadow-xl"
                  @mouseenter="isHovering = true"
                  @mouseleave="isHovering = false; hoverRating = null">
               <div class="flex justify-between mb-1">
@@ -218,20 +233,20 @@
         {% endif %}
       </div>
     </div>
-  </div>
+  </section>
 
-  <div class="flex flex-col md:flex-row gap-12 md:gap-10">
+  <div class="flex flex-col gap-10 md:flex-row">
     {# Details Column #}
 
     <div class="w-full md:w-1/4 md:max-w-[250px] mx-auto lg:mx-0">
       {# Your History #}
       {% if user_medias|length > 1 or current_instance.start_date or current_instance.end_date or current_instance.progress and media.media_type != MediaTypes.MOVIE.value %}
         <div class="flex items-center justify-between mb-4">
-          <h2 class="text-xl font-bold">Your History</h2>
+          <h2 class="section-title">Your history</h2>
 
           {% if media_type != MediaTypes.TV.value and media_type != MediaTypes.SEASON.value and media_type != MediaTypes.ANIME_SERIES.value %}
             <div x-data="{ trackOpen: false }">
-              <button class="p-2  text-white rounded-md bg-accent hover:bg-accent-strong transition-colors cursor-pointer"
+              <button class="grid h-9 w-9 place-items-center rounded-[10px] bg-accent-soft text-accent hover:brightness-110 cursor-pointer"
                       hx-get="{% media_view_url 'track_modal' media %}"
                       hx-vals='{"return_url": "{{ request.get_full_path|urlencode }}", "is_create": true}'
                       hx-target="#{% component_id 'track' media %}"
@@ -253,7 +268,7 @@
         </div>
 
         <div class="space-y-4 mb-6">
-          <div class="bg-surface-raised p-4 rounded-lg text-center md:text-start">
+          <div class="card p-4 text-center md:text-start">
             <div class="@container flex flex-col gap-y-1">
               {% if current_instance.start_date %}
                 <div class="flex @max-[210px]:flex-col justify-between text-sm">
@@ -283,8 +298,7 @@
 
           {% if user_medias|length > 1 %}
             <div x-data="{ showRepeats: false }">
-              <button @click="showRepeats = !showRepeats"
-                      class="group flex items-center justify-center w-full px-3 py-2 text-sm text-primary bg-surface-input hover:bg-surface-hover transition-all duration-200 rounded-lg tracking-wide cursor-pointer">
+              <button @click="showRepeats = !showRepeats" class="btn-secondary w-full">
                 <div class="lucide lucide-chevron-down w-4 h-4 mr-2 transition-transform"
                      :class="{ 'rotate-180': showRepeats }">{% include "app/icons/chevron-down.svg" %}</div>
                 Show Repeats ({{ user_medias|length|add:"-1" }})
@@ -292,7 +306,7 @@
 
               <div x-show="showRepeats" class="space-y-2 mt-4">
                 {% for user_media in user_medias|slice:"1:" %}
-                  <div class="bg-surface-raised p-4 rounded-lg">
+                  <div class="card p-4">
                     <div class="flex items-center justify-between mb-2">
                       <div class="flex items-center">
                         {% if user_media.score %}
@@ -375,19 +389,23 @@
       {% endif %}
 
       {# Actions #}
-      <h2 class="text-xl font-bold mb-4">Actions</h2>
-      <div class="bg-surface-raised p-4 md:p-2 lg:p-4 rounded-lg flex items-center justify-center gap-x-5 md:gap-x-2 lg:gap-x-5 mb-6">
+      <h2 class="section-title mb-3">Actions</h2>
+      <div class="mb-6 flex items-center gap-2">
         {# Custom Lists #}
         <div x-data="{ listsOpen: false }">
-          <button class="px-4 py-2 bg-emerald-600 text-white rounded-md hover:bg-emerald-700 transition duration-300 cursor-pointer"
+          <button class="btn-secondary"
                   title="Add to custom lists"
                   hx-get="{% media_view_url 'lists_modal' media %}"
                   hx-vals='{"return_url": "{{ request.get_full_path|urlencode }}"}'
                   hx-target="#{% component_id 'lists' media %}"
                   hx-trigger="click once"
-                  @click="listsOpen = true">{% include "app/icons/list-add.svg" with classes="w-4 h-4" %}</button>
+                  @click="listsOpen = true">
+            {% include "app/icons/list-add.svg" with classes="w-4 h-4" %}
+            Lists
+          </button>
 
           <div x-show="listsOpen"
+               x-cloak
                @keydown.escape.window="listsOpen = false"
                class="fixed inset-0 bg-black/50 flex items-center justify-center z-50">
             <div class="w-96 max-h-[90vh] px-4 md:px-0 relative z-60"
@@ -399,15 +417,19 @@
 
         {# Activity History #}
         <div x-data="{ historyOpen: false }">
-          <button class="px-4 py-2 bg-amber-600 text-white rounded-md hover:bg-amber-700 transition duration-300 cursor-pointer"
+          <button class="btn-secondary"
                   title="View your activity history"
                   hx-get="{% media_view_url 'history_modal' media %}"
                   hx-vals='{"return_url": "{{ request.get_full_path|urlencode }}"}'
                   hx-target="#{% component_id 'history' media %}"
                   hx-trigger="click once"
-                  @click="historyOpen = true">{% include "app/icons/history.svg" with classes="w-4 h-4" %}</button>
+                  @click="historyOpen = true">
+            {% include "app/icons/history.svg" with classes="w-4 h-4" %}
+            History
+          </button>
 
           <div x-show="historyOpen"
+               x-cloak
                @keydown.escape.window="historyOpen = false"
                class="fixed inset-0 bg-black/50 flex items-center justify-center z-50">
             <div class="w-96 max-h-[90vh] px-4 md:px-0 relative z-60"
@@ -420,7 +442,7 @@
         {# Sync metadata #}
         <button type="button"
                 title="Sync metadata with provider"
-                class="px-4 py-2 bg-fuchsia-600 text-white rounded-md hover:bg-fuchsia-700 transition duration-300 cursor-pointer disabled:opacity-75"
+                class="btn-secondary"
                 hx-post="{% media_view_url 'sync_metadata' media %}"
                 hx-headers='{"X-CSRFToken": "{{ csrf_token }}"}'
                 hx-vals='{"next": "{{ request.get_full_path|urlencode }}"}'
@@ -436,10 +458,10 @@
       </div>
 
       {# Media Details #}
-      <h2 class="text-xl font-bold mb-4">Details</h2>
+      <h2 class="section-title mb-3">Details</h2>
       {% if watch_provider_region == "UNSET" or watch_providers is not None %}
-        <div class="bg-surface-raised p-4 rounded-lg my-4">
-          <h3 class="text-sm font-semibold text-muted mb-2">STREAMING</h3>
+        <div class="card p-4 my-4">
+          <h3 class="mb-2 text-[11px] font-semibold uppercase tracking-[0.14em] text-faint">Streaming</h3>
           {% if watch_provider_region == "UNSET" %}
             {% url 'preferences' as preferences_url %}
             <p class="text-secondary">
@@ -462,11 +484,11 @@
         </div>
       {% endif %}
 
-      <div class="bg-surface-raised p-4 rounded-lg text-center md:text-start">
+      <div class="card p-4 text-center md:text-start">
         {% if media.details.items %}
           {% for key, value in media.details.items %}
             <div class="mb-4">
-              <h3 class="text-sm font-semibold text-muted">{{ key|no_underscore|upper }}</h3>
+              <h3 class="text-[11px] font-semibold uppercase tracking-[0.14em] text-faint">{{ key|no_underscore|upper }}</h3>
               {% if value|is_list %}
                 {% for item in value %}<p class="text-secondary">{{ item|iso_date_format:request.user }}</p>{% endfor %}
               {% else %}
@@ -475,14 +497,14 @@
             </div>
           {% endfor %}
           <div>
-            <h3 class="text-sm font-semibold text-muted">SOURCE</h3>
+            <h3 class="text-[11px] font-semibold uppercase tracking-[0.14em] text-faint">SOURCE</h3>
             <a href="{{ media.source_url }}"
                class="text-secondary hover:text-accent transition-colors duration-200"
                target="_blank">{{ media.source|source_readable }}</a>
           </div>
           {% if media.external_links %}
             <div class="mt-4">
-              <h3 class="text-sm font-semibold text-muted">EXTERNAL LINKS</h3>
+              <h3 class="text-[11px] font-semibold uppercase tracking-[0.14em] text-faint">EXTERNAL LINKS</h3>
               {% for name, url in media.external_links.items %}
                 <a href="{{ url }}"
                    class="text-secondary hover:text-accent transition-colors duration-200 block"
@@ -495,23 +517,23 @@
         {% endif %}
       </div>
       {% if media.time_to_beat %}
-        <div class="bg-surface-raised p-4 rounded-lg text-center md:text-start mt-4">
-          <h3 class="text-sm font-semibold text-muted mb-4">TIME TO BEAT</h3>
+        <div class="card p-4 text-center md:text-start mt-4">
+          <h3 class="mb-4 text-[11px] font-semibold uppercase tracking-[0.14em] text-faint">Time to beat</h3>
           {% if media.time_to_beat.hastily %}
             <div class="mb-4">
-              <h3 class="text-sm font-semibold text-muted">HASTILY</h3>
+              <h3 class="text-[11px] font-semibold uppercase tracking-[0.14em] text-faint">HASTILY</h3>
               <p class="text-secondary">{{ media.time_to_beat.hastily|seconds_to_duration }}</p>
             </div>
           {% endif %}
           {% if media.time_to_beat.normally %}
             <div class="mb-4">
-              <h3 class="text-sm font-semibold text-muted">NORMALLY</h3>
+              <h3 class="text-[11px] font-semibold uppercase tracking-[0.14em] text-faint">NORMALLY</h3>
               <p class="text-secondary">{{ media.time_to_beat.normally|seconds_to_duration }}</p>
             </div>
           {% endif %}
           {% if media.time_to_beat.completely %}
             <div>
-              <h3 class="text-sm font-semibold text-muted">COMPLETELY</h3>
+              <h3 class="text-[11px] font-semibold uppercase tracking-[0.14em] text-faint">COMPLETELY</h3>
               <p class="text-secondary">{{ media.time_to_beat.completely|seconds_to_duration }}</p>
             </div>
           {% endif %}
@@ -522,7 +544,7 @@
     <div class="w-full md:w-3/4">
       {% if media.cast %}
         <section class="mb-8">
-          <h2 class="text-xl font-bold mb-4">Cast</h2>
+          <h2 class="section-title mb-3">Cast</h2>
           <div class="flex overflow-x-auto gap-x-4 pb-5">
             {% for cast in media.cast %}
               {% include "app/components/cast_card.html" with cast=cast %}
@@ -530,7 +552,7 @@
             {% if media.total_cast_count > 30 %}
               <a href="{{ media.source_url }}/cast"
                  target="_blank"
-                 class="bg-surface-raised rounded-lg shadow-lg flex flex-col items-center justify-center hover:bg-surface-input transition-colors duration-200 min-w-44">
+                 class="card flex min-w-44 flex-col items-center justify-center transition-colors hover:bg-surface-hover">
                 <div class="p-2.5 bg-accent text-on-accent rounded-full mb-3">
                   {% include "app/icons/external-link.svg" with classes="w-6 h-6" %}
                 </div>
@@ -547,14 +569,14 @@
         {% for name, related_items in media.related.items %}
           {% if related_items %}
             <section class="{% if not forloop.last %}mb-8{% endif %}">
-              <h2 class="text-xl font-bold mb-4">
+              <h2 class="section-title mb-3">
                 {% if name == "dlcs" %}
                   DLCs
                 {% else %}
                   {{ name|no_underscore|title }}
                 {% endif %}
               </h2>
-              <div class="grid grid-cols-[repeat(auto-fill,minmax(150px,1fr))] gap-4">
+              <div class="media-grid">
                 {% for result in related_items %}
                   {# Set active to highlight the current movie in a collection. Avoid TV media, since seasons have same ID as the parent show #}
                   {% if media_type == MediaTypes.MOVIE.value %}
@@ -572,10 +594,10 @@
       {# Episodes List #}
       {% if media.episodes %}
         <div class="w-full">
-          <h2 class="text-xl font-bold mb-4">Episodes</h2>
-          <div class="space-y-6">
+          <h2 class="section-title mb-3">Episodes</h2>
+          <div class="space-y-3">
             {% for episode in media.episodes %}
-              <div class="bg-surface-raised rounded-lg overflow-hidden shadow-lg">
+              <div class="card overflow-hidden">
                 <div class="flex flex-col md:flex-row" x-data="{ obfuscated:
                   {% if user.obfuscate_unseen_episodes and not episode.history %}
                     true
@@ -599,7 +621,7 @@
                     <div class="flex-1">
                       <div class="flex justify-between items-start mb-2 space-x-2 px-4">
                         <div>
-                          <h2 class="text-xl font-semibold mb-1 line-clamp-1 {% if user.obfuscate_unseen_episodes and not episode.history %}blur cursor-pointer{% else %}cursor-text{% endif %}"
+                          <h2 class="mb-1 font-display text-base font-bold line-clamp-1 {% if user.obfuscate_unseen_episodes and not episode.history %}blur cursor-pointer{% else %}cursor-text{% endif %}"
                               :class="{ 'blur': obfuscated, 'cursor-pointer': obfuscated, 'cursor-text': !obfuscated }"
                               @click="obfuscated = false">{{ episode.title }}</h2>
                           <p class="text-sm text-muted">
@@ -612,7 +634,7 @@
                           <div x-data="{ trackOpen: false }">
                             <button @click="trackOpen = true"
                                     title="Track Episode"
-                                    class="p-2 bg-accent hover:bg-accent-strong text-on-accent rounded-full transition duration-300 cursor-pointer">
+                                    class="grid h-10 w-10 place-items-center rounded-full {% if episode.history %}bg-accent text-on-accent{% else %}bg-accent-soft text-accent{% endif %} cursor-pointer hover:brightness-110">
                               {% if episode.history %}
                                 {% include "app/icons/eye.svg" with classes="w-4 h-4" %}
                               {% else %}
@@ -626,7 +648,7 @@
 
                           {# Lists #}
                           <div x-data="{ listsOpen: false }">
-                            <button class="p-2 bg-emerald-600 hover:bg-emerald-700 text-white rounded-full transition duration-300 cursor-pointer"
+                            <button class="grid h-10 w-10 place-items-center rounded-full border border-border text-muted hover:bg-surface-hover hover:text-primary cursor-pointer"
                                     title="Add to custom lists"
                                     hx-get="{% media_view_url 'lists_modal' episode %}"
                                     hx-vals='{"return_url": "{{ request.get_full_path|urlencode }}"}'
@@ -648,7 +670,7 @@
 
                           {# History #}
                           <div x-data="{ historyOpen: false }">
-                            <button class="p-2 bg-amber-600 hover:bg-amber-700 text-white rounded-full transition duration-300 cursor-pointer"
+                            <button class="grid h-10 w-10 place-items-center rounded-full border border-border text-muted hover:bg-surface-hover hover:text-primary cursor-pointer"
                                     title="View your activity history"
                                     hx-get="{% media_view_url 'history_modal' episode %}"
                                     hx-vals='{"return_url": "{{ request.get_full_path|urlencode }}"}'

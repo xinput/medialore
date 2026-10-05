@@ -53,3 +53,29 @@ class MediaSearchViewTests(TestCase):
             1,
             Sources.TMDB.value,
         )
+
+    @patch("app.providers.services.search")
+    def test_search_page_without_query_shows_the_field(self, mock_search):
+        """Test the Search tab opens an empty search page without calling a provider."""
+        self.user.last_search_type = MediaTypes.MOVIE.value
+        self.user.save()
+
+        response = self.client.get(reverse("search"))
+
+        self.assertEqual(response.status_code, 200)
+        mock_search.assert_not_called()
+        self.assertEqual(response.context["media_type"], MediaTypes.MOVIE.value)
+        self.assertContains(response, 'id="page-search"')
+        self.assertContains(response, "Find something to track")
+
+    @patch("app.providers.services.search")
+    def test_search_page_blank_query_does_not_search(self, mock_search):
+        """Test a query of only spaces is treated as no query."""
+        response = self.client.get(
+            reverse("search"),
+            {"q": "   ", "media_type": MediaTypes.TV.value},
+        )
+
+        self.assertEqual(response.status_code, 200)
+        mock_search.assert_not_called()
+        self.assertEqual(response.context["media_type"], MediaTypes.TV.value)

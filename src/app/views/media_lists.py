@@ -188,13 +188,30 @@ def media_list(request, username, media_type):  # noqa: C901, PLR0912 redirect +
 @require_GET
 def media_search(request):
     """Return the media search page."""
-    media_type = request.user.update_preference(
-        "last_search_type",
-        request.GET["media_type"],
+    # The search tab opens this page without a query or type: show the
+    # search field, preset to the last type searched.
+    media_type = request.GET.get("media_type") or app_tags.normalize_anime_search_type(
+        request.user.last_search_type,
+        request.user,
     )
-    query = request.GET["q"]
+    media_type = request.user.update_preference("last_search_type", media_type)
+    query = request.GET.get("q", "").strip()
     page = int(request.GET.get("page", 1))
     layout = request.GET.get("layout", "grid")
+    search_types = app_tags.get_search_media_types(request.user)
+
+    if not query:
+        return render(
+            request,
+            "app/search.html",
+            {
+                "data": {},
+                "query": query,
+                "media_type": media_type,
+                "layout": layout,
+                "search_types": search_types,
+            },
+        )
 
     # only receives source when searching with secondary source
     source = request.GET.get(
@@ -212,9 +229,11 @@ def media_search(request):
 
     context = {
         "data": data,
+        "query": query,
         "source": source,
         "media_type": media_type,
         "layout": layout,
+        "search_types": search_types,
     }
 
     return render(request, "app/search.html", context)

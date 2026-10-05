@@ -6,77 +6,71 @@
 {% endblock title %}
 
 {% block content %}
-  <div class="mb-8">
-    <h1 class="text-3xl font-bold mb-2">Calendar</h1>
-    <p class="text-muted">Track upcoming releases from your list.</p>
+  <div class="mb-6 flex flex-wrap items-end justify-between gap-4">
+    <div>
+      <div class="eyebrow">Upcoming releases</div>
+      <h1 class="page-title">Calendar</h1>
+    </div>
+    <div class="flex items-center gap-2">
+      <form method="post" action="{% url 'reload_calendar' %}">
+        {% csrf_token %}
+        <button class="btn-secondary h-11 w-11 px-0 sm:h-10 sm:w-auto sm:px-4"
+                title="Fetch new releases"
+                aria-label="Fetch new releases">
+          {% include "app/icons/circle-spinning-clockwise.svg" with classes="w-4 h-4" %}
+          <span class="hidden sm:inline">Fetch new releases</span>
+        </button>
+      </form>
+      <a class="btn-secondary h-11 w-11 px-0 sm:h-10 sm:w-10"
+         href="{% url 'download_calendar' token=user.token %}"
+         title="Download .ics"
+         aria-label="Download .ics">{% include "app/icons/download.svg" with classes="w-4 h-4" %}</a>
+    </div>
   </div>
 
-  <div class="bg-surface-raised rounded-lg p-6 mb-6">
-    <div class="flex flex-col sm:flex-row justify-between items-center mb-6 gap-4">
-      <div class="flex items-center gap-4">
-        <div class="flex items-center bg-surface-input rounded-md p-1">
-          <a class="p-2 hover:bg-surface-hover rounded-md transition-colors"
-             href="{% url 'calendar' %}?month={{ prev_month }}&year={{ prev_year }}&view={{ view_type }}">
-            {% include "app/icons/chevron-left.svg" with classes="w-5 h-5" %}
-          </a>
-          <h2 class="px-4 text-lg font-semibold min-w-40 text-center">{{ month_name }} {{ year }}</h2>
-          <a class="p-2 hover:bg-surface-hover rounded-md transition-colors"
-             href="{% url 'calendar' %}?month={{ next_month }}&year={{ next_year }}&view={{ view_type }}">
-            {% include "app/icons/chevron-right.svg" with classes="w-5 h-5" %}
-          </a>
-        </div>
-      </div>
-
-      <div class="flex items-center gap-2">
-        <a class="px-4 py-2 text-sm bg-surface-input hover:bg-surface-hover rounded-md transition-colors"
-           href="{% url 'calendar' %}?month={{ today.month }}&year={{ today.year }}&view={{ view_type }}">Today</a>
-
-        <form method="post" action="{% url 'reload_calendar' %}">
-          {% csrf_token %}
-          <button class="px-4 py-2 text-sm bg-surface-input hover:bg-surface-hover rounded-md transition-colors flex items-center gap-2 cursor-pointer">
-            {% include "app/icons/circle-spinning-clockwise.svg" with classes="w-4 h-4" %}
-            <span>Fetch New Releases</span>
-          </button>
-        </form>
-
-        <div class="bg-surface-input rounded-md p-1 space-x-0.5 flex">
-          <a class="p-2 rounded-md transition-colors cursor-pointer {% if view_type == 'grid' %}bg-accent text-on-accent{% else %}hover:bg-surface-hover{% endif %}"
-             href="{% url 'calendar' %}?month={{ month }}&year={{ year }}&view=grid">
-            {% include "app/icons/grid.svg" with classes="w-4 h-4" %}
-          </a>
-          <a class="p-2 rounded-md transition-colors cursor-pointer {% if view_type == 'list' %}bg-accent text-on-accent{% else %}hover:bg-surface-hover{% endif %}"
-             href="{% url 'calendar' %}?month={{ month }}&year={{ year }}&view=list">
-            {% include "app/icons/list.svg" with classes="w-4 h-4" %}
-          </a>
-        </div>
-
-        <a class="p-3 text-sm bg-surface-input hover:bg-surface-hover rounded-md transition-colors"
-           href="{% url 'download_calendar' token=user.token %}">
-          {% include "app/icons/download.svg" with classes="w-4 h-4" %}
-        </a>
-      </div>
+  <div class="mb-5 flex flex-wrap items-center justify-between gap-3">
+    <div class="flex items-center gap-1">
+      <a class="grid h-10 w-10 place-items-center rounded-[10px] text-muted hover:bg-surface-hover hover:text-primary"
+         href="{% url 'calendar' %}?month={{ prev_month }}&year={{ prev_year }}&view={{ view_type }}"
+         aria-label="Previous month">{% include "app/icons/chevron-left.svg" with classes="w-5 h-5" %}</a>
+      <h2 class="min-w-36 text-center font-display text-lg font-bold">{{ month_name }} {{ year }}</h2>
+      <a class="grid h-10 w-10 place-items-center rounded-[10px] text-muted hover:bg-surface-hover hover:text-primary"
+         href="{% url 'calendar' %}?month={{ next_month }}&year={{ next_year }}&view={{ view_type }}"
+         aria-label="Next month">{% include "app/icons/chevron-right.svg" with classes="w-5 h-5" %}</a>
+      <a class="chip ml-1"
+         href="{% url 'calendar' %}?month={{ today.month }}&year={{ today.year }}&view={{ view_type }}">Today</a>
     </div>
 
+    {# Phones always show the agenda: a month grid has no room for titles #}
+    <div class="segmented hidden md:inline-flex"
+         role="group"
+         aria-label="View">
+      <a class="{% if view_type == 'grid' %}is-active{% endif %}"
+         href="{% url 'calendar' %}?month={{ month }}&year={{ year }}&view=grid">Month</a>
+      <a class="{% if view_type == 'list' %}is-active{% endif %}"
+         href="{% url 'calendar' %}?month={{ month }}&year={{ year }}&view=list">Agenda</a>
+    </div>
+  </div>
+
+  <div class="mb-8">
     {% if view_type == 'grid' %}
-      {% include "events/components/calendar_grid.html" %}
+      <div class="hidden md:block">{% include "events/components/calendar_grid.html" %}</div>
+      <div class="md:hidden">{% include "events/components/calendar_list.html" %}</div>
     {% else %}
       {% include "events/components/calendar_list.html" %}
     {% endif %}
   </div>
 
-  <div class="bg-surface-raised p-5 rounded-lg mb-6">
-    <div class="flex items-center mb-3">
-      {% include "app/icons/link.svg" with classes="w-5 h-5 text-accent mr-2" %}
-      <h3 class="text-base font-medium">Export link</h3>
+  <div class="card mb-6 p-5">
+    <div class="mb-2 flex items-center gap-2">
+      {% include "app/icons/link.svg" with classes="w-5 h-5 text-accent" %}
+      <h3 class="section-title text-base">Subscribe in your calendar app</h3>
     </div>
-    <p class="text-muted mb-4 text-sm">
-      This link can be used to integrate your calendar into any of your calendar applications.
-    </p>
-    <div class="bg-canvas p-3 rounded-md mb-4">
-      <input readonly=""
-             class="w-full py-2 px-3 bg-canvas rounded-md text-secondary text-sm border-0 focus:ring-0 outline-none font-mono"
-             type="text"
-             value="{{ request.scheme }}://{{ request.get_host }}{% url 'download_calendar' token=user.token %}">
-    </div>
+    <p class="mb-3 text-sm text-muted">Add this link to any calendar app to see your releases there.</p>
+    <input readonly=""
+           aria-label="Calendar link"
+           class="h-11 w-full rounded-[10px] border border-border bg-canvas px-3 font-mono text-sm text-secondary outline-none"
+           type="text"
+           value="{{ request.scheme }}://{{ request.get_host }}{% url 'download_calendar' token=user.token %}">
   </div>
 {% endblock content %}

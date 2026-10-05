@@ -107,121 +107,6 @@ document.addEventListener("DOMContentLoaded", function () {
     tooltipEl.style.pointerEvents = "none";
   }
 
-  // Custom external tooltip for pie charts
-  function customPieTooltip(context) {
-    // External custom tooltip
-    let tooltipEl = document.getElementById("chartjs-pie-tooltip");
-
-    // Create element if it doesn't exist
-    if (!tooltipEl) {
-      tooltipEl = document.createElement("div");
-      tooltipEl.id = "chartjs-pie-tooltip";
-      document.body.appendChild(tooltipEl);
-    }
-
-    // Hide if no tooltip
-    const tooltipModel = context.tooltip;
-    if (tooltipModel.opacity === 0) {
-      tooltipEl.style.opacity = 0;
-      return;
-    }
-
-    // Set Text
-    if (tooltipModel.body) {
-      const dataPoint = tooltipModel.dataPoints[0];
-      const label = dataPoint.label;
-      const value = dataPoint.raw;
-
-      // Calculate percentage
-      const dataset = context.chart.data.datasets[dataPoint.datasetIndex];
-      const total = dataset.data.reduce((sum, val) => sum + val, 0);
-      const percentage = Math.round((value / total) * 100);
-
-      // Create tooltip content
-      let tooltipContent = `
-        <div class="pie-label">${label}</div>
-        <div class="pie-value">Count: ${value}</div>
-        <div class="pie-percent">${percentage}%</div>
-      `;
-
-      tooltipEl.innerHTML = tooltipContent;
-    }
-
-    // Position and style the tooltip
-    const position = context.chart.canvas.getBoundingClientRect();
-
-    // Set tooltip styles
-    tooltipEl.style.opacity = 1;
-    tooltipEl.style.position = "absolute";
-    tooltipEl.style.left =
-      position.left + window.scrollX + tooltipModel.caretX + "px";
-    tooltipEl.style.top =
-      position.top + window.scrollY + tooltipModel.caretY + "px";
-    tooltipEl.style.transform = "translate(-50%, -100%)";
-    tooltipEl.style.pointerEvents = "none";
-  }
-
-  // Common configuration for pie charts
-  const pieChartConfig = {
-    responsive: true,
-    maintainAspectRatio: false,
-    plugins: {
-      datalabels: {
-        color: chartTextColor,
-        font: { size: 12 },
-        // Below this share, a slice is too thin to fit "Label\n12%" without
-        // spilling into its neighbor - the legend already shows the exact
-        // count, so small slices skip the inline label entirely.
-        formatter: (value, ctx) => {
-          const total = ctx.dataset.data.reduce((acc, data) => acc + data, 0);
-          const percentage = Math.round((value / total) * 100);
-          const label = ctx.chart.data.labels[ctx.dataIndex];
-          return percentage >= 10 ? `${label}\n${percentage}%` : "";
-        },
-        // Safety net for two adjacent slices that both clear the threshold
-        // but still crowd each other - hide whichever would overlap.
-        display: "auto",
-        textAlign: "center",
-        textStrokeColor: "rgba(0,0,0,0.5)",
-        textStrokeWidth: 2,
-        textShadowBlur: 5,
-        textShadowColor: "rgba(0,0,0,0.5)",
-        padding: 6,
-      },
-      legend: {
-        position: "bottom",
-        labels: {
-          color: chartTextColor,
-          padding: 20,
-          usePointStyle: true,
-          pointStyle: "rectRounded",
-          generateLabels: function (chart) {
-            const original =
-              Chart.overrides.pie.plugins.legend.labels.generateLabels;
-            const labels = original.call(this, chart);
-            labels.forEach((label, i) => {
-              label.text = `${label.text} (${chart.data.datasets[0].data[i]})`;
-              label.strokeStyle = "transparent";
-            });
-            return labels;
-          },
-        },
-        margin: { top: 20 },
-      },
-      tooltip: {
-        enabled: false,
-        external: customPieTooltip,
-      },
-    },
-    layout: { padding: { bottom: 10 } },
-    elements: {
-      arc: {
-        borderWidth: 1,
-        borderColor: chartSurfaceColor,
-      },
-    },
-  };
-
   // Common configuration for bar charts
   const barChartConfig = {
     responsive: true,
@@ -289,6 +174,58 @@ document.addEventListener("DOMContentLoaded", function () {
     };
   }
 
+  // Ranked horizontal bars: easier to compare than pie slices, and the
+  // labels stay readable on a phone. Largest value first.
+  const rankedBarConfig = {
+    indexAxis: "y",
+    responsive: true,
+    maintainAspectRatio: false,
+    scales: {
+      x: {
+        beginAtZero: true,
+        grid: { color: chartGridColor },
+        border: { display: false },
+        ticks: { color: chartTextColor, precision: 0 },
+      },
+      y: {
+        grid: { display: false },
+        border: { display: false },
+        ticks: { color: chartTextColor },
+      },
+    },
+    plugins: {
+      legend: { display: false },
+      datalabels: { display: false },
+      tooltip: {
+        backgroundColor: chartSurfaceColor,
+        titleColor: chartTextColor,
+        bodyColor: chartTextColor,
+        borderColor: chartGridColor,
+        borderWidth: 1,
+        displayColors: false,
+      },
+    },
+  };
+
+  function rankData(chartData) {
+    const dataset = chartData.datasets[0];
+    const order = dataset.data
+      .map((value, index) => index)
+      .sort((a, b) => dataset.data[b] - dataset.data[a]);
+    return {
+      labels: order.map((i) => chartData.labels[i]),
+      datasets: [
+        {
+          data: order.map((i) => dataset.data[i]),
+          backgroundColor: order.map((i) => dataset.backgroundColor[i]),
+          borderRadius: 6,
+          borderSkipped: false,
+          barThickness: 14,
+        },
+      ],
+    };
+  }
+
   // Helper function to safely initialize charts
   function initializeChartIfExists(elementId, chartType, data, options) {
     const element = document.getElementById(elementId);
@@ -310,9 +247,9 @@ document.addEventListener("DOMContentLoaded", function () {
     const mediaTypeData = JSON.parse(mediaTypeDistributionElement.textContent);
     initializeChartIfExists(
       "mediaTypeChart",
-      "pie",
-      mediaTypeData,
-      pieChartConfig
+      "bar",
+      rankData(mediaTypeData),
+      rankedBarConfig
     );
   }
 
@@ -324,9 +261,9 @@ document.addEventListener("DOMContentLoaded", function () {
     const statusPieData = JSON.parse(statusPieChartElement.textContent);
     initializeChartIfExists(
       "statusChart",
-      "pie",
-      statusPieData,
-      pieChartConfig
+      "bar",
+      rankData(statusPieData),
+      rankedBarConfig
     );
   }
 

@@ -1,36 +1,38 @@
 {% load app_tags %}
 {% load events_tags %}
 
-<div class="space-y-6">
+<div class="space-y-5">
   {% for day, releases in release_dict.items %}
-    <div class="bg-surface-input rounded-lg overflow-hidden">
-      <div class="px-4 py-3 font-medium flex items-center justify-between {% if day == today.day and month == today.month and year == today.year %}bg-accent text-on-accent{% else %}bg-surface-raised{% endif %}">
-        <span>{% day_of_week day month year %}, {{ month_name }} {{ day }}</span>
+    <section>
+      <h3 class="mb-2 flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.14em] {% if day == today.day and month == today.month and year == today.year %}text-accent{% else %}text-faint{% endif %}">
+        {% day_of_week day month year %}, {{ day }} {{ month_name }}
         {% if day == today.day and month == today.month and year == today.year %}
-          <span class="text-sm bg-surface text-accent px-2 py-0.5 rounded-full">Today</span>
+          <span class="chip chip-active h-5 px-2 text-[10px]">Today</span>
         {% endif %}
-      </div>
-
-      <div class="p-4 space-y-3">
+      </h3>
+      <div class="card divide-y divide-border overflow-hidden">
         {% for release in releases %}
-          <a href="{{ release.item|media_url }}" class="block">
-            <div class="flex items-center gap-3 p-2 rounded-md hover:bg-surface-hover transition-colors">
-              <img alt="{{ release }}"
-                   class="w-10 h-10 object-cover rounded-md shrink-0"
-                   src="{{ release.item.image }}">
-              <div class="flex-1 min-w-0">
-                <h4 class="font-medium text-sm line-clamp-1">{{ release.item }}</h4>
-                <div class="flex items-center">
-                  <span class="text-xs text-muted me-2">{{ release.item.media_type|media_type_readable }}</span>
-                  {% if release.readable_content_number %}
-                    <span class="text-xs text-accent">{{ release.readable_content_number }} at {{ release.datetime|time_format:user }}</span>
-                  {% endif %}
-                </div>
+          <a href="{{ release.item|media_url }}"
+             class="flex items-center gap-3 px-4 py-3 transition-colors hover:bg-surface-hover">
+            <img alt=""
+                 class="aspect-2/3 w-9 shrink-0 rounded-md bg-surface-hover object-cover"
+                 src="{{ release.item.image }}">
+            <div class="min-w-0 flex-1">
+              <div class="truncate text-sm font-semibold">{{ release.item }}</div>
+              <div class="text-xs text-muted tabular">
+                {% if release.readable_content_number %}
+                  {{ release.readable_content_number }} · {{ release.datetime|time_format:user }}
+                {% else %}
+                  {{ release.datetime|time_format:user }}
+                {% endif %}
               </div>
             </div>
+            <span class="chip shrink-0">{{ release.item.media_type|media_type_readable }}</span>
           </a>
         {% endfor %}
       </div>
-    </div>
+    </section>
+  {% empty %}
+    <div class="card px-4 py-8 text-center text-sm text-muted">No releases this month.</div>
   {% endfor %}
 </div>

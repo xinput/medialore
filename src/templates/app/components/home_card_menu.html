@@ -2,7 +2,7 @@
 {# ⋯ actions menu for a Home card; needs media, instance_id and the card's Alpine state #}
 <div class="relative shrink-0">
   <button type="button"
-          class="-mr-1.5 -mt-1 grid h-9 w-9 place-items-center rounded-lg text-muted hover:bg-surface-hover hover:text-primary cursor-pointer"
+          class="-mr-1.5 -mt-1 grid h-8 w-7 place-items-center rounded-lg sm:h-9 sm:w-9 text-muted hover:bg-surface-hover hover:text-primary cursor-pointer"
           aria-label="Actions for {{ media|display_title:request.user }}"
           :aria-expanded="menuOpen.toString()"
           @click="menuOpen = !menuOpen"

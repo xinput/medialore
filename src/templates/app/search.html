@@ -6,100 +6,139 @@
 {% endblock title %}
 
 {% block content %}
-  <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between mb-8 gap-y-4">
-    <h2 class="text-2xl font-bold">Search Results</h2>
-    <div class="flex items-center flex-wrap gap-x-4 gap-y-2">
-      <span class="text-sm text-muted">Source:</span>
-      <div class="flex gap-x-2">
+  <div class="mb-5">
+    <h1 class="page-title">Search</h1>
+  </div>
+
+  <form method="get" action="{% url 'search' %}" class="mb-3">
+    <input type="hidden" name="media_type" value="{{ media_type }}">
+    <input type="hidden" name="layout" value="{{ layout }}">
+    <div class="flex h-12 items-center gap-2 rounded-xl border border-border bg-surface-raised px-3 focus-within:border-accent">
+      {% include "app/icons/magnifying-glass.svg" with classes="w-5 h-5 shrink-0 text-faint" %}
+      <input type="search"
+             id="page-search"
+             name="q"
+             value="{{ request.GET.q }}"
+             placeholder="Search {{ media_type|media_type_readable_plural|lower }}"
+             aria-label="Search"
+             enterkeyhint="search"
+             class="min-w-0 flex-1 bg-transparent text-base text-primary placeholder-faint focus:outline-none"
+             {% if not query %}autofocus{% endif %}>
+    </div>
+  </form>
+
+  {# Media type: keeps the query, so switching type searches again #}
+  <nav class="-mx-4 mb-6 flex gap-2 overflow-x-auto px-4 sm:mx-0 sm:flex-wrap sm:px-0"
+       aria-label="Search type">
+    {% for type in search_types %}
+      <a href="{% url 'search' %}?{% if query %}q={{ query|urlencode }}&{% endif %}media_type={{ type.value }}&layout={{ layout }}"
+         class="chip h-9 shrink-0 px-3.5 {% if type.value == media_type %}chip-active{% endif %}"
+         {% if type.value == media_type %}aria-current="true"{% endif %}>{{ type.display }}</a>
+    {% endfor %}
+  </nav>
+
+  {% if not query %}
+    <div class="card px-6 py-12 text-center">
+      <div class="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-full bg-surface-hover">
+        {% include "app/icons/magnifying-glass.svg" with classes="w-7 h-7 text-muted" %}
+      </div>
+      <h2 class="section-title">Find something to track</h2>
+      <p class="mx-auto mt-1 max-w-sm text-sm text-muted">
+        Search {{ media_type|media_type_readable_plural|lower }} by title. Pick another type above to search somewhere else.
+      </p>
+    </div>
+  {% else %}
+    <div class="mb-5 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex flex-wrap items-center gap-2">
         {% with source_options=media_type|sources %}
-          {% for source_option in source_options %}
-            <a href="{% url 'search' %}?q={{ request.GET.q|urlencode }}&media_type={{ media_type }}&source={{ source_option.value }}&layout={{ layout }}"
-               class="px-3 py-1.5 text-sm rounded-md transition-colors duration-200 cursor-pointer flex items-center {% if source == source_option.value %}bg-accent text-on-accent{% else %}bg-surface-input text-secondary hover:bg-surface-hover{% endif %}">
-              {{ source_option.label }}
-            </a>
-          {% endfor %}
+          {% if source_options|length > 1 %}
+            <span class="text-xs font-semibold uppercase tracking-[0.14em] text-faint">Source</span>
+            {% for source_option in source_options %}
+              <a href="{% url 'search' %}?q={{ request.GET.q|urlencode }}&media_type={{ media_type }}&source={{ source_option.value }}&layout={{ layout }}"
+                 class="chip {% if source == source_option.value %}chip-active{% endif %}">{{ source_option.label }}</a>
+            {% endfor %}
+          {% endif %}
         {% endwith %}
-        <div class="flex rounded-md overflow-hidden border border-border">
-          <a href="?q={{ request.GET.q|urlencode }}&media_type={{ media_type }}{% if source %}&source={{ source }}{% endif %}&layout=grid"
-             {% if layout == 'grid' %} class="p-2 cursor-pointer bg-accent text-on-accent flex items-center" {% else %} class="p-2 cursor-pointer bg-surface-input hover:bg-surface-hover flex items-center" {% endif %}
-             title="Grid View">{% include "app/icons/four-square.svg" with classes="w-5 h-5" %}</a>
-          <a href="?q={{ request.GET.q|urlencode }}&media_type={{ media_type }}{% if source %}&source={{ source }}{% endif %}&layout=list"
-             {% if layout == 'list' %} class="p-2 cursor-pointer bg-accent text-on-accent flex items-center" {% else %} class="p-2 cursor-pointer bg-surface-input hover:bg-surface-hover flex items-center" {% endif %}
-             title="List View">{% include "app/icons/list.svg" with classes="w-5 h-5" %}</a>
-        </div>
+      </div>
+      <div class="segmented" role="group" aria-label="Layout">
+        <a href="?q={{ request.GET.q|urlencode }}&media_type={{ media_type }}{% if source %}&source={{ source }}{% endif %}&layout=grid"
+           class="grid place-items-center !px-2 {% if layout == 'grid' %}is-active{% endif %}"
+           title="Grid View">{% include "app/icons/four-square.svg" with classes="w-[18px] h-[18px]" %}</a>
+        <a href="?q={{ request.GET.q|urlencode }}&media_type={{ media_type }}{% if source %}&source={{ source }}{% endif %}&layout=list"
+           class="grid place-items-center !px-2 {% if layout == 'list' %}is-active{% endif %}"
+           title="List View">{% include "app/icons/list.svg" with classes="w-[18px] h-[18px]" %}</a>
       </div>
     </div>
-  </div>
 
-  {% if data.results %}
-    <div {% if layout == 'grid' %}
-         class="grid grid-cols-[repeat(auto-fill,minmax(150px,1fr))] gap-4">
-      {% for result in data.results %}
-        {% include "app/components/media_card.html" with item=result.item title=result.item.title media=result.media %}
-      {% endfor %}
-    {% else %}
-      class="grid grid-cols-1 gap-4">
-      {% for result in data.results %}
-        {% include "app/components/media_card_list.html" with item=result.item title=result.item.title media=result.media %}
-      {% endfor %}
-    {% endif %}
-  </div>
-
-  {% if data.total_pages > 1 %}
-    <div class="flex flex-wrap justify-center items-center mt-8 gap-x-2 gap-y-3">
-      {# Previous button #}
-      {% if data.page > 1 %}
-        <a href="?q={{ request.GET.q|urlencode }}&media_type={{ media_type }}{% if source %}&source={{ source }}{% endif %}&page={{ data.page|add:'-1' }}&layout={{ layout }}"
-           class="p-2 rounded-md bg-surface-raised text-primary hover:bg-surface-input">
-          {% include "app/icons/chevron-left.svg" with classes="w-5 h-5" %}
-        </a>
+    {% if data.results %}
+      <div {% if layout == 'grid' %} class="media-grid">
+        {% for result in data.results %}
+          {% include "app/components/media_card.html" with item=result.item title=result.item.title media=result.media %}
+        {% endfor %}
       {% else %}
-        <button class="p-2 rounded-md bg-surface-input text-faint cursor-not-allowed"
-                disabled>{% include "app/icons/chevron-left.svg" with classes="w-5 h-5" %}</button>
+        class="grid grid-cols-1 gap-4">
+        {% for result in data.results %}
+          {% include "app/components/media_card_list.html" with item=result.item title=result.item.title media=result.media %}
+        {% endfor %}
       {% endif %}
+    </div>
 
-      {# Page numbers with ellipses #}
-      {% get_pagination_range data.page data.total_pages 2 as pages %}
-      {% for page_num in pages %}
-        {% if page_num %}
-          <a href="?q={{ request.GET.q|urlencode }}&media_type={{ media_type }}{% if source %}&source={{ source }}{% endif %}&page={{ page_num }}&layout={{ layout }}"
-             class="w-10 h-10 rounded-md {% if data.page == page_num %}bg-accent text-on-accent{% else %}bg-surface-raised hover:bg-surface-input text-primary{% endif %} flex items-center justify-center">
-            {{ page_num }}
+    {% if data.total_pages > 1 %}
+      <div class="flex flex-wrap justify-center items-center mt-8 gap-x-2 gap-y-3">
+        {# Previous button #}
+        {% if data.page > 1 %}
+          <a href="?q={{ request.GET.q|urlencode }}&media_type={{ media_type }}{% if source %}&source={{ source }}{% endif %}&page={{ data.page|add:'-1' }}&layout={{ layout }}"
+             class="p-2 rounded-md bg-surface-raised text-primary hover:bg-surface-input">
+            {% include "app/icons/chevron-left.svg" with classes="w-5 h-5" %}
           </a>
         {% else %}
-          {# Ellipsis #}
-          <span class="flex items-center justify-center w-10 h-10 text-muted">
-            {% include "app/icons/ellipsis.svg" with classes="w-5 h-5" %}
-          </span>
+          <button class="p-2 rounded-md bg-surface-input text-faint cursor-not-allowed"
+                  disabled>{% include "app/icons/chevron-left.svg" with classes="w-5 h-5" %}</button>
         {% endif %}
-      {% endfor %}
 
-      {# Next button #}
-      {% if data.page < data.total_pages %}
-        <a href="?q={{ request.GET.q|urlencode }}&media_type={{ media_type }}{% if source %}&source={{ source }}{% endif %}&page={{ data.page|add:'1' }}&layout={{ layout }}"
-           class="p-2 rounded-md bg-surface-raised text-primary hover:bg-surface-input">
-          {% include "app/icons/chevron-right.svg" with classes="w-5 h-5" %}
-        </a>
-      {% else %}
-        <button class="p-2 rounded-md bg-surface-input text-faint cursor-not-allowed"
-                disabled>{% include "app/icons/chevron-right.svg" with classes="w-5 h-5" %}</button>
-      {% endif %}
-    </div>
+        {# Page numbers with ellipses #}
+        {% get_pagination_range data.page data.total_pages 2 as pages %}
+        {% for page_num in pages %}
+          {% if page_num %}
+            <a href="?q={{ request.GET.q|urlencode }}&media_type={{ media_type }}{% if source %}&source={{ source }}{% endif %}&page={{ page_num }}&layout={{ layout }}"
+               class="flex h-10 w-10 items-center justify-center rounded-[10px] tabular {% if data.page == page_num %}bg-accent-soft font-semibold text-accent{% else %}text-primary hover:bg-surface-hover{% endif %}">
+              {{ page_num }}
+            </a>
+          {% else %}
+            {# Ellipsis #}
+            <span class="flex items-center justify-center w-10 h-10 text-muted">
+              {% include "app/icons/ellipsis.svg" with classes="w-5 h-5" %}
+            </span>
+          {% endif %}
+        {% endfor %}
 
-    {# Page info text #}
-    <div class="text-center text-sm text-muted mt-3">
-      Page {{ data.page }} of {{ data.total_pages }} ({{ data.total_results }} results)
+        {# Next button #}
+        {% if data.page < data.total_pages %}
+          <a href="?q={{ request.GET.q|urlencode }}&media_type={{ media_type }}{% if source %}&source={{ source }}{% endif %}&page={{ data.page|add:'1' }}&layout={{ layout }}"
+             class="p-2 rounded-md bg-surface-raised text-primary hover:bg-surface-input">
+            {% include "app/icons/chevron-right.svg" with classes="w-5 h-5" %}
+          </a>
+        {% else %}
+          <button class="p-2 rounded-md bg-surface-input text-faint cursor-not-allowed"
+                  disabled>{% include "app/icons/chevron-right.svg" with classes="w-5 h-5" %}</button>
+        {% endif %}
+      </div>
+
+      {# Page info text #}
+      <div class="text-center text-sm text-muted mt-3">
+        Page {{ data.page }} of {{ data.total_pages }} ({{ data.total_results }} results)
+      </div>
+    {% endif %}
+  {% else %}
+    <div class="card px-6 py-12 text-center">
+      <div class="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-full bg-surface-hover">
+        {% include "app/icons/magnifying-glass.svg" with classes="w-7 h-7 text-muted" %}
+      </div>
+      <h2 class="section-title">No results found</h2>
+      <p class="mx-auto mt-1 max-w-md text-sm text-muted">
+        We couldn't find any matches for "{{ request.GET.q }}". Check the spelling or try different words.
+      </p>
     </div>
   {% endif %}
-{% else %}
-  <div class="flex flex-col items-center justify-center py-32 px-4 bg-surface-raised rounded-lg">
-    <div class="bg-surface-input rounded-full p-4 w-16 h-16 mx-auto mb-4 flex items-center justify-center">
-      {% include "app/icons/magnifying-glass.svg" with classes="w-8 h-8 text-muted" %}
-    </div>
-    <h3 class="text-xl font-semibold mb-2">No results found</h3>
-    <p class="text-muted text-center max-w-md mb-8">
-      We couldn't find any matches for "{{ request.GET.q }}". Try checking your spelling or using different keywords.
-    </p>
-  </div>
 {% endif %}
 {% endblock content %}

@@ -1,84 +1,53 @@
 {% load app_tags %}
 
-<div class="{% if secondary_color %}bg-surface-input{% else %}bg-surface-raised{% endif %} rounded-lg overflow-hidden shadow-lg relative {% if active %}ring-[1.5px] ring-slate-400{% endif %}"
-     x-data="{ trackOpen: false, listsOpen: false, historyOpen: false }">
+<div class="group relative flex min-w-0 flex-col {% if active %}rounded-xl ring-2 ring-accent ring-offset-2 ring-offset-canvas{% endif %}"
+     x-data="{ trackOpen: false, listsOpen: false, historyOpen: false, menuOpen: false }">
   <div class="relative">
-    <a href="{{ item|media_url }}">
+    <a href="{{ item|media_url }}" class="block">
       <img alt="{{ title }}"
-           class="lazyload w-full {% if from_grid %}aspect-2/3{% else %}h-48{% endif %} bg-surface-input {% if item.image != IMG_NONE %}object-cover{% endif %}"
+           class="lazyload w-full {% if from_grid %}aspect-2/3{% else %}aspect-2/3 sm:aspect-auto sm:h-48{% endif %} rounded-xl bg-surface-hover {% if item.image != IMG_NONE %}object-cover{% endif %}"
            data-src="{{ item.image }}"
            src="{{ IMG_NONE }}">
     </a>
     {% with user=target_user|default:user %}
-      {% if media.status %}
-        <div class="absolute top-2 left-2 bg-gray-900/90 text-white text-xs px-2 py-1 rounded-md flex items-center shadow-md">
-          {% if media.status == Status.COMPLETED.value %}
-            <div class="w-4 h-4 {{ Status.COMPLETED.value|status_color }} {% if media.start_date or media.end_date %}mr-1.5{% endif %}">
-              {% include "app/icons/states/completed.svg" %}
-            </div>
-
-          {% elif media.status == Status.IN_PROGRESS.value %}
-            <div class="w-4 h-4 {{ Status.IN_PROGRESS.value|status_color }} {% if media.start_date or media.end_date %}mr-1.5{% endif %}">
-              {% include "app/icons/states/in-progress.svg" %}
-            </div>
-
-          {% elif media.status == Status.PAUSED.value %}
-            <div class="w-4 h-4 {{ Status.PAUSED.value|status_color }} {% if media.start_date or media.end_date %}mr-1.5{% endif %}">
-              {% include "app/icons/states/paused.svg" %}
-            </div>
-
-          {% elif media.status == Status.PLANNING.value %}
-            <div class="w-4 h-4 {{ Status.PLANNING.value|status_color }} {% if media.start_date or media.end_date %}mr-1.5{% endif %}">
-              {% include "app/icons/states/planning.svg" %}
-            </div>
-
-          {% elif media.status == Status.DROPPED.value %}
-            <div class="w-4 h-4 {{ Status.DROPPED.value|status_color }} {% if media.start_date or media.end_date %}mr-1.5{% endif %}">
-              {% include "app/icons/states/dropped.svg" %}
-            </div>
-          {% endif %}
-
-          {% if media.end_date is not None %}
-            <span class="text-sm text-white">{{ media.end_date|date_format:user }}</span>
-          {% elif media.start_date is not None %}
-            <span class="text-sm text-white">{{ media.start_date|date_format:user }}</span>
-          {% endif %}
-
-        </div>
-      {% endif %}
-
-      {% if media.score|show_media_score:user %}
-        <div class="absolute {% if from_grid %}sm:top-2 sm:right-2 sm:left-auto{% endif %} top-10 left-2 bg-gray-900/90 text-white text-xs px-2 py-1 rounded-md flex items-center shadow-md">
-          {% include "app/icons/star.svg" with classes="w-4 h-4 text-star mr-1 fill-current" %}
-          <span class="text-sm text-white">{{ media.formatted_score }}</span>
-        </div>
-      {% endif %}
+      <div class="pointer-events-none absolute inset-x-2 top-2 flex items-start justify-between gap-1">
+        {% if media.status %}
+          <span class="poster-badge static gap-1.5 px-1.5 sm:px-2"
+                title="{{ media.status }}{% if media.end_date %} · {{ media.end_date|date_format:user }}{% elif media.start_date %} · {{ media.start_date|date_format:user }}{% endif %}">
+            <span class="h-2 w-2 shrink-0 rounded-full {{ media.status|status_background_color }}"></span>
+            <span class="sr-only sm:not-sr-only sm:truncate">{{ media.status }}</span>
+          </span>
+        {% endif %}
+        {% if media.score|show_media_score:user %}
+          <span class="poster-badge static ml-auto">
+            {% include "app/icons/star.svg" with classes="w-3 h-3 text-star fill-current" %}
+            <span class="tabular">{{ media.formatted_score }}</span>
+          </span>
+        {% endif %}
+      </div>
     {% endwith %}
 
-    {% if media.progress and item.media_type != MediaTypes.MOVIE.value and item.media_type != MediaTypes.ANIME.value %}
-      <div class="absolute bottom-2 left-2 bg-gray-900/90 text-white text-xs px-2 py-1 rounded-md flex items-center shadow-md">
-        <span class="text-sm text-white">
-          {{ media.formatted_progress }}
-          {% if media.max_progress %}/ {{ media.max_progress }}{% endif %}
-        </span>
-      </div>
-    {% endif %}
-
     {% if media.repeats > 1 %}
-      <div class="absolute sm:bottom-2 sm:right-2 sm:left-auto left-2 {% if media.progress and item.media_type != MediaTypes.MOVIE.value and item.media_type != MediaTypes.ANIME.value %}bottom-10{% else %}bottom-2{% endif %} bg-gray-900/90 text-white text-xs px-2 py-1 rounded-md flex items-center shadow-md">
-        {% include "app/icons/repeat.svg" with classes="w-4 h-4 text-slate-200 mr-1" %}
-        <span class="text-sm text-white">{{ media.repeats }}</span>
-      </div>
+      <span class="poster-badge left-auto right-2 top-auto bottom-2"
+            title="Watched {{ media.repeats }} times">
+        {% include "app/icons/repeat.svg" with classes="w-3 h-3" %}
+        <span class="tabular">{{ media.repeats }}</span>
+      </span>
     {% endif %}
 
     {% with user=target_user|default:user %}
-      <div class="absolute inset-0 bg-black/50 flex items-center justify-center opacity-0 hover-tap:opacity-100{% if user.clickable_media_cards %} pointer-coarse:hidden{% endif %}">
-        <a href="{{ item|media_url }}" class="absolute inset-0"></a>
+      {# Quick actions on hover; touch screens use the ⋯ menu below #}
+      <div class="pointer-coarse:hidden absolute inset-0 flex items-center justify-center rounded-xl bg-black/50 opacity-0 hover-tap:opacity-100">
+        <a href="{{ item|media_url }}"
+           class="absolute inset-0"
+           aria-hidden="true"
+           tabindex="-1"></a>
         {% if request.user == user %}
-          <div class="relative flex items-center justify-center space-x-2.5">
+          <div class="relative flex items-center gap-2">
             {% if item.media_type == MediaTypes.EPISODE.value %}
               <button @click="trackOpen = true"
-                      class="touch-target-lg bg-accent hover:bg-accent-strong text-on-accent rounded-full hover:scale-110 hover:shadow-[0_0_15px_rgba(46,168,154,0.5)] transition-all duration-200 cursor-pointer">
+                      class="grid h-10 w-10 place-items-center rounded-full bg-black/60 text-white backdrop-blur hover:bg-black/80 cursor-pointer"
+                      title="{% if media %}Watched{% else %}Mark as watched{% endif %}">
                 {% if media %}
                   {% include "app/icons/eye.svg" with classes="w-4 h-4" %}
                 {% else %}
@@ -86,8 +55,7 @@
                 {% endif %}
               </button>
             {% else %}
-              {# Track Button #}
-              <button class="touch-target-lg bg-accent text-on-accent rounded-full hover:bg-accent-strong hover:scale-110 hover:shadow-[0_0_15px_rgba(46,168,154,0.5)] transition-all duration-200 cursor-pointer"
+              <button class="grid h-10 w-10 place-items-center rounded-full bg-black/60 text-white backdrop-blur hover:bg-black/80 cursor-pointer"
                       title="Add to tracker"
                       hx-get="{% media_view_url 'track_modal' item %}"
                       hx-vals='{"return_url": "{{ request.get_full_path|urlencode }}", "instance_id": "{{ media.id }}"}'
@@ -95,18 +63,14 @@
                       hx-trigger="click once"
                       @click="trackOpen = true">{% include "app/icons/edit.svg" with classes="w-4 h-4" %}</button>
             {% endif %}
-
-            {# Lists Button #}
-            <button class="touch-target-lg bg-emerald-600 text-white rounded-full hover:bg-emerald-500 hover:scale-110 hover:shadow-[0_0_15px_rgba(16,185,129,0.5)] transition-all duration-200 cursor-pointer"
+            <button class="grid h-10 w-10 place-items-center rounded-full bg-black/60 text-white backdrop-blur hover:bg-black/80 cursor-pointer"
                     title="Add to custom lists"
                     hx-get="{% media_view_url 'lists_modal' item %}"
                     hx-vals='{"return_url": "{{ request.get_full_path|urlencode }}"}'
                     hx-target="#{% component_id 'lists' item %}"
                     hx-trigger="click once"
                     @click="listsOpen = true">{% include "app/icons/list-add.svg" with classes="w-4 h-4" %}</button>
-
-            {# History Button #}
-            <button class="touch-target-lg bg-amber-600 text-white rounded-full hover:bg-amber-500 hover:scale-110 hover:shadow-[0_0_15px_rgba(245,158,11,0.5)] transition-all duration-200 cursor-pointer"
+            <button class="grid h-10 w-10 place-items-center rounded-full bg-black/60 text-white backdrop-blur hover:bg-black/80 cursor-pointer"
                     title="View your activity history"
                     hx-get="{% media_view_url 'history_modal' item %}"
                     hx-vals='{"return_url": "{{ request.get_full_path|urlencode }}"}'
@@ -119,10 +83,68 @@
     {% endwith %}
   </div>
 
-  <div class="p-3">
-    <a href="{{ item|media_url }}"
-       class="line-clamp-2 min-h-10 text-sm font-semibold text-primary hover:text-accent transition duration-300"
-       title="{{ title }}">{{ title }}</a>
+  <div class="mt-2 flex items-start gap-1">
+    <div class="min-w-0 flex-1">
+      <a href="{{ item|media_url }}"
+         class="block truncate text-[13px] font-semibold text-primary hover:text-accent"
+         title="{{ title }}">{{ title }}</a>
+      {% if media.progress and media.status == Status.IN_PROGRESS.value and item.media_type != MediaTypes.MOVIE.value and item.media_type != MediaTypes.ANIME.value %}
+        <div class="truncate text-xs text-muted tabular">
+          {{ media.formatted_progress }}
+          {% if media.max_progress %}/ {{ media.max_progress }}{% endif %}
+          {{ item.media_type|long_unit }}{{ media.progress|pluralize }}
+        </div>
+      {% endif %}
+    </div>
+    {% with user=target_user|default:user %}
+      {% if request.user == user and item.media_type != MediaTypes.EPISODE.value %}
+        <div class="relative shrink-0">
+          <button type="button"
+                  class="-mr-1.5 -mt-1 grid h-8 w-7 place-items-center rounded-lg sm:h-9 sm:w-9 text-muted hover:bg-surface-hover hover:text-primary cursor-pointer"
+                  aria-label="Actions for {{ title }}"
+                  :aria-expanded="menuOpen.toString()"
+                  @click="menuOpen = !menuOpen"
+                  @click.outside="menuOpen = false">
+            {% include "app/icons/ellipsis.svg" with classes="w-5 h-5" %}
+          </button>
+          <div x-cloak
+               x-show="menuOpen"
+               x-transition.opacity.duration.100ms
+               class="absolute right-0 z-30 mt-1 w-52 overflow-hidden rounded-xl border border-border bg-surface-raised py-1 text-sm shadow-xl">
+            <button type="button"
+                    class="flex w-full items-center gap-3 px-3 py-2.5 text-left text-secondary hover:bg-surface-hover hover:text-primary cursor-pointer"
+                    hx-get="{% media_view_url 'track_modal' item %}"
+                    hx-vals='{"return_url": "{{ request.get_full_path|urlencode }}", "instance_id": "{{ media.id }}"}'
+                    hx-target="#{% component_id 'track' item media.id %}"
+                    hx-trigger="click once"
+                    @click="menuOpen = false; trackOpen = true">
+              {% include "app/icons/edit.svg" with classes="w-4 h-4" %}
+              Edit tracking
+            </button>
+            <button type="button"
+                    class="flex w-full items-center gap-3 px-3 py-2.5 text-left text-secondary hover:bg-surface-hover hover:text-primary cursor-pointer"
+                    hx-get="{% media_view_url 'lists_modal' item %}"
+                    hx-vals='{"return_url": "{{ request.get_full_path|urlencode }}"}'
+                    hx-target="#{% component_id 'lists' item %}"
+                    hx-trigger="click once"
+                    @click="menuOpen = false; listsOpen = true">
+              {% include "app/icons/list-add.svg" with classes="w-4 h-4" %}
+              Add to lists
+            </button>
+            <button type="button"
+                    class="flex w-full items-center gap-3 px-3 py-2.5 text-left text-secondary hover:bg-surface-hover hover:text-primary cursor-pointer"
+                    hx-get="{% media_view_url 'history_modal' item %}"
+                    hx-vals='{"return_url": "{{ request.get_full_path|urlencode }}"}'
+                    hx-target="#{% component_id 'history' item %}"
+                    hx-trigger="click once"
+                    @click="menuOpen = false; historyOpen = true">
+              {% include "app/icons/history.svg" with classes="w-4 h-4" %}
+              History
+            </button>
+          </div>
+        </div>
+      {% endif %}
+    {% endwith %}
   </div>
 
   {% if item.media_type == MediaTypes.EPISODE.value %}
@@ -130,6 +152,7 @@
   {% else %}
     {# Track Modal #}
     <div x-show="trackOpen"
+         x-cloak
          @keydown.escape.window="trackOpen = false"
          class="fixed inset-0 bg-black/50 flex items-center justify-center z-50">
       <div class="w-152 max-h-[90vh] px-4 md:px-0 relative z-60"
@@ -141,6 +164,7 @@
 
   {# Lists Modal #}
   <div x-show="listsOpen"
+       x-cloak
        @keydown.escape.window="listsOpen = false"
        class="fixed inset-0 bg-black/50 flex items-center justify-center z-50">
     <div class="w-96 max-h-[90vh] px-4 md:px-0 relative z-60"
@@ -151,6 +175,7 @@
 
   {# History Modal #}
   <div x-show="historyOpen"
+       x-cloak
        @keydown.escape.window="historyOpen = false"
        class="fixed inset-0 bg-black/50 flex items-center justify-center z-50">
     <div class="w-96 max-h-[90vh] px-4 md:px-0 relative z-60"
@@ -159,6 +184,15 @@
     </div>
   </div>
   {% with user=target_user|default:user %}
-    {% include "app/components/progress_bar.html" with media=media user=user only %}
+    {% if media.status == Status.IN_PROGRESS.value and user.progress_bar %}
+      <div class="progress-track mt-1.5">
+        {% if media.max_progress and media.max_progress > 1 %}
+          {% widthratio media.progress media.max_progress 100 as progress_width %}
+          <span class="progress-fill" style="width: {{ progress_width }}%"></span>
+        {% else %}
+          <span class="progress-fill w-full"></span>
+        {% endif %}
+      </div>
+    {% endif %}
   {% endwith %}
 </div>
