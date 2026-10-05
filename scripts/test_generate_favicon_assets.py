@@ -112,3 +112,31 @@ def test_spine_is_drawn_at_interior_point_safe_zone():
 
     pixel = img.getpixel((px_x, px_y))
     assert pixel == MARK_COLOR, f"Expected mark color {MARK_COLOR}, got {pixel}"
+
+
+def test_splash_is_opaque_and_exact_size():
+    from generate_favicon_assets import CANVAS_COLOR, render_splash
+
+    img = render_splash(750, 1334)
+
+    assert img.mode == "RGB"
+    assert img.size == (750, 1334)
+    assert img.getpixel((0, 0)) == CANVAS_COLOR
+
+
+def test_generate_splash_writes_every_size(tmp_path):
+    from generate_favicon_assets import SPLASH_SIZES, generate_splash
+
+    generate_splash(tmp_path)
+
+    for width, height, *_ in SPLASH_SIZES:
+        assert (tmp_path / f"splash-{width}x{height}.png").exists()
+
+
+def test_base_template_links_every_splash_image():
+    from generate_favicon_assets import REPO_ROOT, SPLASH_SIZES
+
+    base = (REPO_ROOT / "src" / "templates" / "base.html").read_text()
+
+    for width, height, *_ in SPLASH_SIZES:
+        assert f"favicon/splash-{width}x{height}.png" in base

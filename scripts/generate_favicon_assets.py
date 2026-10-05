@@ -21,7 +21,25 @@ REPO_ROOT = Path(__file__).resolve().parent.parent
 FAVICON_DIR = REPO_ROOT / "src" / "static" / "favicon"
 
 MARK_COLOR = (31, 132, 120)  # #1f8478, --color-accent-strong
-CANVAS_COLOR = (13, 20, 20)  # #0d1414, matches site.webmanifest theme_color
+CANVAS_COLOR = (10, 16, 18)  # #0a1012, matches site.webmanifest theme_color
+
+# iOS launch images: (width, height, css width, css height, pixel ratio),
+# portrait. iOS shows a white screen while an installed web app starts
+# unless an apple-touch-startup-image matches the device exactly.
+SPLASH_SIZES: list[tuple[int, int, int, int, int]] = [
+    (1320, 2868, 440, 956, 3),
+    (1206, 2622, 402, 874, 3),
+    (1290, 2796, 430, 932, 3),
+    (1179, 2556, 393, 852, 3),
+    (1284, 2778, 428, 926, 3),
+    (1170, 2532, 390, 844, 3),
+    (1080, 2340, 360, 780, 3),
+    (1125, 2436, 375, 812, 3),
+    (1242, 2688, 414, 896, 3),
+    (828, 1792, 414, 896, 2),
+    (750, 1334, 375, 667, 2),
+]
+SPLASH_MARK_RATIO = 0.3  # logo size relative to the screen width
 
 VIEWBOX = 100
 CENTER = (50.0, 50.0)
@@ -160,6 +178,26 @@ def generate(output_dir: Path = FAVICON_DIR) -> None:
     )
 
 
+def render_splash(width: int, height: int) -> Image.Image:
+    """Render an opaque launch image with the mark centred on the canvas."""
+    img = Image.new("RGB", (width, height), CANVAS_COLOR)
+    mark_size = round(width * SPLASH_MARK_RATIO)
+    mark = render_mark(mark_size, safe_zone=False, canvas=None)
+    img.paste(mark, ((width - mark_size) // 2, (height - mark_size) // 2), mark)
+    return img
+
+
+def generate_splash(output_dir: Path = FAVICON_DIR) -> None:
+    """Generate the iOS launch images to the output directory."""
+    output_dir.mkdir(parents=True, exist_ok=True)
+    for width, height, *_ in SPLASH_SIZES:
+        render_splash(width, height).save(
+            output_dir / f"splash-{width}x{height}.png",
+            optimize=True,
+        )
+
+
 if __name__ == "__main__":
     generate()
+    generate_splash()
     print(f"Wrote favicon assets to {FAVICON_DIR}")  # noqa: T201
