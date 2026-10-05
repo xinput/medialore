@@ -30,8 +30,10 @@ from app.views.history import (  # noqa: F401
 from app.views.media_lists import (  # noqa: F401
     media_list,
     media_search,
+    my_media_list,
 )
 from app.views.pwa import (  # noqa: F401
+    offline,
     service_worker,
     service_worker_kill_switch,
     workbox_stub,

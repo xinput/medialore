@@ -5,6 +5,7 @@ from pathlib import Path
 from django.conf import settings
 from django.contrib.auth.decorators import login_not_required
 from django.http import HttpResponse
+from django.shortcuts import render
 from django.views.decorators.http import require_GET
 
 
@@ -41,3 +42,10 @@ def service_worker_kill_switch(_request):
 def workbox_stub(_request):
     """No-op stub for stale workbox-*.js requests from a previous deployment."""
     return HttpResponse("", content_type="application/javascript")
+
+
+@login_not_required
+@require_GET
+def offline(request):
+    """Serve the page the service worker shows when a navigation fails offline."""
+    return render(request, "offline.html")

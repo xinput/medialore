@@ -10,6 +10,11 @@ urlpatterns = [
     path("", views.home, name="home"),
     path("recently-watched", views.recently_watched, name="recently_watched"),
     path("now_playing", views.now_playing, name="now_playing"),
+    path(
+        "library/<media_type:media_type>",
+        views.my_media_list,
+        name="my_medialist",
+    ),
     path("<str:username>/<media_type:media_type>", views.media_list, name="medialist"),
     path("search", views.media_search, name="search"),
     path(
@@ -94,6 +99,7 @@ urlpatterns = [
     ),
     path("statistics", views.statistics, name="statistics"),
     path("serviceworker.js", views.service_worker, name="service_worker"),
+    path("offline", views.offline, name="offline"),
     path("sw.js", views.service_worker_kill_switch, name="service_worker_kill_switch"),
     re_path(r"^workbox-[\w.-]+\.js$", views.workbox_stub, name="workbox_stub"),
 ]

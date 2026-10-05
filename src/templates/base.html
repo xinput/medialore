@@ -7,7 +7,7 @@
     {# Required meta tags #}
     <meta charset="UTF-8">
     <meta name="viewport"
-          content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+          content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <meta name="keywords" content="Almanac, Media Tracker">
     <meta name="description" content="Search and track media on Almanac.">
 
@@ -62,12 +62,11 @@
           href="{% static "favicon/favicon-16x16.png" %}">
     <link rel="manifest" href="{% static "favicon/site.webmanifest" %}">
     <link rel="mask-icon"
-          href="{% static "favicon/safari-pinned-tab.svg" color="#0d1414" %}">
+          href="{% static "favicon/safari-pinned-tab.svg" %}"
+          color="#2ec4a9">
     <link rel="shortcut icon" href="{% static "favicon/favicon.ico" %}">
-    <meta name="msapplication-TileColor" content="#1a1712">
-    <meta name="msapplication-config"
-          content="{% static "favicon/browserconfig.xml" %}">
-    <meta name="theme-color" content="#1a1712">
+    {# themeSwitcher.js rewrites this to match the active theme #}
+    <meta name="theme-color" content="#0a1012">
     <script src="{% static 'js/themeSwitcher.js' %}"></script>
 
   </head>

@@ -122,7 +122,14 @@
   box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.3), 0 4px 6px -4px rgb(0 0 0 / 0.3);
   color: var(--color-accent);
   transform: translate(-50%, -3rem);
-  transition: transform 0.15s ease-out;
+  /* hidden until a pull starts: at rest the translate only reaches the
+     screen edge, so the shadow peeked out at the top of every page */
+  opacity: 0;
+  transition: transform 0.15s ease-out, opacity 0.15s ease-out;
+}
+
+.pull-refresh-indicator.is-loading {
+  opacity: 1;
 }
 
 .pull-refresh-indicator svg {

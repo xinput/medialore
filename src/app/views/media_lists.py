@@ -94,6 +94,16 @@ def _build_media_list_section(request, target_user, media_type):
     }
 
 
+@require_GET
+def my_media_list(request, media_type):
+    """Redirect to the signed-in user's list, for links that know no username.
+
+    The installed app's manifest shortcuts use this route, since a manifest
+    is static and cannot contain the username.
+    """
+    return redirect("medialist", username=request.user.username, media_type=media_type)
+
+
 @login_not_required
 @require_GET
 def media_list(request, username, media_type):  # noqa: C901, PLR0912 redirect + visibility checks + merge branch

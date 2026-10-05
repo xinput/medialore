@@ -25,11 +25,13 @@
     const offset = HIDDEN_OFFSET + clamped;
     const rotation = (clamped / MAX_PULL) * 360;
     indicator.style.transform = `translate(-50%, ${offset}px) rotate(${rotation}deg)`;
+    indicator.style.opacity = Math.min(1, clamped / 40);
   }
 
   function reset() {
     indicator.classList.remove('is-pulling');
     indicator.style.transform = '';
+    indicator.style.opacity = '';
   }
 
   document.addEventListener('DOMContentLoaded', () => {

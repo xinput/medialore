@@ -1,5 +1,8 @@
+import json
 import re
+from pathlib import Path
 
+from django.conf import settings
 from django.contrib.auth import get_user_model
 from django.test import Client, TestCase
 from django.urls import reverse
@@ -80,3 +83,64 @@ class ServiceWorkerTests(TestCase):
         self.assertEqual(response.status_code, 200)
         self.assertEqual(response["Content-Type"], "application/javascript")
         self.assertEqual(response.content, b"")
+
+
+class InstalledAppTests(TestCase):
+    """Tests for the manifest shortcuts, offline page and viewport."""
+
+    def setUp(self):
+        """Create and log in a user."""
+        self.credentials = {"username": "test", "password": "12345"}
+        get_user_model().objects.create_user(**self.credentials)
+        self.client.login(**self.credentials)
+
+    def _manifest(self):
+        path = Path(settings.STATICFILES_DIRS[0]) / "favicon" / "site.webmanifest"
+        return json.loads(path.read_text())
+
+    def test_every_manifest_shortcut_resolves(self):
+        """Test each shortcut URL loads a page instead of a 404.
+
+        The media shortcuts used to point at /medialist/<type>, which the
+        <username>/<media_type> route read as a user called "medialist".
+        """
+        for shortcut in self._manifest()["shortcuts"]:
+            with self.subTest(url=shortcut["url"]):
+                response = self.client.get(shortcut["url"], follow=True)
+                self.assertEqual(response.status_code, 200)
+
+    def test_library_route_redirects_to_own_list(self):
+        """Test /library/<type> redirects to the signed-in user's list."""
+        response = self.client.get("/library/movie")
+
+        self.assertRedirects(
+            response,
+            reverse("medialist", args=["test", "movie"]),
+            fetch_redirect_response=False,
+        )
+
+    def test_manifest_does_not_lock_orientation(self):
+        """Test the app can rotate on tablets and landscape phones."""
+        self.assertNotIn("orientation", self._manifest())
+
+    def test_offline_page_is_public(self):
+        """Test the offline page loads without a session, for the precache."""
+        self.client.logout()
+
+        response = self.client.get(reverse("offline"))
+
+        self.assertEqual(response.status_code, 200)
+        self.assertContains(response, "You are offline")
+
+    def test_service_worker_precaches_offline_page(self):
+        """Test the offline fallback is in the precache list."""
+        response = self.client.get(reverse("service_worker"))
+
+        self.assertIn(f"'{reverse('offline')}'", response.content.decode())
+
+    def test_viewport_allows_zoom(self):
+        """Test pinch-to-zoom is not disabled (WCAG 1.4.4)."""
+        response = self.client.get(reverse("home"))
+
+        self.assertNotContains(response, "user-scalable=no")
+        self.assertNotContains(response, "maximum-scale=1.0")
