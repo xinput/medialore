@@ -3,67 +3,76 @@
 
 {% block content %}
   <div class="mx-auto max-w-6xl">
-    <div class="mb-8">
-      <h1 class="text-3xl font-bold">Settings</h1>
-      <p class="text-muted mt-2 text-sm">Configure your account and preferences</p>
+    <div class="mb-5">
+      <div class="eyebrow">Account and preferences</div>
+      <h1 class="page-title">Settings</h1>
     </div>
-    <div class="flex flex-col md:flex-row gap-8">
-      <div class="md:w-64 shrink-0">
-        <div class="bg-surface-raised rounded-lg overflow-hidden sticky top-20">
-          <nav class="p-2 space-y-1">
+    <div class="flex flex-col gap-6 md:flex-row md:gap-8">
+      <div class="shrink-0 md:w-60">
+        {# Phones: a scrollable row of tabs, so the content stays above the fold #}
+        <div class="-mx-4 overflow-x-auto px-4 md:sticky md:top-8 md:mx-0 md:overflow-visible md:px-0">
+          <nav class="flex gap-1 md:flex-col" aria-label="Settings">
             {% url 'account' as account_url %}
             <a href="{{ account_url }}"
-               class="w-full flex items-center space-x-3 px-2 py-2 rounded-md transition-colors text-left border-l-2 cursor-pointer text-sm {% if request.path == account_url %}bg-surface-input text-primary border-accent{% else %}text-muted border-transparent hover:bg-surface-raised hover:text-primary{% endif %}">
-              {% include "app/icons/person.svg" with classes="w-5 h-5" %}
+               class="nav-item shrink-0 whitespace-nowrap {% if request.path == account_url %}is-active{% endif %}"
+               {% if request.path == account_url %}aria-current="page"{% endif %}>
+              {% include "app/icons/person.svg" with classes="w-[18px] h-[18px] shrink-0" %}
               <span>Account</span>
             </a>
 
             {% url 'preferences' as preferences_url %}
             <a href="{{ preferences_url }}"
-               class="w-full flex items-center space-x-3 px-2 py-2 rounded-md transition-colors text-left border-l-2 cursor-pointer text-sm {% if request.path == preferences_url %}bg-surface-input text-primary border-accent{% else %}text-muted border-transparent hover:bg-surface-raised hover:text-primary{% endif %}">
-              {% include "app/icons/vertical-sliders.svg" with classes="w-5 h-5" %}
+               class="nav-item shrink-0 whitespace-nowrap {% if request.path == preferences_url %}is-active{% endif %}"
+               {% if request.path == preferences_url %}aria-current="page"{% endif %}>
+              {% include "app/icons/vertical-sliders.svg" with classes="w-[18px] h-[18px] shrink-0" %}
               <span>Preferences</span>
             </a>
 
             {% url 'notifications' as notifications_url %}
             <a href="{{ notifications_url }}"
-               class="w-full flex items-center space-x-3 px-2 py-2 rounded-md transition-colors text-left border-l-2 cursor-pointer text-sm {% if request.path == notifications_url %}bg-surface-input text-primary border-accent{% else %}text-muted border-transparent hover:bg-surface-raised hover:text-primary{% endif %}">
-              {% include "app/icons/bell.svg" with classes="w-5 h-5" %}
+               class="nav-item shrink-0 whitespace-nowrap {% if request.path == notifications_url %}is-active{% endif %}"
+               {% if request.path == notifications_url %}aria-current="page"{% endif %}>
+              {% include "app/icons/bell.svg" with classes="w-[18px] h-[18px] shrink-0" %}
               <span>Notifications</span>
             </a>
 
             {% url 'integrations' as integrations_url %}
             <a href="{{ integrations_url }}"
-               class="w-full flex items-center space-x-3 px-2 py-2 rounded-md transition-colors text-left border-l-2 cursor-pointer text-sm {% if request.path == integrations_url %}bg-surface-input text-primary border-accent{% else %}text-muted border-transparent hover:bg-surface-raised hover:text-primary{% endif %}">
-              {% include "app/icons/database.svg" with classes="w-5 h-5" %}
+               class="nav-item shrink-0 whitespace-nowrap {% if request.path == integrations_url %}is-active{% endif %}"
+               {% if request.path == integrations_url %}aria-current="page"{% endif %}>
+              {% include "app/icons/database.svg" with classes="w-[18px] h-[18px] shrink-0" %}
               <span>Integrations</span>
             </a>
 
             {% url 'import_data' as import_url %}
             <a href="{{ import_url }}"
-               class="w-full flex items-center space-x-3 px-2 py-2 rounded-md transition-colors text-left border-l-2 cursor-pointer text-sm {% if request.path == import_url %}bg-surface-input text-primary border-accent{% else %}text-muted border-transparent hover:bg-surface-raised hover:text-primary{% endif %}">
-              {% include "app/icons/import.svg" with classes="w-5 h-5" %}
-              <span>Import Data</span>
+               class="nav-item shrink-0 whitespace-nowrap {% if request.path == import_url %}is-active{% endif %}"
+               {% if request.path == import_url %}aria-current="page"{% endif %}>
+              {% include "app/icons/import.svg" with classes="w-[18px] h-[18px] shrink-0" %}
+              <span>Import data</span>
             </a>
 
             {% url 'export_data' as export_url %}
             <a href="{{ export_url }}"
-               class="w-full flex items-center space-x-3 px-2 py-2 rounded-md transition-colors text-left border-l-2 cursor-pointer text-sm {% if request.path == export_url %}bg-surface-input text-primary border-accent{% else %}text-muted border-transparent hover:bg-surface-raised hover:text-primary{% endif %}">
-              {% include "app/icons/export.svg" with classes="w-5 h-5" %}
-              <span>Export Data</span>
+               class="nav-item shrink-0 whitespace-nowrap {% if request.path == export_url %}is-active{% endif %}"
+               {% if request.path == export_url %}aria-current="page"{% endif %}>
+              {% include "app/icons/export.svg" with classes="w-[18px] h-[18px] shrink-0" %}
+              <span>Export data</span>
             </a>
 
             {% url 'advanced' as advanced_url %}
             <a href="{{ advanced_url }}"
-               class="w-full flex items-center space-x-3 px-2 py-2 rounded-md transition-colors text-left border-l-2 cursor-pointer text-sm {% if request.path == advanced_url %}bg-surface-input text-primary border-accent{% else %}text-muted border-transparent hover:bg-surface-raised hover:text-primary{% endif %}">
-              {% include "app/icons/shield-alert.svg" with classes="w-5 h-5" %}
+               class="nav-item shrink-0 whitespace-nowrap {% if request.path == advanced_url %}is-active{% endif %}"
+               {% if request.path == advanced_url %}aria-current="page"{% endif %}>
+              {% include "app/icons/shield-alert.svg" with classes="w-[18px] h-[18px] shrink-0" %}
               <span>Advanced</span>
             </a>
 
             {% url 'about' as about_url %}
             <a href="{{ about_url }}"
-               class="w-full flex items-center space-x-3 px-2 py-2 rounded-md transition-colors text-left border-l-2 cursor-pointer text-sm {% if request.path == about_url %}bg-surface-input text-primary border-accent{% else %}text-muted border-transparent hover:bg-surface-raised hover:text-primary{% endif %}">
-              {% include "app/icons/info.svg" with classes="w-5 h-5" %}
+               class="nav-item shrink-0 whitespace-nowrap {% if request.path == about_url %}is-active{% endif %}"
+               {% if request.path == about_url %}aria-current="page"{% endif %}>
+              {% include "app/icons/info.svg" with classes="w-[18px] h-[18px] shrink-0" %}
               <span>About</span>
             </a>
           </nav>

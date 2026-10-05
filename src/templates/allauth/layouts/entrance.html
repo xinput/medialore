@@ -2,29 +2,25 @@
 {% load allauth account %}
 
 {% block body %}
-  <div class="flex min-h-screen bg-canvas text-primary">
-    <div class="flex-1 flex flex-col justify-center lg:pb-40 items-center p-4">
-      <div class="w-full max-w-md">
-        <div class="text-center mb-8">
-          <div class="flex items-center justify-center gap-2">
-            {% include "app/icons/logo.svg" with classes="w-8 h-8" %}
-            {% element h1 %}
-              almanac
-            {% endelement %}
-          </div>
-
-          <p class="text-muted">
-            {% block content_title %}
-            {% endblock content_title %}
-          </p>
-
-        </div>
-        <div class="bg-surface-raised rounded-lg p-8 shadow-lg">
-          {% block content %}
-          {% endblock content %}
-        </div>
+  <div class="relative isolate flex min-h-screen items-center justify-center overflow-hidden bg-canvas px-4 py-10 text-primary">
+    {# Brand glow: teal from the top, logo blue from the bottom right #}
+    <div class="pointer-events-none absolute inset-0 -z-10"
+         style="background: radial-gradient(110% 55% at 50% 0%, color-mix(in srgb, var(--color-accent) 22%, transparent), transparent 60%), radial-gradient(80% 50% at 100% 100%, color-mix(in srgb, var(--color-accent-2) 18%, transparent), transparent 60%)">
+    </div>
+    <div class="w-full max-w-[420px]">
+      <div class="mb-7 flex flex-col items-center gap-2 text-center">
+        {% include "app/icons/logo.svg" with classes="w-14 h-14" %}
+        <h1 class="font-display text-[28px] font-extrabold tracking-tight">almanac</h1>
+        <p class="text-sm text-muted">
+          {% block content_title %}
+          {% endblock content_title %}
+        </p>
       </div>
+      <div class="card p-6 shadow-2xl sm:p-8">
+        {% block content %}
+        {% endblock content %}
+      </div>
+      <p class="mt-6 text-center text-xs uppercase tracking-[0.14em] text-faint">Everything you watch, read and play</p>
     </div>
   </div>
-
 {% endblock body %}

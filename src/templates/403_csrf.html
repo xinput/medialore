@@ -10,7 +10,7 @@
     <div class="text-center max-w-md">
       <div class="mb-6">
         <div class="text-9xl font-bold text-red-400">403</div>
-        <h1 class="text-3xl font-bold mt-4 mb-2">Access Forbidden</h1>
+        <h1 class="page-title mt-4 mb-2">Access Forbidden</h1>
         <p class="text-muted mb-4">
           You don't have permission to access this resource. Please log in or contact an administrator.
         </p>
@@ -30,8 +30,7 @@
         </p>
       </div>
       <div class="flex flex-col sm:flex-row gap-4 justify-center">
-        <a href="{% url 'account_login' %}"
-           class="btn-primary">
+        <a href="{% url 'account_login' %}" class="btn-primary">
           {% include "app/icons/padlock.svg" with classes="w-5 h-5" %}
           <span>Log In</span></a>
 
