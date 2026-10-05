@@ -4,7 +4,6 @@ from datetime import UTC
 
 import apprise
 from django.apps import apps
-from django.conf import settings
 from django.contrib.auth import get_user_model
 from django.db.models import Q
 from django.utils import timezone
@@ -20,6 +19,7 @@ from app.models import (
 )
 from app.templatetags import app_tags
 from events.models import INACTIVE_TRACKING_STATUSES, Event
+from events.vapid import get_vapid_keys, get_vapid_subject
 
 logger = logging.getLogger(__name__)
 
@@ -554,6 +554,8 @@ def send_push_to_user(user, title, body, url):
         return 0
 
     payload = json.dumps({"title": title, "body": body, "url": url})
+    _, vapid_private_key = get_vapid_keys()
+    vapid_claims = {"sub": get_vapid_subject()}
     sent = 0
 
     for subscription in subscriptions:
@@ -567,8 +569,8 @@ def send_push_to_user(user, title, body, url):
                     },
                 },
                 data=payload,
-                vapid_private_key=settings.VAPID_PRIVATE_KEY,
-                vapid_claims={"sub": settings.VAPID_SUBJECT},
+                vapid_private_key=vapid_private_key,
+                vapid_claims=dict(vapid_claims),
             )
             sent += 1
         except WebPushException as exc:

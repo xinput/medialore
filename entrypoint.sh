@@ -3,6 +3,7 @@
 set -e
 
 python manage.py migrate --noinput
+python manage.py ensure_vapid_keys
 
 PUID=${PUID:-1000}
 PGID=${PGID:-1000}

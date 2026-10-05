@@ -361,3 +361,20 @@ class PushSubscription(models.Model):
     def __str__(self):
         """Return a readable label."""
         return f"{self.user.username} push subscription ({self.endpoint[:40]}...)"
+
+
+class VapidKeys(models.Model):
+    """The server's VAPID key pair for Web Push, created on first start.
+
+    Used only when VAPID_PUBLIC_KEY/VAPID_PRIVATE_KEY are not set in the
+    environment. Kept in the database so the pair survives container
+    rebuilds: a new pair would invalidate every existing push subscription.
+    """
+
+    public_key = models.TextField()
+    private_key = models.TextField()
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    def __str__(self):
+        """Return a readable label."""
+        return f"VAPID keys ({self.created_at:%Y-%m-%d})"

@@ -480,10 +480,8 @@ VAPID_PRIVATE_KEY = config(
     default=secret("VAPID_PRIVATE_KEY_FILE", ""),
 )
 
-VAPID_SUBJECT = config(
-    "VAPID_SUBJECT",
-    default="mailto:admin@example.com",
-)
+# Empty: events.vapid derives it from BASE_URL (or a mailto: fallback)
+VAPID_SUBJECT = config("VAPID_SUBJECT", default="")
 
 SIMKL_ID = config(
     "SIMKL_ID",

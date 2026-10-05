@@ -20,6 +20,7 @@ from app.models import Item, MediaTypes
 from app.providers import tmdb
 from events.models import PushSubscription
 from events.notifications import send_push_to_user
+from events.vapid import get_vapid_keys
 from users.forms import NotificationSettingsForm, PasswordChangeForm, UserUpdateForm
 from users.models import (
     DateFormatChoices,
@@ -112,7 +113,7 @@ def notifications(request):
         "users/notifications.html",
         {
             "form": form,
-            "vapid_public_key": settings.VAPID_PUBLIC_KEY,
+            "vapid_public_key": get_vapid_keys()[0],
         },
     )
 

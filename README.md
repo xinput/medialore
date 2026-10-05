@@ -103,7 +103,7 @@ Yamtrack tracks anime as flat MyAnimeList entries (one entry per MAL season/cour
 
 ### 🔔 Notifications
 
-- **Web Push** notifications (new) in addition to Apprise: per-user opt-in, browser subscription management, a test button, and VAPID keys via `VAPID_PUBLIC_KEY` / `VAPID_PRIVATE_KEY` / `VAPID_SUBJECT` (or `*_FILE` secrets). Generate keys with `manage.py generate_vapid_keys`.
+- **Web Push** notifications (new) in addition to Apprise: per-user opt-in, browser subscription management, a test button, and VAPID keys that are created automatically on the first container start and stored in the database. To use your own keys instead, set `VAPID_PUBLIC_KEY` / `VAPID_PRIVATE_KEY` (or `*_FILE` secrets); `manage.py generate_vapid_keys` prints a new pair. `VAPID_SUBJECT` defaults to the `BASE_URL` origin.
 - Push subscribe/unsubscribe no longer hangs on iOS and shows status on the page instead of `alert()`.
 
 ### 📝 Tracking behavior
@@ -137,6 +137,7 @@ Almanac adds management commands for data migration and repair. They are mostly 
 | `reconcile_stuck_season_completion` | Complete in-progress seasons whose episodes are all watched. |
 | `sync_repeat_scores` | Reconcile different scores across rewatch rows of the same media. |
 | `generate_vapid_keys` | Generate a VAPID key pair for Web Push. |
+| `ensure_vapid_keys` | Create and store a VAPID key pair unless one is configured (runs on container start). |
 | `marquee_to_csv` | Convert a Marquee export to CSV. |
 
 ### 🚀 Deployment and CI
