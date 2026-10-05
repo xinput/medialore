@@ -23,7 +23,7 @@
         {% if media.max_progress and media.max_progress > 1 %}
           {% widthratio media.progress media.max_progress 100 as progress_width %}
           <span class="progress-fill" style="width: {{ progress_width }}%"></span>
-        {% else %}
+        {% elif media.progress %}
           <span class="progress-fill w-full"></span>
         {% endif %}
       </div>

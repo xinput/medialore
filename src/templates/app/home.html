@@ -21,14 +21,15 @@
           {% endfor %}
         </p>
       </div>
-      <nav class="segmented -mx-4 self-start overflow-x-auto rounded-none border-x-0 px-4 sm:mx-0 sm:rounded-xl sm:border-x sm:px-1 lg:self-auto"
-           aria-label="Sort">
-        {% for value, label in sort_choices %}
-          <a href="{% url 'home' %}?sort={{ value }}"
-             class="{% if current_sort == value %}is-active{% endif %}"
-             {% if current_sort == value %}aria-current="true"{% endif %}>{{ label }}</a>
-        {% endfor %}
-      </nav>
+      <div class="-mx-4 overflow-x-auto px-4 sm:mx-0 sm:px-0 lg:shrink-0">
+        <nav class="segmented" aria-label="Sort">
+          {% for value, label in sort_choices %}
+            <a href="{% url 'home' %}?sort={{ value }}"
+               class="{% if current_sort == value %}is-active{% endif %}"
+               {% if current_sort == value %}aria-current="true"{% endif %}>{{ label }}</a>
+          {% endfor %}
+        </nav>
+      </div>
     </div>
 
     {% include "app/components/now_playing.html" with now_playing=now_playing %}

@@ -144,3 +144,12 @@ class InstalledAppTests(TestCase):
 
         self.assertNotContains(response, "user-scalable=no")
         self.assertNotContains(response, "maximum-scale=1.0")
+
+    def test_manifest_screenshots_exist(self):
+        """Test every manifest screenshot points at a real static file."""
+        static_root = Path(settings.STATICFILES_DIRS[0])
+
+        for screenshot in self._manifest()["screenshots"]:
+            with self.subTest(src=screenshot["src"]):
+                relative = screenshot["src"].removeprefix("/static/")
+                self.assertTrue((static_root / relative).exists())

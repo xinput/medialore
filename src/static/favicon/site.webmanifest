@@ -175,5 +175,21 @@
                 }
             ]
         }
+    ],
+    "screenshots": [
+        {
+            "src": "/static/img/screenshots/home-narrow.webp",
+            "sizes": "780x1688",
+            "type": "image/webp",
+            "form_factor": "narrow",
+            "label": "Home: continue watching, recently watched and planning"
+        },
+        {
+            "src": "/static/img/screenshots/home-wide.webp",
+            "sizes": "1440x900",
+            "type": "image/webp",
+            "form_factor": "wide",
+            "label": "Home on desktop"
+        }
     ]
 }
