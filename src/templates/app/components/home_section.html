@@ -3,10 +3,27 @@
 <section class="space-y-3" aria-labelledby="section-{{ section.id }}">
   <div class="flex items-baseline justify-between gap-4">
     <h2 id="section-{{ section.id }}" class="section-title">{{ section.display.label }}</h2>
-    <div class="flex items-baseline gap-3">
+    <div class="flex items-center gap-3">
       <span class="text-sm text-muted tabular">{{ section.count }} item{{ section.count|pluralize }}</span>
       {% if section.link_to_full_page and section.media_list.items %}
         <a href="{% url 'recently_watched' %}" class="see-all">See all</a>
+      {% endif %}
+      {% if rail and section.key != Status.IN_PROGRESS.value and section.media_list.items %}
+        {# Mouse users cannot swipe: page the rail with buttons. Touch screens swipe. #}
+        <div class="pointer-coarse:hidden flex gap-1">
+          <button type="button"
+                  class="grid h-8 w-8 place-items-center rounded-lg border border-border text-muted hover:bg-surface-hover hover:text-primary disabled:cursor-default disabled:opacity-30 disabled:hover:bg-transparent cursor-pointer"
+                  data-rail-prev="media-grid-{{ section.id }}"
+                  aria-label="Scroll {{ section.display.label|lower }} back">
+            {% include "app/icons/chevron-left.svg" with classes="w-4 h-4" %}
+          </button>
+          <button type="button"
+                  class="grid h-8 w-8 place-items-center rounded-lg border border-border text-muted hover:bg-surface-hover hover:text-primary disabled:cursor-default disabled:opacity-30 disabled:hover:bg-transparent cursor-pointer"
+                  data-rail-next="media-grid-{{ section.id }}"
+                  aria-label="Scroll {{ section.display.label|lower }} forward">
+            {% include "app/icons/chevron-right.svg" with classes="w-4 h-4" %}
+          </button>
+        </div>
       {% endif %}
     </div>
   </div>
@@ -14,6 +31,7 @@
   {% if section.media_list.items %}
     <div class="space-y-4">
       <div id="media-grid-{{ section.id }}"
+           {% if rail and section.key != Status.IN_PROGRESS.value %}data-rail{% endif %}
            class="{% if section.key == Status.IN_PROGRESS.value %}grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4{% elif rail %}no-scrollbar -mx-4 flex snap-x snap-mandatory scroll-px-4 gap-3 overflow-x-auto px-4 pb-1 lg:mx-0 lg:scroll-px-0 lg:px-0{% else %}media-grid{% endif %}">
         {% include "app/components/home_grid.html" with media_list=section.media_list home_status=section.key rail=rail %}
       </div>
