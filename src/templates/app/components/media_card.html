@@ -92,7 +92,9 @@
         <div class="truncate text-xs text-muted tabular">
           {{ media.formatted_progress }}
           {% if media.max_progress %}/ {{ media.max_progress }}{% endif %}
-          {{ item.media_type|long_unit }}{{ media.progress|pluralize }}
+          {% with unit=item.media_type|long_unit %}
+            {% if unit %}{{ unit }}{{ media.progress|pluralize }}{% endif %}
+          {% endwith %}
         </div>
       {% endif %}
     </div>

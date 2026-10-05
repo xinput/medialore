@@ -8,10 +8,7 @@
 
 {% block content %}
   {% if anime_section or animeseries_section %}
-    <h1 class="page-title mb-6">
-      {% if request.user != target_user %}{{ target_user.username }}'s{% endif %}
-      Anime
-    </h1>
+    {% include "app/components/library_header.html" with page_title="Anime" %}
   {% endif %}
 
   {% if anime_section %}
@@ -19,7 +16,7 @@
     <div x-data="{ collapsed: (() => { try { return localStorage.getItem('almanac-anime-movies-collapsed') === '1' } catch (e) { return false } })() }"
          x-init="$watch('collapsed', v => { try { localStorage.setItem('almanac-anime-movies-collapsed', v ? '1' : '0') } catch (e) {} })">
       {% if animeseries_section %}
-        <h2 class="text-xl font-bold mb-4">
+        <h2 class="section-title mb-4">
           <button type="button"
                   @click="collapsed = !collapsed"
                   :aria-expanded="(!collapsed).toString()"
@@ -41,7 +38,7 @@
   {% endif %}
 
   {% if animeseries_section %}
-    {% if anime_section %}<h2 class="text-xl font-bold mb-4 mt-8">Series</h2>{% endif %}
+    {% if anime_section %}<h2 class="section-title mb-4 mt-8">Series</h2>{% endif %}
     {% with media_type=animeseries_section.media_type media_type_plural=animeseries_section.media_type_plural media_list=animeseries_section.media_list current_layout=animeseries_section.current_layout layout_class=animeseries_section.layout_class current_sort=animeseries_section.current_sort current_status=animeseries_section.current_status sort_choices=animeseries_section.sort_choices status_choices=animeseries_section.status_choices %}
       {% include "app/components/media_list_section.html" %}
     {% endwith %}

@@ -1,0 +1,26 @@
+{% load app_tags %}
+{# Page title plus the phone-only media type chips; shared by media_list.html and media_list_merged.html #}
+<div class="mb-5">
+  <div class="eyebrow">
+    {% if request.user != target_user %}
+      {{ target_user.username }}'s library
+    {% else %}
+      Library
+    {% endif %}
+  </div>
+  <h1 class="page-title">{{ page_title }}</h1>
+</div>
+
+{# Phones have no sidebar: switch media types with chips #}
+{% if request.user.is_authenticated %}
+  {% get_sidebar_media_types target_user as chip_media_types %}
+  <nav class="no-scrollbar -mx-4 mb-4 flex gap-2 overflow-x-auto px-4 lg:hidden"
+       aria-label="Media types"
+       data-scroll-active>
+    {% for item in chip_media_types %}
+      <a href="{% url 'medialist' username=target_user.username media_type=item.media_type %}"
+         class="chip h-9 shrink-0 px-3.5 {% if media_type == item.media_type %}chip-active{% endif %}"
+         {% if media_type == item.media_type %}aria-current="page"{% endif %}>{{ item.display_name }}</a>
+    {% endfor %}
+  </nav>
+{% endif %}

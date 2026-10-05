@@ -275,6 +275,22 @@ class MediaListViewTests(TestCase):
             response.context["animeseries_section"]["media_list"].paginator.count, 1,
         )
 
+    def test_merged_anime_page_keeps_media_type_chips(self):
+        """Test the Anime page has the phone chip row to switch media type.
+
+        The merged template replaced the whole content block, so the chips
+        (the only way to switch type on a phone) were missing there.
+        """
+        response = self.client.get(
+            reverse("medialist", args=[self.user.username, MediaTypes.ANIME.value])
+        )
+
+        self.assertContains(response, 'aria-label="Media types"')
+        self.assertContains(
+            response,
+            reverse("medialist", args=[self.user.username, MediaTypes.MOVIE.value]),
+        )
+
     def test_merged_anime_page_omits_animeseries_section_when_disabled(self):
         """Test the merged Anime page drops only the series section when it's off."""
         self.user.animeseries_enabled = False
@@ -371,3 +387,5 @@ class MediaListUnitlessTypesTests(TestCase):
 
         self.assertEqual(response.status_code, 200)
         self.assertContains(response, "Unitless Game")
+        # no dangling plural "s" where the unit would be
+        self.assertNotRegex(response.content.decode(), r">\s*\S+\s+s\s*<")

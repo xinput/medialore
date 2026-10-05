@@ -349,7 +349,9 @@
                         <div class="text-xs text-muted">
                           Progress: {{ user_media.formatted_progress }}
                           {% if media.media_type != MediaTypes.GAME.value %}
-                            {{ media_type|long_unit|lower }}{{ user_media.progress|pluralize }}
+                            {% with unit=media_type|long_unit|lower %}
+                              {% if unit %}{{ unit }}{{ user_media.progress|pluralize }}{% endif %}
+                            {% endwith %}
                           {% endif %}
                         </div>
                       {% endif %}

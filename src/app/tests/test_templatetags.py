@@ -143,10 +143,11 @@ class AppTagsTests(TestCase):
             singular = label
 
             # Special cases that don't change in plural form
-            if singular.lower() in [MediaTypes.ANIME.value, MediaTypes.MANGA.value]:
-                expected = singular
-            else:
-                expected = f"{singular}s"
+            unchanged = singular.lower() in [
+                MediaTypes.ANIME.value,
+                MediaTypes.MANGA.value,
+            ] or singular.endswith("Series")
+            expected = singular if unchanged else f"{singular}s"
 
             self.assertEqual(app_tags.media_type_readable_plural(media_type), expected)
 
@@ -725,3 +726,25 @@ class UnitFilterTests(TestCase):
         """Test seasons still render their episode unit."""
         self.assertEqual(app_tags.short_unit(MediaTypes.SEASON.value), "E")
         self.assertEqual(app_tags.long_unit(MediaTypes.SEASON.value), "Episode")
+
+
+class ReadablePluralTests(TestCase):
+    """Tests for media_type_readable_plural."""
+
+    def test_series_stays_series(self):
+        """Test "Anime Series" is not turned into "Anime Seriess"."""
+        self.assertEqual(
+            app_tags.media_type_readable_plural(MediaTypes.ANIME_SERIES.value),
+            "Anime Series",
+        )
+
+    def test_regular_types_get_an_s(self):
+        """Test other types keep their plural."""
+        self.assertEqual(
+            app_tags.media_type_readable_plural(MediaTypes.MOVIE.value),
+            "Movies",
+        )
+        self.assertEqual(
+            app_tags.media_type_readable_plural(MediaTypes.ANIME.value),
+            "Anime",
+        )
