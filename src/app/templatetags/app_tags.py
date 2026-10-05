@@ -315,6 +315,24 @@ def natural_day(datetime, user):
 
 
 @register.filter
+def release_day(datetime):
+    """Format a release date compactly for badges: Today, Tomorrow, Thu, 9 Oct."""
+    if not datetime:
+        return ""
+
+    local_dt = timezone.localtime(datetime)
+    days = (local_dt.date() - timezone.localdate()).days
+
+    if days == 0:
+        return "Today"
+    if days == 1:
+        return "Tomorrow"
+    if 1 < days < 7:  # noqa: PLR2004 within the coming week, the weekday is enough
+        return formats.date_format(local_dt, "D")
+    return formats.date_format(local_dt, "j M")
+
+
+@register.filter
 def parent_media_type(media_type):
     """Return the parent show's media type for a season/episode-level media type."""
     return (

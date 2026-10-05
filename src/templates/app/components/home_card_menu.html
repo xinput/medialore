@@ -1,0 +1,45 @@
+{% load app_tags %}
+{# ⋯ actions menu for a Home card; needs media, instance_id and the card's Alpine state #}
+<div class="relative shrink-0">
+  <button type="button"
+          class="-mr-1.5 -mt-1 grid h-9 w-9 place-items-center rounded-lg text-muted hover:bg-surface-hover hover:text-primary cursor-pointer"
+          aria-label="Actions for {{ media|display_title:request.user }}"
+          :aria-expanded="menuOpen.toString()"
+          @click="menuOpen = !menuOpen"
+          @click.outside="menuOpen = false">{% include "app/icons/ellipsis.svg" with classes="w-5 h-5" %}</button>
+  <div x-cloak
+       x-show="menuOpen"
+       x-transition.opacity.duration.100ms
+       class="absolute right-0 z-30 mt-1 w-52 overflow-hidden rounded-xl border border-border bg-surface-raised py-1 text-sm shadow-xl">
+    <button type="button"
+            class="flex w-full items-center gap-3 px-3 py-2.5 text-left text-secondary hover:bg-surface-hover hover:text-primary cursor-pointer"
+            hx-get="{% media_view_url 'track_modal' media.item %}"
+            hx-vals='{"return_url": "{{ request.get_full_path|urlencode }}", "instance_id": "{{ instance_id }}"}'
+            hx-target="#{% component_id 'track' media.item instance_id %}"
+            hx-trigger="click once"
+            @click="menuOpen = false; trackOpen = true">
+      {% include "app/icons/edit.svg" with classes="w-4 h-4" %}
+      Edit tracking
+    </button>
+    <button type="button"
+            class="flex w-full items-center gap-3 px-3 py-2.5 text-left text-secondary hover:bg-surface-hover hover:text-primary cursor-pointer"
+            hx-get="{% media_view_url 'lists_modal' media.item %}"
+            hx-vals='{"return_url": "{{ request.get_full_path|urlencode }}"}'
+            hx-target="#{% component_id 'lists' media.item instance_id %}"
+            hx-trigger="click once"
+            @click="menuOpen = false; listsOpen = true">
+      {% include "app/icons/list-add.svg" with classes="w-4 h-4" %}
+      Add to lists
+    </button>
+    <button type="button"
+            class="flex w-full items-center gap-3 px-3 py-2.5 text-left text-secondary hover:bg-surface-hover hover:text-primary cursor-pointer"
+            hx-get="{% media_view_url 'history_modal' media.item %}"
+            hx-vals='{"return_url": "{{ request.get_full_path|urlencode }}"}'
+            hx-target="#{% component_id 'history' media.item instance_id %}"
+            hx-trigger="click once"
+            @click="menuOpen = false; historyOpen = true">
+      {% include "app/icons/history.svg" with classes="w-4 h-4" %}
+      History
+    </button>
+  </div>
+</div>

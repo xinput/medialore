@@ -1,46 +1,27 @@
 {% load app_tags %}
 
-<section class="space-y-5">
-  <div class="space-y-4">
-    <div class="flex items-center justify-between gap-4">
-      <div class="flex items-center gap-3">
-        <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-surface-input {% if section.key == Status.IN_PROGRESS.value %}{{ Status.IN_PROGRESS.value|status_color }}{% elif section.key == Status.PLANNING.value %}{{ Status.PLANNING.value|status_color }}{% else %}text-violet-400{% endif %}">
-          {% include section.display.icon with classes="h-5 w-5" %}
-        </div>
-        <div>
-          <h2 class="text-2xl font-semibold text-primary">{{ section.display.label }}</h2>
-        </div>
-      </div>
-      <span class="inline-flex items-center gap-2 rounded-full border border-border bg-surface-input px-3 py-1 text-sm text-secondary">
-        {% if section.key == Status.IN_PROGRESS.value %}
-          {% include section.display.count_icon with classes="h-4 w-4 text-accent" %}
-        {% elif section.key == Status.PLANNING.value %}
-          {% include section.display.count_icon with classes="h-4 w-4 text-sky-400" %}
-        {% else %}
-          {% include section.display.count_icon with classes="h-4 w-4 text-violet-400" %}
-        {% endif %}
-        {{ section.count }} item{{ section.count|pluralize }}
-      </span>
-    </div>
-    <div class="relative h-px overflow-hidden rounded-full bg-surface-hover">
-      <div class="absolute inset-y-0 left-0 w-full bg-linear-to-r {% if section.key == Status.IN_PROGRESS.value %}from-accent via-accent/45 to-accent/8{% elif section.key == Status.PLANNING.value %}from-sky-400 via-sky-400/45 to-sky-400/8{% else %}from-violet-400 via-violet-400/45 to-violet-400/8{% endif %}">
-      </div>
-      <div class="absolute top-1/2 left-0 h-1.5 w-1.5 -translate-y-1/2 rounded-full {% if section.key == Status.IN_PROGRESS.value %}bg-accent{% elif section.key == Status.PLANNING.value %}bg-sky-400{% else %}bg-violet-400{% endif %}">
-      </div>
+<section class="space-y-3" aria-labelledby="section-{{ section.id }}">
+  <div class="flex items-baseline justify-between gap-4">
+    <h2 id="section-{{ section.id }}" class="section-title">{{ section.display.label }}</h2>
+    <div class="flex items-baseline gap-3">
+      <span class="text-sm text-muted tabular">{{ section.count }} item{{ section.count|pluralize }}</span>
+      {% if section.link_to_full_page and section.media_list.items %}
+        <a href="{% url 'recently_watched' %}" class="see-all">See all</a>
+      {% endif %}
     </div>
   </div>
 
   {% if section.media_list.items %}
     <div class="space-y-4">
-      <div id="media-grid-{{ section.id }}" class="media-grid">
+      <div id="media-grid-{{ section.id }}"
+           class="{% if section.key == Status.IN_PROGRESS.value %}grid gap-3 sm:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4{% else %}media-grid{% endif %}">
         {% include "app/components/home_grid.html" with media_list=section.media_list home_status=section.key %}
       </div>
 
       {% if section.media_list.total > items_limit %}
         <div id="load-more-area-{{ section.id }}" class="mt-5 flex justify-center">
           {% if section.link_to_full_page %}
-            <a href="{% url 'recently_watched' %}"
-               class="rounded-md border border-border bg-surface-raised px-4 py-2 text-sm font-medium text-primary transition-colors hover:bg-surface-raised">View all ({{ section.media_list.total }})</a>
+            <a href="{% url 'recently_watched' %}" class="btn-secondary">View all ({{ section.media_list.total }})</a>
           {% elif section.paginated_load_more %}
             <button id="load-more-{{ section.id }}"
                     hx-get="{{ section.load_more_url }}"
@@ -49,13 +30,11 @@
                     hx-indicator="#loading-indicator-{{ section.id }}"
                     hx-trigger="click"
                     type="button"
-                    class="rounded-md border border-border bg-surface-raised px-4 py-2 text-sm font-medium text-primary transition-colors hover:bg-surface-raised cursor-pointer">
-              Load more
-            </button>
+                    class="btn-secondary">Load more</button>
             <div id="loading-indicator-{{ section.id }}"
                  class="htmx-indicator hidden text-center">
               <div class="inline-flex items-center justify-center">
-                <div class="h-8 w-8 animate-spin rounded-full border-b-2 border-violet-400"></div>
+                <div class="h-8 w-8 animate-spin rounded-full border-b-2 border-accent"></div>
               </div>
             </div>
           {% else %}
@@ -65,13 +44,12 @@
                     hx-indicator="#loading-indicator-{{ section.id }}"
                     hx-trigger="click"
                     type="button"
-                    class="rounded-md border border-border bg-surface-raised px-4 py-2 text-sm font-medium text-primary transition-colors hover:bg-surface-raised cursor-pointer"
+                    class="btn-secondary"
                     hx-on:click="this.remove()">Load all ({{ section.media_list.total }})</button>
             <div id="loading-indicator-{{ section.id }}"
                  class="htmx-indicator hidden text-center">
               <div class="inline-flex items-center justify-center">
-                <div class="h-8 w-8 animate-spin rounded-full border-b-2 {% if section.key == Status.IN_PROGRESS.value %}border-accent{% elif section.key == Status.PLANNING.value %}border-sky-400{% else %}border-violet-400{% endif %}">
-                </div>
+                <div class="h-8 w-8 animate-spin rounded-full border-b-2 border-accent"></div>
               </div>
             </div>
           {% endif %}
@@ -79,25 +57,16 @@
       {% endif %}
     </div>
   {% else %}
-    <div class="flex flex-col items-center justify-center rounded-lg border border-dashed border-border bg-surface-raised px-6 py-16 text-center">
-      <div class="mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-surface-input">
-        {% if section.key == Status.IN_PROGRESS.value %}
-          {% include section.display.count_icon with classes="h-8 w-8 text-accent" %}
-        {% elif section.key == Status.PLANNING.value %}
-          {% include section.display.count_icon with classes="h-8 w-8 text-sky-400" %}
-        {% else %}
-          {% include section.display.count_icon with classes="h-8 w-8 text-violet-300" %}
-        {% endif %}
+    <div class="card flex flex-wrap items-center justify-between gap-3 px-4 py-3">
+      <div class="min-w-0">
+        <div class="text-sm font-semibold">{{ section.display.empty_title }}</div>
+        <div class="text-xs text-muted">{{ section.display.empty_body }}</div>
       </div>
-      <h3 class="text-xl font-semibold text-primary">{{ section.display.empty_title }}</h3>
-      <p class="mt-2 max-w-md text-sm text-muted">{{ section.display.empty_body }}</p>
-      <div class="mt-6">
-        <a href="{{ section.display.browse_media_type|sample_search }}"
-           class="inline-flex items-center gap-2 rounded-md {% if section.key == Status.IN_PROGRESS.value %}bg-accent hover:bg-accent-strong{% elif section.key == Status.PLANNING.value %}bg-sky-600 hover:bg-sky-700{% else %}bg-violet-600 hover:bg-violet-700{% endif %} px-4 py-2 text-sm font-medium text-on-accent transition-colors">
-          {% include "app/icons/magnifying-glass.svg" with classes="h-4 w-4" %}
-          Browse media
-        </a>
-      </div>
+      <a href="{{ section.display.browse_media_type|sample_search }}"
+         class="btn-secondary">
+        {% include "app/icons/magnifying-glass.svg" with classes="h-4 w-4" %}
+        Browse media
+      </a>
     </div>
   {% endif %}
 </section>

@@ -2,18 +2,18 @@
 {% load app_tags %}
 
 {% block title %}
-  Recently Watched - Almanac
+  Recently watched - Almanac
 {% endblock title %}
 
 {% block content %}
   <div class="space-y-8">
-    <div class="flex flex-col gap-4 sm:grid sm:grid-cols-[1fr_auto_1fr] sm:items-center">
+    <div>
       <a href="{% url 'home' %}"
-         class="inline-flex items-center gap-2 text-sm font-medium text-secondary transition-colors hover:text-primary sm:col-start-1 sm:justify-self-start">
+         class="inline-flex items-center gap-1.5 text-sm font-medium text-muted transition-colors hover:text-primary">
         {% include "app/icons/chevron-left.svg" with classes="w-4 h-4" %}
-        Back to Home
+        Home
       </a>
-      <h1 class="text-3xl font-bold text-center sm:col-start-2 sm:justify-self-center">Recently Watched</h1>
+      <h1 class="page-title mt-2">Recently watched</h1>
     </div>
 
     {% include "app/components/home_section.html" with section=section %}

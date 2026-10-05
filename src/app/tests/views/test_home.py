@@ -435,7 +435,7 @@ class HomeViewTests(TestCase):
         }
         self.assertIn("recently_watched", sections_by_key)
         recently_watched = sections_by_key["recently_watched"]
-        self.assertEqual(recently_watched["display"]["label"], "Recently Watched")
+        self.assertEqual(recently_watched["display"]["label"], "Recently watched")
 
         movies = recently_watched["media_list"]["items"]
         titles_in_order = [movie.item.title for movie in movies]
@@ -559,9 +559,9 @@ class HomeViewTests(TestCase):
         """Test all three section headers render, including the new one."""
         response = self.client.get(reverse("home"))
 
-        self.assertContains(response, "In Progress")
+        self.assertContains(response, "Continue")
         self.assertContains(response, "Planning")
-        self.assertContains(response, "Recently Watched")
+        self.assertContains(response, "Recently watched")
 
     def test_home_view_last_watched_caption_only_on_recently_watched_cards(self):
         """Test the last-watched caption appears exactly once per item.
@@ -582,7 +582,7 @@ class HomeViewTests(TestCase):
 
         self.assertContains(
             response,
-            'class="px-3 pb-2 text-center text-xs text-muted"',
+            "data-last-watched",
             count=recently_watched_items_count,
         )
 

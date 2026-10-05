@@ -1,61 +1,123 @@
 @import "tailwindcss" source("../../");
 
+@font-face {
+  font-family: "Manrope";
+  src: url("../fonts/manrope-latin-wght-normal.woff2") format("woff2");
+  font-weight: 200 800;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Inter";
+  src: url("../fonts/inter-latin-wght-normal.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* Design language shared with Tunelore: tonal surfaces instead of shadows,
+   Manrope for headings and numbers, Inter for text, one teal-to-blue
+   gradient for primary actions. The blue is the logo's brand blue.
+   Values: dark default, light below. */
 @theme static {
   --breakpoint-xs: 30rem;
 
-  /* cool charcoal neutral scale, teal as the only UI accent, amber reserved for ratings */
-  --color-canvas: #0d1414;
-  --color-surface: #131c1c;
-  --color-surface-raised: #1b2626;
-  --color-surface-input: #1f2b2a;
-  --color-surface-hover: #243131;
-  --color-border: #324141;
-  --color-primary: #f0f6f5;
-  --color-secondary: #a3b5b4;
-  --color-muted: #6f8482;
-  --color-faint: #4d605e;
-  --color-accent: #2ea89a;
-  --color-accent-strong: #1f8478;
-  --color-accent-soft: #16302c;
-  --color-star: #d9932f;
-  /* fixed dark text for use on top of --color-accent/--color-accent-strong -
-     accent is the same teal in both themes, so its contrasting text color
-     must be a constant, not a theme-flipping token like --color-canvas
-     (which is near-white in light mode and would fail contrast there too) */
-  --color-on-accent: #0d1414;
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display: "Manrope", "Inter", ui-sans-serif, system-ui, sans-serif;
+
+  --color-canvas: #0a1012;
+  /* sidebar, tab bar, sheets */
+  --color-surface: #0e1619;
+  /* cards, menus, dialogs */
+  --color-surface-raised: #141f23;
+  --color-surface-input: #18252a;
+  --color-surface-hover: #1f2d32;
+  --color-border: #22333a;
+  --color-primary: #e6eeee;
+  --color-secondary: #b7c6c6;
+  --color-muted: #96abab;
+  --color-faint: #6c8284;
+  --color-accent: #2ec4a9;
+  --color-accent-strong: #26ab93;
+  --color-accent-soft: #123430;
+  --color-accent-2: #4a9eff;
+  --color-accent-2-soft: #132a45;
+  --color-star: #e7a63e;
+  /* text on top of --color-accent / the gradient; flips with the theme
+     because the light-theme accent is a darker teal */
+  --color-on-accent: #06100f;
+
+  --radius-card: 16px;
+  --radius-control: 10px;
+}
+
+:root {
+  --gradient-accent: linear-gradient(135deg, var(--color-accent), var(--color-accent-2));
+  --tabbar-height: 60px;
 }
 
 :root[data-theme="light"] {
-  --color-canvas: #f5f9f9;
+  --color-canvas: #f3f7f7;
   --color-surface: #ffffff;
-  --color-surface-raised: #e9f0ef;
-  --color-surface-input: #e2eae8;
-  --color-surface-hover: #dbe6e5;
-  --color-border: #c7d4d3;
-  --color-primary: #101c1b;
-  --color-secondary: #52625f;
-  --color-muted: #7c8d89;
-  --color-faint: #a2b3af;
+  --color-surface-raised: #ffffff;
+  --color-surface-input: #eef3f3;
+  --color-surface-hover: #e5eded;
+  --color-border: #d3dfdf;
+  --color-primary: #0f1c1b;
+  --color-secondary: #3e5150;
+  --color-muted: #536767;
+  --color-faint: #889b9b;
+  --color-accent: #0f8571;
+  --color-accent-strong: #0b6f5e;
   --color-accent-soft: #dcf0ec;
-  /* raw #d9932f is 2.4:1 on white, below the 3:1 UI-component minimum -
-     darkened for contrast, same fix the outgoing brass gilt token needed */
-  --color-star: #ad7525;
+  --color-accent-2: #2a6fd0;
+  --color-accent-2-soft: #e1ecfb;
+  --color-star: #a86d17;
+  --color-on-accent: #ffffff;
 }
 
 @media (prefers-color-scheme: light) {
   :root:not([data-theme]) {
-    --color-canvas: #f5f9f9;
+    --color-canvas: #f3f7f7;
     --color-surface: #ffffff;
-    --color-surface-raised: #e9f0ef;
-    --color-surface-input: #e2eae8;
-    --color-surface-hover: #dbe6e5;
-    --color-border: #c7d4d3;
-    --color-primary: #101c1b;
-    --color-secondary: #52625f;
-    --color-muted: #7c8d89;
-    --color-faint: #a2b3af;
+    --color-surface-raised: #ffffff;
+    --color-surface-input: #eef3f3;
+    --color-surface-hover: #e5eded;
+    --color-border: #d3dfdf;
+    --color-primary: #0f1c1b;
+    --color-secondary: #3e5150;
+    --color-muted: #536767;
+    --color-faint: #889b9b;
+    --color-accent: #0f8571;
+    --color-accent-strong: #0b6f5e;
     --color-accent-soft: #dcf0ec;
-    --color-star: #ad7525;
+    --color-accent-2: #2a6fd0;
+    --color-accent-2-soft: #e1ecfb;
+    --color-star: #a86d17;
+    --color-on-accent: #ffffff;
+  }
+}
+
+@layer base {
+  html {
+    -webkit-tap-highlight-color: transparent;
+  }
+  body {
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    letter-spacing: -0.01em;
+    text-wrap: balance;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
   }
 }
 
@@ -82,7 +144,7 @@
 
 
 .media-grid {
-  @apply grid grid-cols-2 xs:grid-cols-[repeat(auto-fill,minmax(180px,1fr))] gap-4;
+  @apply grid grid-cols-3 gap-x-2.5 gap-y-4 sm:grid-cols-[repeat(auto-fill,minmax(160px,1fr))] sm:gap-x-4 sm:gap-y-5;
 }
 
 /* Larger tap area for media card action buttons (44px, the iOS minimum) */
@@ -92,18 +154,27 @@
 
 /* Safe-area insets for standalone PWA mode on notched/gesture-bar phones */
 .sidebar-safe {
-  max-width: 85vw;
-  padding-top: env(safe-area-inset-top);
-  padding-bottom: env(safe-area-inset-bottom);
-  padding-left: env(safe-area-inset-left);
+  padding-top: calc(1.25rem + env(safe-area-inset-top));
+  padding-bottom: calc(1.25rem + env(safe-area-inset-bottom));
+  padding-left: calc(0.875rem + env(safe-area-inset-left));
+  padding-right: 0.875rem;
 }
 
 .topbar-safe {
+  box-sizing: content-box;
   padding-top: env(safe-area-inset-top);
+  padding-left: max(1rem, env(safe-area-inset-left));
+  padding-right: max(1rem, env(safe-area-inset-right));
 }
 
 .main-content-safe {
-  padding-bottom: env(safe-area-inset-bottom);
+  padding-bottom: calc(var(--tabbar-height) + env(safe-area-inset-bottom));
+}
+
+@media (min-width: 64rem) {
+  .main-content-safe {
+    padding-bottom: env(safe-area-inset-bottom);
+  }
 }
 
 /* Pull-to-refresh indicator (standalone PWA mode only, see pullToRefresh.js) */
@@ -160,19 +231,143 @@
    scattered across templates with hardcoded, non-theme-aware colors.
    Migrate templates onto these incrementally. */
 @utility btn {
-  @apply inline-flex items-center justify-center gap-2 px-4 py-2 rounded-full text-sm font-medium transition-colors cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed;
+  @apply inline-flex items-center justify-center gap-2 h-10 px-4 rounded-[10px] text-sm font-semibold transition-colors cursor-pointer whitespace-nowrap disabled:opacity-50 disabled:cursor-not-allowed;
 }
 
 .btn-primary {
-  @apply btn bg-accent text-on-accent hover:bg-accent-strong;
+  @apply btn text-on-accent;
+  background-image: var(--gradient-accent);
+}
+
+.btn-primary:hover {
+  filter: brightness(1.06);
 }
 
 .btn-secondary {
-  @apply btn bg-surface-input text-primary border border-border hover:bg-surface-hover;
+  @apply btn bg-transparent text-primary border border-border hover:bg-surface-hover;
 }
 
 .btn-danger {
   @apply btn bg-red-600 text-white hover:bg-red-700;
+}
+
+/* ---- Redesign components (see the mockups linked in the PR) ---- */
+
+.card {
+  @apply bg-surface-raised border border-border rounded-2xl;
+}
+
+.eyebrow {
+  @apply text-[11px] font-semibold uppercase tracking-[0.14em] text-accent;
+}
+
+.page-title {
+  @apply font-display text-[28px] lg:text-[34px] leading-tight font-extrabold tracking-[-0.02em] text-primary;
+}
+
+.section-title {
+  @apply font-display text-lg font-bold text-primary;
+}
+
+.see-all {
+  @apply text-sm font-semibold text-accent hover:underline;
+}
+
+.chip {
+  @apply inline-flex items-center gap-1.5 h-8 px-3 rounded-full text-xs font-semibold whitespace-nowrap bg-surface-hover text-muted transition-colors hover:text-primary;
+}
+
+.chip-active {
+  @apply bg-accent-soft text-accent hover:text-accent;
+}
+
+/* segmented control: a track with the active segment raised */
+.segmented {
+  @apply inline-flex items-center gap-0.5 p-1 rounded-xl bg-surface-raised border border-border;
+}
+
+.segmented > * {
+  @apply px-3 py-1.5 rounded-lg text-[13px] font-medium text-muted whitespace-nowrap transition-colors hover:text-primary;
+}
+
+.segmented > .is-active {
+  @apply bg-canvas text-primary;
+  box-shadow: inset 0 0 0 1px var(--color-accent);
+}
+
+/* next-release badge: teal for tracked items, blue for planned ones */
+.release-badge {
+  @apply inline-flex items-center gap-1 h-[22px] max-w-full px-2 rounded-full text-[11px] font-bold whitespace-nowrap overflow-hidden bg-accent-soft text-accent;
+}
+
+.release-badge-plan {
+  @apply bg-accent-2-soft text-accent-2;
+}
+
+.release-badge > span {
+  @apply truncate;
+}
+
+/* the same badge on top of a poster */
+.poster-badge {
+  @apply absolute left-2 top-2 inline-flex items-center gap-1 h-[22px] max-w-[calc(100%-1rem)] px-2 rounded-full text-[11px] font-bold whitespace-nowrap overflow-hidden text-white;
+  background: rgb(6 12 14 / 0.78);
+  backdrop-filter: blur(6px);
+}
+
+.poster-badge > span {
+  @apply truncate;
+}
+
+.progress-track {
+  @apply h-1 rounded-full bg-surface-hover overflow-hidden;
+}
+
+.progress-fill {
+  @apply block h-full rounded-full;
+  background-image: var(--gradient-accent);
+}
+
+.nav-item {
+  @apply flex items-center gap-3 h-10 px-3 rounded-[10px] text-sm text-muted transition-colors hover:text-primary hover:bg-surface-hover;
+}
+
+.nav-item.is-active {
+  @apply bg-accent-soft text-accent font-semibold hover:bg-accent-soft hover:text-accent;
+}
+
+.nav-label {
+  @apply px-3 pt-4 pb-1.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-faint;
+}
+
+.tabbar {
+  @apply fixed inset-x-0 bottom-0 z-40 grid grid-cols-5 border-t border-border lg:hidden;
+  height: calc(var(--tabbar-height) + env(safe-area-inset-bottom));
+  padding: 4px max(4px, env(safe-area-inset-right)) env(safe-area-inset-bottom) max(4px, env(safe-area-inset-left));
+  background: color-mix(in srgb, var(--color-surface) 92%, transparent);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+.tabbar-item {
+  @apply relative flex flex-col items-center justify-center gap-0.5 text-[10.5px] font-medium text-muted;
+}
+
+.tabbar-item.is-active {
+  @apply text-accent;
+}
+
+.tabbar-badge {
+  @apply absolute top-1 left-[calc(50%+4px)] min-w-4 h-4 px-1 rounded-full text-[10px] font-bold leading-4 text-center text-on-accent;
+  background-image: var(--gradient-accent);
+}
+
+.sheet-row {
+  @apply flex items-center gap-3.5 h-[52px] px-1 text-[15px] text-primary;
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
 }
 
 .toast-error {
@@ -375,5 +570,17 @@
   .now-playing-bars rect {
     animation: none;
     transform: scaleY(0.7);
+  }
+}
+
+/* Toasts sit above the tab bar on phones and at the top on desktop */
+.toast-region {
+  bottom: calc(var(--tabbar-height) + env(safe-area-inset-bottom) + 12px);
+}
+
+@media (min-width: 64rem) {
+  .toast-region {
+    top: 1.5rem;
+    bottom: auto;
   }
 }

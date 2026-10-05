@@ -40,7 +40,7 @@ DASHBOARD_EXCLUDED_MEDIA_TYPES = frozenset({MediaTypes.GAME.value})
 
 SECTION_DISPLAY = {
     Status.IN_PROGRESS.value: {
-        "label": "In Progress",
+        "label": "Continue",
         "icon": "app/icons/states/in-progress.svg",
         "count_icon": "app/icons/pulse.svg",
         "empty_title": "Nothing is actively moving right now",
@@ -59,7 +59,7 @@ SECTION_DISPLAY = {
         "browse_media_type": MediaTypes.MOVIE.value,
     },
     RECENTLY_WATCHED_KEY: {
-        "label": "Recently Watched",
+        "label": "Recently watched",
         "icon": "app/icons/history.svg",
         "count_icon": "app/icons/history.svg",
         "empty_title": "Nothing watched yet",
@@ -145,7 +145,9 @@ def home(request):
         items_limit=items_limit,
         excluded_media_types=DASHBOARD_EXCLUDED_MEDIA_TYPES,
     )
-    home_sections.append(
+    # Continue, then Recently watched, then Planning
+    home_sections.insert(
+        1,
         {
             "key": RECENTLY_WATCHED_KEY,
             "id": slugify(RECENTLY_WATCHED_KEY),

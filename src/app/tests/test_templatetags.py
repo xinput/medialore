@@ -669,3 +669,39 @@ class DisplayTitleTests(TestCase):
         media.item = self.item
 
         self.assertEqual(app_tags.display_title(media, self.user), "An English Title")
+
+
+class ReleaseDayTests(TestCase):
+    """Tests for the compact release date used on badges."""
+
+    def test_today_and_tomorrow(self):
+        """Test the next two days read as words."""
+        now = timezone.now()
+        self.assertEqual(app_tags.release_day(now), "Today")
+        self.assertEqual(
+            app_tags.release_day(now + timezone.timedelta(days=1)),
+            "Tomorrow",
+        )
+
+    def test_within_a_week_shows_weekday(self):
+        """Test dates in the coming week show the short weekday."""
+        date = timezone.now() + timezone.timedelta(days=3)
+
+        self.assertEqual(
+            app_tags.release_day(date),
+            timezone.localtime(date).strftime("%a"),
+        )
+
+    def test_later_dates_show_day_and_month(self):
+        """Test dates beyond a week show day and short month."""
+        date = timezone.now() + timezone.timedelta(days=30)
+        local = timezone.localtime(date)
+
+        self.assertEqual(
+            app_tags.release_day(date),
+            f"{local.day} {local.strftime('%b')}",
+        )
+
+    def test_empty_value(self):
+        """Test a missing date renders as an empty string."""
+        self.assertEqual(app_tags.release_day(None), "")
