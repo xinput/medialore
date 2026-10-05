@@ -22,8 +22,9 @@
   {# Phones have no sidebar: switch media types with chips #}
   {% if request.user.is_authenticated %}
     {% get_sidebar_media_types target_user as chip_media_types %}
-    <nav class="-mx-4 mb-4 flex gap-2 overflow-x-auto px-4 lg:hidden"
-         aria-label="Media types">
+    <nav class="no-scrollbar -mx-4 mb-4 flex gap-2 overflow-x-auto px-4 lg:hidden"
+         aria-label="Media types"
+         data-scroll-active>
       {% for item in chip_media_types %}
         <a href="{% url 'medialist' username=target_user.username media_type=item.media_type %}"
            class="chip h-9 shrink-0 px-3.5 {% if media_type == item.media_type %}chip-active{% endif %}"

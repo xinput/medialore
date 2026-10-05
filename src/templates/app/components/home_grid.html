@@ -3,7 +3,7 @@
 {% for media in media_list.items %}
   {% with recent_episode=media.last_watched_episode %}
     {% with instance_id=recent_episode.id|default:media.id %}
-      <article class="{% if home_status == Status.IN_PROGRESS.value %}card relative flex gap-3 p-3{% else %}group relative flex min-w-0 flex-col{% endif %}"
+      <article class="{% if home_status == Status.IN_PROGRESS.value %}card relative flex min-w-0 gap-3 p-3{% else %}group relative flex min-w-0 flex-col{% endif %}"
                x-data="{ trackOpen: false, listsOpen: false, historyOpen: false, menuOpen: false }">
 
         {% if home_status == Status.IN_PROGRESS.value %}
@@ -54,17 +54,10 @@
           {# Poster card: Recently watched and Planning #}
           <div class="relative">
             <a href="{{ media.item|media_url }}" class="block">
-              {% if home_status == "recently_watched" and recent_episode and recent_episode.item.image != IMG_NONE %}
-                <img alt="{{ recent_episode.item.title }}"
-                     class="lazyload aspect-2/3 w-full rounded-xl bg-surface-hover object-cover"
-                     data-src="{{ recent_episode.item.image }}"
-                     src="{{ IMG_NONE }}">
-              {% else %}
-                <img alt="{{ media|display_title:request.user }}"
-                     class="lazyload aspect-2/3 w-full rounded-xl bg-surface-hover {% if media.item.image != IMG_NONE %}object-cover{% endif %}"
-                     data-src="{{ media.item.image }}"
-                     src="{{ IMG_NONE }}">
-              {% endif %}
+              <img alt="{{ media|display_title:request.user }}"
+                   class="lazyload aspect-2/3 w-full rounded-xl bg-surface-hover {% if media.item.image != IMG_NONE %}object-cover{% endif %}"
+                   data-src="{{ media.item.image }}"
+                   src="{{ IMG_NONE }}">
             </a>
 
             {% if media.next_event and not media.next_event.is_max_datetime %}

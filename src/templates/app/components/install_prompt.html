@@ -1,0 +1,29 @@
+{% load static %}
+{# Shown by installPrompt.js only when the app can be installed #}
+<div id="install-prompt"
+     hidden
+     class="card relative flex items-start gap-3 p-4 pr-12">
+  {% include "app/icons/logo.svg" with classes="w-10 h-10 shrink-0" %}
+  <div class="min-w-0 flex-1">
+    <div class="font-semibold">Install Almanac</div>
+    <p class="mt-0.5 text-sm text-muted" data-install-mode="prompt" hidden>
+      Opens full screen from your home screen and can send release alerts.
+    </p>
+    <p class="mt-0.5 text-sm text-muted" data-install-mode="ios" hidden>
+      Tap
+      <span class="inline-flex items-center gap-1 font-semibold text-primary">
+        {% include "app/icons/share.svg" with classes="w-4 h-4" %}
+      Share</span>
+      in Safari, then <span class="font-semibold text-primary">Add to Home Screen</span>. The app then opens full screen and can send release alerts.
+    </p>
+    <button type="button"
+            class="btn-primary mt-3"
+            data-install-mode="prompt"
+            data-install-action="install"
+            hidden>Install</button>
+  </div>
+  <button type="button"
+          class="absolute right-2 top-2 grid h-9 w-9 place-items-center rounded-lg text-muted hover:bg-surface-hover hover:text-primary cursor-pointer"
+          data-install-action="dismiss"
+          aria-label="Dismiss">{% include "app/icons/x.svg" with classes="w-4 h-4" %}</button>
+</div>

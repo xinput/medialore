@@ -21,7 +21,7 @@
           {% endfor %}
         </p>
       </div>
-      <div class="-mx-4 overflow-x-auto px-4 sm:mx-0 sm:px-0 lg:shrink-0">
+      <div class="no-scrollbar -mx-4 overflow-x-auto px-4 sm:mx-0 sm:px-0 lg:shrink-0">
         <nav class="segmented" aria-label="Sort">
           {% for value, label in sort_choices %}
             <a href="{% url 'home' %}?sort={{ value }}"
@@ -31,6 +31,8 @@
         </nav>
       </div>
     </div>
+
+    {% include "app/components/install_prompt.html" %}
 
     {% include "app/components/now_playing.html" with now_playing=now_playing %}
 

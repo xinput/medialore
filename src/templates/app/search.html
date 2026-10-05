@@ -28,8 +28,9 @@
   </form>
 
   {# Media type: keeps the query, so switching type searches again #}
-  <nav class="-mx-4 mb-6 flex gap-2 overflow-x-auto px-4 sm:mx-0 sm:flex-wrap sm:px-0"
-       aria-label="Search type">
+  <nav class="no-scrollbar -mx-4 mb-6 flex gap-2 overflow-x-auto px-4 sm:mx-0 sm:flex-wrap sm:px-0"
+       aria-label="Search type"
+       data-scroll-active>
     {% for type in search_types %}
       <a href="{% url 'search' %}?{% if query %}q={{ query|urlencode }}&{% endif %}media_type={{ type.value }}&layout={{ layout }}"
          class="chip h-9 shrink-0 px-3.5 {% if type.value == media_type %}chip-active{% endif %}"

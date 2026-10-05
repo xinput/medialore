@@ -550,3 +550,21 @@
     bottom: auto;
   }
 }
+
+/* Horizontal tab and chip rows scroll without a visible scrollbar */
+.no-scrollbar {
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Installed app on iOS: the status bar is translucent, so content scrolled
+   under the clock stays readable only with a backdrop behind it */
+.statusbar-scrim {
+  height: env(safe-area-inset-top);
+  background: color-mix(in srgb, var(--color-canvas) 88%, transparent);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}

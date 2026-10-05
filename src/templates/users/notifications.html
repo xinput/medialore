@@ -134,14 +134,13 @@
           </div>
         </div>
 
-        <div class="pt-4 border-t border-border flex justify-between">
-          <a href="{% url 'test_notification' %}"
-             class="flex items-center px-4 py-2 bg-surface-input text-primary rounded-md hover:bg-surface-hover transition-colors text-sm cursor-pointer">
-            {% include "app/icons/bell.svg" with classes="w-4 h-4 mr-2" %}
+        <div class="flex flex-wrap justify-between gap-3 border-t border-border pt-4">
+          <a href="{% url 'test_notification' %}" class="btn-secondary">
+            {% include "app/icons/bell.svg" with classes="w-4 h-4" %}
             Test Notifications
           </a>
           <button type="submit" class="btn-primary">
-            {% include "app/icons/save.svg" with classes="w-4 h-4 mr-2" %}
+            {% include "app/icons/save.svg" with classes="w-4 h-4" %}
             Save Settings
           </button>
         </div>
@@ -183,20 +182,13 @@
         <h2 class="text-xl font-semibold">Browser Push</h2>
       </div>
       <p class="text-muted mb-5 text-sm">Subscribe this browser to receive push notifications, then test it below.</p>
-      <div class="flex gap-3">
+      <div class="flex flex-wrap gap-3">
         <button type="button"
                 id="subscribe-push-btn"
                 data-vapid-key="{{ vapid_public_key }}"
                 class="btn-primary">Subscribe this browser</button>
-        <button type="button"
-                id="unsubscribe-push-btn"
-                class="flex items-center px-4 py-2 bg-surface-input text-primary rounded-md hover:bg-surface-hover transition-colors text-sm cursor-pointer">
-          Unsubscribe this browser
-        </button>
-        <a href="{% url 'test_push' %}"
-           class="flex items-center px-4 py-2 bg-surface-input text-primary rounded-md hover:bg-surface-hover transition-colors text-sm cursor-pointer">
-          Test Push
-        </a>
+        <button type="button" id="unsubscribe-push-btn" class="btn-secondary">Unsubscribe this browser</button>
+        <a href="{% url 'test_push' %}" class="btn-secondary">Test Push</a>
       </div>
       <p id="push-status" class="text-muted mt-3 text-sm"></p>
     </div>

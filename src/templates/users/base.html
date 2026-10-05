@@ -10,8 +10,10 @@
     <div class="flex flex-col gap-6 md:flex-row md:gap-8">
       <div class="shrink-0 md:w-60">
         {# Phones: a scrollable row of tabs, so the content stays above the fold #}
-        <div class="-mx-4 overflow-x-auto px-4 md:sticky md:top-8 md:mx-0 md:overflow-visible md:px-0">
-          <nav class="flex gap-1 md:flex-col" aria-label="Settings">
+        <div class="no-scrollbar -mx-4 overflow-x-auto px-4 md:sticky md:top-8 md:mx-0 md:overflow-visible md:px-0">
+          <nav class="flex gap-1 md:flex-col"
+               aria-label="Settings"
+               data-scroll-active>
             {% url 'account' as account_url %}
             <a href="{{ account_url }}"
                class="nav-item shrink-0 whitespace-nowrap {% if request.path == account_url %}is-active{% endif %}"

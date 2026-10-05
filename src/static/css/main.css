@@ -406,6 +406,9 @@
   .z-30 {
     z-index: 30;
   }
+  .z-40 {
+    z-index: 40;
+  }
   .z-50 {
     z-index: 50;
   }
@@ -4037,6 +4040,21 @@
     top: 1.5rem;
     bottom: auto;
   }
+}
+.no-scrollbar {
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.statusbar-scrim {
+  height: env(safe-area-inset-top);
+  background: color-mix(in srgb, #0a1012 88%, transparent);
+  @supports (color: color-mix(in lab, red, red)) {
+    background: color-mix(in srgb, var(--color-canvas) 88%, transparent);
+  }
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
 }
 @property --tw-translate-x {
   syntax: "*";

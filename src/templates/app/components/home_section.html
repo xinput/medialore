@@ -14,7 +14,7 @@
   {% if section.media_list.items %}
     <div class="space-y-4">
       <div id="media-grid-{{ section.id }}"
-           class="{% if section.key == Status.IN_PROGRESS.value %}grid gap-3 sm:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4{% else %}media-grid{% endif %}">
+           class="{% if section.key == Status.IN_PROGRESS.value %}grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4{% else %}media-grid{% endif %}">
         {% include "app/components/home_grid.html" with media_list=section.media_list home_status=section.key %}
       </div>
 

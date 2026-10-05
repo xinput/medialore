@@ -93,7 +93,7 @@
   </div>
 
   <!-- Filter by Status -->
-  <div class="-mx-4 mb-5 overflow-x-auto px-4 sm:mx-0 sm:px-0">
+  <div class="no-scrollbar -mx-4 mb-5 overflow-x-auto px-4 sm:mx-0 sm:px-0">
     <div class="segmented" role="group" aria-label="Status">
       {% for value, label in status_choices %}
         <button hx-get="{% url 'medialist' target_user.username media_type %}"
