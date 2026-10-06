@@ -1,14 +1,14 @@
 """Home page: Now Playing, In Progress, Planning and Recently Watched."""
 
 from django.db.models import prefetch_related_objects
-from django.http import HttpResponse
+from django.http import Http404, HttpResponse
 from django.shortcuts import render
 from django.urls import reverse
 from django.utils import timezone
 from django.utils.text import slugify
 from django.views.decorators.http import require_GET, require_POST
 
-from app import helpers
+from app import helpers, providers
 from app.models import (
     SEASON_MEDIA_TYPES,
     BasicMedia,
@@ -16,6 +16,7 @@ from app.models import (
     Status,
     UserMessage,
 )
+from app.models.queries import RecentlyWatchedEpisodeEntry
 from events.models import NowPlaying
 from users.models import (
     HomeSortChoices,
@@ -85,7 +86,12 @@ def now_playing(request):
     return render(request, "app/components/now_playing.html", {"now_playing": playing})
 
 
+# Home renders from cached provider metadata only: after the 24-hour cache
+# expires, fetching episode names for every card made the first page load
+# take several seconds. Cards with missing names load them afterwards from
+# episode_label().
 @require_GET
+@providers.services.cache_only()
 def home(request):
     """Home page with media items in progress and planning."""
     sort_by = request.user.update_preference("home_sort", request.GET.get("sort"))
@@ -182,6 +188,7 @@ RECENTLY_WATCHED_PAGE_SIZE = 20
 
 
 @require_GET
+@providers.services.cache_only()
 def recently_watched(request):
     """Dedicated page listing every Recently Watched item.
 
@@ -234,6 +241,39 @@ def recently_watched(request):
         "items_limit": RECENTLY_WATCHED_PAGE_SIZE,
     }
     return render(request, "app/recently_watched.html", context)
+
+
+@require_GET
+def episode_label(request, media_type, instance_id):
+    """Render an episode label that Home skipped because it was not cached.
+
+    Without an ``episode`` query it is the next episode of a Continue card,
+    with one it is the watched episode of a Recently watched card.
+    """
+    if media_type not in SEASON_MEDIA_TYPES:
+        raise Http404
+    media = helpers.get_owned_media_or_404(
+        request, media_type, instance_id, prefetch=True
+    )
+    episode_id = request.GET.get("episode")
+    if episode_id is None:
+        return render(
+            request,
+            "app/components/next_episode_label.html",
+            {"media": media},
+        )
+
+    episode = next(
+        (episode for episode in media.episodes.all() if str(episode.id) == episode_id),
+        None,
+    )
+    if episode is None:
+        raise Http404
+    return render(
+        request,
+        "app/components/recent_episode_link.html",
+        {"media": RecentlyWatchedEpisodeEntry(media, episode)},
+    )
 
 
 @require_POST

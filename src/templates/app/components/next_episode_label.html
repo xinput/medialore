@@ -1,0 +1,18 @@
+{% load app_tags %}
+{# Seasons only: the episode to watch next. Home renders from cached metadata; on a miss it loads this label after the page is shown. #}
+{% with next=media.next_episode %}
+  {% if next %}
+    <div class="mb-1 text-[13px] leading-snug">
+      {% if next.title %}
+        <div class="truncate font-semibold text-primary" title="{{ next.title }}">{{ next.title }}</div>
+      {% endif %}
+      <div class="font-semibold tabular {% if next.title %}text-secondary{% else %}text-primary{% endif %}">
+        {{ media.item.media_type|short_unit }}{{ next.number }}
+      </div>
+    </div>
+  {% elif media.metadata_pending %}
+    <div hx-get="{% url 'episode_label' media.item.media_type media.id %}"
+         hx-trigger="load"
+         hx-swap="outerHTML"></div>
+  {% endif %}
+{% endwith %}

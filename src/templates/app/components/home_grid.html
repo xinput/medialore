@@ -143,14 +143,7 @@
                 the episode actually watched last, so rewatching an earlier
                 episode reflects correctly instead of always showing the finale.
                 {% endcomment %}
-                {% with episode_title=media.last_watched_episode_title %}
-                  <a href="{{ media.item|media_url }}"
-                     class="line-clamp-2 block text-[13px] font-semibold leading-snug text-primary hover:text-accent"
-                     title="S{{ media.item.season_number }}{{ media.item.media_type|short_unit }}{{ media.last_watched_episode_number }}{% if episode_title %} • {{ episode_title }}{% endif %}">
-                    S{{ media.item.season_number }}{{ media.item.media_type|short_unit }}{{ media.last_watched_episode_number }}
-                    {% if episode_title %}• {{ episode_title }}{% endif %}
-                  </a>
-                {% endwith %}
+                {% include "app/components/recent_episode_link.html" with media=media %}
               {% else %}
                 <a href="{{ media.item|media_url }}"
                    class="block truncate text-[13px] font-semibold text-primary hover:text-accent"

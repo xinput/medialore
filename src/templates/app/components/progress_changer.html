@@ -4,19 +4,7 @@
 
 <div class="flex items-center gap-2">
   <div class="min-w-0 flex-1">
-    {# Seasons only: the episode to watch next, refreshed with every +/- #}
-    {% with next=media.next_episode %}
-      {% if next %}
-        <div class="mb-1 text-[13px] leading-snug">
-          {% if next.title %}
-            <div class="truncate font-semibold text-primary" title="{{ next.title }}">{{ next.title }}</div>
-          {% endif %}
-          <div class="font-semibold tabular {% if next.title %}text-secondary{% else %}text-primary{% endif %}">
-            {{ media.item.media_type|short_unit }}{{ next.number }}
-          </div>
-        </div>
-      {% endif %}
-    {% endwith %}
+    {% include "app/components/next_episode_label.html" with media=media only %}
     <div class="truncate text-xs text-muted tabular">
       {% if media.item.media_type == MediaTypes.MOVIE.value %}
         {{ media.status }}

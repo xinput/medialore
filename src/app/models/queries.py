@@ -668,11 +668,16 @@ class MediaManager(models.Manager):
         """Annotate AnimeSeason instances with the number of released episodes."""
         current_date = current_datetime.date()
         for season in season_list:
-            season.max_progress = providers.tvdb.get_released_episode_count(
-                season.item.media_id,
-                season.item.season_number,
-                current_date,
-            )
+            try:
+                season.max_progress = providers.tvdb.get_released_episode_count(
+                    season.item.media_id,
+                    season.item.season_number,
+                    current_date,
+                )
+            except providers.services.MetadataNotCachedError:
+                # Home renders from the cache only; the episode total shows
+                # again once the season's metadata is cached.
+                season.max_progress = None
 
     def fetch_media_for_items(self, media_types, item_ids, user, status_filter=None):
         """Fetch media objects for given items, optionally filtering by status.

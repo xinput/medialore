@@ -517,6 +517,9 @@ class SeasonMixin:
     episode_media_type = None
     # Whether episode items copy the season's English title.
     copies_title_en = False
+    # Set when an episode label was skipped because its metadata is not
+    # cached (see _season_metadata); the card then loads it after render.
+    metadata_pending = False
 
     @property
     def series(self):
@@ -764,7 +767,11 @@ class SeasonMixin:
         return None
 
     def _season_metadata(self, episode_number=None):
-        """Return the provider's (cached) season metadata, or {} on failure."""
+        """Return the provider's (cached) season metadata, or {} on failure.
+
+        Under providers.services.cache_only() a cache miss also returns {}
+        and sets metadata_pending, so the page can load the label later.
+        """
         try:
             return providers.services.get_media_metadata(
                 self.item.media_type,
@@ -772,6 +779,9 @@ class SeasonMixin:
                 self.item.source,
                 [self.item.season_number],
             )
+        except providers.services.MetadataNotCachedError:
+            self.metadata_pending = True
+            return {}
         except (
             requests.exceptions.RequestException,
             providers.services.ProviderAPIError,

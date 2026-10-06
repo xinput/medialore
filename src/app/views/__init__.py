@@ -1,6 +1,7 @@
 """Views of the app, grouped by page; urls.py reaches them as ``views.<name>``."""
 
 from app.views.dashboard import (  # noqa: F401
+    episode_label,
     home,
     mark_user_messages_shown,
     now_playing,

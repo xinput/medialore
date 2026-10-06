@@ -9,6 +9,11 @@ register_converter(converters.SourceChecker, "source")
 urlpatterns = [
     path("", views.home, name="home"),
     path("recently-watched", views.recently_watched, name="recently_watched"),
+    path(
+        "episode-label/<media_type:media_type>/<int:instance_id>",
+        views.episode_label,
+        name="episode_label",
+    ),
     path("now_playing", views.now_playing, name="now_playing"),
     path(
         "library/<media_type:media_type>",

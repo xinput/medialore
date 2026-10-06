@@ -1,5 +1,7 @@
+import contextvars
 import logging
 import time
+from contextlib import contextmanager
 
 import requests
 from defusedxml import ElementTree
@@ -113,6 +115,34 @@ class ProviderAPIError(Exception):
         super().__init__(message)
 
 
+class MetadataNotCachedError(ProviderAPIError):
+    """Raised instead of an API request while cache_only() is active."""
+
+    def __init__(self, provider, url):
+        """Store the provider; this is expected, so nothing is logged."""
+        self.provider = provider
+        self.status_code = None
+        Exception.__init__(self, f"{provider} metadata for {url} is not cached")
+
+
+_cache_only = contextvars.ContextVar("provider_cache_only", default=False)
+
+
+@contextmanager
+def cache_only():
+    """Serve provider metadata from the cache only, without API requests.
+
+    Pages that must render fast (Home) use this: a cache miss raises
+    MetadataNotCachedError instead of waiting for the provider, and the
+    page loads the missing part after it is shown.
+    """
+    token = _cache_only.set(True)
+    try:
+        yield
+    finally:
+        _cache_only.reset(token)
+
+
 def raise_not_found_error(provider, media_id, media_type="item"):
     """
     Raise a 404 ProviderAPIError for when a media item is not found.
@@ -163,6 +193,9 @@ def api_request(
     Returns:
         Parsed JSON dict or ElementTree for XML
     """
+    if _cache_only.get():
+        raise MetadataNotCachedError(provider, url)
+
     try:
         request_kwargs = {
             "url": url,
