@@ -8,7 +8,7 @@ from django.utils import timezone
 from django.utils.text import slugify
 from django.views.decorators.http import require_GET, require_POST
 
-from app import helpers, providers
+from app import helpers
 from app.models import (
     SEASON_MEDIA_TYPES,
     BasicMedia,
@@ -17,6 +17,7 @@ from app.models import (
     UserMessage,
 )
 from app.models.queries import RecentlyWatchedEpisodeEntry
+from app.providers import services
 from events.models import NowPlaying
 from users.models import (
     HomeSortChoices,
@@ -91,7 +92,7 @@ def now_playing(request):
 # take several seconds. Cards with missing names load them afterwards from
 # episode_label().
 @require_GET
-@providers.services.cache_only()
+@services.cache_only()
 def home(request):
     """Home page with media items in progress and planning."""
     sort_by = request.user.update_preference("home_sort", request.GET.get("sort"))
@@ -188,7 +189,7 @@ RECENTLY_WATCHED_PAGE_SIZE = 20
 
 
 @require_GET
-@providers.services.cache_only()
+@services.cache_only()
 def recently_watched(request):
     """Dedicated page listing every Recently Watched item.
 
