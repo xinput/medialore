@@ -172,7 +172,7 @@ class ConcertActions(TestCase):
 
 
 class Attendance(TestCase):
-    """Did you go?"""
+    """Did you go prompt."""
 
     def setUp(self):
         """Set up test data."""
