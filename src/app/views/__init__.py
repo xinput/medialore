@@ -4,6 +4,7 @@ from app.views.concerts import (  # noqa: F401
     concert_attendance,
     concert_hide_stage,
     concert_poster,
+    concert_poster_upload,
     concert_refresh,
 )
 from app.views.dashboard import (  # noqa: F401

@@ -7,12 +7,13 @@ from pathlib import Path
 from unittest.mock import MagicMock, patch
 
 from django.contrib.auth import get_user_model
+from django.core.files.uploadedfile import SimpleUploadedFile
 from django.test import TestCase, override_settings
 from django.urls import reverse
 from PIL import Image
 
 from app.concerts import posters
-from app.models import Item, MediaTypes, Sources
+from app.models import Concert, Item, MediaTypes, Sources, Status
 from app.tests.concerts.test_models import make_event
 
 POSTER_URL = "https://www.eventim.de/obj/mam/germany/ef/30/x_222x222.jpg"
@@ -169,3 +170,70 @@ class PosterCleanup(PosterTestCase):
         event.save()
         event.item.delete()
         self.assertFalse(path.exists())
+
+
+def png_bytes(size):
+    """Return a PNG of the given size."""
+    buffer = io.BytesIO()
+    Image.new("RGB", size, "blue").save(buffer, "PNG")
+    return buffer.getvalue()
+
+
+class PosterUpload(PosterTestCase):
+    """Uploading your own poster."""
+
+    def setUp(self):
+        """Set up test data."""
+        super().setUp()
+        self.event = make_event()
+        self.item = self.event.item
+        users = get_user_model().objects
+        self.user = users.create_user(username="a", password="x")  # noqa: S106
+        self.other = users.create_user(username="b", password="x")  # noqa: S106
+        Concert.objects.create(
+            item=self.item, user=self.user, status=Status.PLANNING.value
+        )
+        self.client.force_login(self.user)
+
+    def upload(self, content, name="poster.png", content_type="image/png"):
+        """POST a poster file."""
+        return self.client.post(
+            reverse("concert_poster_upload", args=[self.item.pk]),
+            {"poster": SimpleUploadedFile(name, content, content_type=content_type)},
+        )
+
+    def test_upload_resizes_to_1200(self):
+        """Large images are scaled to 1200 px on the long side."""
+        self.upload(png_bytes((3000, 2000)))
+        self.event.refresh_from_db()
+        self.assertEqual(self.event.poster, f"{self.item.pk}.webp")
+        with Image.open(self.dir / self.event.poster) as image:
+            self.assertEqual(image.format, "WEBP")
+            self.assertEqual(image.size, (1200, 800))
+
+    def test_upload_rejects_non_image(self):
+        """Text is not an image."""
+        self.upload(b"hello", "x.txt", "text/plain")
+        self.event.refresh_from_db()
+        self.assertEqual(self.event.poster, "")
+
+    def test_upload_rejects_over_10mb(self):
+        """Files over 10 MB are refused."""
+        self.upload(b"x" * (10 * 1024 * 1024 + 1))
+        self.event.refresh_from_db()
+        self.assertEqual(self.event.poster, "")
+
+    def test_upload_replaces_existing_file_and_item_image(self):
+        """A new upload overwrites the old poster and sets the item image."""
+        self.upload(png_bytes((300, 300)))
+        self.upload(png_bytes((400, 600)))
+        self.event.refresh_from_db()
+        self.item.refresh_from_db()
+        with Image.open(self.dir / self.event.poster) as image:
+            self.assertEqual(image.size, (400, 600))
+        self.assertEqual(self.item.image, f"/media/concerts/{self.item.pk}.webp")
+
+    def test_upload_requires_tracking(self):
+        """Users who do not track the concert get a 404."""
+        self.client.force_login(self.other)
+        self.assertEqual(self.upload(png_bytes((10, 10))).status_code, 404)

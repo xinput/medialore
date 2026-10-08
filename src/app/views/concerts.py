@@ -11,7 +11,7 @@ from django.views.decorators.http import require_POST
 
 from app import helpers
 from app.concerts import sync
-from app.concerts.posters import poster_dir
+from app.concerts.posters import poster_dir, poster_url, store_uploaded_poster
 from app.models import Concert, ConcertEvent, Status
 
 FILENAME_RE = re.compile(r"^\d+\.webp$")
@@ -79,4 +79,21 @@ def concert_attendance(request, media_id):
     else:
         concert.status = Status.DROPPED.value
     concert.save()
+    return helpers.redirect_back(request)
+
+
+@require_POST
+def concert_poster_upload(request, item_id):
+    """Replace a concert's poster with an uploaded image."""
+    event = _tracked_event(request, item_id)
+    upload = request.FILES.get("poster")
+    filename = store_uploaded_poster(event.item, upload) if upload else ""
+    if not filename:
+        messages.error(request, "Poster must be an image of at most 10 MB")
+        return helpers.redirect_back(request)
+    event.poster = filename
+    event.save(update_fields=["poster"])
+    event.item.image = poster_url(filename)
+    event.item.save(update_fields=["image"])
+    messages.success(request, "Poster updated")
     return helpers.redirect_back(request)

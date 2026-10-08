@@ -42,6 +42,22 @@
         <button type="submit" class="chip h-10 px-4">Refresh setlist</button>
       </form>
     {% endif %}
+    {% if current_instance %}
+      <form method="post"
+            enctype="multipart/form-data"
+            action="{% url 'concert_poster_upload' current_instance.item.id %}?next={{ request.get_full_path|urlencode }}"
+            x-data>
+        {% csrf_token %}
+        <label class="chip h-10 cursor-pointer px-4">
+          Upload poster
+          <input type="file"
+                 name="poster"
+                 accept="image/*"
+                 class="sr-only"
+                 @change="$el.form.submit()">
+        </label>
+      </form>
+    {% endif %}
     {% if not concert.eventim_listed %}
       <span class="chip h-8 px-3 text-muted">No longer listed on Eventim</span>
     {% endif %}

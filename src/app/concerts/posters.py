@@ -22,6 +22,7 @@ ALLOWED_HOST = "www.eventim.de"
 ALLOWED_PATH_PREFIX = "/obj/"
 MAX_BYTES = 10 * 1024 * 1024
 TIMEOUT = 10
+UPLOAD_MAX_SIDE = 1200
 
 
 def poster_dir():
@@ -56,6 +57,32 @@ def _read_limited(response):
     return bytes(body)
 
 
+def _save_webp(image, item, max_side=None):
+    """Save an opened image as the item's WebP poster; return the filename."""
+    converted = image.convert("RGB")
+    if max_side:
+        converted.thumbnail((max_side, max_side))
+    filename = f"{item.pk}.webp"
+    poster_dir().mkdir(parents=True, exist_ok=True)
+    converted.save(poster_dir() / filename, "WEBP", quality=85)
+    return filename
+
+
+def store_uploaded_poster(item, upload):
+    """Store a poster the user uploaded; return its filename or "".
+
+    Uploads can be photos of a printed poster, so they are scaled down.
+    """
+    if upload.size > MAX_BYTES:
+        return ""
+    try:
+        with Image.open(upload) as image:
+            return _save_webp(image, item, max_side=UPLOAD_MAX_SIDE)
+    except (UnidentifiedImageError, OSError) as error:
+        logger.warning("Uploaded concert poster for %s: %s", item, error)
+        return ""
+
+
 def download_poster(item, url):
     """Store the poster of an item as WebP; return its filename or "".
 
@@ -80,14 +107,10 @@ def download_poster(item, url):
             logger.warning("Concert poster %s: larger than %s bytes", url, MAX_BYTES)
             return ""
         with Image.open(io.BytesIO(body)) as image:
-            converted = image.convert("RGB")
-        filename = f"{item.pk}.webp"
-        poster_dir().mkdir(parents=True, exist_ok=True)
-        converted.save(poster_dir() / filename, "WEBP", quality=85)
+            return _save_webp(image, item)
     except (requests.RequestException, UnidentifiedImageError, OSError) as error:
         logger.warning("Concert poster %s: %s", url, error)
         return ""
-    return filename
 
 
 def delete_poster(filename):
