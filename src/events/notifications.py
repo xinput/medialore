@@ -57,11 +57,16 @@ def send_releases():
         return "No users with release notifications enabled"
 
     # Find events that were released recently and haven't been notified yet
-    base_queryset = Event.objects.filter(
-        datetime__gte=thirty_minutes_ago,
-        datetime__lte=now,
-        notification_sent=False,
-    ).select_related("item")
+    # Concerts are not releases: they reach users through the daily digest.
+    base_queryset = (
+        Event.objects.filter(
+            datetime__gte=thirty_minutes_ago,
+            datetime__lte=now,
+            notification_sent=False,
+        )
+        .exclude(item__media_type=MediaTypes.CONCERT.value)
+        .select_related("item")
+    )
 
     events = Event.objects.sort_with_sentinel_last(base_queryset)
 

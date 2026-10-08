@@ -284,3 +284,4 @@ class Concert(Media):
             event = getattr(self.item, "concert_event", None)
             if event is not None:
                 self.end_date = event.starts_at()
+        self.item.fetch_releases(delay=True)

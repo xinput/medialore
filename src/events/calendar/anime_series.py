@@ -56,7 +56,10 @@ def process_anime_series(series_item, events_bulk):
 
 
 def process_anime_season_episodes(
-    series_item, season_metadata, events_bulk, tvmaze_map,
+    series_item,
+    season_metadata,
+    events_bulk,
+    tvmaze_map,
 ):
     """Create/reuse the season item and add events for each of its episodes."""
     if not season_metadata.get("episodes"):
