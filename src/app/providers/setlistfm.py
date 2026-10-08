@@ -245,10 +245,7 @@ def event(media_id):
         api_date = to_api(iso_date)
     except ValueError:
         api_date = None
-    raws = []
-    if venue_id and api_date:
-        response = _get("/search/setlists", {"venueId": venue_id, "date": api_date})
-        raws = response.get("setlist") or []
+    raws = venue_day(venue_id, iso_date) if venue_id and api_date else []
     if not raws:
         services.raise_not_found_error(
             Sources.SETLISTFM.value, media_id, MediaTypes.CONCERT.value
@@ -307,3 +304,17 @@ def festival_day(city, iso_date):
         if page * per_page >= (response.get("total") or 0):
             break
     return raws
+
+
+def venue_day(venue_id, iso_date):
+    """Return every setlist at one venue on one date (the whole bill)."""
+    response = _get("/search/setlists", {"venueId": venue_id, "date": to_api(iso_date)})
+    return response.get("setlist") or []
+
+
+def parse_last_updated(value):
+    """Parse setlist.fm's lastUpdated ("2024-08-01T10:00:00.000+0000")."""
+    try:
+        return datetime.datetime.strptime(value, "%Y-%m-%dT%H:%M:%S.%f%z")
+    except (TypeError, ValueError):
+        return None

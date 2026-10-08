@@ -8,6 +8,7 @@ snapshot is the source for every page.
 from django.conf import settings
 from django.utils import timezone
 
+from app.concerts import sync
 from app.concerts.posters import download_poster, poster_url
 from app.models import ConcertEvent, MediaTypes, Sources, Status
 from app.providers import eventim, setlistfm
@@ -101,6 +102,13 @@ def save_snapshot(item, metadata):
         if event.poster_source_url:
             event.poster = download_poster(item, event.poster_source_url)
             event.save(update_fields=["poster"])
+        # A festival stage tracked from Past search: pull in the other stages
+        if item.source == Sources.SETLISTFM.value and setlistfm.is_stage_name(
+            event.venue_name
+        ):
+            event.is_festival = True
+            event.save(update_fields=["is_festival"])
+            sync.sync_event(event)
     image = _image(event)
     if item.image != image:
         item.image = image
