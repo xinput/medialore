@@ -306,8 +306,16 @@ def get_media_metadata(
         ),
         MediaTypes.COMIC.value: lambda: comicvine.comic(media_id),
         MediaTypes.BOARDGAME.value: lambda: bgg.boardgame(media_id),
+        MediaTypes.CONCERT.value: lambda: _concert_metadata(media_id, source),
     }
     return metadata_retrievers[media_type]()
+
+
+def _concert_metadata(media_id, source):
+    # Imported here: app.concerts imports the providers, which import services.
+    from app.concerts.snapshot import concert_metadata  # noqa: PLC0415
+
+    return concert_metadata(media_id, source)
 
 
 def search(media_type, query, page, source=None):

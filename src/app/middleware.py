@@ -52,6 +52,7 @@ class ProviderAPIErrorMiddleware:
                     "error_message": str(exception),
                     "provider": exception.provider,
                 },
-                status=500,
+                # A missing item is a 404 (e.g. an old Eventim link), not an outage
+                status=404 if exception.status_code == 404 else 500,  # noqa: PLR2004
             )
         return None

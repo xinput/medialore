@@ -9,6 +9,7 @@ from django.shortcuts import redirect, render
 from django.views.decorators.http import require_GET, require_http_methods, require_POST
 
 from app import helpers, tracking
+from app.concerts.snapshot import default_status as concert_default_status
 from app.forms import AnimeepisodeForm, EpisodeForm, ManualItemForm, get_form_class
 from app.models import (
     ANIME_HIERARCHY_MEDIA_TYPES,
@@ -86,6 +87,8 @@ def track_modal(
         title = metadata["title"]
         if media_type in SEASON_MEDIA_TYPES:
             title += f" S{season_number}"
+        if media_type == MediaTypes.CONCERT.value:
+            initial_data["status"] = concert_default_status(metadata)
 
         # Movie/Anime/Game are the only types with a single user-facing
         # end_date field (TV/Season and their anime equivalents compute
