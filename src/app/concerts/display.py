@@ -82,6 +82,16 @@ def _festival_days(concert):
     return grouped
 
 
+def format_date_line(day, end_day=None, time=None):
+    """Return "Sat, 14 Nov 2026 · 19:00" (plus the end day for multi-day events)."""
+    line = day.strftime("%a, %-d %b %Y")
+    if end_day:
+        line += f" \u2013 {end_day.strftime('%a, %-d %b %Y')}"
+    if time:
+        line += f" · {time}"
+    return line
+
+
 def detail_context(metadata):
     """Return the template context for a concert's detail page."""
     concert = metadata["concert"]
@@ -94,11 +104,9 @@ def detail_context(metadata):
     today = timezone.localdate()
     upcoming = last_day >= today
 
-    date_line = day.strftime("%a, %-d %b %Y")
-    if concert.get("end_date"):
-        date_line += f" \u2013 {last_day.strftime('%a, %-d %b %Y')}"
-    if concert.get("time"):
-        date_line += f" · {concert['time']}"
+    date_line = format_date_line(
+        day, concert.get("end_date") and last_day, concert.get("time")
+    )
 
     lat, lon = concert.get("lat"), concert.get("lon")
     map_url = (

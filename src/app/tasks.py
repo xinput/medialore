@@ -5,6 +5,7 @@ from celery import shared_task
 from django.conf import settings
 from django.utils import timezone
 
+from app.concerts import refresh as concert_refresh
 from app.concerts import sync as concert_sync
 from app.models import UserMessage
 from app.providers import setlistfm
@@ -38,4 +39,17 @@ def sync_concert_setlists():
         except Exception:  # one bad event must not stop the nightly run
             logger.exception("Setlist sync crashed for %s", event)
     logger.info("Concert setlist sync: %s events changed.", changed)
+    return changed
+
+
+@shared_task(name="Refresh Eventim concerts")
+def refresh_eventim_concerts():
+    """Look upcoming Eventim concerts up again for date or venue changes."""
+    changed = 0
+    for event in concert_refresh.events_to_refresh(timezone.localdate()):
+        try:
+            changed += bool(concert_refresh.refresh_event(event))
+        except Exception:  # one bad event must not stop the weekly run
+            logger.exception("Eventim refresh crashed for %s", event)
+    logger.info("Eventim refresh: %s events changed.", changed)
     return changed

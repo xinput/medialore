@@ -595,6 +595,10 @@ CELERY_BEAT_SCHEDULE = {
         "task": "Send daily digest",
         "schedule": crontab(hour=DAILY_DIGEST_HOUR, minute=0),
     },
+    "refresh_eventim_concerts": {
+        "task": "Refresh Eventim concerts",
+        "schedule": crontab(day_of_week=1, hour=5, minute=0),
+    },
     "sync_concert_setlists": {
         "task": "Sync concert setlists",
         "schedule": crontab(hour=4, minute=0),

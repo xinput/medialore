@@ -238,3 +238,15 @@ def product(media_id):
             Sources.EVENTIM.value, media_id, MediaTypes.CONCERT.value
         )
     return metadata
+
+
+def find_product(media_id, title):
+    """Find a tracked product again by searching its title.
+
+    Only the same productId counts; another show with the same title (other
+    city or date) is a different product. Returns None when it is gone.
+    """
+    for raw in _fetch_products(title):
+        if str(raw.get("productId")) == str(media_id):
+            return normalize(raw)
+    return None
