@@ -175,6 +175,10 @@ class Item(CalendarTriggerMixin, models.Model):
         if self._disable_calendar_triggers:
             return
 
+        # Concert dates live in their ConcertEvent, not in release calendars.
+        if self.media_type == MediaTypes.CONCERT.value:
+            return
+
         season_parent_types = {
             MediaTypes.SEASON.value: MediaTypes.TV.value,
             MediaTypes.ANIME_SEASON.value: MediaTypes.ANIME_SERIES.value,

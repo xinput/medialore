@@ -271,3 +271,16 @@ class BoardGame(Media):
     """Model for board games."""
 
     tracker = FieldTracker()
+
+
+class Concert(Media):
+    """Model for concerts and festivals."""
+
+    tracker = FieldTracker()
+
+    def process_status(self):
+        """Date a completed concert to the event, not to the click."""
+        if self.status == Status.COMPLETED.value and self.end_date is None:
+            event = getattr(self.item, "concert_event", None)
+            if event is not None:
+                self.end_date = event.starts_at()

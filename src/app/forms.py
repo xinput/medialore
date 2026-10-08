@@ -14,6 +14,7 @@ from app.models import (
     BoardGame,
     Book,
     Comic,
+    Concert,
     Episode,
     Game,
     Item,
@@ -22,6 +23,7 @@ from app.models import (
     Movie,
     Season,
     Sources,
+    Status,
 )
 from app.providers import services
 
@@ -374,6 +376,22 @@ class BoardgameForm(MediaForm):
                 f"({config.get_unit(MediaTypes.BOARDGAME.value, short=False)}s)"
             ),
         }
+
+
+class ConcertForm(MediaForm):
+    """Form for concerts."""
+
+    STATUSES = (Status.PLANNING, Status.COMPLETED, Status.DROPPED)
+
+    class Meta(MediaForm.Meta):
+        """Bind form to model."""
+
+        model = Concert
+
+    def __init__(self, *args, **kwargs):
+        """Offer only the statuses that make sense for an event."""
+        super().__init__(*args, **kwargs)
+        self.fields["status"].choices = [(s.value, s.label) for s in self.STATUSES]
 
 
 class TvForm(MediaForm):

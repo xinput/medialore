@@ -6,6 +6,7 @@ from django.contrib.admin.sites import AlreadyRegistered
 
 from app.models import (
     AnimeEpisode,
+    ConcertEvent,
     Episode,
     Item,
     UserMessage,
@@ -45,6 +46,15 @@ class AnimeEpisodeAdmin(admin.ModelAdmin):
     list_display = ["__str__", "end_date"]
 
 
+@admin.register(ConcertEvent)
+class ConcertEventAdmin(admin.ModelAdmin):
+    """Admin for concert event snapshots."""
+
+    list_display = ["item", "date", "venue_name", "city"]
+    search_fields = ["item__title", "venue_name", "city"]
+    raw_id_fields = ["item"]
+
+
 @admin.register(UserMessage)
 class UserMessageAdmin(admin.ModelAdmin):
     """Custom admin for persistent user messages."""
@@ -67,7 +77,14 @@ class MediaAdmin(admin.ModelAdmin):
 
 # Auto-register remaining models
 app_models = apps.get_app_config("app").get_models()
-SpecialModels = ["Item", "Episode", "AnimeEpisode", "BasicMedia", "UserMessage"]
+SpecialModels = [
+    "ConcertEvent",
+    "Item",
+    "Episode",
+    "AnimeEpisode",
+    "BasicMedia",
+    "UserMessage",
+]
 for model in app_models:
     if (
         not model.__name__.startswith("Historical")
