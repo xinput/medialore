@@ -1,0 +1,172 @@
+{
+ "page": 1,
+ "totalPages": 1,
+ "totalResults": 5,
+ "products": [
+  {
+   "attractions": [
+    {
+     "name": "Völkerball"
+    }
+   ],
+   "imageUrl": "https://www.eventim.de/obj/mam/germany/ef/30/voelkerball---a-tribute-to-rammstein---engel-tour-2026-tickets_410833_3396731_222x222.jpg",
+   "inStock": true,
+   "link": "https://www.eventim.de/event/voelkerball-a-tribute-to-rammstein-engel-tour-2026-turbinenhalle-20960155/",
+   "name": "VÖLKERBALL - A Tribute to Rammstein - Engel Tour 2026",
+   "productGroupId": "3794061",
+   "productId": "20960155",
+   "status": "Available",
+   "type": "LiveEntertainment",
+   "typeAttributes": {
+    "liveEntertainment": {
+     "location": {
+      "city": "Oberhausen",
+      "geoLocation": {
+       "latitude": 51.466699992198286,
+       "longitude": 6.85000001365865
+      },
+      "name": "Turbinenhalle",
+      "postalCode": "46047"
+     },
+     "startDate": "2026-11-06T19:00:00+01:00"
+    }
+   },
+   "url": {
+    "domain": "https://www.eventim.de",
+    "path": "/event/voelkerball-a-tribute-to-rammstein-engel-tour-2026-turbinenhalle-20960155/"
+   }
+  },
+  {
+   "attractions": [
+    {
+     "name": "Völkerball"
+    }
+   ],
+   "imageUrl": "https://www.eventim.de/obj/mam/germany/d7/ec/voelkerball---a-tribute-to-rammstein---zeig-dich-tour-2027-tickets_557468_4318627_222x222.jpg",
+   "inStock": true,
+   "link": "https://www.eventim.de/event/voelkerball-a-tribute-to-rammstein-zeig-dich-tour-2027-amphitheater-gelsenkirchen-22147185/",
+   "name": "VÖLKERBALL - A Tribute to Rammstein - Zeig Dich Tour 2027",
+   "productGroupId": "3575490",
+   "productId": "22147185",
+   "status": "Available",
+   "type": "LiveEntertainment",
+   "typeAttributes": {
+    "liveEntertainment": {
+     "location": {
+      "city": "Gelsenkirchen",
+      "geoLocation": {
+       "latitude": 51.54999997690539,
+       "longitude": 7.100000006211012
+      },
+      "name": "Amphitheater Gelsenkirchen",
+      "postalCode": "45889"
+     },
+     "startDate": "2027-08-06T20:00:00+02:00"
+    }
+   },
+   "url": {
+    "domain": "https://www.eventim.de",
+    "path": "/event/voelkerball-a-tribute-to-rammstein-zeig-dich-tour-2027-amphitheater-gelsenkirchen-22147185/"
+   }
+  },
+  {
+   "attractions": [
+    {
+     "name": "STAHLZEIT"
+    }
+   ],
+   "imageUrl": "https://www.eventim.de/obj/media/DE-eventim/teaser/222x222/2026/stahlzeit-was-ich-liebe-live-tickets-2026.jpg",
+   "inStock": true,
+   "link": "https://www.eventim.de/event/stahlzeit-was-ich-liebe-live-die-spektakulaerste-rammstein-tribute-show-tempodrom-21055067/",
+   "name": "Premium Lounge Upgrade - STAHLZEIT - WAS ICH LIEBE LIVE",
+   "productGroupId": "4093324",
+   "productId": "21946060",
+   "status": "Available",
+   "type": "LiveEntertainment",
+   "typeAttributes": {
+    "liveEntertainment": {
+     "location": {
+      "city": "Berlin",
+      "geoLocation": {
+       "latitude": 52.51669998383651,
+       "longitude": 13.400000013336157
+      },
+      "name": "Tempodrom",
+      "postalCode": "10963"
+     },
+     "startDate": "2027-01-08T19:00:00+01:00"
+    }
+   },
+   "url": {
+    "domain": "https://www.eventim.de",
+    "path": "/event/stahlzeit-was-ich-liebe-live-die-spektakulaerste-rammstein-tribute-show-tempodrom-21055067/"
+   }
+  },
+  {
+   "attractions": [
+    {
+     "name": "STAHLZEIT"
+    }
+   ],
+   "imageUrl": "https://www.eventim.de/obj/media/DE-eventim/teaser/222x222/2026/stahlzeit-was-ich-liebe-live-tickets-2026.jpg",
+   "inStock": true,
+   "link": "https://www.eventim.de/event/stahlzeit-was-ich-liebe-live-die-spektakulaerste-rammstein-tribute-show-familiengarten-22093119/",
+   "name": "STAHLZEIT - WAS ICH LIEBE LIVE - Die spektakulärste RAMMSTEIN Tribute Show",
+   "productGroupId": "4093324",
+   "productId": "22093119",
+   "status": "Available",
+   "type": "LiveEntertainment",
+   "typeAttributes": {
+    "liveEntertainment": {
+     "location": {
+      "city": "Eberswalde",
+      "geoLocation": {
+       "latitude": 52.841242542672724,
+       "longitude": 13.767669746434116
+      },
+      "name": "Familiengarten",
+      "postalCode": "16227"
+     },
+     "startDate": "2027-08-07T19:30:00+02:00"
+    }
+   },
+   "url": {
+    "domain": "https://www.eventim.de",
+    "path": "/event/stahlzeit-was-ich-liebe-live-die-spektakulaerste-rammstein-tribute-show-familiengarten-22093119/"
+   }
+  },
+  {
+   "attractions": [
+    {
+     "name": "STAHLZEIT"
+    }
+   ],
+   "imageUrl": "https://www.eventim.de/obj/mam/germany/28/03/stahlzeit-aurich-tickets_363471_3080911_222x222.jpg",
+   "inStock": true,
+   "link": "https://www.eventim.de/event/stahlzeit-zeitlos-20-jubilaeumstour-sparkassen-arena-aurich-20868237/",
+   "name": "STAHLZEIT - Jubiläumstour 20 Plus - Die spektakulärste Rammstein Tribute Show",
+   "productGroupId": "2841337",
+   "productId": "20868237",
+   "status": "Available",
+   "type": "LiveEntertainment",
+   "typeAttributes": {
+    "liveEntertainment": {
+     "location": {
+      "city": "Aurich",
+      "geoLocation": {
+       "latitude": 53.483900011035445,
+       "longitude": 7.51512001819277
+      },
+      "name": "Sparkassen-Arena Aurich",
+      "postalCode": "26603"
+     },
+     "startDate": "2026-10-17T20:00:00+02:00"
+    }
+   },
+   "url": {
+    "domain": "https://www.eventim.de",
+    "path": "/event/stahlzeit-zeitlos-20-jubilaeumstour-sparkassen-arena-aurich-20868237/"
+   }
+  }
+ ]
+}

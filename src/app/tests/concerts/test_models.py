@@ -11,6 +11,7 @@ from app.models import Concert, ConcertEvent, Item, MediaTypes, Sources, Status
 
 
 def make_event(**overrides):
+    """Make event."""
     item = Item.objects.create(
         media_id="22147185",
         source=Sources.EVENTIM.value,
@@ -29,12 +30,17 @@ def make_event(**overrides):
 
 
 class ConcertEventModel(TestCase):
+    """Concert event model tests."""
+
     def setUp(self):
+        """Set up test data."""
         self.user = get_user_model().objects.create_user(
-            username="test", password="12345"
+            username="test",
+            password="12345",  # noqa: S106
         )
 
     def test_concert_event_defaults(self):
+        """Concert event defaults."""
         event = make_event()
         event.refresh_from_db()
         self.assertEqual(event.setlists, {})
@@ -45,6 +51,7 @@ class ConcertEventModel(TestCase):
         self.assertEqual(event.item.concert_event, event)
 
     def test_starts_at_uses_time_or_2000(self):
+        """Starts at uses time or 2000."""
         tz = zoneinfo.ZoneInfo(settings.TIME_ZONE)
         event = make_event(time=datetime.time(19, 0))
         self.assertEqual(
@@ -56,6 +63,7 @@ class ConcertEventModel(TestCase):
         )
 
     def test_completed_sets_end_date_to_event(self):
+        """Completed sets end date to event."""
         event = make_event(time=datetime.time(19, 30))
         concert = Concert.objects.create(
             item=event.item, user=self.user, status=Status.PLANNING.value
@@ -66,6 +74,7 @@ class ConcertEventModel(TestCase):
         self.assertEqual(concert.end_date, event.starts_at())
 
     def test_completed_keeps_explicit_end_date(self):
+        """Completed keeps explicit end date."""
         event = make_event()
         chosen = datetime.datetime(2027, 6, 5, 1, 0, tzinfo=datetime.UTC)
         concert = Concert.objects.create(
@@ -78,6 +87,7 @@ class ConcertEventModel(TestCase):
         self.assertEqual(concert.end_date, chosen)
 
     def test_concert_form_status_choices(self):
+        """Concert form status choices."""
         choices = [c[0] for c in ConcertForm().fields["status"].choices]
         self.assertEqual(
             choices,
@@ -85,6 +95,7 @@ class ConcertEventModel(TestCase):
         )
 
     def test_media_type_url_converter_accepts_concert(self):
+        """Media type url converter accepts concert."""
         url = reverse(
             "media_details",
             kwargs={

@@ -1,0 +1,674 @@
+{
+ "page": 1,
+ "totalPages": 1,
+ "totalResults": 19,
+ "products": [
+  {
+   "attractions": [
+    {
+     "name": "KoRn"
+    }
+   ],
+   "description": "KORN gehen im Herbst 2026 auf Deutschland-Tour und bringen u.a. Architects als Special Guests mit!",
+   "imageUrl": "https://www.eventim.de/obj/media/DE-eventim/teaser/222x222/2026/korn-euro-tour-tickets-2026.jpg",
+   "inStock": true,
+   "link": "https://www.eventim.de/event/korn-euro-tour-2026-barclays-arena-21475816/",
+   "name": "Premium Tickets - koRn - EURO TOUR 2026",
+   "productGroupId": "4101526",
+   "productId": "21475816",
+   "status": "Available",
+   "type": "LiveEntertainment",
+   "typeAttributes": {
+    "liveEntertainment": {
+     "location": {
+      "city": "Hamburg",
+      "geoLocation": {
+       "latitude": 53.56969998249004,
+       "longitude": 9.909170020635276
+      },
+      "name": "Barclays Arena",
+      "postalCode": "22525"
+     },
+     "startDate": "2026-11-11T19:00:00+01:00"
+    }
+   },
+   "url": {
+    "domain": "https://www.eventim.de",
+    "path": "/event/korn-euro-tour-2026-barclays-arena-21475816/"
+   }
+  },
+  {
+   "attractions": [
+    {
+     "name": "KoRn"
+    }
+   ],
+   "description": "KORN gehen im Herbst 2026 auf Deutschland-Tour und bringen u.a. Architects als Special Guests mit!",
+   "imageUrl": "https://www.eventim.de/obj/media/DE-eventim/teaser/222x222/2026/korn-euro-tour-tickets-2026.jpg",
+   "inStock": true,
+   "link": "https://www.eventim.de/event/korn-euro-tour-2026-lanxess-arena-21466267/",
+   "name": "Loge / Premiumbereich - koRn - EURO TOUR 2026",
+   "productGroupId": "4101526",
+   "productId": "21466267",
+   "status": "Available",
+   "type": "LiveEntertainment",
+   "typeAttributes": {
+    "liveEntertainment": {
+     "location": {
+      "city": "Köln",
+      "geoLocation": {
+       "latitude": 50.9374228290525,
+       "longitude": 6.98103226157441
+      },
+      "name": "LANXESS arena",
+      "postalCode": "50679"
+     },
+     "startDate": "2026-10-21T19:00:00+02:00"
+    }
+   },
+   "url": {
+    "domain": "https://www.eventim.de",
+    "path": "/event/korn-euro-tour-2026-lanxess-arena-21466267/"
+   }
+  },
+  {
+   "attractions": [
+    {
+     "name": "KoRn"
+    },
+    {
+     "name": "Pixel Grip"
+    },
+    {
+     "name": "Architects"
+    }
+   ],
+   "description": "KORN gehen im Herbst 2026 auf Deutschland-Tour und bringen u.a. Architects als Special Guests mit!",
+   "imageUrl": "https://www.eventim.de/obj/media/DE-eventim/teaser/222x222/2026/korn-euro-tour-tickets-2026.jpg",
+   "inStock": true,
+   "link": "https://www.eventim.de/event/korn-euro-tour-2026-barclays-arena-21398414/",
+   "name": "koRn - EURO TOUR 2026",
+   "productGroupId": "4101526",
+   "productId": "21398414",
+   "status": "Available",
+   "type": "LiveEntertainment",
+   "typeAttributes": {
+    "liveEntertainment": {
+     "location": {
+      "city": "Hamburg",
+      "geoLocation": {
+       "latitude": 53.56969998249004,
+       "longitude": 9.909170020635276
+      },
+      "name": "Barclays Arena",
+      "postalCode": "22525"
+     },
+     "startDate": "2026-11-11T19:00:00+01:00"
+    }
+   },
+   "url": {
+    "domain": "https://www.eventim.de",
+    "path": "/event/korn-euro-tour-2026-barclays-arena-21398414/"
+   }
+  },
+  {
+   "attractions": [
+    {
+     "name": "KoRn"
+    },
+    {
+     "name": "Pixel Grip"
+    },
+    {
+     "name": "Architects"
+    }
+   ],
+   "description": "KORN gehen im Herbst 2026 auf Deutschland-Tour und bringen u.a. Architects als Special Guests mit!",
+   "imageUrl": "https://www.eventim.de/obj/media/DE-eventim/teaser/222x222/2026/korn-euro-tour-tickets-2026.jpg",
+   "inStock": false,
+   "link": "https://www.eventim.de/event/korn-euro-tour-2026-zag-arena-21371946/",
+   "name": "koRn - EURO TOUR 2026",
+   "productGroupId": "4101526",
+   "productId": "21371946",
+   "status": "Available",
+   "type": "LiveEntertainment",
+   "typeAttributes": {
+    "liveEntertainment": {
+     "location": {
+      "city": "Hannover",
+      "geoLocation": {
+       "latitude": 52.36669997684594,
+       "longitude": 9.71667000975418
+      },
+      "name": "ZAG arena",
+      "postalCode": "30539"
+     },
+     "startDate": "2026-11-13T19:00:00+01:00"
+    }
+   },
+   "url": {
+    "domain": "https://www.eventim.de",
+    "path": "/event/korn-euro-tour-2026-zag-arena-21371946/"
+   }
+  },
+  {
+   "attractions": [
+    {
+     "name": "KoRn"
+    },
+    {
+     "name": "Youth Code"
+    },
+    {
+     "name": "Architects"
+    }
+   ],
+   "description": "KORN gehen im Herbst 2026 auf Deutschland-Tour und bringen u.a. Architects als Special Guests mit!",
+   "imageUrl": "https://www.eventim.de/obj/media/DE-eventim/teaser/222x222/2026/korn-euro-tour-tickets-2026.jpg",
+   "inStock": false,
+   "link": "https://www.eventim.de/event/korn-euro-tour-2026-olympiahalle-muenchen-21388868/",
+   "name": "koRn - EURO TOUR 2026",
+   "productGroupId": "4101526",
+   "productId": "21388868",
+   "status": "Available",
+   "type": "LiveEntertainment",
+   "typeAttributes": {
+    "liveEntertainment": {
+     "location": {
+      "city": "München",
+      "geoLocation": {
+       "latitude": 48.173888623453166,
+       "longitude": 11.545562301344738
+      },
+      "name": "Olympiahalle München",
+      "postalCode": "80809"
+     },
+     "startDate": "2026-10-19T19:00:00+02:00"
+    }
+   },
+   "url": {
+    "domain": "https://www.eventim.de",
+    "path": "/event/korn-euro-tour-2026-olympiahalle-muenchen-21388868/"
+   }
+  },
+  {
+   "attractions": [
+    {
+     "name": "KoRn"
+    }
+   ],
+   "description": "KORN gehen im Herbst 2026 auf Deutschland-Tour und bringen u.a. Architects als Special Guests mit!",
+   "imageUrl": "https://www.eventim.de/obj/media/DE-eventim/teaser/222x222/2026/korn-euro-tour-tickets-2026.jpg",
+   "inStock": true,
+   "link": "https://www.eventim.de/event/korn-euro-tour-2026-zag-arena-21463035/",
+   "name": "Premium Arrangement - koRn - EURO TOUR 2026",
+   "productGroupId": "4101526",
+   "productId": "21463035",
+   "status": "Available",
+   "type": "LiveEntertainment",
+   "typeAttributes": {
+    "liveEntertainment": {
+     "location": {
+      "city": "Hannover",
+      "geoLocation": {
+       "latitude": 52.36669997684594,
+       "longitude": 9.71667000975418
+      },
+      "name": "ZAG arena",
+      "postalCode": "30539"
+     },
+     "startDate": "2026-11-13T19:30:00+01:00"
+    }
+   },
+   "url": {
+    "domain": "https://www.eventim.de",
+    "path": "/event/korn-euro-tour-2026-zag-arena-21463035/"
+   }
+  },
+  {
+   "attractions": [
+    {
+     "name": "KoRn"
+    }
+   ],
+   "description": "KORN gehen im Herbst 2026 auf Deutschland-Tour und bringen u.a. Architects als Special Guests mit!",
+   "imageUrl": "https://www.eventim.de/obj/media/DE-eventim/teaser/222x222/2026/korn-euro-tour-tickets-2026.jpg",
+   "inStock": true,
+   "link": "https://www.eventim.de/event/korn-euro-tour-2026-barclays-arena-21475789/",
+   "name": "Premium Ticket Captain's Skyloft - koRn - EURO TOUR 2026",
+   "productGroupId": "4101526",
+   "productId": "21475789",
+   "status": "Available",
+   "type": "LiveEntertainment",
+   "typeAttributes": {
+    "liveEntertainment": {
+     "location": {
+      "city": "Hamburg",
+      "geoLocation": {
+       "latitude": 53.56969998249004,
+       "longitude": 9.909170020635276
+      },
+      "name": "Barclays Arena",
+      "postalCode": "22525"
+     },
+     "startDate": "2026-11-11T19:00:00+01:00"
+    }
+   },
+   "url": {
+    "domain": "https://www.eventim.de",
+    "path": "/event/korn-euro-tour-2026-barclays-arena-21475789/"
+   }
+  },
+  {
+   "attractions": [
+    {
+     "name": "KoRn"
+    },
+    {
+     "name": "Pixel Grip"
+    },
+    {
+     "name": "Architects"
+    }
+   ],
+   "description": "KORN gehen im Herbst 2026 auf Deutschland-Tour und bringen u.a. Architects als Special Guests mit!",
+   "imageUrl": "https://www.eventim.de/obj/media/DE-eventim/teaser/222x222/2026/korn-euro-tour-tickets-2026.jpg",
+   "inStock": false,
+   "link": "https://www.eventim.de/event/korn-euro-tour-2026-uber-arena-berlin-21400046/",
+   "name": "koRn - EURO TOUR 2026",
+   "productGroupId": "4101526",
+   "productId": "21400046",
+   "status": "Available",
+   "type": "LiveEntertainment",
+   "typeAttributes": {
+    "liveEntertainment": {
+     "location": {
+      "city": "Berlin",
+      "geoLocation": {
+       "latitude": 52.51669998383651,
+       "longitude": 13.400000013336157
+      },
+      "name": "Uber Arena Berlin",
+      "postalCode": "10243"
+     },
+     "startDate": "2026-11-14T19:00:00+01:00"
+    }
+   },
+   "url": {
+    "domain": "https://www.eventim.de",
+    "path": "/event/korn-euro-tour-2026-uber-arena-berlin-21400046/"
+   }
+  },
+  {
+   "attractions": [
+    {
+     "name": "KoRn"
+    },
+    {
+     "name": "Youth Code"
+    },
+    {
+     "name": "Architects"
+    }
+   ],
+   "description": "KORN gehen im Herbst 2026 auf Deutschland-Tour und bringen u.a. Architects als Special Guests mit!",
+   "imageUrl": "https://www.eventim.de/obj/media/DE-eventim/teaser/222x222/2026/korn-euro-tour-tickets-2026.jpg",
+   "inStock": true,
+   "link": "https://www.eventim.de/event/korn-euro-tour-2026-lanxess-arena-21395353/",
+   "name": "koRn - EURO TOUR 2026",
+   "productGroupId": "4101526",
+   "productId": "21395353",
+   "status": "Available",
+   "type": "LiveEntertainment",
+   "typeAttributes": {
+    "liveEntertainment": {
+     "location": {
+      "city": "Köln",
+      "geoLocation": {
+       "latitude": 50.9374228290525,
+       "longitude": 6.98103226157441
+      },
+      "name": "LANXESS arena",
+      "postalCode": "50679"
+     },
+     "startDate": "2026-10-21T19:00:00+02:00"
+    }
+   },
+   "url": {
+    "domain": "https://www.eventim.de",
+    "path": "/event/korn-euro-tour-2026-lanxess-arena-21395353/"
+   }
+  },
+  {
+   "attractions": [
+    {
+     "name": "KoRn"
+    },
+    {
+     "name": "Youth Code"
+    },
+    {
+     "name": "Architects"
+    }
+   ],
+   "description": "KORN gehen im Herbst 2026 auf Deutschland-Tour und bringen u.a. Architects als Special Guests mit!",
+   "imageUrl": "https://www.eventim.de/obj/media/DE-eventim/teaser/222x222/2026/korn-euro-tour-tickets-2026.jpg",
+   "inStock": false,
+   "link": "https://www.eventim.de/event/korn-euro-tour-2026-hanns-martin-schleyer-halle-21389622/",
+   "name": "koRn - EURO TOUR 2026",
+   "productGroupId": "4101526",
+   "productId": "21389622",
+   "status": "Available",
+   "type": "LiveEntertainment",
+   "typeAttributes": {
+    "liveEntertainment": {
+     "location": {
+      "city": "Stuttgart",
+      "geoLocation": {
+       "latitude": 48.76669998095954,
+       "longitude": 9.183330011621253
+      },
+      "name": "Hanns-Martin-Schleyer-Halle",
+      "postalCode": "70327"
+     },
+     "startDate": "2026-10-18T19:00:00+02:00"
+    }
+   },
+   "url": {
+    "domain": "https://www.eventim.de",
+    "path": "/event/korn-euro-tour-2026-hanns-martin-schleyer-halle-21389622/"
+   }
+  },
+  {
+   "attractions": [
+    {
+     "name": "KoRn"
+    }
+   ],
+   "description": "KORN gehen im Herbst 2026 auf Deutschland-Tour und bringen u.a. Architects als Special Guests mit!",
+   "imageUrl": "https://www.eventim.de/obj/media/DE-eventim/teaser/222x222/2026/korn-euro-tour-tickets-2026.jpg",
+   "inStock": true,
+   "link": "https://www.eventim.de/event/korn-euro-tour-2026-barclays-arena-21398414/",
+   "name": "Premium Upgrade Restaurant Club - koRn - EURO TOUR 2026",
+   "productGroupId": "4101526",
+   "productId": "21717134",
+   "status": "Available",
+   "type": "LiveEntertainment",
+   "typeAttributes": {
+    "liveEntertainment": {
+     "location": {
+      "city": "Hamburg",
+      "geoLocation": {
+       "latitude": 53.56969998249004,
+       "longitude": 9.909170020635276
+      },
+      "name": "Barclays Arena",
+      "postalCode": "22525"
+     },
+     "startDate": "2026-11-11T19:00:00+01:00"
+    }
+   },
+   "url": {
+    "domain": "https://www.eventim.de",
+    "path": "/event/korn-euro-tour-2026-barclays-arena-21398414/"
+   }
+  },
+  {
+   "attractions": [
+    {
+     "name": "KoRn"
+    },
+    {
+     "name": "Pixel Grip"
+    },
+    {
+     "name": "Architects"
+    }
+   ],
+   "description": "KORN gehen im Herbst 2026 auf Deutschland-Tour und bringen u.a. Architects als Special Guests mit!",
+   "imageUrl": "https://www.eventim.de/obj/media/DE-eventim/teaser/222x222/2026/korn-euro-tour-tickets-2026.jpg",
+   "inStock": true,
+   "link": "https://www.eventim.de/event/korn-euro-tour-2026-uber-arena-berlin-21438482/",
+   "name": "Premium Tickets - koRn - EURO TOUR 2026",
+   "productGroupId": "4101526",
+   "productId": "21438482",
+   "status": "Available",
+   "type": "LiveEntertainment",
+   "typeAttributes": {
+    "liveEntertainment": {
+     "location": {
+      "city": "Berlin",
+      "geoLocation": {
+       "latitude": 52.51669998383651,
+       "longitude": 13.400000013336157
+      },
+      "name": "Uber Arena Berlin",
+      "postalCode": "10243"
+     },
+     "startDate": "2026-11-14T19:00:00+01:00"
+    }
+   },
+   "url": {
+    "domain": "https://www.eventim.de",
+    "path": "/event/korn-euro-tour-2026-uber-arena-berlin-21438482/"
+   }
+  },
+  {
+   "attractions": [
+    {
+     "name": "The Sickness - Tribute to Disturbed"
+    }
+   ],
+   "imageUrl": "https://www.eventim.de/obj/mam/eventim.light/ae/e9/disturbed---korn-tribute-tickets_558480_4342180_222x222.jpg",
+   "inStock": true,
+   "link": "https://www.eventim.de/event/the-sickness-tribute-to-disturbed-disturbed-korn-tribute-the-sickness-freaks-of-the-leash-resonanzwerk-oberhausen-21716675/",
+   "name": "Disturbed + Korn Tribute",
+   "productGroupId": "4164216",
+   "productId": "21716675",
+   "status": "Available",
+   "type": "LiveEntertainment",
+   "typeAttributes": {
+    "liveEntertainment": {
+     "location": {
+      "city": "Oberhausen",
+      "geoLocation": {
+       "latitude": 51.466699992198286,
+       "longitude": 6.85000001365865
+      },
+      "name": "ResonanzWerk Oberhausen",
+      "postalCode": "46047"
+     },
+     "startDate": "2027-02-20T20:00:00+01:00"
+    }
+   },
+   "url": {
+    "domain": "https://www.eventim.de",
+    "path": "/event/the-sickness-tribute-to-disturbed-disturbed-korn-tribute-the-sickness-freaks-of-the-leash-resonanzwerk-oberhausen-21716675/"
+   }
+  },
+  {
+   "inStock": true,
+   "link": "https://www.eventim.de/event/korn-sk-a-tribute-to-korn-matrix-22116805/",
+   "name": "KoRn SK - A Tribute to KoRn",
+   "productGroupId": "4240127",
+   "productId": "22116805",
+   "status": "Available",
+   "type": "LiveEntertainment",
+   "typeAttributes": {
+    "liveEntertainment": {
+     "location": {
+      "city": "Bochum",
+      "geoLocation": {
+       "latitude": 51.48330001191772,
+       "longitude": 7.216670026934793
+      },
+      "name": "Matrix",
+      "postalCode": "44892"
+     },
+     "startDate": "2027-05-08T20:00:00+02:00"
+    }
+   },
+   "url": {
+    "domain": "https://www.eventim.de",
+    "path": "/event/korn-sk-a-tribute-to-korn-matrix-22116805/"
+   }
+  },
+  {
+   "imageUrl": "https://www.eventim.de/obj/mam/eventim.light/48/e6/korn-sk-tickets_604069_4594239_222x222.jpg",
+   "inStock": true,
+   "link": "https://www.eventim.de/event/korn-sk-shiva-kulturbahnhof-lehe-22047109/",
+   "name": "KoRn by KoRn SK",
+   "productGroupId": "4162742",
+   "productId": "22047109",
+   "status": "Available",
+   "type": "LiveEntertainment",
+   "typeAttributes": {
+    "liveEntertainment": {
+     "location": {
+      "city": "Bremerhaven",
+      "name": "Shiva, Kulturbahnhof-Lehe",
+      "postalCode": "27576"
+     },
+     "startDate": "2026-10-26T20:00:00+01:00"
+    }
+   },
+   "url": {
+    "domain": "https://www.eventim.de",
+    "path": "/event/korn-sk-shiva-kulturbahnhof-lehe-22047109/"
+   }
+  },
+  {
+   "attractions": [
+    {
+     "name": "Freaks off the Leash"
+    }
+   ],
+   "imageUrl": "https://www.eventim.de/obj/mam/germany/5f/45/freaks-off-the-leash-tickets_527110_4130087_222x222.jpg",
+   "inStock": true,
+   "link": "https://www.eventim.de/event/freaks-off-the-leash-korn-tribute-outbaix-21682443/",
+   "name": "Freaks Off The Leash - Korn Tribute",
+   "productGroupId": "4118926",
+   "productId": "21682443",
+   "status": "Available",
+   "type": "LiveEntertainment",
+   "typeAttributes": {
+    "liveEntertainment": {
+     "location": {
+      "city": "Übach-Palenberg",
+      "geoLocation": {
+       "latitude": 50.933300005384204,
+       "longitude": 6.116670013867782
+      },
+      "name": "OUTBAIX",
+      "postalCode": "52531"
+     },
+     "startDate": "2027-05-14T21:00:00+02:00"
+    }
+   },
+   "url": {
+    "domain": "https://www.eventim.de",
+    "path": "/event/freaks-off-the-leash-korn-tribute-outbaix-21682443/"
+   }
+  },
+  {
+   "attractions": [
+    {
+     "name": "Freaks off the Leash"
+    }
+   ],
+   "imageUrl": "https://www.eventim.de/obj/mam/germany/5f/45/freaks-off-the-leash-tickets_527110_4130087_222x222.jpg",
+   "inStock": true,
+   "link": "https://www.eventim.de/event/freaks-off-the-leash-korn-tribute-check-point-21548393/",
+   "name": "Freaks Off The Leash - Korn Tribute",
+   "productGroupId": "4118926",
+   "productId": "21548393",
+   "status": "Available",
+   "type": "LiveEntertainment",
+   "typeAttributes": {
+    "liveEntertainment": {
+     "location": {
+      "city": "Duingen",
+      "geoLocation": {
+       "latitude": 9.69999997459219,
+       "longitude": 51.99999999787712
+      },
+      "name": "Check Point",
+      "postalCode": "31089"
+     },
+     "startDate": "2027-03-06T20:00:00+01:00"
+    }
+   },
+   "url": {
+    "domain": "https://www.eventim.de",
+    "path": "/event/freaks-off-the-leash-korn-tribute-check-point-21548393/"
+   }
+  },
+  {
+   "attractions": [
+    {
+     "name": "Roach Resort"
+    }
+   ],
+   "imageUrl": "https://www.eventim.de/obj/mam/germany/5e/3d/roach-resort--tickets_558418_4326338_222x222.jpg",
+   "inStock": true,
+   "link": "https://www.eventim.de/event/roach-resort-freaks-off-the-leash-musiktheater-rex-21279726/",
+   "name": "Roach Resort & Freaks off the Leash Doppelkonzert - Papa Roach und Korn Tribute",
+   "productGroupId": "4083750",
+   "productId": "21279726",
+   "status": "Available",
+   "type": "LiveEntertainment",
+   "typeAttributes": {
+    "liveEntertainment": {
+     "location": {
+      "city": "Bensheim",
+      "geoLocation": {
+       "latitude": 49.654699994841764,
+       "longitude": 8.5686100103527
+      },
+      "name": "MUSIKTHEATER REX",
+      "postalCode": "64625"
+     },
+     "startDate": "2026-10-09T20:00:00+02:00"
+    }
+   },
+   "url": {
+    "domain": "https://www.eventim.de",
+    "path": "/event/roach-resort-freaks-off-the-leash-musiktheater-rex-21279726/"
+   }
+  },
+  {
+   "attractions": [
+    {
+     "name": "Joscho Stephan"
+    }
+   ],
+   "description": "Der \"Christmas Swing\" des Joscho Stephan Quartett in der Brühler Kornkammer!",
+   "imageUrl": "https://www.eventim.de/obj/mam/eventim.light/d9/c6/joscho-stephan-quartett---kornkammer-tickets_553591_4305849_222x222.jpg",
+   "inStock": true,
+   "link": "https://www.eventim.de/event/joscho-stephan-quartett-kornkammer-eventlocation-bruehl-21683056/",
+   "name": "Joscho Stephan Quartett @ Kornkammer",
+   "productGroupId": "4156644",
+   "productId": "21683056",
+   "status": "Available",
+   "type": "LiveEntertainment",
+   "typeAttributes": {
+    "liveEntertainment": {
+     "location": {
+      "city": "Brühl",
+      "geoLocation": {
+       "latitude": 50.83330001982242,
+       "longitude": 6.899999977791656
+      },
+      "name": "Kornkammer Eventlocation Brühl",
+      "postalCode": "50321"
+     },
+     "startDate": "2026-12-03T20:00:00+01:00"
+    }
+   },
+   "url": {
+    "domain": "https://www.eventim.de",
+    "path": "/event/joscho-stephan-quartett-kornkammer-eventlocation-bruehl-21683056/"
+   }
+  }
+ ]
+}

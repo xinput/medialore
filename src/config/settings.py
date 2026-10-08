@@ -391,6 +391,9 @@ IGDB_SECRET = config(
 )
 IGDB_NSFW = config("IGDB_NSFW", default=False, cast=bool)
 
+# Eventim market used for upcoming concerts (public search API, no key)
+EVENTIM_WEB_ID = config("EVENTIM_WEB_ID", default="web__eventim-de")
+
 # BoardGameGeek API Token - Register at https://boardgamegeek.com/using_the_xml_api
 BGG_API_TOKEN = config(
     "BGG_API_TOKEN",
