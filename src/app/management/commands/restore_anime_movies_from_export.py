@@ -71,9 +71,7 @@ class Command(BaseCommand):
         results = [
             outcome
             for row in movie_rows
-            if (
-                outcome := self._process_row(row, user, mapping_data, apply_changes)
-            )
+            if (outcome := self._process_row(row, user, mapping_data, apply_changes))
             is not None
         ]
 

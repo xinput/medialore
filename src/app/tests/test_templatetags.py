@@ -630,7 +630,8 @@ class DisplayTitleTests(TestCase):
         self.user.title_language = "default"
 
         self.assertEqual(
-            app_tags.display_title(self.item, self.user), "Ein Deutscher Titel",
+            app_tags.display_title(self.item, self.user),
+            "Ein Deutscher Titel",
         )
 
     def test_en_preference_shows_title_en_when_set(self):
@@ -638,7 +639,8 @@ class DisplayTitleTests(TestCase):
         self.user.title_language = "en"
 
         self.assertEqual(
-            app_tags.display_title(self.item, self.user), "An English Title",
+            app_tags.display_title(self.item, self.user),
+            "An English Title",
         )
 
     def test_en_preference_falls_back_when_title_en_empty(self):
@@ -651,7 +653,8 @@ class DisplayTitleTests(TestCase):
         self.item.title_en = ""
 
         self.assertEqual(
-            app_tags.display_title(self.item, self.user), "Ein Deutscher Titel",
+            app_tags.display_title(self.item, self.user),
+            "Ein Deutscher Titel",
         )
 
     def test_season_suffix_applied_to_swapped_title(self):
@@ -661,7 +664,8 @@ class DisplayTitleTests(TestCase):
         self.item.season_number = 1
 
         self.assertEqual(
-            app_tags.display_title(self.item, self.user), "An English Title S1",
+            app_tags.display_title(self.item, self.user),
+            "An English Title S1",
         )
 
     def test_accepts_media_instance_via_item_attribute(self):

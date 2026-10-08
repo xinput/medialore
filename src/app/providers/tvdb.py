@@ -412,9 +412,7 @@ def get_external_links(remote_ids):
 def get_official_seasons(seasons):
     """Return season summaries for the 'official' TVDB season ordering only."""
     return [
-        season
-        for season in seasons
-        if season.get("type", {}).get("type") == "official"
+        season for season in seasons if season.get("type", {}).get("type") == "official"
     ]
 
 
@@ -529,15 +527,11 @@ def process_series(response, media_id):
         for season in related_seasons
         if season["season_number"] != 0
     )
-    season_count = sum(
-        1 for season in related_seasons if season["season_number"] != 0
-    )
+    season_count = sum(1 for season in related_seasons if season["season_number"] != 0)
 
     slug = response.get("slug", media_id)
     synopsis = (
-        translation["overview"]
-        or response.get("overview")
-        or "No synopsis available."
+        translation["overview"] or response.get("overview") or "No synopsis available."
     )
 
     return {
@@ -631,11 +625,7 @@ def series_with_seasons(media_id, season_numbers):
         processed_episodes = []
         for episode in season_episodes:
             translation = get_translation("episodes", episode["id"], lang)
-            overview = (
-                translation["overview"]
-                or episode.get("overview")
-                or ""
-            )
+            overview = translation["overview"] or episode.get("overview") or ""
             processed_episodes.append(
                 {
                     "media_id": media_id,

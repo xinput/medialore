@@ -7,6 +7,7 @@ from django.utils.timezone import datetime
 from django.views.decorators.http import require_GET
 
 from app import statistics as stats
+from app.concerts.stats import concert_stats
 from users.models import (
     DateFormatChoices,
 )
@@ -77,6 +78,7 @@ def statistics(request):
         "activity_data": activity_data,
         "media_type_distribution": media_type_distribution,
         "score_distribution": score_distribution,
+        "concert_stats": concert_stats(request.user, start_date, end_date),
         "top_rated": top_rated,
         "status_distribution": status_distribution,
         "status_pie_chart_data": status_pie_chart_data,

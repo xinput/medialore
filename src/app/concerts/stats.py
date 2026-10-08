@@ -32,6 +32,16 @@ def _acts(event):
     return sorted(names)
 
 
+def _count_songs(event, songs):
+    """Add the songs heard at a concert (no tapes, no empty names)."""
+    for key, setlist in event.setlists.items():
+        act = key.split(DATED_KEY_SEPARATOR)[0]
+        for raw_set in setlist.get("sets") or []:
+            for song in raw_set.get("songs") or []:
+                if song.get("name") and not song.get("tape"):
+                    songs[(song["name"], act)] += 1
+
+
 def concert_stats(user, start_date, end_date):
     """Return concert figures for the date range, or None without concerts."""
     concerts = Concert.objects.filter(
@@ -56,23 +66,49 @@ def concert_stats(user, start_date, end_date):
             venues[event.venue_name] += 1
         if event.city:
             cities[event.city] += 1
-        for key, setlist in event.setlists.items():
-            act = key.split(DATED_KEY_SEPARATOR)[0]
-            for raw_set in setlist.get("sets") or []:
-                for song in raw_set.get("songs") or []:
-                    if song.get("name") and not song.get("tape"):
-                        songs[(song["name"], act)] += 1
+        _count_songs(event, songs)
 
     ranked_songs = sorted(songs.items(), key=lambda pair: (-pair[1], pair[0]))
-    return {
-        "count": len(events),
-        "per_year": [{"year": year, "count": years[year]} for year in sorted(years)],
-        "top_artists": _top(artists),
-        "top_venues": _top(venues),
-        "top_cities": _top(cities),
-        "top_songs": [
-            {"song": name, "artist": act, "count": count}
-            for (name, act), count in ranked_songs[:TOP_N]
-        ],
-        "songs_total": sum(songs.values()),
-    }
+    return _with_display(
+        {
+            "count": len(events),
+            "per_year": [
+                {"year": year, "count": years[year]} for year in sorted(years)
+            ],
+            "top_artists": _top(artists),
+            "top_venues": _top(venues),
+            "top_cities": _top(cities),
+            "top_songs": [
+                {"song": name, "artist": act, "count": count}
+                for (name, act), count in ranked_songs[:TOP_N]
+            ],
+            "songs_total": sum(songs.values()),
+        }
+    )
+
+
+def _with_display(stats):
+    """Add the values the statistics template renders."""
+    stats["max_per_year"] = max(row["count"] for row in stats["per_year"])
+    lists = [
+        ("Top artists", stats["top_artists"]),
+        ("Top venues", stats["top_venues"]),
+        ("Top cities", stats["top_cities"]),
+    ]
+    stats["lists"] = [
+        {
+            "title": title,
+            "entries": [{"label": e["name"], "count": e["count"]} for e in entries],
+        }
+        for title, entries in lists
+    ]
+    stats["lists"].append(
+        {
+            "title": "Most heard songs",
+            "entries": [
+                {"label": f"{s['song']} · {s['artist']}", "count": s["count"]}
+                for s in stats["top_songs"]
+            ],
+        }
+    )
+    return stats

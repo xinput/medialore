@@ -139,7 +139,11 @@ class AnimeMappingsWebhookPayloadTests(TestCase):
         self.assertEqual(response.status_code, 200)
         mock_tvdb_episode.assert_called_once_with(999)
         mock_handle_anime_episode.assert_called_once_with(
-            74796, 17, 14, payload, self.user,
+            74796,
+            17,
+            14,
+            payload,
+            self.user,
         )
 
     @patch("integrations.webhooks.base.BaseWebhookProcessor._handle_anime_episode")
@@ -167,7 +171,11 @@ class AnimeMappingsWebhookPayloadTests(TestCase):
 
         self.assertEqual(response.status_code, 200)
         mock_handle_anime_episode.assert_called_once_with(
-            79414, 1, 1, payload, self.user,
+            79414,
+            1,
+            1,
+            payload,
+            self.user,
         )
 
     @patch("integrations.webhooks.base.BaseWebhookProcessor._handle_anime_episode")

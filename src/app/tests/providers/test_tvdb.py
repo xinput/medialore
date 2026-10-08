@@ -468,7 +468,9 @@ class TVDBProviderTests(TestCase):
         mock_api_request.side_effect = [
             {
                 "data": {"episodes": [{"id": 1, "seasonNumber": 1, "number": 1}]},
-                "links": {"next": "https://api4.thetvdb.com/v4/series/1/episodes/official?page=1"},
+                "links": {
+                    "next": "https://api4.thetvdb.com/v4/series/1/episodes/official?page=1"
+                },
             },
             {
                 "data": {"episodes": [{"id": 2, "seasonNumber": 1, "number": 2}]},
@@ -983,5 +985,6 @@ class GetSearchResultTitleTests(TestCase):
 
         no_translations_result = {"name": "Raw Name", "translations": {}}
         self.assertEqual(
-            tvdb.get_search_result_title(no_translations_result, "de"), "Raw Name",
+            tvdb.get_search_result_title(no_translations_result, "de"),
+            "Raw Name",
         )

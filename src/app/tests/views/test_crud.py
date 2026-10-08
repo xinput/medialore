@@ -183,7 +183,9 @@ class CreateMedia(TestCase):
             return {
                 "title": "My Hero Academia",
                 "season_number": 1,
-                "episodes": [{"episode_number": 1, "image": "http://example.com/ep1.jpg"}],
+                "episodes": [
+                    {"episode_number": 1, "image": "http://example.com/ep1.jpg"}
+                ],
             }
 
         mock_get_metadata.side_effect = fake_get_media_metadata

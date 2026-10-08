@@ -33,7 +33,8 @@ class GetTitleEnTests(TestCase):
             ],
         }
         self.assertEqual(
-            tmdb.get_title_en(translations_response), "An English Title",
+            tmdb.get_title_en(translations_response),
+            "An English Title",
         )
 
     def test_english_entry_with_name_fallback(self):
@@ -44,7 +45,8 @@ class GetTitleEnTests(TestCase):
             ],
         }
         self.assertEqual(
-            tmdb.get_title_en(translations_response), "An English Show Name",
+            tmdb.get_title_en(translations_response),
+            "An English Show Name",
         )
 
     def test_english_entry_with_blank_title_returns_empty(self):
@@ -89,6 +91,8 @@ class ProcessSeasonTitleEnTests(TestCase):
             ],
         }
         result = tmdb.process_season(
-            self._season_response(), {}, translations_response,
+            self._season_response(),
+            {},
+            translations_response,
         )
         self.assertEqual(result["season_title_en"], "Season One")

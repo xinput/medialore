@@ -240,9 +240,7 @@ class IntegrationTest(StaticLiveServerTestCase):
             self.page.get_by_role("button", name="Save Preferences").click()
 
             # Verify success message
-            expect(self.page.locator("html")).to_contain_text(
-                "Settings updated"
-            )
+            expect(self.page.locator("html")).to_contain_text("Settings updated")
 
             # Verify setting persisted as unchecked
             self.page.get_by_role("link", name="Preferences").click()
@@ -329,7 +327,8 @@ class PullToRefreshTest(StaticLiveServerTestCase):
         page.wait_for_timeout(100)
 
         expect(page.locator("#pull-refresh-indicator")).to_have_js_property(
-            "style.transform", "",
+            "style.transform",
+            "",
         )
         marker = page.evaluate("window.__pullToRefreshTestMarker")
         self.assertEqual(marker, "still-here")
@@ -366,7 +365,8 @@ class PullToRefreshTest(StaticLiveServerTestCase):
         page.wait_for_timeout(100)
 
         expect(page.locator("#pull-refresh-indicator")).to_have_js_property(
-            "style.transform", "",
+            "style.transform",
+            "",
         )
         marker = page.evaluate("window.__pullToRefreshTestMarker")
         self.assertEqual(marker, "still-here")

@@ -116,7 +116,6 @@ class AnimeMetadataSeriesTests(TestCase):
         season1 = result["related"]["seasons"][0]
         self.assertNotIn("score", season1)
 
-
     @patch("app.providers.anime_metadata.mal.anime")
     @patch("app.providers.anime_metadata.anime_mappings.get_mal_id_from_tvdb")
     @patch("app.providers.anime_metadata.anime_mappings.fetch_mapping_data")

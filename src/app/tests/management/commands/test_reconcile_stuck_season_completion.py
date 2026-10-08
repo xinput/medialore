@@ -39,9 +39,7 @@ def _tv_metadata_side_effect(
     return {
         "related": {"seasons": [{"season_number": 1}]},
         f"season/{season_number}": {
-            "episodes": [
-                {"episode_number": n} for n in range(1, TOTAL_EPISODES + 1)
-            ],
+            "episodes": [{"episode_number": n} for n in range(1, TOTAL_EPISODES + 1)],
         },
     }
 
@@ -61,9 +59,7 @@ def _anime_metadata_side_effect(
     return {
         "related": {"seasons": [{"season_number": 1}]},
         f"season/{season_number}": {
-            "episodes": [
-                {"episode_number": n} for n in range(1, TOTAL_EPISODES + 1)
-            ],
+            "episodes": [{"episode_number": n} for n in range(1, TOTAL_EPISODES + 1)],
         },
     }
 

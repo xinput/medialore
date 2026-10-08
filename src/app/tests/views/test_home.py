@@ -868,7 +868,6 @@ class HomeViewTests(TestCase):
         self.assertContains(response, f'href="{reverse("recently_watched")}"')
         self.assertNotContains(response, "load_status=recently_watched")
 
-
     def test_home_rails_and_no_remote_placeholder(self):
         """Test Recently watched and Planning render as rails without IMG_NONE.
 

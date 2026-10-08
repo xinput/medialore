@@ -66,7 +66,9 @@ class MediaListViewTests(TestCase):
             image="http://example.com/image.jpg",
         )
         Anime.objects.create(
-            item=anime_item, user=self.user, status=Status.COMPLETED.value,
+            item=anime_item,
+            user=self.user,
+            status=Status.COMPLETED.value,
         )
 
         animeseries_item = Item.objects.create(
@@ -81,7 +83,9 @@ class MediaListViewTests(TestCase):
             return_value={"max_progress": 0},
         ):
             AnimeSeries.objects.create(
-                item=animeseries_item, user=self.user, status=Status.COMPLETED.value,
+                item=animeseries_item,
+                user=self.user,
+                status=Status.COMPLETED.value,
             )
 
     def test_media_list_view(self):
@@ -269,10 +273,12 @@ class MediaListViewTests(TestCase):
         self.assertIn("anime_section", response.context)
         self.assertIn("animeseries_section", response.context)
         self.assertEqual(
-            response.context["anime_section"]["media_list"].paginator.count, 1,
+            response.context["anime_section"]["media_list"].paginator.count,
+            1,
         )
         self.assertEqual(
-            response.context["animeseries_section"]["media_list"].paginator.count, 1,
+            response.context["animeseries_section"]["media_list"].paginator.count,
+            1,
         )
 
     def test_merged_anime_page_keeps_media_type_chips(self):

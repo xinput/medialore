@@ -45,7 +45,8 @@ class BackfillAnimeSeriesTitlesTests(TestCase):
         mock_series.return_value = {"title": "Aktualisierter Serientitel"}
         series_item = self._create_item()
         season_item = self._create_item(
-            media_type=MediaTypes.ANIME_SEASON.value, season_number=1,
+            media_type=MediaTypes.ANIME_SEASON.value,
+            season_number=1,
         )
         episode_item = self._create_item(
             media_type=MediaTypes.ANIME_EPISODE.value,

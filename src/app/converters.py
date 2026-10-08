@@ -5,9 +5,11 @@ from app import helpers, models
 class MediaTypeChecker:
     """Check if the media type is valid and has a registered model."""
 
-    regex = f"({'|'.join(
-        mt for mt in models.MediaTypes.values if helpers.model_exists('app', mt)
-    )})"
+    regex = f"({
+        '|'.join(
+            mt for mt in models.MediaTypes.values if helpers.model_exists('app', mt)
+        )
+    })"
 
     def to_python(self, value):
         """Return the media type if it is valid."""

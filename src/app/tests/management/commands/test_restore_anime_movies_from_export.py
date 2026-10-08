@@ -116,7 +116,8 @@ class RestoreAnimeMoviesFromExportTests(TestCase):
         self.assertEqual(anime.status, Status.COMPLETED.value)
         self.assertEqual(anime.progress, 1)
         self.assertEqual(
-            anime.end_date, datetime(2023, 1, 1, tzinfo=UTC),
+            anime.end_date,
+            datetime(2023, 1, 1, tzinfo=UTC),
         )
         self.assertIn("RESTORED", out.getvalue())
 

@@ -69,9 +69,7 @@ class ServiceWorkerTests(TestCase):
 
         match = re.search(r"urlsToCache\s*=\s*\[(.*?)\]", content, re.DOTALL)
         precached_urls = [
-            url.strip().strip("'\"")
-            for url in match.group(1).split(",")
-            if url.strip()
+            url.strip().strip("'\"") for url in match.group(1).split(",") if url.strip()
         ]
 
         self.assertNotIn("/", precached_urls)

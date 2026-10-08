@@ -382,7 +382,9 @@ class MigrateAnimeToSeriesTests(TestCase):
 
     @patch("app.providers.services.get_media_metadata")
     @patch("app.providers.anime_mappings.fetch_mapping_data")
-    def test_one_row_error_does_not_block_other_rows(self, mock_fetch, mock_get_metadata):  # noqa: E501
+    def test_one_row_error_does_not_block_other_rows(
+        self, mock_fetch, mock_get_metadata
+    ):
         """Test an exception migrating one row doesn't abort or corrupt other rows."""
         mock_fetch.return_value = {
             "tvdb_show:500:s1": {"mal:100": {}},
