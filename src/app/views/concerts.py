@@ -1,12 +1,21 @@
-"""Views for concert-only pages."""
+"""Views for concert-only pages and actions."""
 
+import datetime
 import re
 
+from django.contrib import messages
 from django.http import FileResponse, Http404
+from django.shortcuts import get_object_or_404
+from django.utils import timezone
+from django.views.decorators.http import require_POST
 
+from app import helpers
+from app.concerts import sync
 from app.concerts.posters import poster_dir
+from app.models import Concert, ConcertEvent
 
 FILENAME_RE = re.compile(r"^\d+\.webp$")
+REFRESH_INTERVAL = datetime.timedelta(minutes=5)
 
 
 def concert_poster(request, filename):  # noqa: ARG001
@@ -19,3 +28,40 @@ def concert_poster(request, filename):  # noqa: ARG001
     response = FileResponse(path.open("rb"), content_type="image/webp")
     response["Cache-Control"] = "private, max-age=31536000"
     return response
+
+
+def _tracked_event(request, item_id):
+    """Return the event of a concert the user tracks, else 404."""
+    if not Concert.objects.filter(item_id=item_id, user=request.user).exists():
+        raise Http404
+    return get_object_or_404(ConcertEvent, item_id=item_id)
+
+
+@require_POST
+def concert_refresh(request, item_id):
+    """Fetch the setlists of one concert now."""
+    event = _tracked_event(request, item_id)
+    checked = event.setlists_checked_at
+    if checked and timezone.now() - checked < REFRESH_INTERVAL:
+        messages.info(request, "Setlist was refreshed a moment ago")
+    elif sync.sync_event(event):
+        messages.success(request, "Setlist updated")
+    else:
+        messages.info(request, "No setlist on setlist.fm yet")
+    return helpers.redirect_back(request)
+
+
+@require_POST
+def concert_hide_stage(request, item_id):
+    """Remove a stage that does not belong to the festival."""
+    event = _tracked_event(request, item_id)
+    venue_id = request.POST.get("venue_id", "")
+    if venue_id and venue_id not in event.hidden_venues:
+        event.hidden_venues.append(venue_id)
+        event.setlists = {
+            key: setlist
+            for key, setlist in event.setlists.items()
+            if setlist.get("venue_id") != venue_id
+        }
+        event.save(update_fields=["hidden_venues", "setlists"])
+    return helpers.redirect_back(request)

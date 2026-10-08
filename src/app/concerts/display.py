@@ -47,6 +47,39 @@ def _setlist_blocks(concert):
     return blocks
 
 
+def _festival_days(concert):
+    """Group festival setlists by day, then stage; acts by song count."""
+    days = {}
+    for name, setlist in (concert.get("setlists") or {}).items():
+        day = days.setdefault(setlist.get("date") or concert["date"], {})
+        stage = day.setdefault(
+            setlist.get("venue_id") or "",
+            {
+                "venue_id": setlist.get("venue_id") or "",
+                "venue_name": setlist.get("venue_name") or "",
+                "blocks": [],
+            },
+        )
+        stage["blocks"].extend(
+            _setlist_blocks({"setlists": {name: setlist}, "artists": []})
+        )
+    grouped = []
+    for iso_day in sorted(days):
+        stages = sorted(days[iso_day].values(), key=lambda s: s["venue_name"])
+        for stage in stages:
+            stage["blocks"].sort(key=lambda b: b["song_count"], reverse=True)
+            for block in stage["blocks"]:
+                block["open"] = False
+        grouped.append(
+            {
+                "date": iso_day,
+                "label": datetime.date.fromisoformat(iso_day).strftime("%a, %-d %b %Y"),
+                "stages": stages,
+            }
+        )
+    return grouped
+
+
 def detail_context(metadata):
     """Return the template context for a concert's detail page."""
     concert = metadata["concert"]
@@ -90,7 +123,9 @@ def detail_context(metadata):
         "info": concert.get("info") or "",
         "upcoming": upcoming,
         "ticket_url": concert.get("ticket_url") if upcoming else "",
-        "setlists": _setlist_blocks(concert),
+        "is_festival": bool(concert.get("is_festival")),
+        "festival_days": _festival_days(concert) if concert.get("is_festival") else [],
+        "setlists": [] if concert.get("is_festival") else _setlist_blocks(concert),
         "eventim_listed": concert.get("eventim_listed", True),
     }
 

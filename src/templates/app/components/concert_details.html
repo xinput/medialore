@@ -32,6 +32,13 @@
          rel="noopener"
          class="btn-primary h-10 px-4">Tickets</a>
     {% endif %}
+    {% if current_instance and not concert.upcoming %}
+      <form method="post"
+            action="{% url 'concert_refresh' current_instance.item.id %}?next={{ request.get_full_path|urlencode }}">
+        {% csrf_token %}
+        <button type="submit" class="chip h-10 px-4">Refresh setlist</button>
+      </form>
+    {% endif %}
     {% if not concert.eventim_listed %}
       <span class="chip h-8 px-3 text-muted">No longer listed on Eventim</span>
     {% endif %}
@@ -43,48 +50,33 @@
     <section aria-labelledby="concert-setlists" class="space-y-3 text-start">
       <h2 id="concert-setlists" class="section-title">Setlist</h2>
       {% for block in concert.setlists %}
-        <div class="card p-4"
-             x-data="{ open: {% if block.open %}true{% else %}false{% endif %} }">
-          <button type="button"
-                  class="flex w-full items-center justify-between gap-3 text-start"
-                  @click="open = !open"
-                  :aria-expanded="open">
-            <span class="min-w-0">
-              <span class="block font-semibold text-primary">{{ block.artist }}</span>
-              <span class="block text-xs text-muted">
-                {{ block.song_count }} song{{ block.song_count|pluralize }}
-                {% if block.tour %}· {{ block.tour }}{% endif %}
-              </span>
-            </span>
-            <span class="h-4 w-4 shrink-0 transition-transform"
-                  :class="{ 'rotate-180': open }">{% include "app/icons/chevron-down.svg" %}</span>
-          </button>
-          <div x-show="open" {% if not block.open %}x-cloak{% endif %} class="mt-3 space-y-3">
-            {% for set in block.sets %}
-              <div>
-                {% if set.label %}
-                  <h3 class="mb-1 text-[11px] font-semibold uppercase tracking-[0.14em] text-faint">{{ set.label }}</h3>
+        {% include "app/components/concert_setlist_block.html" %}
+      {% endfor %}
+    </section>
+  {% elif concert.festival_days %}
+    <section aria-labelledby="concert-setlists" class="space-y-5 text-start">
+      <h2 id="concert-setlists" class="section-title">Setlists</h2>
+      {% for day in concert.festival_days %}
+        <div class="space-y-3">
+          <h3 class="text-sm font-semibold text-primary">{{ day.label }}</h3>
+          {% for stage in day.stages %}
+            <div class="space-y-2">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <h4 class="text-[11px] font-semibold uppercase tracking-[0.14em] text-faint">{{ stage.venue_name }}</h4>
+                {% if current_instance and stage.venue_id %}
+                  <form method="post"
+                        action="{% url 'concert_hide_stage' current_instance.item.id %}?next={{ request.get_full_path|urlencode }}">
+                    {% csrf_token %}
+                    <input type="hidden" name="venue_id" value="{{ stage.venue_id }}">
+                    <button type="submit" class="text-xs text-muted hover:text-accent">Not part of this event</button>
+                  </form>
                 {% endif %}
-                <ol class="list-decimal space-y-1 ps-6 text-secondary">
-                  {% for song in set.songs %}
-                    <li class="break-words">
-                      {{ song.name }}
-                      {% if song.cover %}<span class="text-muted">({{ song.cover }} cover)</span>{% endif %}
-                      {% if song.with %}<span class="text-muted">(with {{ song.with }})</span>{% endif %}
-                      {% if song.tape %}<span class="ms-1 rounded bg-surface-hover px-1.5 py-0.5 text-[11px] text-muted">tape</span>{% endif %}
-                      {% if song.info %}<span class="block text-xs text-muted">{{ song.info }}</span>{% endif %}
-                    </li>
-                  {% endfor %}
-                </ol>
               </div>
-            {% endfor %}
-            {% if block.url %}
-              <a href="{{ block.url }}"
-                 target="_blank"
-                 rel="noopener"
-                 class="inline-block text-xs text-muted hover:text-accent">Setlist from setlist.fm</a>
-            {% endif %}
-          </div>
+              {% for block in stage.blocks %}
+                {% include "app/components/concert_setlist_block.html" %}
+              {% endfor %}
+            </div>
+          {% endfor %}
         </div>
       {% endfor %}
     </section>

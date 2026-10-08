@@ -108,6 +108,16 @@ urlpatterns = [
         views.concert_poster,
         name="concert_poster",
     ),
+    path(
+        "concert_refresh/<int:item_id>",
+        views.concert_refresh,
+        name="concert_refresh",
+    ),
+    path(
+        "concert_hide_stage/<int:item_id>",
+        views.concert_hide_stage,
+        name="concert_hide_stage",
+    ),
     path("serviceworker.js", views.service_worker, name="service_worker"),
     path("offline", views.offline, name="offline"),
     path("sw.js", views.service_worker_kill_switch, name="service_worker_kill_switch"),

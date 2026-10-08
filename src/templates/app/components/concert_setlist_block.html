@@ -1,0 +1,44 @@
+{# One act's setlist: collapsible card with sets and attribution #}
+<div class="card p-4"
+     x-data="{ open: {% if block.open %}true{% else %}false{% endif %} }">
+  <button type="button"
+          class="flex w-full items-center justify-between gap-3 text-start"
+          @click="open = !open"
+          :aria-expanded="open">
+    <span class="min-w-0">
+      <span class="block font-semibold text-primary">{{ block.artist }}</span>
+      <span class="block text-xs text-muted">
+        {{ block.song_count }} song{{ block.song_count|pluralize }}
+        {% if block.tour %}· {{ block.tour }}{% endif %}
+      </span>
+    </span>
+    <span class="h-4 w-4 shrink-0 transition-transform"
+          :class="{ 'rotate-180': open }">{% include "app/icons/chevron-down.svg" %}</span>
+  </button>
+  <div x-show="open" {% if not block.open %}x-cloak{% endif %} class="mt-3 space-y-3">
+    {% for set in block.sets %}
+      <div>
+        {% if set.label %}
+          <h3 class="mb-1 text-[11px] font-semibold uppercase tracking-[0.14em] text-faint">{{ set.label }}</h3>
+        {% endif %}
+        <ol class="list-decimal space-y-1 ps-6 text-secondary">
+          {% for song in set.songs %}
+            <li class="break-words">
+              {{ song.name }}
+              {% if song.cover %}<span class="text-muted">({{ song.cover }} cover)</span>{% endif %}
+              {% if song.with %}<span class="text-muted">(with {{ song.with }})</span>{% endif %}
+              {% if song.tape %}<span class="ms-1 rounded bg-surface-hover px-1.5 py-0.5 text-[11px] text-muted">tape</span>{% endif %}
+              {% if song.info %}<span class="block text-xs text-muted">{{ song.info }}</span>{% endif %}
+            </li>
+          {% endfor %}
+        </ol>
+      </div>
+    {% endfor %}
+    {% if block.url %}
+      <a href="{{ block.url }}"
+         target="_blank"
+         rel="noopener"
+         class="inline-block text-xs text-muted hover:text-accent">Setlist from setlist.fm</a>
+    {% endif %}
+  </div>
+</div>
