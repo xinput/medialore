@@ -103,6 +103,11 @@ urlpatterns = [
         name="search_parent_season",
     ),
     path("statistics", views.statistics, name="statistics"),
+    path(
+        "media/concerts/<str:filename>",
+        views.concert_poster,
+        name="concert_poster",
+    ),
     path("serviceworker.js", views.service_worker, name="service_worker"),
     path("offline", views.offline, name="offline"),
     path("sw.js", views.service_worker_kill_switch, name="service_worker_kill_switch"),

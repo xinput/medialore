@@ -395,6 +395,12 @@ IGDB_NSFW = config("IGDB_NSFW", default=False, cast=bool)
 # Apply at https://www.setlist.fm/settings/api
 SETLISTFM_API = config("SETLISTFM_API", default=secret("SETLISTFM_API_FILE", ""))
 
+# Stored concert posters, inside the persistent db volume
+CONCERT_POSTER_DIR = config(
+    "CONCERT_POSTER_DIR",
+    default=str(BASE_DIR / "db" / "media" / "concerts"),
+)
+
 # Eventim market used for upcoming concerts (public search API, no key)
 EVENTIM_WEB_ID = config("EVENTIM_WEB_ID", default="web__eventim-de")
 
