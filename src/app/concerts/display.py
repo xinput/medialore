@@ -2,6 +2,7 @@
 
 import datetime
 
+from django.db.models import Q
 from django.utils import timezone
 from django.utils.timesince import timesince, timeuntil
 
@@ -172,3 +173,28 @@ def concerts_to_confirm(user, limit=5):
         < today
     ]
     return over[:limit]
+
+
+def upcoming_concerts(user, limit):
+    """Return the user's upcoming Planning concerts, soonest first.
+
+    Shaped like BasicMedia.get_home_status_flat so the home rail can render it.
+    """
+    today = timezone.localdate()
+    concerts = (
+        Concert.objects.filter(
+            user=user,
+            status=Status.PLANNING.value,
+            item__concert_event__isnull=False,
+        )
+        .filter(
+            Q(item__concert_event__end_date__gte=today)
+            | Q(
+                item__concert_event__end_date__isnull=True,
+                item__concert_event__date__gte=today,
+            )
+        )
+        .select_related("item__concert_event")
+        .order_by("item__concert_event__date", "item__concert_event__time")
+    )
+    return {"items": list(concerts[:limit]), "total": concerts.count()}

@@ -6,7 +6,8 @@
     <div class="flex items-center gap-3">
       <span class="text-sm text-muted tabular">{{ section.count }} item{{ section.count|pluralize }}</span>
       {% if section.link_to_full_page and section.media_list.items %}
-        <a href="{% url 'recently_watched' %}" class="see-all">See all</a>
+        <a href="{% if section.full_page_url %}{{ section.full_page_url }}{% else %}{% url 'recently_watched' %}{% endif %}"
+           class="see-all">See all</a>
       {% endif %}
       {% if rail and section.key != Status.IN_PROGRESS.value and section.media_list.items %}
         {# Mouse users cannot swipe: page the rail with buttons. Touch screens swipe. #}
@@ -40,7 +41,8 @@
       {% if section.media_list.total > items_limit and not rail or section.media_list.total > items_limit and not section.link_to_full_page %}
         <div id="load-more-area-{{ section.id }}" class="mt-5 flex justify-center">
           {% if section.link_to_full_page %}
-            <a href="{% url 'recently_watched' %}" class="btn-secondary">View all ({{ section.media_list.total }})</a>
+            <a href="{% if section.full_page_url %}{{ section.full_page_url }}{% else %}{% url 'recently_watched' %}{% endif %}"
+               class="btn-secondary">View all ({{ section.media_list.total }})</a>
           {% elif section.paginated_load_more %}
             <button id="load-more-{{ section.id }}"
                     hx-get="{{ section.load_more_url }}"

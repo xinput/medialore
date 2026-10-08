@@ -39,6 +39,11 @@ IN_PROGRESS_MEDIA_TYPES = SEASON_MEDIA_TYPES
 # Games get their own dedicated section/browse page, not a mixed-in slice of
 # the dashboard's cross-media-type lists.
 DASHBOARD_EXCLUDED_MEDIA_TYPES = frozenset({MediaTypes.GAME.value})
+# Concerts get their own "Upcoming concerts" rail instead of the status sections.
+HOME_STATUS_EXCLUDED_MEDIA_TYPES = DASHBOARD_EXCLUDED_MEDIA_TYPES | {
+    MediaTypes.CONCERT.value
+}
+UPCOMING_CONCERTS_KEY = "upcoming_concerts"
 
 
 SECTION_DISPLAY = {
@@ -60,6 +65,14 @@ SECTION_DISPLAY = {
         "empty_title": "Your planning shelf is still empty",
         "empty_body": "Add a few titles to planning to see them here.",
         "browse_media_type": MediaTypes.MOVIE.value,
+    },
+    UPCOMING_CONCERTS_KEY: {
+        "label": "Upcoming concerts",
+        "icon": "app/icons/calendar.svg",
+        "count_icon": "app/icons/calendar.svg",
+        "empty_title": "",
+        "empty_body": "",
+        "browse_media_type": MediaTypes.CONCERT.value,
     },
     RECENTLY_WATCHED_KEY: {
         "label": "Recently watched",
@@ -117,7 +130,7 @@ def home(request):
                 if status_to_load == Status.IN_PROGRESS.value
                 else None
             ),
-            excluded_media_types=DASHBOARD_EXCLUDED_MEDIA_TYPES,
+            excluded_media_types=HOME_STATUS_EXCLUDED_MEDIA_TYPES,
         )
         context = {
             "media_list": media_list,
@@ -138,7 +151,7 @@ def home(request):
             allowed_media_types=(
                 IN_PROGRESS_MEDIA_TYPES if key == Status.IN_PROGRESS.value else None
             ),
-            excluded_media_types=DASHBOARD_EXCLUDED_MEDIA_TYPES,
+            excluded_media_types=HOME_STATUS_EXCLUDED_MEDIA_TYPES,
         )
         home_sections.append(
             {
@@ -175,6 +188,24 @@ def home(request):
         playing = request.user.now_playing
     except NowPlaying.DoesNotExist:
         playing = None
+
+    concerts = concert_display.upcoming_concerts(request.user, items_limit)
+    if concerts["total"]:
+        # After Continue, before Recently watched and Planning
+        home_sections.insert(
+            1,
+            {
+                "key": UPCOMING_CONCERTS_KEY,
+                "id": slugify(UPCOMING_CONCERTS_KEY),
+                "display": SECTION_DISPLAY[UPCOMING_CONCERTS_KEY],
+                "media_list": concerts,
+                "count": concerts["total"],
+                "link_to_full_page": True,
+                "full_page_url": reverse(
+                    "medialist", args=[request.user.username, MediaTypes.CONCERT.value]
+                ),
+            },
+        )
 
     context = {
         "home_sections": home_sections,
