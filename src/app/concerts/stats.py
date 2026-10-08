@@ -1,0 +1,78 @@
+"""Statistics over the concerts a user attended."""
+
+import datetime
+from collections import Counter
+
+from django.utils import timezone
+
+from app.models import Concert, Status
+
+TOP_N = 10
+DATED_KEY_SEPARATOR = " · "
+
+
+def _as_date(value):
+    if isinstance(value, datetime.datetime):
+        return timezone.localdate(value) if timezone.is_aware(value) else value.date()
+    return value
+
+
+def _top(counter):
+    """Return the TOP_N entries, most first, ties by name."""
+    ranked = sorted(counter.items(), key=lambda pair: (-pair[1], pair[0]))
+    return [{"name": name, "count": count} for name, count in ranked[:TOP_N]]
+
+
+def _acts(event):
+    """Return the acts of a concert, each once."""
+    if event.setlists:
+        names = {key.split(DATED_KEY_SEPARATOR)[0] for key in event.setlists}
+    else:
+        names = {artist["name"] for artist in event.artists}
+    return sorted(names)
+
+
+def concert_stats(user, start_date, end_date):
+    """Return concert figures for the date range, or None without concerts."""
+    concerts = Concert.objects.filter(
+        user=user,
+        status=Status.COMPLETED.value,
+        item__concert_event__isnull=False,
+    ).select_related("item__concert_event")
+    start, end = _as_date(start_date), _as_date(end_date)
+    if start:
+        concerts = concerts.filter(item__concert_event__date__gte=start)
+    if end:
+        concerts = concerts.filter(item__concert_event__date__lte=end)
+    events = [concert.item.concert_event for concert in concerts]
+    if not events:
+        return None
+
+    years, artists, venues, cities, songs = (Counter() for _ in range(5))
+    for event in events:
+        years[event.date.year] += 1
+        artists.update(_acts(event))
+        if event.venue_name:
+            venues[event.venue_name] += 1
+        if event.city:
+            cities[event.city] += 1
+        for key, setlist in event.setlists.items():
+            act = key.split(DATED_KEY_SEPARATOR)[0]
+            for raw_set in setlist.get("sets") or []:
+                for song in raw_set.get("songs") or []:
+                    if song.get("name") and not song.get("tape"):
+                        songs[(song["name"], act)] += 1
+
+    ranked_songs = sorted(songs.items(), key=lambda pair: (-pair[1], pair[0]))
+    return {
+        "count": len(events),
+        "per_year": [{"year": year, "count": years[year]} for year in sorted(years)],
+        "top_artists": _top(artists),
+        "top_venues": _top(venues),
+        "top_cities": _top(cities),
+        "top_songs": [
+            {"song": name, "artist": act, "count": count}
+            for (name, act), count in ranked_songs[:TOP_N]
+        ],
+        "songs_total": sum(songs.values()),
+    }
