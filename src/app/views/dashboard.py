@@ -9,6 +9,7 @@ from django.utils.text import slugify
 from django.views.decorators.http import require_GET, require_POST
 
 from app import helpers
+from app.concerts import display as concert_display
 from app.models import (
     SEASON_MEDIA_TYPES,
     BasicMedia,
@@ -181,6 +182,7 @@ def home(request):
         "sort_choices": HomeSortChoices.choices,
         "items_limit": items_limit,
         "now_playing": playing,
+        "concerts_to_confirm": concert_display.concerts_to_confirm(request.user),
     }
     return render(request, "app/home.html", context)
 

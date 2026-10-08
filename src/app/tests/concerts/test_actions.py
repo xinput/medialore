@@ -169,3 +169,75 @@ class ConcertActions(TestCase):
         response = self.detail()
         self.assertEqual(response.context["concert"]["festival_days"], [])
         self.assertNotContains(response, "Not part of this event")
+
+
+class Attendance(TestCase):
+    """Did you go?"""
+
+    def setUp(self):
+        """Set up test data."""
+        users = get_user_model().objects
+        self.user = users.create_user(username="a", password="x")  # noqa: S106
+        self.other = users.create_user(username="b", password="x")  # noqa: S106
+        self.client.force_login(self.user)
+        self.event = make_event(
+            date=datetime.date(2024, 7, 31), time=datetime.time(19, 30)
+        )
+        self.concert = Concert.objects.create(
+            item=self.event.item, user=self.user, status=Status.PLANNING.value
+        )
+
+    def answer(self, attended, concert=None):
+        """Answer the prompt."""
+        concert = concert or self.concert
+        return self.client.post(
+            reverse("concert_attendance", args=[concert.pk]), {"attended": attended}
+        )
+
+    def test_attended_sets_completed_with_event_date(self):
+        """Attended: Completed, dated to the show."""
+        self.answer("yes")
+        self.concert.refresh_from_db()
+        self.assertEqual(self.concert.status, Status.COMPLETED.value)
+        self.assertEqual(self.concert.end_date, self.event.starts_at())
+
+    def test_missed_sets_dropped(self):
+        """Missed: Dropped."""
+        self.answer("no")
+        self.concert.refresh_from_db()
+        self.assertEqual(self.concert.status, Status.DROPPED.value)
+
+    def test_attendance_requires_owner(self):
+        """Another user's concert is a 404."""
+        theirs = Concert.objects.create(
+            item=self.event.item, user=self.other, status=Status.PLANNING.value
+        )
+        self.assertEqual(self.answer("yes", theirs).status_code, 404)
+        theirs.refresh_from_db()
+        self.assertEqual(theirs.status, Status.PLANNING.value)
+
+    def test_prompt_on_detail_and_home(self):
+        """Past Planning concerts are asked about on detail and home."""
+        item = self.event.item
+        detail = reverse(
+            "media_details",
+            kwargs={
+                "source": item.source,
+                "media_type": "concert",
+                "media_id": item.media_id,
+                "title": "x",
+            },
+        )
+        self.assertContains(self.client.get(detail), "Did you go?")
+        self.assertContains(self.client.get(reverse("home")), "Did you go?")
+        self.concert.status = Status.COMPLETED.value
+        self.concert.save()
+        self.assertNotContains(self.client.get(detail), "Did you go?")
+        self.assertNotContains(self.client.get(reverse("home")), "Did you go?")
+
+    def test_no_prompt_for_future(self):
+        """Upcoming Planning concerts are not asked about."""
+        ConcertEvent.objects.update(
+            date=timezone.localdate() + datetime.timedelta(days=3)
+        )
+        self.assertNotContains(self.client.get(reverse("home")), "Did you go?")

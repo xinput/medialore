@@ -109,6 +109,11 @@ urlpatterns = [
         name="concert_poster",
     ),
     path(
+        "concert_attendance/<int:media_id>",
+        views.concert_attendance,
+        name="concert_attendance",
+    ),
+    path(
         "concert_refresh/<int:item_id>",
         views.concert_refresh,
         name="concert_refresh",

@@ -1,6 +1,7 @@
 """Views of the app, grouped by page; urls.py reaches them as ``views.<name>``."""
 
 from app.views.concerts import (  # noqa: F401
+    concert_attendance,
     concert_hide_stage,
     concert_poster,
     concert_refresh,

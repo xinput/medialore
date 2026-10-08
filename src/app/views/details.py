@@ -13,6 +13,7 @@ from app.models import (
     BasicMedia,
     MediaTypes,
     Sources,
+    Status,
 )
 from app.providers import manual, services, tmdb, tvdb
 
@@ -84,6 +85,12 @@ def media_details(request, source, media_type, media_id, title):  # noqa: ARG001
     if media_type == MediaTypes.CONCERT.value:
         concert = concert_display.detail_context(media_metadata)
         media_metadata["details"] = concert_display.details_card(media_metadata)
+        if (
+            current_instance is not None
+            and current_instance.status == Status.PLANNING.value
+            and not concert["upcoming"]
+        ):
+            concert["confirm"] = [current_instance]
 
     context = {
         "concert": concert,

@@ -5,6 +5,8 @@ import datetime
 from django.utils import timezone
 from django.utils.timesince import timesince, timeuntil
 
+from app.models import Concert, Status
+
 
 def _relative(day, today):
     if day == today:
@@ -141,3 +143,24 @@ def details_card(metadata):
         "country": concert.get("country"),
     }
     return {key: value for key, value in card.items() if value}
+
+
+def concerts_to_confirm(user, limit=5):
+    """Return the user's Planning concerts that are over, oldest first."""
+    today = timezone.localdate()
+    concerts = (
+        Concert.objects.filter(
+            user=user,
+            status=Status.PLANNING.value,
+            item__concert_event__isnull=False,
+        )
+        .select_related("item__concert_event")
+        .order_by("item__concert_event__date")
+    )
+    over = [
+        concert
+        for concert in concerts
+        if (concert.item.concert_event.end_date or concert.item.concert_event.date)
+        < today
+    ]
+    return over[:limit]

@@ -12,7 +12,7 @@ from django.views.decorators.http import require_POST
 from app import helpers
 from app.concerts import sync
 from app.concerts.posters import poster_dir
-from app.models import Concert, ConcertEvent
+from app.models import Concert, ConcertEvent, Status
 
 FILENAME_RE = re.compile(r"^\d+\.webp$")
 REFRESH_INTERVAL = datetime.timedelta(minutes=5)
@@ -64,4 +64,19 @@ def concert_hide_stage(request, item_id):
             if setlist.get("venue_id") != venue_id
         }
         event.save(update_fields=["hidden_venues", "setlists"])
+    return helpers.redirect_back(request)
+
+
+@require_POST
+def concert_attendance(request, media_id):
+    """Answer "Did you go?" for a past concert in Planning."""
+    concert = get_object_or_404(Concert, pk=media_id, user=request.user)
+    if request.POST.get("attended") == "yes":
+        concert.status = Status.COMPLETED.value
+        event = getattr(concert.item, "concert_event", None)
+        if event is not None:
+            concert.end_date = event.starts_at()
+    else:
+        concert.status = Status.DROPPED.value
+    concert.save()
     return helpers.redirect_back(request)

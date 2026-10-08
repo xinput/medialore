@@ -37,6 +37,10 @@
 
     {% include "app/components/now_playing.html" with now_playing=now_playing %}
 
+    {% if concerts_to_confirm %}
+      {% include "app/components/concert_attendance.html" with concerts=concerts_to_confirm %}
+    {% endif %}
+
     {% for section in home_sections %}
       {% include "app/components/home_section.html" with section=section rail=True %}
     {% endfor %}

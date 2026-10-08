@@ -63,8 +63,7 @@ def statistics(request):
     )
     timeline = stats.get_timeline(user_media)
     timeline_has_more = (
-        request.GET.get("timeline") != "all"
-        and len(timeline) > TIMELINE_PREVIEW_MONTHS
+        request.GET.get("timeline") != "all" and len(timeline) > TIMELINE_PREVIEW_MONTHS
     )
     if timeline_has_more:
         timeline = dict(list(timeline.items())[:TIMELINE_PREVIEW_MONTHS])
