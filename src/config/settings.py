@@ -595,6 +595,10 @@ CELERY_BEAT_SCHEDULE = {
         "task": "Send daily digest",
         "schedule": crontab(hour=DAILY_DIGEST_HOUR, minute=0),
     },
+    "sync_concert_setlists": {
+        "task": "Sync concert setlists",
+        "schedule": crontab(hour=4, minute=0),
+    },
     "cleanup_user_messages": {
         "task": "Cleanup user messages",
         "schedule": 60 * 60 * 24,  # every 24 hours

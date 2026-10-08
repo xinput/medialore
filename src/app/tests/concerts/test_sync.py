@@ -3,11 +3,15 @@
 import datetime
 from unittest.mock import patch
 
-from django.test import TestCase
+import requests
+from django.conf import settings
+from django.contrib.auth import get_user_model
+from django.test import TestCase, override_settings
 from django.utils import timezone
 
+from app import tasks
 from app.concerts import snapshot, sync
-from app.models import ConcertEvent, Item, MediaTypes, Sources
+from app.models import Concert, ConcertEvent, Item, MediaTypes, Sources, Status
 from app.providers import services, setlistfm
 
 
@@ -258,3 +262,56 @@ class SyncEvent(TestCase):
             event = snapshot.save_snapshot(item, metadata)
         self.assertTrue(event.is_festival)
         sync_event.assert_called_once_with(event)
+
+
+@override_settings(SETLISTFM_API="test-key")
+class NightlyTask(TestCase):
+    """Sync concert setlists task."""
+
+    def setUp(self):
+        """Set up test data."""
+        self.user = get_user_model().objects.create_user(username="a", password="x")  # noqa: S106
+        self.today = timezone.localdate()
+
+    def tracked(self, media_id, days_ago, status=Status.COMPLETED.value):
+        """Create an event tracked by the user."""
+        event = make_event(
+            media_id=media_id, date=self.today - datetime.timedelta(days=days_ago)
+        )
+        Concert.objects.create(item=event.item, user=self.user, status=status)
+        return event
+
+    def test_task_syncs_only_due_events(self):
+        """Due events only; future, missed and checked ones are skipped."""
+        due = self.tracked("1", 2)
+        self.tracked("2", -5)
+        self.tracked("3", 2, status=Status.DROPPED.value)
+        checked = self.tracked("4", 2)
+        checked.setlists_checked_at = timezone.now()
+        checked.save()
+        with patch.object(sync, "sync_event", return_value=True) as sync_event:
+            self.assertEqual(tasks.sync_concert_setlists(), 1)
+        self.assertEqual([c.args[0].pk for c in sync_event.call_args_list], [due.pk])
+
+    @override_settings(SETLISTFM_API="")
+    def test_task_needs_key(self):
+        """Without a key the task does nothing."""
+        self.tracked("1", 2)
+        with patch.object(sync, "sync_event") as sync_event:
+            self.assertEqual(tasks.sync_concert_setlists(), 0)
+        sync_event.assert_not_called()
+
+    def test_task_continues_after_error(self):
+        """An unexpected error on one event does not stop the run."""
+        self.tracked("1", 2)
+        self.tracked("2", 3)
+        with patch.object(
+            sync, "sync_event", side_effect=[requests.RequestException("boom"), True]
+        ) as sync_event:
+            self.assertEqual(tasks.sync_concert_setlists(), 1)
+        self.assertEqual(sync_event.call_count, 2)
+
+    def test_beat_schedule_entry(self):
+        """The task runs nightly."""
+        entry = settings.CELERY_BEAT_SCHEDULE["sync_concert_setlists"]
+        self.assertEqual(entry["task"], "Sync concert setlists")
