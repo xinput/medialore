@@ -9,6 +9,7 @@ act at one venue on one date, so a concert is grouped by venue and date.
 import datetime
 import logging
 import re
+from urllib.parse import quote
 
 import requests
 from django.conf import settings
@@ -135,7 +136,7 @@ def _media_id(raw):
     return f"{raw['venue']['id']}_{to_iso(raw['eventDate'])}"
 
 
-def _metadata(raws):
+def metadata_from_setlists(raws):
     """Build concert metadata from the setlists of one venue and date."""
     # The act with the most songs headlines; ties keep the API order.
     ordered = sorted(raws, key=_song_count, reverse=True)
@@ -216,7 +217,7 @@ def search(query, page, year=None, city=None):
         groups.setdefault(_media_id(raw), []).append(raw)
     results = []
     for raw_group in groups.values():
-        metadata = _metadata(raw_group)
+        metadata = metadata_from_setlists(raw_group)
         results.append(
             {
                 "media_id": metadata["media_id"],
@@ -251,7 +252,7 @@ def event(media_id):
             Sources.SETLISTFM.value, media_id, MediaTypes.CONCERT.value
         )
 
-    data = _metadata(raws)
+    data = metadata_from_setlists(raws)
     cache.set(cache_key, data, EVENT_CACHE_TIMEOUT)
     return data
 
@@ -318,3 +319,8 @@ def parse_last_updated(value):
         return datetime.datetime.strptime(value, "%Y-%m-%dT%H:%M:%S.%f%z")
     except (TypeError, ValueError):
         return None
+
+
+def attended(username, page):
+    """Return one page of the setlists a user marked as attended ({} if unknown)."""
+    return _get(f"/user/{quote(username, safe='')}/attended", {"p": page})

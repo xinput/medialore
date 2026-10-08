@@ -424,7 +424,11 @@ class PlexWebhookTests(TestCase):
 
         self.assertEqual(response.status_code, 200)
         mock_handle_anime_episode.assert_called_once_with(
-            79414, 1, 1, payload, self.user,
+            79414,
+            1,
+            1,
+            payload,
+            self.user,
         )
 
     def test_extract_external_ids(self):
@@ -803,12 +807,20 @@ class AnimeEpisodeWebhookMixinTests(TestCase):
         """Test an unplayed event removes the previously tracked episode."""
         mock_get_metadata.side_effect = self._get_media_metadata_side_effect
         self.processor._handle_anime_episode(
-            424536, 1, 1, {"event": "media.scrobble"}, self.user,
+            424536,
+            1,
+            1,
+            {"event": "media.scrobble"},
+            self.user,
         )
 
         with patch.object(PlexWebhookProcessor, "_is_unplayed", return_value=True):
             self.processor._handle_anime_episode(
-                424536, 1, 1, {"event": "media.scrobble"}, self.user,
+                424536,
+                1,
+                1,
+                {"event": "media.scrobble"},
+                self.user,
             )
 
         season = AnimeSeason.objects.get(item__media_id="424536", user=self.user)
@@ -818,7 +830,11 @@ class AnimeEpisodeWebhookMixinTests(TestCase):
         """Test an unplayed event for an untracked season is a no-op, not an error."""
         with patch.object(PlexWebhookProcessor, "_is_unplayed", return_value=True):
             self.processor._handle_anime_episode(
-                424536, 1, 1, {"event": "media.scrobble"}, self.user,
+                424536,
+                1,
+                1,
+                {"event": "media.scrobble"},
+                self.user,
             )
 
         self.assertEqual(AnimeSeason.objects.count(), 0)

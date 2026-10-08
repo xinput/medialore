@@ -8,7 +8,11 @@ from integrations.imports.trakt import TraktImporter
 
 
 def anime_metadata_side_effect(
-    media_type, _media_id, _title, season_number=None, **_kw,
+    media_type,
+    _media_id,
+    _title,
+    season_number=None,
+    **_kw,
 ):
     """Fake anime metadata, shaped like the real provider responses."""
     if media_type == MediaTypes.ANIME_SERIES.value:
@@ -108,7 +112,8 @@ class ImportTraktAnime(TestCase):
             )
 
         self.assertEqual(
-            len(trakt_importer.bulk_media[MediaTypes.ANIME_EPISODE.value]), 2,
+            len(trakt_importer.bulk_media[MediaTypes.ANIME_EPISODE.value]),
+            2,
         )
         season_obj = trakt_importer.media_instances[MediaTypes.ANIME_SEASON.value][
             "305074:1"
@@ -189,7 +194,9 @@ class ImportTraktAnime(TestCase):
         }
 
         trakt_importer._process_generic_entry(
-            entry, "watchlist", {"status": "Planning"},
+            entry,
+            "watchlist",
+            {"status": "Planning"},
         )
 
         bulk_media = trakt_importer.bulk_media
@@ -252,7 +259,9 @@ class ImportTraktAnime(TestCase):
         ) as mock_get_metadata:
             mock_get_metadata.return_value = {"title": "Test Show", "image": "tv.jpg"}
             trakt_importer._process_generic_entry(
-                entry, "watchlist", {"status": "Planning"},
+                entry,
+                "watchlist",
+                {"status": "Planning"},
             )
 
         self.assertEqual(len(trakt_importer.bulk_media[MediaTypes.TV.value]), 1)
@@ -286,7 +295,9 @@ class ImportTraktAnime(TestCase):
         trakt_importer.process_watched_movie(entry)
 
         mock_get_metadata.assert_called_once_with(
-            MediaTypes.MOVIE.value, "10494", "Perfect Blue",
+            MediaTypes.MOVIE.value,
+            "10494",
+            "Perfect Blue",
         )
 
         bulk_media = trakt_importer.bulk_media

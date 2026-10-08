@@ -75,11 +75,14 @@ class ImportTrakt(TestCase):
 
     def test_process_watched_movie_adds_genuine_repeat(self):
         """Test a movie watched at a different time is added as a new repeat."""
-        with patch(
-            "integrations.imports.trakt.TraktImporter._get_metadata",
-        ) as mock_get_metadata, patch(
-            "integrations.imports.trakt.TraktImporter._is_anime_movie",
-            return_value=False,
+        with (
+            patch(
+                "integrations.imports.trakt.TraktImporter._get_metadata",
+            ) as mock_get_metadata,
+            patch(
+                "integrations.imports.trakt.TraktImporter._is_anime_movie",
+                return_value=False,
+            ),
         ):
             mock_get_metadata.return_value = {
                 "title": "Test Movie",
@@ -126,9 +129,12 @@ class ImportTrakt(TestCase):
             "watched_at": "2023-01-02T00:00:00.000Z",
         }
 
-        with patch("integrations.imports.trakt.TraktImporter._get_metadata"), patch(
-            "integrations.imports.trakt.TraktImporter._is_anime_movie",
-            return_value=False,
+        with (
+            patch("integrations.imports.trakt.TraktImporter._get_metadata"),
+            patch(
+                "integrations.imports.trakt.TraktImporter._is_anime_movie",
+                return_value=False,
+            ),
         ):
             trakt_importer = TraktImporter("test", self.user, "new")
             trakt_importer.process_watched_movie(movie_entry)
@@ -250,9 +256,10 @@ class ImportTrakt(TestCase):
         self.assertEqual(len(trakt_importer.bulk_media[MediaTypes.SEASON.value]), 0)
         self.assertEqual(len(trakt_importer.bulk_media[MediaTypes.EPISODE.value]), 1)
         episode_obj = trakt_importer.bulk_media[MediaTypes.EPISODE.value][0]
-        self.assertEqual(episode_obj.related_season, trakt_importer.media_instances[
-            MediaTypes.SEASON.value
-        ]["12345:1"][0])
+        self.assertEqual(
+            episode_obj.related_season,
+            trakt_importer.media_instances[MediaTypes.SEASON.value]["12345:1"][0],
+        )
 
     def test_process_watched_episode_completes_existing_reused_season(self):
         """Test completing a reused season/show queues a status update for it.
@@ -362,9 +369,7 @@ class ImportTrakt(TestCase):
         self.assertIn(
             reused_season, trakt_importer.bulk_update_media[MediaTypes.SEASON.value]
         )
-        self.assertIn(
-            reused_tv, trakt_importer.bulk_update_media[MediaTypes.TV.value]
-        )
+        self.assertIn(reused_tv, trakt_importer.bulk_update_media[MediaTypes.TV.value])
         self.assertIn(
             "status", trakt_importer.update_fields_by_type[MediaTypes.SEASON.value]
         )
@@ -421,9 +426,9 @@ class ImportTrakt(TestCase):
                 trakt_importer.process_watched_episode(entry)
 
         self.assertEqual(len(trakt_importer.bulk_media[MediaTypes.EPISODE.value]), 3)
-        season_obj = trakt_importer.media_instances[MediaTypes.SEASON.value][
-            "12345:1"
-        ][0]
+        season_obj = trakt_importer.media_instances[MediaTypes.SEASON.value]["12345:1"][
+            0
+        ]
         tv_obj = trakt_importer.media_instances[MediaTypes.TV.value]["12345"][0]
         self.assertEqual(season_obj.status, Status.COMPLETED.value)
         self.assertEqual(tv_obj.status, Status.COMPLETED.value)

@@ -188,7 +188,9 @@ class HelpersTest(TestCase):
         new_episode = AnimeEpisode(
             item=episode_item,
             related_season=AnimeSeason(
-                item=season_item, related_series=series, user=self.user,
+                item=season_item,
+                related_series=series,
+                user=self.user,
             ),
         )
 
@@ -361,7 +363,8 @@ class HelpersTest(TestCase):
 
         with self.assertRaises(ValueError):
             helpers.bulk_create_media(
-                {MediaTypes.ANIME_EPISODE.value: [episode]}, self.user,
+                {MediaTypes.ANIME_EPISODE.value: [episode]},
+                self.user,
             )
 
     @patch("django.contrib.messages.error")

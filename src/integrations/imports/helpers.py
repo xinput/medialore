@@ -41,6 +41,7 @@ MEDIA_TYPES_WITH_STORED_PROGRESSED_AT = frozenset(
         MediaTypes.BOOK.value,
         MediaTypes.COMIC.value,
         MediaTypes.BOARDGAME.value,
+        MediaTypes.CONCERT.value,
     },
 )
 

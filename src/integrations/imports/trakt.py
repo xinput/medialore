@@ -222,15 +222,23 @@ class TraktImporter:
         # broadcast order, so the finale is not necessarily the last entry
         # processed for a season.
         self._season_watched_numbers = defaultdict(set)
-        for media_id, source, season_number, episode_number, _end_date in (
-            self.existing_episode_instances
-        ):
+        for (
+            media_id,
+            source,
+            season_number,
+            episode_number,
+            _end_date,
+        ) in self.existing_episode_instances:
             self._season_watched_numbers[(source, media_id, season_number)].add(
                 episode_number,
             )
-        for media_id, source, season_number, episode_number, _end_date in (
-            self.existing_animeepisode_instances
-        ):
+        for (
+            media_id,
+            source,
+            season_number,
+            episode_number,
+            _end_date,
+        ) in self.existing_animeepisode_instances:
             self._season_watched_numbers[(source, media_id, season_number)].add(
                 episode_number,
             )
@@ -560,7 +568,11 @@ class TraktImporter:
         return item
 
     def _query_existing_head_object(
-        self, media_type, model_class, tmdb_id, season_number=None,
+        self,
+        media_type,
+        model_class,
+        tmdb_id,
+        season_number=None,
         source=Sources.TMDB.value,
     ):
         """Query the database directly for an existing head object."""
@@ -602,7 +614,11 @@ class TraktImporter:
 
         existing = (
             self._query_existing_head_object(
-                media_type, model_class, tmdb_id, season_number, source=source,
+                media_type,
+                model_class,
+                tmdb_id,
+                season_number,
+                source=source,
             )
             if self.mode == "new"
             else None
@@ -612,7 +628,11 @@ class TraktImporter:
             return existing
 
         item = self._get_or_create_item(
-            media_type, tmdb_id, metadata, season_number, source=source,
+            media_type,
+            tmdb_id,
+            metadata,
+            season_number,
+            source=source,
         )
         media_obj = model_class(item=item, user=self.user, **defaults)
         helpers.backdate_media_instance(media_obj, media_type, history_date)
@@ -760,7 +780,10 @@ class TraktImporter:
         tvdb_id = self._get_tvdb_id(show)
         if self._is_tvdb_anime(tvdb_id, season_number):
             self._process_watched_anime_episode(
-                entry, tvdb_id, season_number, episode_number,
+                entry,
+                tvdb_id,
+                season_number,
+                episode_number,
             )
             return
 
@@ -820,9 +843,9 @@ class TraktImporter:
             )
             return
 
-        self._season_watched_numbers[
-            (Sources.TMDB.value, tmdb_id, season_number)
-        ].add(episode_number)
+        self._season_watched_numbers[(Sources.TMDB.value, tmdb_id, season_number)].add(
+            episode_number
+        )
 
         episode_image = self._get_episode_image(episode_number, season_metadata)
 
@@ -902,12 +925,14 @@ class TraktImporter:
             last_season = tv_metadata.get("last_episode_season")
             if last_season and last_season == season_number:
                 tv_obj.status = Status.COMPLETED.value
-                self._queue_update_if_persisted(
-                    MediaTypes.TV.value, tv_obj, "status"
-                )
+                self._queue_update_if_persisted(MediaTypes.TV.value, tv_obj, "status")
 
     def _process_watched_anime_episode(
-        self, entry, tvdb_id, season_number, episode_number,
+        self,
+        entry,
+        tvdb_id,
+        season_number,
+        episode_number,
     ):
         """Process a single TVDB-backed anime episode watch event."""
         show = entry["show"]
@@ -964,9 +989,9 @@ class TraktImporter:
             )
             return
 
-        self._season_watched_numbers[
-            (Sources.TVDB.value, tvdb_id, season_number)
-        ].add(episode_number)
+        self._season_watched_numbers[(Sources.TVDB.value, tvdb_id, season_number)].add(
+            episode_number
+        )
 
         series_obj = self._get_or_create_head_object(
             MediaTypes.ANIME_SERIES.value,
@@ -1218,7 +1243,12 @@ class TraktImporter:
     }
 
     def _attach_season_parent(
-        self, media_type, media_id, media_data, updated_at, defaults,
+        self,
+        media_type,
+        media_id,
+        media_data,
+        updated_at,
+        defaults,
     ):
         """Resolve and attach a season's parent head object (TV/AnimeSeries).
 
@@ -1290,7 +1320,11 @@ class TraktImporter:
         )
 
         if not self._attach_season_parent(
-            media_type, media_id, media_data, updated_at, defaults,
+            media_type,
+            media_id,
+            media_data,
+            updated_at,
+            defaults,
         ):
             return
 
@@ -1304,7 +1338,11 @@ class TraktImporter:
 
         existing = (
             self._query_existing_head_object(
-                media_type, model_class, media_id, season_number, source=source,
+                media_type,
+                model_class,
+                media_id,
+                season_number,
+                source=source,
             )
             if reconcile
             else None
@@ -1322,7 +1360,11 @@ class TraktImporter:
             return
 
         item = self._get_or_create_item(
-            media_type, media_id, metadata, season_number, source=source,
+            media_type,
+            media_id,
+            metadata,
+            season_number,
+            source=source,
         )
         media_obj = model_class(
             item=item,

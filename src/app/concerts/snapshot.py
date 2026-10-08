@@ -89,7 +89,7 @@ def concert_metadata(media_id, source):
     return eventim.product(media_id)
 
 
-def save_snapshot(item, metadata):
+def save_snapshot(item, metadata, *, sync_festival=True):
     """Store the event data of a newly tracked concert and fetch its poster.
 
     An existing snapshot (another user tracked it first) is kept as is.
@@ -103,8 +103,10 @@ def save_snapshot(item, metadata):
             event.poster = download_poster(item, event.poster_source_url)
             event.save(update_fields=["poster"])
         # A festival stage tracked from Past search: pull in the other stages
-        if item.source == Sources.SETLISTFM.value and setlistfm.is_stage_name(
-            event.venue_name
+        if (
+            sync_festival
+            and item.source == Sources.SETLISTFM.value
+            and setlistfm.is_stage_name(event.venue_name)
         ):
             event.is_festival = True
             event.save(update_fields=["is_festival"])
