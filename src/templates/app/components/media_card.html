@@ -89,6 +89,7 @@
       <a href="{{ item|media_url }}"
          class="block truncate text-[13px] font-semibold text-primary hover:text-accent"
          title="{{ title }}">{{ title }}</a>
+      {% if item.subtitle %}<div class="truncate text-xs text-muted">{{ item.subtitle }}</div>{% endif %}
       {% if media.progress and media.status == Status.IN_PROGRESS.value and item.media_type != MediaTypes.MOVIE.value and item.media_type != MediaTypes.ANIME.value %}
         <div class="truncate text-xs text-muted tabular">
           {{ media.formatted_progress }}

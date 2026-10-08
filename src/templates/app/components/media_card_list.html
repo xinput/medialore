@@ -20,6 +20,7 @@
             <a href="{{ item|media_url }}"
                class="hover:text-accent transition-colors">{{ title }}</a>
           </h3>
+          {% if item.subtitle %}<p class="mb-2 text-sm text-muted">{{ item.subtitle }}</p>{% endif %}
 
           <div class="flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-muted">
             <span class="flex items-center gap-1">

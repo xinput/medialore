@@ -48,6 +48,8 @@
         Search {{ media_type|media_type_readable_plural|lower }} by title. Pick another type above to search somewhere else.
       </p>
     </div>
+  {% elif media_type == "concert" %}
+    {% include "app/components/concert_search.html" %}
   {% else %}
     <div class="mb-5 flex flex-wrap items-center justify-between gap-3">
       <div class="flex flex-wrap items-center gap-2">

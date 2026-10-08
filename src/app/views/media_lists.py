@@ -8,6 +8,7 @@ from django.urls import reverse
 from django.views.decorators.http import require_GET
 
 from app import config, helpers
+from app.concerts import search as concert_search
 from app.models import (
     BasicMedia,
     MediaTypes,
@@ -213,6 +214,9 @@ def media_search(request):
             },
         )
 
+    if media_type == MediaTypes.CONCERT.value:
+        return _concert_search(request, query, layout, search_types)
+
     # only receives source when searching with secondary source
     source = request.GET.get(
         "source",
@@ -236,4 +240,46 @@ def media_search(request):
         "search_types": search_types,
     }
 
+    return render(request, "app/search.html", context)
+
+
+def _page_param(request, name):
+    try:
+        return max(int(request.GET.get(name, 1)), 1)
+    except ValueError:
+        return 1
+
+
+def _concert_search(request, query, layout, search_types):
+    """Render concert search: upcoming from Eventim, past from setlist.fm."""
+    try:
+        year = int(request.GET["year"]) if request.GET.get("year") else None
+    except ValueError:
+        year = None
+    city = request.GET.get("city", "").strip() or None
+    sections = concert_search.concert_search(
+        query,
+        _page_param(request, "page_upcoming"),
+        _page_param(request, "page_past"),
+        year=year,
+        city=city,
+    )
+    for section in sections.values():
+        if section["results"]:
+            section["results"] = concert_search.mark_tracked_across_sources(
+                request.user,
+                helpers.enrich_items_with_user_data(
+                    request, section["results"], "search"
+                ),
+            )
+    context = {
+        "data": {},
+        "sections": sections,
+        "query": query,
+        "media_type": MediaTypes.CONCERT.value,
+        "layout": layout,
+        "search_types": search_types,
+        "year": year or "",
+        "city": city or "",
+    }
     return render(request, "app/search.html", context)

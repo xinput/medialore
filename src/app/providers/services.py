@@ -16,12 +16,14 @@ from app.providers import (
     anime_metadata,
     bgg,
     comicvine,
+    eventim,
     hardcover,
     igdb,
     mal,
     mangaupdates,
     manual,
     openlibrary,
+    setlistfm,
     tmdb,
     tvdb,
 )
@@ -340,5 +342,10 @@ def search(media_type, query, page, source=None):
         ),
         MediaTypes.COMIC.value: lambda: comicvine.search(query, page),
         MediaTypes.BOARDGAME.value: lambda: bgg.search(query, page),
+        MediaTypes.CONCERT.value: lambda: (
+            setlistfm.search(query, page)
+            if source == Sources.SETLISTFM.value
+            else eventim.search(query, page)
+        ),
     }
     return search_handlers[media_type]()
