@@ -8,6 +8,7 @@ act at one venue on one date, so a concert is grouped by venue and date.
 
 import datetime
 import logging
+import re
 
 import requests
 from django.conf import settings
@@ -24,6 +25,9 @@ base_url = "https://api.setlist.fm/rest/1.0"
 RESULTS_PER_PAGE = 20  # fixed by setlist.fm
 ARTIST_CACHE_TIMEOUT = 60 * 60 * 24 * 7
 EVENT_CACHE_TIMEOUT = 60 * 60 * 6
+# A festival day of a big festival rarely has more than 100 setlists.
+MAX_DAY_PAGES = 5
+STAGE_RE = re.compile(r"\b(stage|bühne|buhne|tent|zelt)\b", re.IGNORECASE)
 
 
 def enabled():
@@ -253,3 +257,53 @@ def event(media_id):
     data = _metadata(raws)
     cache.set(cache_key, data, EVENT_CACHE_TIMEOUT)
     return data
+
+
+def is_stage_name(name):
+    """Return True for festival stage venues like "Utopia Stage"."""
+    return bool(STAGE_RE.search(name or ""))
+
+
+def _city_key(city):
+    """Normalize a city for comparing: "Nürburg/Eifel" -> "nurburg"."""
+    return norm_name((city or "").split("/")[0])
+
+
+def find_event(artist_name, iso_date, city):
+    """Return the act's setlists on that date in that city.
+
+    Falls back to the only show of the act that day when the city does not
+    match (Eventim and setlist.fm spell some towns differently).
+    """
+    artist = resolve_artist(artist_name)
+    if not artist:
+        return []
+    response = _get(
+        "/search/setlists",
+        {"artistMbid": artist["mbid"], "date": to_api(iso_date)},
+    )
+    raws = response.get("setlist") or []
+    wanted = _city_key(city)
+    matches = [
+        raw
+        for raw in raws
+        if _city_key(((raw.get("venue") or {}).get("city") or {}).get("name")) == wanted
+    ]
+    if matches:
+        return matches
+    return raws if len(raws) == 1 else []
+
+
+def festival_day(city, iso_date):
+    """Return every setlist in a city on a date (all stages of a festival)."""
+    raws = []
+    for page in range(1, MAX_DAY_PAGES + 1):
+        response = _get(
+            "/search/setlists",
+            {"cityName": city, "date": to_api(iso_date), "p": page},
+        )
+        raws.extend(response.get("setlist") or [])
+        per_page = response.get("itemsPerPage") or RESULTS_PER_PAGE
+        if page * per_page >= (response.get("total") or 0):
+            break
+    return raws

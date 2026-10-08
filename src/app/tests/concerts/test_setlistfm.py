@@ -124,3 +124,84 @@ class SetlistfmDisabled(TestCase):
                 setlistfm.search("Rammstein", 1)
             api.assert_not_called()
         self.assertFalse(setlistfm.enabled())
+
+
+def raw_setlist(city, venue_id="aaaa1111", venue="Arena", artist="Rammstein"):
+    """Build a minimal raw setlist.fm setlist."""
+    return {
+        "id": f"id-{venue_id}",
+        "eventDate": "31-07-2024",
+        "lastUpdated": "2024-08-01T10:00:00.000+0000",
+        "artist": {"mbid": RAMMSTEIN_MBID, "name": artist},
+        "venue": {
+            "id": venue_id,
+            "name": venue,
+            "city": {"name": city, "country": {"code": "DE"}, "coords": {}},
+        },
+        "sets": {"set": []},
+    }
+
+
+@override_settings(SETLISTFM_API="test-key")
+class SetlistfmLookups(TestCase):
+    """find_event, festival_day and is_stage_name."""
+
+    def setUp(self):
+        """Set up test data."""
+        cache.clear()
+        self.setlists = []
+        patcher = patch.object(services, "api_request", side_effect=self.fake)
+        self.api = patcher.start()
+        self.addCleanup(patcher.stop)
+
+    def fake(self, provider, method, url, *, params=None, **kwargs):  # noqa: ARG002
+        """Answer artist search from the fixture, setlists from self.setlists."""
+        if url.endswith("/search/artists"):
+            return fixture("artists_rammstein")
+        if params.get("cityName"):
+            return fixture(f"festival_day_p{params['p']}")
+        return {"setlist": self.setlists, "total": len(self.setlists)}
+
+    def test_is_stage_name(self):
+        """Stage-like venue names only, on word boundaries."""
+        for name in ("Utopia Stage", "Zelt Bühne", "Mandora Stage", "Big Tent"):
+            self.assertTrue(setlistfm.is_stage_name(name), name)
+        for name in ("Veltins-Arena", "Stagecoach Arena", ""):
+            self.assertFalse(setlistfm.is_stage_name(name), name)
+
+    def test_find_event_city_match(self):
+        """The setlist in the requested city wins."""
+        self.setlists = [raw_setlist("Hamburg", "h1"), raw_setlist("Berlin", "b1")]
+        found = setlistfm.find_event("Rammstein", "2024-07-31", "berlin")
+        self.assertEqual([s["venue"]["id"] for s in found], ["b1"])
+        params = self.api.call_args_list[-1].kwargs["params"]
+        self.assertEqual(params["artistMbid"], RAMMSTEIN_MBID)
+        self.assertEqual(params["date"], "31-07-2024")
+        self.assertNotIn("artistName", params)
+
+    def test_find_event_city_suffix(self):
+        """'Nürburg/Eifel' matches 'Nürburg'."""
+        self.setlists = [raw_setlist("Hamburg", "h1"), raw_setlist("Nürburg", "n1")]
+        found = setlistfm.find_event("Rammstein", "2024-07-31", "Nürburg/Eifel")
+        self.assertEqual([s["venue"]["id"] for s in found], ["n1"])
+
+    def test_find_event_single_fallback(self):
+        """One show that day is taken even if the city differs."""
+        self.setlists = [raw_setlist("Gelsenkirchen")]
+        found = setlistfm.find_event("Rammstein", "2024-07-31", "Oberhausen")
+        self.assertEqual(len(found), 1)
+
+    def test_find_event_ambiguous(self):
+        """Several shows, no city match: nothing."""
+        self.setlists = [raw_setlist("Hamburg", "h1"), raw_setlist("Köln", "k1")]
+        self.assertEqual(setlistfm.find_event("Rammstein", "2024-07-31", "Berlin"), [])
+
+    def test_festival_day_pages(self):
+        """All pages of a city and date are read."""
+        found = setlistfm.festival_day("Nürburg", "2024-06-08")
+        self.assertEqual(len(found), 23)
+        pages = [c.kwargs["params"]["p"] for c in self.api.call_args_list]
+        self.assertEqual(pages, [1, 2])
+        self.assertEqual(
+            self.api.call_args_list[0].kwargs["params"]["date"], "08-06-2024"
+        )
