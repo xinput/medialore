@@ -1,0 +1,100 @@
+{# Concert facts and setlists, rendered from the ConcertEvent snapshot #}
+<div class="mb-6 space-y-4 text-center md:text-start">
+  <div>
+    <p class="text-lg font-semibold text-primary">
+      {{ concert.date_line }} <span class="text-sm font-normal text-muted">· {{ concert.relative }}</span>
+    </p>
+    <p class="text-secondary">
+      {{ concert.location }}
+      {% if concert.map_url %}
+        <a href="{{ concert.map_url }}"
+           target="_blank"
+           rel="noopener"
+           class="ml-1 text-sm text-accent hover:underline">Map</a>
+      {% endif %}
+    </p>
+    {% if concert.tour_name %}<p class="text-sm text-muted">{{ concert.tour_name }}</p>{% endif %}
+  </div>
+
+  {% if concert.artists %}
+    <ul class="flex flex-wrap justify-center gap-2 md:justify-start"
+        aria-label="Lineup">
+      {% for artist in concert.artists %}
+        <li class="chip h-8 px-3 {% if artist.headliner %}chip-active{% endif %}">{{ artist.name }}</li>
+      {% endfor %}
+    </ul>
+  {% endif %}
+
+  <div class="flex flex-wrap justify-center gap-2 md:justify-start">
+    {% if concert.ticket_url %}
+      <a href="{{ concert.ticket_url }}"
+         target="_blank"
+         rel="noopener"
+         class="btn-primary h-10 px-4">Tickets</a>
+    {% endif %}
+    {% if not concert.eventim_listed %}
+      <span class="chip h-8 px-3 text-muted">No longer listed on Eventim</span>
+    {% endif %}
+  </div>
+
+  {% if concert.info %}<p class="text-sm text-muted text-pretty">{{ concert.info }}</p>{% endif %}
+
+  {% if concert.setlists %}
+    <section aria-labelledby="concert-setlists" class="space-y-3 text-start">
+      <h2 id="concert-setlists" class="section-title">Setlist</h2>
+      {% for block in concert.setlists %}
+        <div class="card p-4"
+             x-data="{ open: {% if block.open %}true{% else %}false{% endif %} }">
+          <button type="button"
+                  class="flex w-full items-center justify-between gap-3 text-start"
+                  @click="open = !open"
+                  :aria-expanded="open">
+            <span class="min-w-0">
+              <span class="block font-semibold text-primary">{{ block.artist }}</span>
+              <span class="block text-xs text-muted">
+                {{ block.song_count }} song{{ block.song_count|pluralize }}
+                {% if block.tour %}· {{ block.tour }}{% endif %}
+              </span>
+            </span>
+            <span class="h-4 w-4 shrink-0 transition-transform"
+                  :class="{ 'rotate-180': open }">{% include "app/icons/chevron-down.svg" %}</span>
+          </button>
+          <div x-show="open" {% if not block.open %}x-cloak{% endif %} class="mt-3 space-y-3">
+            {% for set in block.sets %}
+              <div>
+                {% if set.label %}
+                  <h3 class="mb-1 text-[11px] font-semibold uppercase tracking-[0.14em] text-faint">{{ set.label }}</h3>
+                {% endif %}
+                <ol class="list-decimal space-y-1 ps-6 text-secondary">
+                  {% for song in set.songs %}
+                    <li class="break-words">
+                      {{ song.name }}
+                      {% if song.cover %}<span class="text-muted">({{ song.cover }} cover)</span>{% endif %}
+                      {% if song.with %}<span class="text-muted">(with {{ song.with }})</span>{% endif %}
+                      {% if song.tape %}<span class="ms-1 rounded bg-surface-hover px-1.5 py-0.5 text-[11px] text-muted">tape</span>{% endif %}
+                      {% if song.info %}<span class="block text-xs text-muted">{{ song.info }}</span>{% endif %}
+                    </li>
+                  {% endfor %}
+                </ol>
+              </div>
+            {% endfor %}
+            {% if block.url %}
+              <a href="{{ block.url }}"
+                 target="_blank"
+                 rel="noopener"
+                 class="inline-block text-xs text-muted hover:text-accent">Setlist from setlist.fm</a>
+            {% endif %}
+          </div>
+        </div>
+      {% endfor %}
+    </section>
+  {% elif not concert.upcoming %}
+    <p class="card px-4 py-3 text-sm text-muted">
+      Setlist not on setlist.fm yet.
+      <a href="https://www.setlist.fm/"
+         target="_blank"
+         rel="noopener"
+         class="text-accent hover:underline">Add it on setlist.fm</a>
+    </p>
+  {% endif %}
+</div>

@@ -8,6 +8,7 @@ from django.shortcuts import render
 from django.views.decorators.http import require_GET, require_POST
 
 from app import helpers, metadata_sync
+from app.concerts import display as concert_display
 from app.models import (
     BasicMedia,
     MediaTypes,
@@ -79,7 +80,13 @@ def media_details(request, source, media_type, media_id, title):  # noqa: ARG001
     else:
         watch_providers = None
 
+    concert = None
+    if media_type == MediaTypes.CONCERT.value:
+        concert = concert_display.detail_context(media_metadata)
+        media_metadata["details"] = concert_display.details_card(media_metadata)
+
     context = {
+        "concert": concert,
         "media": media_metadata,
         "media_type": media_type,
         "user_medias": user_medias,
