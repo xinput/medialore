@@ -83,6 +83,10 @@ session.mount(
     LimiterAdapter(per_second=2),
 )
 session.mount(
+    "https://api.setlist.fm/rest/1.0",
+    LimiterAdapter(per_second=2),
+)
+session.mount(
     "https://api4.thetvdb.com",
     LimiterAdapter(per_minute=120),
 )

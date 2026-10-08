@@ -1,0 +1,255 @@
+"""setlist.fm provider for past concerts and their setlists.
+
+API documentation: https://api.setlist.fm/docs/1.0/index.html
+Free for non-commercial use only; every page that shows setlist data must
+link back to setlist.fm. The API has no event entity: one setlist is one
+act at one venue on one date, so a concert is grouped by venue and date.
+"""
+
+import datetime
+import logging
+
+import requests
+from django.conf import settings
+from django.core.cache import cache
+
+from app import helpers
+from app.concerts.text import norm_name
+from app.models import MediaTypes, Sources
+from app.providers import services
+
+logger = logging.getLogger(__name__)
+base_url = "https://api.setlist.fm/rest/1.0"
+
+RESULTS_PER_PAGE = 20  # fixed by setlist.fm
+ARTIST_CACHE_TIMEOUT = 60 * 60 * 24 * 7
+EVENT_CACHE_TIMEOUT = 60 * 60 * 6
+
+
+def enabled():
+    """Return True when a setlist.fm API key is configured."""
+    return bool(settings.SETLISTFM_API)
+
+
+def handle_error(error):
+    """Handle setlist.fm API errors."""
+    raise services.ProviderAPIError(Sources.SETLISTFM.value, error)
+
+
+def _get(path, params):
+    """Call the API; raise ProviderAPIError without a key or on HTTP errors."""
+    if not enabled():
+        raise services.ProviderAPIError(
+            Sources.SETLISTFM.value,
+            None,
+            "no SETLISTFM_API key configured",
+        )
+    try:
+        return services.api_request(
+            Sources.SETLISTFM.value,
+            "GET",
+            f"{base_url}{path}",
+            params=params,
+            headers={"x-api-key": settings.SETLISTFM_API, "Accept": "application/json"},
+        )
+    except requests.exceptions.HTTPError as error:
+        # setlist.fm answers 404 for searches without results
+        if getattr(error.response, "status_code", None) == requests.codes.not_found:
+            return {}
+        handle_error(error)
+
+
+def to_iso(api_date):
+    """Convert setlist.fm's dd-MM-yyyy to yyyy-mm-dd."""
+    day, month, year = api_date.split("-")
+    return datetime.date(int(year), int(month), int(day)).isoformat()
+
+
+def to_api(iso_date):
+    """Convert yyyy-mm-dd to setlist.fm's dd-MM-yyyy."""
+    return datetime.date.fromisoformat(iso_date).strftime("%d-%m-%Y")
+
+
+def resolve_artist(name):
+    """Return {mbid, name} of the act, preferring an exact name match."""
+    key = norm_name(name)
+    cache_key = f"setlistfm_artist_{key}"
+    artist = cache.get(cache_key)
+    if artist is None:
+        data = _get("/search/artists", {"artistName": name, "sort": "relevance"})
+        candidates = data.get("artist") or []
+        match = next(
+            (a for a in candidates if norm_name(a.get("name")) == key),
+            candidates[0] if candidates else None,
+        )
+        artist = {"mbid": match["mbid"], "name": match["name"]} if match else {}
+        cache.set(cache_key, artist, ARTIST_CACHE_TIMEOUT)
+    return artist or None
+
+
+def parse_setlist(raw):
+    """Return one entry of ConcertEvent.setlists for a setlist.fm setlist."""
+    venue = raw.get("venue") or {}
+    sets = []
+    for raw_set in (raw.get("sets") or {}).get("set") or []:
+        songs = [
+            {
+                "name": song.get("name") or "",
+                "cover": (song.get("cover") or {}).get("name"),
+                "with": (song.get("with") or {}).get("name"),
+                "tape": bool(song.get("tape")),
+                "info": song.get("info") or "",
+            }
+            for song in raw_set.get("song") or []
+        ]
+        sets.append(
+            {
+                "name": raw_set.get("name") or "",
+                "encore": raw_set.get("encore") or 0,
+                "songs": songs,
+            }
+        )
+    return {
+        "setlist_id": raw.get("id") or "",
+        "url": raw.get("url") or "",
+        "tour": (raw.get("tour") or {}).get("name") or "",
+        "date": to_iso(raw["eventDate"]),
+        "venue_id": venue.get("id") or "",
+        "venue_name": venue.get("name") or "",
+        "last_updated": raw.get("lastUpdated") or "",
+        "sets": sets,
+    }
+
+
+def _song_count(raw):
+    return sum(
+        len(s.get("song") or []) for s in (raw.get("sets") or {}).get("set") or []
+    )
+
+
+def _media_id(raw):
+    return f"{raw['venue']['id']}_{to_iso(raw['eventDate'])}"
+
+
+def _metadata(raws):
+    """Build concert metadata from the setlists of one venue and date."""
+    # The act with the most songs headlines; ties keep the API order.
+    ordered = sorted(raws, key=_song_count, reverse=True)
+    headliner = ordered[0]
+    venue = headliner["venue"]
+    city = venue.get("city") or {}
+    coords = city.get("coords") or {}
+    title = f"{headliner['artist']['name']} @ {venue['name']}"
+    setlists = {}
+    for raw in ordered:
+        setlists.setdefault(raw["artist"]["name"], parse_setlist(raw))
+    return {
+        "media_id": _media_id(headliner),
+        "source": Sources.SETLISTFM.value,
+        "media_type": MediaTypes.CONCERT.value,
+        "source_url": venue.get("url") or headliner.get("url") or "",
+        "title": title,
+        "image": settings.IMG_NONE,
+        "max_progress": None,
+        "synopsis": "",
+        "genres": [],
+        "score": None,
+        "score_count": None,
+        "details": {},
+        "concert": {
+            "date": to_iso(headliner["eventDate"]),
+            "time": None,
+            "end_date": None,
+            "venue_name": venue.get("name") or "",
+            "city": city.get("name") or "",
+            "country": (city.get("country") or {}).get("code") or "",
+            "lat": coords.get("lat"),
+            "lon": coords.get("long"),
+            "setlistfm_venue_id": venue.get("id") or "",
+            "artists": [
+                {
+                    "name": raw["artist"]["name"],
+                    "mbid": raw["artist"].get("mbid") or "",
+                    "headliner": raw is headliner,
+                }
+                for raw in ordered
+            ],
+            "tour_name": (headliner.get("tour") or {}).get("name") or "",
+            "ticket_url": "",
+            "poster_source_url": "",
+            "is_festival": False,
+            "info": headliner.get("info") or "",
+            "setlists": setlists,
+        },
+    }
+
+
+def search(query, page, year=None, city=None):
+    """Search past concerts of an act, one result per venue and date."""
+    cache_key = (
+        f"search_{Sources.SETLISTFM.value}_{MediaTypes.CONCERT.value}"
+        f"_{query}_{page}_{year}_{city}"
+    )
+    data = cache.get(cache_key)
+    if data is not None:
+        return data
+
+    artist = resolve_artist(query)
+    raws = []
+    total = 0
+    if artist:
+        params = {"artistMbid": artist["mbid"], "p": page}
+        if year:
+            params["year"] = year
+        if city:
+            params["cityName"] = city
+        response = _get("/search/setlists", params)
+        raws = response.get("setlist") or []
+        total = response.get("total") or 0
+
+    groups = {}
+    for raw in raws:
+        groups.setdefault(_media_id(raw), []).append(raw)
+    results = []
+    for raw_group in groups.values():
+        metadata = _metadata(raw_group)
+        results.append(
+            {
+                "media_id": metadata["media_id"],
+                "source": metadata["source"],
+                "media_type": metadata["media_type"],
+                "title": metadata["title"],
+                "image": metadata["image"],
+                "date": metadata["concert"]["date"],
+                "city": metadata["concert"]["city"],
+            }
+        )
+    data = helpers.format_search_response(page, RESULTS_PER_PAGE, total, results)
+    cache.set(cache_key, data)
+    return data
+
+
+def event(media_id):
+    """Return the metadata of every act at one venue on one date."""
+    cache_key = f"{Sources.SETLISTFM.value}_{MediaTypes.CONCERT.value}_{media_id}"
+    data = cache.get(cache_key)
+    if data is not None:
+        return data
+
+    venue_id, _, iso_date = media_id.rpartition("_")
+    try:
+        api_date = to_api(iso_date)
+    except ValueError:
+        api_date = None
+    raws = []
+    if venue_id and api_date:
+        response = _get("/search/setlists", {"venueId": venue_id, "date": api_date})
+        raws = response.get("setlist") or []
+    if not raws:
+        services.raise_not_found_error(
+            Sources.SETLISTFM.value, media_id, MediaTypes.CONCERT.value
+        )
+
+    data = _metadata(raws)
+    cache.set(cache_key, data, EVENT_CACHE_TIMEOUT)
+    return data

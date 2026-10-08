@@ -17,6 +17,8 @@ This page outlines the environment variables used in the Almanac project.
 | `IGDB_NSFW`     | Default to `False`. Set to `True` to include adult content in game searches.                                                                                                                                                                          |
 | `HARDCOVER_API` | Hardcover API key for books. A default key is provided, but it's recommended to get your own as it has a low rate limit. Custom values must include the `Bearer ` prefix.                                                                              |
 | `COMICVINE_API` | ComicVine API key for comics. A default key is provided, but it's recommended to get your own as it has a low rate limit.                                                                                                                             |
+| `SETLISTFM_API` | setlist.fm API key for past concerts and setlists. Optional; without it concert search shows only upcoming Eventim shows. Apply at https://www.setlist.fm/settings/api.                                                                               |
+| `EVENTIM_WEB_ID`| Eventim market for upcoming concerts. Default `web__eventim-de`.                                                                                                                                                                                      |
 
 ## Media Import
 
@@ -95,6 +97,7 @@ Almanac supports reading sensitive configuration values from Docker secrets file
 | `IGDB_SECRET`             | `IGDB_SECRET_FILE`             |
 | `HARDCOVER_API`           | `HARDCOVER_API_FILE`           |
 | `COMICVINE_API`           | `COMICVINE_API_FILE`           |
+| `SETLISTFM_API`           | `SETLISTFM_API_FILE`           |
 | `TRAKT_API`               | `TRAKT_API_FILE`               |
 | `SIMKL_ID`                | `SIMKL_ID_FILE`                |
 | `SIMKL_SECRET`            | `SIMKL_SECRET_FILE`            |

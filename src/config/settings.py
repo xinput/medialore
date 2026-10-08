@@ -391,6 +391,10 @@ IGDB_SECRET = config(
 )
 IGDB_NSFW = config("IGDB_NSFW", default=False, cast=bool)
 
+# setlist.fm API key for past concerts and setlists (non-commercial use)
+# Apply at https://www.setlist.fm/settings/api
+SETLISTFM_API = config("SETLISTFM_API", default=secret("SETLISTFM_API_FILE", ""))
+
 # Eventim market used for upcoming concerts (public search API, no key)
 EVENTIM_WEB_ID = config("EVENTIM_WEB_ID", default="web__eventim-de")
 
