@@ -1,6 +1,6 @@
 [project]
 name = "almanac"
-version = "1.0.36"
+version = "1.0.37"
 description = "A self hosted media tracker."
 readme = "README.md"
 requires-python = ">=3.12"
