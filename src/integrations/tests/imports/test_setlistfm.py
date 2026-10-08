@@ -7,11 +7,14 @@ from pathlib import Path
 from unittest.mock import patch
 
 from django.contrib.auth import get_user_model
+from django.contrib.messages import get_messages
 from django.test import TestCase, override_settings
+from django.urls import reverse
 
 from app.concerts import sync
 from app.models import Concert, ConcertEvent, Item, MediaTypes, Sources, Status
 from app.providers import setlistfm
+from integrations import tasks, views
 from integrations.imports import setlistfm as importer_module
 
 FIXTURE = json.loads(
@@ -130,3 +133,73 @@ class SetlistfmImport(TestCase):
         counts, warnings = self.run_import()
         self.assertEqual(counts, {MediaTypes.CONCERT.value: 0})
         self.assertIn("setlist.fm user example-user not found", warnings)
+
+
+class SetlistfmImportView(TestCase):
+    """Import form, view and task."""
+
+    def setUp(self):
+        """Set up test data."""
+        self.user = get_user_model().objects.create_user(username="a", password="x")  # noqa: S106
+        self.client.force_login(self.user)
+
+    def post(self, **data):
+        """Submit the import form."""
+        fields = {"user": "example-user", "mode": "new", "frequency": "once", "time": "03:00"}
+        fields.update(data)
+        return self.client.post(reverse("import_setlistfm"), fields)
+
+    @override_settings(SETLISTFM_API="test-key")
+    def test_view_queues_task(self):
+        """A one-off import is queued."""
+        with patch.object(tasks.import_setlistfm, "delay") as delay:
+            response = self.post()
+        delay.assert_called_once_with(
+            username="example-user", user_id=self.user.id, mode="new"
+        )
+        self.assertRedirects(
+            response, reverse("import_data"), fetch_redirect_response=False
+        )
+
+    @override_settings(SETLISTFM_API="test-key")
+    def test_view_requires_username(self):
+        """No username: error, nothing queued."""
+        with patch.object(tasks.import_setlistfm, "delay") as delay:
+            response = self.post(user="")
+        delay.assert_not_called()
+        self.assertIn(
+            "setlist.fm username is required.",
+            [str(m) for m in get_messages(response.wsgi_request)],
+        )
+
+    @override_settings(SETLISTFM_API="")
+    def test_view_requires_api_key(self):
+        """No API key: error, nothing queued."""
+        with patch.object(tasks.import_setlistfm, "delay") as delay:
+            response = self.post()
+        delay.assert_not_called()
+        self.assertTrue(
+            any("SETLISTFM_API" in str(m) for m in get_messages(response.wsgi_request))
+        )
+
+    @override_settings(SETLISTFM_API="test-key")
+    def test_view_schedules(self):
+        """A recurring import is scheduled."""
+        with patch.object(views.helpers, "create_import_schedule") as schedule:
+            self.post(frequency="daily")
+        self.assertEqual(schedule.call_args.kwargs["source"], "setlist.fm")
+
+    def test_import_page_shows_form(self):
+        """The import page has the setlist.fm card."""
+        response = self.client.get(reverse("import_data"))
+        self.assertContains(response, reverse("import_setlistfm"))
+
+    @override_settings(SETLISTFM_API="test-key")
+    def test_task_runs_importer(self):
+        """The Celery task runs the importer and reports counts."""
+        with patch.object(
+            importer_module, "importer", return_value=({"concert": 2}, "")
+        ) as run:
+            message = tasks.import_setlistfm("example-user", self.user.id, "new")
+        run.assert_called_once()
+        self.assertEqual(message, "Imported 2 Concerts.")

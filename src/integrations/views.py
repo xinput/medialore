@@ -598,3 +598,39 @@ def seerr_webhook(request, token):
     processor = seerr.SeerrWebhookProcessor()
     processor.process_payload(payload, user)
     return HttpResponse(status=200)
+
+
+@require_POST
+def import_setlistfm(request):
+    """View for importing attended concerts from setlist.fm by username."""
+    username = request.POST.get("user", "").strip()
+    if not username:
+        messages.error(request, "setlist.fm username is required.")
+        return redirect("import_data")
+    if not settings.SETLISTFM_API:
+        messages.error(
+            request,
+            "setlist.fm import needs an API key: set SETLISTFM_API on the server.",
+        )
+        return redirect("import_data")
+
+    mode = request.POST["mode"]
+    frequency = request.POST["frequency"]
+
+    if frequency == "once":
+        tasks.import_setlistfm.delay(
+            username=username, user_id=request.user.id, mode=mode
+        )
+        messages.info(
+            request, "The task to import concerts from setlist.fm has been queued."
+        )
+    else:
+        helpers.create_import_schedule(
+            username,
+            request,
+            mode,
+            frequency,
+            request.POST["time"],
+            source="setlist.fm",
+        )
+    return redirect("import_data")

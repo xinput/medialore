@@ -234,6 +234,28 @@
           </form>
         </div>
 
+        {# setlist.fm #}
+        <div class="bg-surface-input p-4 rounded-lg">
+          <div class="flex items-center mb-3">{% source_display "setlistfm" %}</div>
+          <p class="text-sm text-muted mb-3">Import every concert you marked as "I was there"</p>
+          <form class="flex items-center"
+                method="post"
+                action="{% url 'import_setlistfm' %}">
+            {% csrf_token %}
+            <input type="hidden" name="frequency" x-model="importFrequency">
+            <input type="hidden" name="time" x-model="importTime">
+            <input type="hidden" name="mode" x-model="importMode">
+            <input placeholder="setlist.fm username"
+                   name="user"
+                   class="flex-1 w-full py-2 px-3 bg-surface-raised rounded-l-md text-primary text-sm border border-border focus:border-accent focus:ring focus:ring-accent-soft focus:ring-opacity-50"
+                   type="text">
+            <button type="submit"
+                    class="px-3 py-2 bg-accent text-on-accent rounded-r-md hover:bg-accent-strong transition-colors text-sm border border-accent cursor-pointer">
+              Import
+            </button>
+          </form>
+        </div>
+
         {# Yamtrack #}
         <div class="bg-surface-input p-4 rounded-lg">
           <div class="flex items-center justify-between mb-3">
