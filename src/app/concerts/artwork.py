@@ -255,6 +255,32 @@ def find_poster(event):
     return bool(picture) and store_choice(event, picture)
 
 
+def repair_missing_files():
+    """Fix events whose poster file is gone; return how many were touched.
+
+    Posters live on disk next to the database. A container without a volume
+    for that directory loses them on every update while the database still
+    points at them. Eventim posters are downloaded again; the others go back
+    to the poster search.
+    """
+    repaired = 0
+    for event in ConcertEvent.objects.select_related("item").exclude(poster=""):
+        if (posters.poster_dir() / event.poster).is_file():
+            continue
+        repaired += 1
+        source = event.poster_source_url
+        filename = posters.download_poster(event.item, source) if source else ""
+        if filename:
+            set_poster(event, filename)
+            continue
+        event.poster = ""
+        event.poster_searched_at = None
+        event.save(update_fields=["poster", "poster_searched_at"])
+        event.item.image = settings.IMG_NONE
+        event.item.save(update_fields=["image"])
+    return repaired
+
+
 def events_without_poster(limit):
     """Return events with no provider poster that were never searched.
 

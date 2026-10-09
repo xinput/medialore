@@ -2,13 +2,17 @@
 
 import datetime
 import importlib
+import io
 from unittest.mock import MagicMock, patch
 from urllib.parse import quote
 
 from django.apps import apps as django_apps
+from django.conf import settings
 from django.contrib.auth import get_user_model
+from django.core.management import call_command
 from django.test import override_settings
 from django.urls import reverse
+from django.utils import timezone
 
 from app import tasks
 from app.concerts import artwork, posters
@@ -348,3 +352,47 @@ class TourTitleMigration(PosterTestCase):
         migration.tour_titles(django_apps, None)
         event.item.refresh_from_db()
         self.assertEqual(event.item.title, "My night out")
+
+
+class RepairMissingFiles(PosterTestCase):
+    """Posters whose file is gone are restored or searched again."""
+
+    def test_eventim_poster_downloaded_again(self):
+        """An Eventim poster comes back from its source URL."""
+        event = imported_event(poster="999.webp", poster_source_url=EVENTIM_POSTER)
+        with patch.object(
+            posters.requests, "get", return_value=response(jpeg_bytes())
+        ):
+            self.assertEqual(artwork.repair_missing_files(), 1)
+        event.refresh_from_db()
+        event.item.refresh_from_db()
+        self.assertEqual(event.poster, f"{event.item_id}.webp")
+        self.assertTrue((self.dir / event.poster).is_file())
+        self.assertRegex(event.item.image, r"\?v=\d+$")
+
+    def test_other_poster_goes_back_to_search(self):
+        """Without a source URL the event is searched again."""
+        event = imported_event(poster="999.webp", poster_searched_at=timezone.now())
+        self.assertEqual(artwork.repair_missing_files(), 1)
+        event.refresh_from_db()
+        self.assertEqual(event.poster, "")
+        self.assertIsNone(event.poster_searched_at)
+        self.assertEqual(event.item.image, settings.IMG_NONE)
+        self.assertEqual(artwork.events_without_poster(5), [event])
+
+    def test_existing_file_untouched(self):
+        """Posters on disk are left alone."""
+        event = imported_event(poster="5.webp")
+        (self.dir / "5.webp").write_bytes(b"x")
+        self.assertEqual(artwork.repair_missing_files(), 0)
+        event.refresh_from_db()
+        self.assertEqual(event.poster, "5.webp")
+
+    def test_command_repairs_and_searches(self):
+        """repair_concert_posters restores files and searches until done."""
+        imported_event(poster="999.webp")
+        out = io.StringIO()
+        with patch.object(artwork, "find_poster", return_value=False) as find:
+            call_command("repair_concert_posters", stdout=out)
+        find.assert_called_once()
+        self.assertIn("Missing poster files: 1", out.getvalue())

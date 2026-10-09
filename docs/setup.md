@@ -16,7 +16,7 @@ For the default SQLite setup, copy `docker-compose.yml` (included in this repo) 
 
 SQLite is enough for most personal installs. It stores the database in the local `db` directory created beside the Compose file.
 
-If you prefer PostgreSQL, copy `docker-compose.postgres.yml` instead.
+If you prefer PostgreSQL, copy `docker-compose.postgres.yml` instead. Keep its `./media:/almanac/db/media` volume: concert posters are stored there and are lost on every update without it.
 
 ## 2) Update the environment values
 

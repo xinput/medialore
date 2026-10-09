@@ -62,7 +62,13 @@ POSTER_SEARCH_BATCH = 40
 
 @shared_task(name="Find concert posters")
 def find_concert_posters():
-    """Search posters for concerts that came without one (setlist.fm imports)."""
+    """Search posters for concerts that came without one (setlist.fm imports).
+
+    Posters whose file went missing are restored or searched again first.
+    """
+    repaired = concert_artwork.repair_missing_files()
+    if repaired:
+        logger.warning("Concert posters: %s files were missing.", repaired)
     found = 0
     for event in concert_artwork.events_without_poster(POSTER_SEARCH_BATCH):
         try:
