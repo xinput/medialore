@@ -6,11 +6,10 @@ snapshot is the source for every page.
 """
 
 from django.conf import settings
-from django.utils import timezone
 
 from app.concerts import sync
 from app.concerts.posters import download_poster, poster_url
-from app.models import ConcertEvent, MediaTypes, Sources, Status
+from app.models import ConcertEvent, MediaTypes, Sources
 from app.providers import eventim, setlistfm
 
 SNAPSHOT_FIELDS = (
@@ -117,11 +116,3 @@ def save_snapshot(item, metadata, *, sync_festival=True):
         item.save(update_fields=["image"])
     return event
 
-
-def default_status(metadata):
-    """Planning for upcoming concerts, Completed for past ones."""
-    concert = metadata["concert"]
-    last_day = concert.get("end_date") or concert["date"]
-    if last_day >= timezone.localdate().isoformat():
-        return Status.PLANNING.value
-    return Status.COMPLETED.value

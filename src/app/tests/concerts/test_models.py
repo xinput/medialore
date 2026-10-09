@@ -5,6 +5,7 @@ from django.conf import settings
 from django.contrib.auth import get_user_model
 from django.test import TestCase
 from django.urls import reverse
+from django.utils import timezone
 
 from app.forms import ConcertForm
 from app.models import Concert, ConcertEvent, Item, MediaTypes, Sources, Status
@@ -106,3 +107,73 @@ class ConcertEventModel(TestCase):
             },
         )
         self.assertIn("/concert/", url)
+
+
+class ConcertFormTiming(TestCase):
+    """Status choices and date prefill follow the event."""
+
+    def setUp(self):
+        """Set up test data."""
+        self.user = get_user_model().objects.create_user(
+            username="t",
+            password="12345",  # noqa: S106
+        )
+
+    def test_past_event_prefills_dates_and_only_completed(self):
+        """Past: Completed only, start at the show, end 23:00 that day."""
+        form = ConcertForm(concert={"date": "2025-06-05", "time": "19:30"})
+        self.assertEqual(
+            [c[0] for c in form.fields["status"].choices], [Status.COMPLETED.value]
+        )
+        self.assertEqual(form.initial["status"], Status.COMPLETED.value)
+        tz = zoneinfo.ZoneInfo(settings.TIME_ZONE)
+        self.assertEqual(
+            form.initial["start_date"], datetime.datetime(2025, 6, 5, 19, 30, tzinfo=tz)
+        )
+        self.assertEqual(
+            form.initial["end_date"], datetime.datetime(2025, 6, 5, 23, 0, tzinfo=tz)
+        )
+        self.assertNotIn("progress", form.fields)
+
+    def test_past_festival_ends_on_last_day_default_time(self):
+        """Without a time the show starts at 20:00; end is the last day."""
+        form = ConcertForm(concert={"date": "2025-06-05", "end_date": "2025-06-07"})
+        self.assertEqual(form.initial["start_date"].hour, 20)
+        self.assertEqual(form.initial["end_date"].date(), datetime.date(2025, 6, 7))
+
+    def test_upcoming_event_only_planning_without_dates(self):
+        """Upcoming: Planning only, no dates."""
+        day = (timezone.localdate() + datetime.timedelta(days=30)).isoformat()
+        form = ConcertForm(concert={"date": day})
+        self.assertEqual(
+            [c[0] for c in form.fields["status"].choices], [Status.PLANNING.value]
+        )
+        self.assertNotIn("start_date", form.initial)
+
+    def test_existing_dropped_keeps_its_status(self):
+        """A concert answered "No" in "Did you go?" can still be edited."""
+        event = make_event(date=datetime.date(2025, 1, 1))
+        concert = Concert.objects.create(
+            item=event.item, user=self.user, status=Status.DROPPED.value
+        )
+        form = ConcertForm(instance=concert)
+        self.assertEqual(
+            [c[0] for c in form.fields["status"].choices],
+            [Status.COMPLETED.value, Status.DROPPED.value],
+        )
+
+    def test_save_rejects_planning_for_past_event(self):
+        """The POST is validated against the same choices."""
+        event = make_event(date=datetime.date(2025, 1, 1))
+        concert = Concert(item=event.item, user=self.user)
+        form = ConcertForm(
+            {
+                "status": Status.PLANNING.value,
+                "media_id": "1",
+                "source": "eventim",
+                "media_type": "concert",
+            },
+            instance=concert,
+        )
+        self.assertFalse(form.is_valid())
+        self.assertIn("status", form.errors)

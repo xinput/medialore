@@ -1,8 +1,11 @@
+import datetime
 import math
+import zoneinfo
 from datetime import timedelta
 
 from django import forms
 from django.conf import settings
+from django.utils import timezone
 
 from app import config
 from app.models import (
@@ -25,6 +28,7 @@ from app.models import (
     Sources,
     Status,
 )
+from app.models.concerts import DEFAULT_START
 from app.providers import services
 
 
@@ -379,19 +383,69 @@ class BoardgameForm(MediaForm):
 
 
 class ConcertForm(MediaForm):
-    """Form for concerts."""
+    """Form for concerts.
 
+    Upcoming events can only be planned and past events only attended
+    (Completed). Dates default to the event: start at its start time, end at
+    23:00 on its last day. Pass the event's metadata "concert" dict as
+    concert= when there is no tracked instance yet.
+    """
+
+    END_TIME = datetime.time(23, 0)
+    # Without a known event (should not happen) any event status is fine
     STATUSES = (Status.PLANNING, Status.COMPLETED, Status.DROPPED)
 
     class Meta(MediaForm.Meta):
         """Bind form to model."""
 
         model = Concert
+        fields = ["score", "status", "start_date", "end_date", "notes"]
 
-    def __init__(self, *args, **kwargs):
-        """Offer only the statuses that make sense for an event."""
+    def __init__(self, *args, concert=None, **kwargs):
+        """Limit statuses to the event's timing and prefill its dates."""
         super().__init__(*args, **kwargs)
         self.fields["status"].choices = [(s.value, s.label) for s in self.STATUSES]
+        event = None
+        if self.instance.item_id:
+            event = getattr(self.instance.item, "concert_event", None)
+        timing = _concert_timing(event, concert)
+        if timing is None:
+            return
+        start, end, upcoming = timing
+        allowed = [Status.PLANNING if upcoming else Status.COMPLETED]
+        current = self.instance.status if self.instance.pk else None
+        if current and current not in {s.value for s in allowed}:
+            allowed.append(Status(current))  # e.g. Dropped by "Did you go?"
+        self.fields["status"].choices = [(s.value, s.label) for s in allowed]
+        if not self.instance.pk:
+            self.initial["status"] = allowed[0].value
+        if not upcoming:
+            if not self.instance.start_date:
+                self.initial.setdefault("start_date", start)
+            if not self.instance.end_date:
+                self.initial.setdefault("end_date", end)
+
+
+def _concert_timing(event, concert):
+    """Return (start, end, upcoming) of an event or its metadata, or None."""
+    tz = zoneinfo.ZoneInfo(settings.TIME_ZONE)
+    if event is not None:
+        day, time, last_day = event.date, event.time, event.end_date
+    elif concert and concert.get("date"):
+        day = datetime.date.fromisoformat(concert["date"])
+        time = concert.get("time")
+        time = datetime.time.fromisoformat(time) if time else None
+        last_day = (
+            datetime.date.fromisoformat(concert["end_date"])
+            if concert.get("end_date")
+            else None
+        )
+    else:
+        return None
+    last_day = last_day or day
+    start = datetime.datetime.combine(day, time or DEFAULT_START, tzinfo=tz)
+    end = datetime.datetime.combine(last_day, ConcertForm.END_TIME, tzinfo=tz)
+    return start, end, last_day >= timezone.localdate()
 
 
 class TvForm(MediaForm):
