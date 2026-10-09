@@ -61,14 +61,17 @@ def _notify(event, changed):
     if not NOTIFY_FIELDS & set(changed):
         return
     time = event.time.strftime("%H:%M") if event.time else None
-    when = format_date_line(event.date, event.end_date, time)
-    text = f"{event.item.title}: now {when} at {event.venue_name}, {event.city}"
-    users = Concert.objects.filter(
+    concerts = Concert.objects.filter(
         item=event.item, status=Status.PLANNING.value
-    ).values_list("user_id", flat=True)
-    UserMessage.objects.bulk_create(
-        [UserMessage(user_id=user_id, message=text) for user_id in users]
-    )
+    ).select_related("user")
+    messages = []
+    for concert in concerts:
+        when = format_date_line(
+            event.date, event.end_date, time, concert.user.date_format
+        )
+        text = f"{event.item.title}: now {when} at {event.venue_name}, {event.city}"
+        messages.append(UserMessage(user=concert.user, message=text))
+    UserMessage.objects.bulk_create(messages)
 
 
 def _retry_poster(event):

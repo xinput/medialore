@@ -77,7 +77,7 @@ class RefreshEvent(TestCase):
         self.assertEqual(self.event.date, datetime.date(2027, 6, 5))
         messages = UserMessage.objects.filter(user=self.planner)
         self.assertEqual(messages.count(), 1)
-        self.assertIn("now Sat, 5 Jun 2027 · 20:00", messages.get().message)
+        self.assertIn("now Sat, 2027-06-05 · 20:00", messages.get().message)
         self.assertFalse(UserMessage.objects.filter(user=self.done).exists())
         self.assertEqual(
             Event.objects.get(item=self.event.item).datetime, self.event.starts_at()

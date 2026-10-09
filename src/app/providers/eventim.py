@@ -31,6 +31,8 @@ RESULTS_PER_PAGE = 20
 # so the query's own shows are on the first pages.
 MAX_API_PAGES = 2
 DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}")
+# Products stay openable and trackable for a month after a search.
+PRODUCT_CACHE_TIMEOUT = 60 * 60 * 24 * 30
 
 
 def handle_error(error):
@@ -138,6 +140,16 @@ def normalize(product):
 
     names = [a.get("name") for a in product.get("attractions") or []]
     names = [n for n in names if n] or [product.get("name") or ""]
+    title = product.get("name") or names[0]
+    festival = end_date is not None
+    # Festival products list the festival itself first ("Rock am Ring"), then
+    # acts. A multi-day run named after the act ("koRn - EURO TOUR") keeps it.
+    if (
+        festival
+        and len(names) > 1
+        and not norm_name(title).startswith(norm_name(names[0]))
+    ):
+        names = names[1:]
     image = product.get("imageUrl") or ""
 
     return {
@@ -145,7 +157,7 @@ def normalize(product):
         "source": Sources.EVENTIM.value,
         "media_type": MediaTypes.CONCERT.value,
         "source_url": link,
-        "title": product.get("name") or names[0],
+        "title": title,
         "image": image or settings.IMG_NONE,
         "max_progress": None,
         "synopsis": "",
@@ -164,13 +176,13 @@ def normalize(product):
             "lon": _parse_coord(geo.get("longitude", geo.get("lon", geo.get("lng")))),
             "setlistfm_venue_id": "",
             "artists": [
-                {"name": name, "mbid": "", "headliner": index == 0}
+                {"name": name, "mbid": "", "headliner": index == 0 and not festival}
                 for index, name in enumerate(names)
             ],
             "tour_name": "",
             "ticket_url": link,
             "poster_source_url": image,
-            "is_festival": end_date is not None,
+            "is_festival": festival,
             "info": "",
             "setlists": {},
         },
@@ -194,7 +206,11 @@ def _search_all(query):
             best[key] = metadata
     shows = sorted(best.values(), key=lambda m: m["concert"]["date"])
     for metadata in shows:
-        cache.set(_product_cache_key(metadata["media_id"]), metadata)
+        cache.set(
+            _product_cache_key(metadata["media_id"]),
+            metadata,
+            timeout=PRODUCT_CACHE_TIMEOUT,
+        )
     return shows
 
 
@@ -208,7 +224,11 @@ def search(query, page):
     else:
         # Keep the per-product entries alive for the detail page
         for metadata in shows:
-            cache.set(_product_cache_key(metadata["media_id"]), metadata)
+            cache.set(
+                _product_cache_key(metadata["media_id"]),
+                metadata,
+                timeout=PRODUCT_CACHE_TIMEOUT,
+            )
 
     start = (page - 1) * RESULTS_PER_PAGE
     results = [
@@ -250,3 +270,12 @@ def find_product(media_id, title):
         if str(raw.get("productId")) == str(media_id):
             return normalize(raw)
     return None
+
+
+def ensure_product(media_id, title):
+    """Cache a product again from its title when the search cache expired."""
+    if cache.get(_product_cache_key(media_id)) is not None:
+        return
+    metadata = find_product(media_id, title)
+    if metadata is not None:
+        cache.set(_product_cache_key(media_id), metadata, timeout=PRODUCT_CACHE_TIMEOUT)

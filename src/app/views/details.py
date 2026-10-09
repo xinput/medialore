@@ -11,11 +11,12 @@ from app import helpers, metadata_sync
 from app.concerts import display as concert_display
 from app.models import (
     BasicMedia,
+    ConcertEvent,
     MediaTypes,
     Sources,
     Status,
 )
-from app.providers import manual, services, tmdb, tvdb
+from app.providers import eventim, manual, services, tmdb, tvdb
 
 logger = logging.getLogger(__name__)
 
@@ -40,8 +41,19 @@ def _apply_title_language_preference(metadata, user):
 
 
 @require_GET
-def media_details(request, source, media_type, media_id, title):  # noqa: ARG001 title for URL
+def media_details(request, source, media_type, media_id, title):
     """Return the details page for a media item."""
+    if (
+        media_type == MediaTypes.CONCERT.value
+        and source == Sources.EVENTIM.value
+        and not ConcertEvent.objects.filter(
+            item__media_id=media_id,
+            item__source=source,
+            item__media_type=media_type,
+        ).exists()
+    ):
+        # Eventim has no lookup by id: refind an expired product by its title
+        eventim.ensure_product(media_id, title.replace("-", " "))
     media_metadata = services.get_media_metadata(media_type, media_id, source)
     _apply_title_language_preference(media_metadata, request.user)
 
@@ -83,7 +95,9 @@ def media_details(request, source, media_type, media_id, title):  # noqa: ARG001
 
     concert = None
     if media_type == MediaTypes.CONCERT.value:
-        concert = concert_display.detail_context(media_metadata)
+        concert = concert_display.detail_context(
+            media_metadata, request.user.date_format
+        )
         media_metadata["details"] = concert_display.details_card(media_metadata)
         if (
             current_instance is not None

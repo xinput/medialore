@@ -17,7 +17,7 @@
             {% if section.key == Status.IN_PROGRESS.value %}
               {{ section.count }} in progress
             {% elif section.key == Status.PLANNING.value %}
-              · {{ section.count }} planned
+              · {{ section.count|add:planned_concerts }} planned
             {% endif %}
           {% endfor %}
         </p>

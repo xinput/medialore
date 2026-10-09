@@ -136,7 +136,7 @@ class ConcertDetailPage(TestCase):
     def test_shows_date_venue_and_lineup(self):
         """Date with weekday, venue, city and the headliner first."""
         content = self.page(self.make()).content.decode()
-        self.assertIn("Wed, 31 Jul 2024", content)
+        self.assertIn("Wed, 2024-07-31", content)
         self.assertIn("Veltins-Arena", content)
         self.assertIn("Gelsenkirchen", content)
         self.assertLess(content.index("Rammstein</"), content.index("ABÉLARD</"))

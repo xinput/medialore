@@ -13,6 +13,7 @@ from app.concerts import display as concert_display
 from app.models import (
     SEASON_MEDIA_TYPES,
     BasicMedia,
+    Concert,
     MediaTypes,
     Status,
     UserMessage,
@@ -214,6 +215,10 @@ def home(request):
         "items_limit": items_limit,
         "now_playing": playing,
         "concerts_to_confirm": concert_display.concerts_to_confirm(request.user),
+        # Concerts live outside the Planning section but still count as planned
+        "planned_concerts": Concert.objects.filter(
+            user=request.user, status=Status.PLANNING.value
+        ).count(),
     }
     return render(request, "app/home.html", context)
 

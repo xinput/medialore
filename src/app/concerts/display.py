@@ -3,7 +3,7 @@
 import datetime
 
 from django.db.models import Q
-from django.utils import timezone
+from django.utils import formats, timezone
 from django.utils.timesince import timesince, timeuntil
 
 from app.models import Concert, Status
@@ -50,7 +50,7 @@ def _setlist_blocks(concert):
     return blocks
 
 
-def _festival_days(concert):
+def _festival_days(concert, date_format=None):
     """Group festival setlists by day, then stage; acts by song count."""
     days = {}
     for name, setlist in (concert.get("setlists") or {}).items():
@@ -76,24 +76,34 @@ def _festival_days(concert):
         grouped.append(
             {
                 "date": iso_day,
-                "label": datetime.date.fromisoformat(iso_day).strftime("%a, %-d %b %Y"),
+                "label": _day(datetime.date.fromisoformat(iso_day), date_format),
                 "stages": stages,
             }
         )
     return grouped
 
 
-def format_date_line(day, end_day=None, time=None):
-    """Return "Sat, 14 Nov 2026 · 19:00" (plus the end day for multi-day events)."""
-    line = day.strftime("%a, %-d %b %Y")
+DEFAULT_DATE_FORMAT = "j M Y"
+
+
+def _day(day, date_format):
+    return f"{day:%a}, {formats.date_format(day, date_format or DEFAULT_DATE_FORMAT)}"
+
+
+def format_date_line(day, end_day=None, time=None, date_format=None):
+    """Return "Sat, 14 Nov 2026 · 19:00" in the given Django date format.
+
+    The weekday is kept in front; multi-day events add the end day.
+    """
+    line = _day(day, date_format)
     if end_day:
-        line += f" \u2013 {end_day.strftime('%a, %-d %b %Y')}"
+        line += f" \u2013 {_day(end_day, date_format)}"
     if time:
         line += f" · {time}"
     return line
 
 
-def detail_context(metadata):
+def detail_context(metadata, date_format=None):
     """Return the template context for a concert's detail page."""
     concert = metadata["concert"]
     day = datetime.date.fromisoformat(concert["date"])
@@ -106,7 +116,10 @@ def detail_context(metadata):
     upcoming = last_day >= today
 
     date_line = format_date_line(
-        day, concert.get("end_date") and last_day, concert.get("time")
+        day,
+        concert.get("end_date") and last_day,
+        concert.get("time"),
+        date_format,
     )
 
     lat, lon = concert.get("lat"), concert.get("lon")
@@ -135,7 +148,9 @@ def detail_context(metadata):
         "upcoming": upcoming,
         "ticket_url": concert.get("ticket_url") if upcoming else "",
         "is_festival": bool(concert.get("is_festival")),
-        "festival_days": _festival_days(concert) if concert.get("is_festival") else [],
+        "festival_days": _festival_days(concert, date_format)
+        if concert.get("is_festival")
+        else [],
         "setlists": [] if concert.get("is_festival") else _setlist_blocks(concert),
         "eventim_listed": concert.get("eventim_listed", True),
     }
@@ -197,4 +212,9 @@ def upcoming_concerts(user, limit):
         .select_related("item__concert_event")
         .order_by("item__concert_event__date", "item__concert_event__time")
     )
-    return {"items": list(concerts[:limit]), "total": concerts.count()}
+    items = list(concerts[:limit])
+    for concert in items:
+        event = concert.item.concert_event
+        line = format_date_line(event.date, date_format=user.date_format)
+        concert.item.subtitle = f"{line} · {event.city}" if event.city else line
+    return {"items": items, "total": concerts.count()}

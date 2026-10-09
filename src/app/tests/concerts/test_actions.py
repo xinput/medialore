@@ -143,8 +143,8 @@ class ConcertActions(TestCase):
         self.event.save()
         response = self.detail()
         content = response.content.decode()
-        self.assertIn("Wed, 31 Jul 2024", content)
-        self.assertIn("Thu, 1 Aug 2024", content)
+        self.assertIn("Wed, 2024-07-31", content)
+        self.assertIn("Thu, 2024-08-01", content)
         self.assertIn("Orbit Stage", content)
         self.assertEqual(content.count("Not part of this event"), 3)
         days = response.context["concert"]["festival_days"]

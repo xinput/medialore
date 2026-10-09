@@ -165,7 +165,13 @@
                   <span class="shrink-0 tabular">{{ media.progressed_at|release_day }}</span>
                 </div>
               {% elif home_status != "recently_watched" %}
-                <div class="truncate text-xs text-muted">{{ media.item.media_type|media_type_readable }}</div>
+                <div class="truncate text-xs text-muted">
+                  {% if media.item.subtitle %}
+                    {{ media.item.subtitle }}
+                  {% else %}
+                    {{ media.item.media_type|media_type_readable }}
+                  {% endif %}
+                </div>
               {% endif %}
             </div>
             {% include "app/components/home_card_menu.html" %}

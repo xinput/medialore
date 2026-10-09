@@ -288,7 +288,7 @@
                 </div>
               {% endif %}
 
-              {% if media_type != MediaTypes.MOVIE.value %}
+              {% if media_type != MediaTypes.MOVIE.value and media_type != MediaTypes.CONCERT.value %}
                 <div class="flex @max-[210px]:flex-col justify-between text-sm">
                   <span class="text-muted">Progress:</span>
                   <span class="text-secondary">
@@ -349,7 +349,7 @@
                     <div class="space-y-2">
                       <div class="text-xs text-muted">Status: {{ user_media.status|media_status_readable }}</div>
 
-                      {% if media.media_type != MediaTypes.MOVIE.value %}
+                      {% if media.media_type != MediaTypes.MOVIE.value and media.media_type != MediaTypes.CONCERT.value %}
                         <div class="text-xs text-muted">
                           Progress: {{ user_media.formatted_progress }}
                           {% if media.media_type != MediaTypes.GAME.value %}

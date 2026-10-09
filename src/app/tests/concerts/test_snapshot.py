@@ -143,7 +143,9 @@ class SnapshotTests(TestCase):
                 "title": "x",
             },
         )
-        self.assertEqual(self.client.get(url).status_code, 404)
+        with patch.object(eventim, "find_product", return_value=None) as find:
+            self.assertEqual(self.client.get(url).status_code, 404)
+        find.assert_called_once_with("99999999", "x")
 
     def test_track_setlistfm_keeps_setlists(self):
         """setlist.fm tracks keep their setlists and have no poster."""
