@@ -144,10 +144,31 @@ def concert_title(artist, tour, venue):
     return f"{artist} - {tour}" if tour else f"{artist} @ {venue}"
 
 
+def headliner_rank(name, tour, songs):
+    """Return a sort key; the highest key is the headliner.
+
+    setlist.fm has no running order. Support acts rarely have a tour of their
+    own on setlist.fm, while the headliner's tour is often named after it.
+    The longest setlist only decides between acts that look alike, because
+    support setlists are sometimes entered more completely than the
+    headliner's. (Setlist info is no help: headliner notes list the support.)
+    """
+    named_in_tour = bool(tour) and f" {norm_name(name)} " in f" {norm_name(tour)} "
+    return (named_in_tour, bool(tour), songs)
+
+
+def _raw_rank(raw):
+    return headliner_rank(
+        raw["artist"]["name"],
+        (raw.get("tour") or {}).get("name") or "",
+        _song_count(raw),
+    )
+
+
 def metadata_from_setlists(raws):
     """Build concert metadata from the setlists of one venue and date."""
-    # The act with the most songs headlines; ties keep the API order.
-    ordered = sorted(raws, key=_song_count, reverse=True)
+    # Ties keep the API order (sorted() is stable).
+    ordered = sorted(raws, key=_raw_rank, reverse=True)
     headliner = ordered[0]
     venue = headliner["venue"]
     city = venue.get("city") or {}

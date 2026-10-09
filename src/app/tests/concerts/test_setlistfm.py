@@ -87,6 +87,27 @@ class SetlistfmProvider(TestCase):
         ]
         self.assertGreater(len(pages), 1)
 
+    def test_headliner_is_the_act_with_a_tour(self):
+        """A longer support setlist without a tour does not headline."""
+        bill = fixture("event_gelsenkirchen")["setlist"]
+        headliner, support = bill[0], dict(bill[1])
+        support["sets"] = {"set": [{"song": [{"name": f"S{i}"} for i in range(40)]}]}
+        support["tour"] = None
+        data = setlistfm.metadata_from_setlists([support, headliner])
+        self.assertEqual(data["title"], "Rammstein - Stadium Tour")
+        self.assertEqual(data["concert"]["artists"][0]["name"], "Rammstein")
+        self.assertTrue(data["concert"]["artists"][0]["headliner"])
+
+    def test_headliner_rank(self):
+        """Named in the tour beats having a tour beats song count."""
+        rank = setlistfm.headliner_rank
+        self.assertGreater(
+            rank("Paleface Swiss", "Paleface Swiss Europe 2026", 12),
+            rank("Static Dress", "Europe 2026", 20),
+        )
+        self.assertGreater(rank("Paleface Swiss", "Cursed Tour", 12), rank("X", "", 20))
+        self.assertGreater(rank("A", "", 20), rank("B", "", 10))
+
     def test_event_full_bill(self):
         """Venue and date give every act of the show."""
         data = setlistfm.event("4bd78fbe_2024-07-31")

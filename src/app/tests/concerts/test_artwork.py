@@ -98,9 +98,7 @@ class Candidates(PosterTestCase):
             ],
         )
         self.assertEqual([c["title"][:9] for c in candidates], ["BABYMETAL"])
-        self.assertEqual(
-            candidates[0]["image_url"], DEGOOG + PROXY.format(name="ok")
-        )
+        self.assertEqual(candidates[0]["image_url"], DEGOOG + PROXY.format(name="ok"))
         self.assertEqual(
             candidates[0]["thumbnail"], DEGOOG + PROXY.format(name="ok-thumb")
         )
@@ -317,9 +315,7 @@ class PosterPicker(PosterTestCase):
     def test_pick_stores_allowed_url(self):
         """A picked candidate is downloaded and becomes the poster."""
         url = reverse("concert_poster_pick", args=[self.event.item_id])
-        with patch.object(
-            posters.requests, "get", return_value=response(jpeg_bytes())
-        ):
+        with patch.object(posters.requests, "get", return_value=response(jpeg_bytes())):
             self.client.post(url, {"url": DEEZER_PIC})
         self.event.refresh_from_db()
         self.assertEqual(self.event.poster, f"{self.event.item_id}.webp")
@@ -360,9 +356,7 @@ class RepairMissingFiles(PosterTestCase):
     def test_eventim_poster_downloaded_again(self):
         """An Eventim poster comes back from its source URL."""
         event = imported_event(poster="999.webp", poster_source_url=EVENTIM_POSTER)
-        with patch.object(
-            posters.requests, "get", return_value=response(jpeg_bytes())
-        ):
+        with patch.object(posters.requests, "get", return_value=response(jpeg_bytes())):
             self.assertEqual(artwork.repair_missing_files(), 1)
         event.refresh_from_db()
         event.item.refresh_from_db()
@@ -396,3 +390,38 @@ class RepairMissingFiles(PosterTestCase):
             call_command("repair_concert_posters", stdout=out)
         find.assert_called_once()
         self.assertIn("Missing poster files: 1", out.getvalue())
+
+
+class HeadlinerMigration(PosterTestCase):
+    """Migration 0070 re-picks setlist.fm headliners."""
+
+    def test_tour_act_becomes_headliner(self):
+        """The act with a tour headlines; the provider title follows."""
+        migration = importlib.import_module("app.migrations.0070_setlistfm_headliners")
+        event = imported_event(
+            venue_name="Turbinenhalle",
+            tour_name="",
+            artists=[
+                {"name": "Static Dress", "headliner": True},
+                {"name": "Paleface Swiss", "headliner": False},
+            ],
+            setlists={
+                "Static Dress": {"tour": "", "sets": [{"songs": [{}] * 14}]},
+                "Paleface Swiss": {
+                    "tour": "European Tour 2026",
+                    "sets": [{"songs": [{}] * 11}],
+                },
+            },
+        )
+        event.item.source = Sources.SETLISTFM.value
+        event.item.title = "Static Dress @ Turbinenhalle"
+        event.item.save()
+        migration.fix_headliners(django_apps, None)
+        event.refresh_from_db()
+        event.item.refresh_from_db()
+        self.assertEqual(
+            event.artists[0], {"name": "Paleface Swiss", "headliner": True}
+        )
+        self.assertFalse(event.artists[1]["headliner"])
+        self.assertEqual(event.tour_name, "European Tour 2026")
+        self.assertEqual(event.item.title, "Paleface Swiss - European Tour 2026")
