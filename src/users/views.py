@@ -19,6 +19,7 @@ import app
 from app.concerts import geo
 from app.models import Item, MediaTypes
 from app.providers import tmdb
+from app.views import dashboard
 from events.models import PushSubscription
 from events.notifications import send_push_to_user
 from events.vapid import get_vapid_keys
@@ -350,6 +351,12 @@ def preferences(request):
                 "title_language_choices": TitleLanguageChoices.choices,
                 "instance_title_language_name": get_instance_title_language_name(),
                 "watch_provider_choices": watch_provider_regions,
+                "home_section_choices_json": json.dumps(
+                    [
+                        {"key": key, "label": label}
+                        for key, label in dashboard.home_section_choices(request.user)
+                    ]
+                ),
             },
         )
 
@@ -394,6 +401,11 @@ def preferences(request):
         request.user.watch_provider_region = "UNSET"
 
     _update_concert_area(request)
+    order = request.POST.getlist("home_section_order")
+    if order:
+        request.user.home_section_order = [
+            key for key in dict.fromkeys(order) if key in dashboard.HOME_SECTION_ORDER
+        ]
 
     # Update user preferences for each media type
     for media_type in media_types:

@@ -428,6 +428,10 @@ class User(AbstractUser):
     concert_home_lon = models.FloatField(null=True, blank=True)
     concert_radius_km = models.PositiveIntegerField(default=150)
 
+    # Home section keys in the user's order; unknown or missing keys fall
+    # back to the default order (see app.views.dashboard.HOME_SECTION_ORDER)
+    home_section_order = models.JSONField(default=list, blank=True)
+
     # Calendar preferences
     calendar_layout = models.CharField(
         max_length=20,

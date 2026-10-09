@@ -47,6 +47,31 @@ HOME_STATUS_EXCLUDED_MEDIA_TYPES = DASHBOARD_EXCLUDED_MEDIA_TYPES | {
 UPCOMING_CONCERTS_KEY = "upcoming_concerts"
 
 
+# Default order of the home sections; users can change it in Preferences
+HOME_SECTION_ORDER = (
+    Status.IN_PROGRESS.value,
+    UPCOMING_CONCERTS_KEY,
+    RECENTLY_WATCHED_KEY,
+    Status.PLANNING.value,
+)
+
+
+def home_section_order(user):
+    """Return every home section key in the user's order.
+
+    Saved keys come first; sections the user never placed (new ones, or
+    sections added after the order was saved) follow in the default order.
+    """
+    saved = [key for key in user.home_section_order or [] if key in HOME_SECTION_ORDER]
+    saved = list(dict.fromkeys(saved))
+    return saved + [key for key in HOME_SECTION_ORDER if key not in saved]
+
+
+def home_section_choices(user):
+    """Return [(key, label)] of the home sections in the user's order."""
+    return [(key, SECTION_DISPLAY[key]["label"]) for key in home_section_order(user)]
+
+
 SECTION_DISPLAY = {
     Status.IN_PROGRESS.value: {
         "label": "Continue",
@@ -170,9 +195,7 @@ def home(request):
         items_limit=items_limit,
         excluded_media_types=DASHBOARD_EXCLUDED_MEDIA_TYPES,
     )
-    # Continue, then Recently watched, then Planning
-    home_sections.insert(
-        1,
+    home_sections.append(
         {
             "key": RECENTLY_WATCHED_KEY,
             "id": slugify(RECENTLY_WATCHED_KEY),
@@ -192,9 +215,7 @@ def home(request):
 
     concerts = concert_display.upcoming_concerts(request.user, items_limit)
     if concerts["total"]:
-        # After Continue, before Recently watched and Planning
-        home_sections.insert(
-            1,
+        home_sections.append(
             {
                 "key": UPCOMING_CONCERTS_KEY,
                 "id": slugify(UPCOMING_CONCERTS_KEY),
@@ -208,8 +229,14 @@ def home(request):
             },
         )
 
+    order = home_section_order(request.user)
+    home_sections.sort(key=lambda section: order.index(section["key"]))
+
+    counts = {section["key"]: section["count"] for section in home_sections}
     context = {
         "home_sections": home_sections,
+        "in_progress_count": counts.get(Status.IN_PROGRESS.value, 0),
+        "planning_count": counts.get(Status.PLANNING.value, 0),
         "current_sort": sort_by,
         "sort_choices": HomeSortChoices.choices,
         "items_limit": items_limit,

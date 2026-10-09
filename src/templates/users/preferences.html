@@ -305,6 +305,42 @@
         </div>
       </div>
 
+      {# Home section order #}
+      <div class="mb-5" id="home-sections">
+        <div class="p-3 bg-surface-input rounded-md"
+             x-data='{ sections: {{ home_section_choices_json }} }'>
+          <div class="flex items-center text-secondary mb-1">
+            {% include "app/icons/four-square.svg" with classes="w-5 h-5 mr-2" %}
+            <span class="text-sm font-medium">Home sections</span>
+          </div>
+          <p class="text-xs text-muted ml-7 mb-3">Order of the sections on the home page.</p>
+          <ol class="ml-7 space-y-2">
+            <template x-for="(section, index) in sections" :key="section.key">
+              <li class="flex items-center justify-between gap-3 rounded-md border border-border px-3 py-2">
+                <input type="hidden" name="home_section_order" :value="section.key">
+                <span class="text-sm text-primary" x-text="section.label"></span>
+                <span class="flex gap-1">
+                  <button type="button"
+                          class="chip h-8 w-8 justify-center px-0 disabled:opacity-40"
+                          :disabled="index === 0"
+                          :aria-label="'Move ' + section.label + ' up'"
+                          @click="sections.splice(index - 1, 0, sections.splice(index, 1)[0])">
+                    {% include "app/icons/chevron-up.svg" with classes="w-4 h-4" %}
+                  </button>
+                  <button type="button"
+                          class="chip h-8 w-8 justify-center px-0 disabled:opacity-40"
+                          :disabled="index === sections.length - 1"
+                          :aria-label="'Move ' + section.label + ' down'"
+                          @click="sections.splice(index + 1, 0, sections.splice(index, 1)[0])">
+                    {% include "app/icons/chevron-down.svg" with classes="w-4 h-4" %}
+                  </button>
+                </span>
+              </li>
+            </template>
+          </ol>
+        </div>
+      </div>
+
       {# Concert search area #}
       <div class="mb-5" id="concert-area">
         <div class="flex flex-col @lg:flex-row @lg:items-center @lg:justify-between gap-3 p-3 bg-surface-input rounded-md">

@@ -13,13 +13,7 @@
         <div class="eyebrow">{% now "l, j F" %}</div>
         <h1 class="page-title">Welcome back, {{ user.username }}</h1>
         <p class="mt-1 text-sm text-muted tabular">
-          {% for section in home_sections %}
-            {% if section.key == Status.IN_PROGRESS.value %}
-              {{ section.count }} in progress
-            {% elif section.key == Status.PLANNING.value %}
-              · {{ section.count|add:planned_concerts }} planned
-            {% endif %}
-          {% endfor %}
+          {{ in_progress_count }} in progress · {{ planning_count|add:planned_concerts }} planned
         </p>
       </div>
       <div class="no-scrollbar -mx-4 overflow-x-auto px-4 sm:mx-0 sm:px-0 lg:shrink-0">
