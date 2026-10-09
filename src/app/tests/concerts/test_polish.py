@@ -158,3 +158,17 @@ class FestivalLineup(TestCase):
         raw = self.festival(attractions=[{"name": "Rock am Ring"}])
         artists = eventim.normalize(raw)["concert"]["artists"]
         self.assertEqual([a["name"] for a in artists], ["Rock am Ring"])
+
+
+class AttendanceCardFormat(TestCase):
+    """The "Did you go?" card uses the user's date format too."""
+
+    def test_card_date_format(self):
+        """Past Planning concert date follows the user's format."""
+        user = get_user_model().objects.create_user(
+            username="a", password="x", date_format="d/m/Y"
+        )  # noqa: S106
+        self.client.force_login(user)
+        event = make_event(date=datetime.date(2024, 7, 31))
+        Concert.objects.create(item=event.item, user=user, status=Status.PLANNING.value)
+        self.assertContains(self.client.get(reverse("home")), "Wed, 31/07/2024")

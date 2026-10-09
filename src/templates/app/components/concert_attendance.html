@@ -7,7 +7,7 @@
       <li class="flex flex-wrap items-center justify-between gap-3">
         <a href="{{ concert.item|media_url }}" class="min-w-0 hover:text-accent">
           <span class="block truncate font-semibold text-primary">{{ concert.item.title }}</span>
-          <span class="block text-xs text-muted">{{ concert.item.concert_event.date|date:"D j M Y" }} · {{ concert.item.concert_event.city }}</span>
+          <span class="block text-xs text-muted">{{ concert.item.concert_event.date|date:"D" }}, {{ concert.item.concert_event.date|date:user.date_format }} · {{ concert.item.concert_event.city }}</span>
         </a>
         <form method="post"
               action="{% url 'concert_attendance' concert.id %}?next={{ request.get_full_path|urlencode }}"
