@@ -8,6 +8,7 @@ from django.urls import reverse
 from django.views.decorators.http import require_GET
 
 from app import config, helpers
+from app.concerts import geo
 from app.concerts import search as concert_search
 from app.models import (
     BasicMedia,
@@ -257,12 +258,15 @@ def _concert_search(request, query, layout, search_types):
     except ValueError:
         year = None
     city = request.GET.get("city", "").strip() or None
+    home_area = geo.user_area(request.user)
+    nearby = home_area is not None and request.GET.get("nearby") != "0"
     sections = concert_search.concert_search(
         query,
         _page_param(request, "page_upcoming"),
         _page_param(request, "page_past"),
         year=year,
         city=city,
+        area=home_area if nearby else None,
     )
     for section in sections.values():
         if section["results"]:
@@ -281,5 +285,7 @@ def _concert_search(request, query, layout, search_types):
         "search_types": search_types,
         "year": year or "",
         "city": city or "",
+        "home_area": home_area,
+        "nearby": nearby,
     }
     return render(request, "app/search.html", context)

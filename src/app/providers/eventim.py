@@ -14,6 +14,7 @@ from django.conf import settings
 from django.core.cache import cache
 
 from app import helpers
+from app.concerts import geo
 from app.concerts.text import (
     is_addon_product,
     is_seating_product,
@@ -214,8 +215,11 @@ def _search_all(query):
     return shows
 
 
-def search(query, page):
-    """Search Eventim for upcoming shows of an act or festival."""
+def search(query, page, area=None):
+    """Search Eventim for upcoming shows of an act or festival.
+
+    area (lat, lon, radius_km) keeps only shows near the user's home.
+    """
     cache_key = f"search_{Sources.EVENTIM.value}_{MediaTypes.CONCERT.value}_{query}"
     shows = cache.get(cache_key)
     if shows is None:
@@ -230,6 +234,14 @@ def search(query, page):
                 timeout=PRODUCT_CACHE_TIMEOUT,
             )
 
+    nearby = [
+        m
+        for m in shows
+        if geo.is_near(area, m["concert"].get("lat"), m["concert"].get("lon"))
+    ]
+    hidden = len(shows) - len(nearby)
+    shows = nearby
+
     start = (page - 1) * RESULTS_PER_PAGE
     results = [
         {
@@ -243,7 +255,8 @@ def search(query, page):
         }
         for m in shows[start : start + RESULTS_PER_PAGE]
     ]
-    return helpers.format_search_response(page, RESULTS_PER_PAGE, len(shows), results)
+    data = helpers.format_search_response(page, RESULTS_PER_PAGE, len(shows), results)
+    return {**data, "hidden": hidden}
 
 
 def product(media_id):

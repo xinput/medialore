@@ -63,6 +63,19 @@ class EventimSearch(TestCase):
             self.assertNotIn("Tribute", title)
             self.assertNotIn(" by ", title)
 
+    def test_search_area_keeps_nearby_shows(self):
+        """Shows outside the home radius are hidden and counted."""
+        essen = (51.4556, 7.0116, 150)
+        with patch.object(services, "api_request", return_value=fixture("korn")):
+            everywhere = eventim.search("Korn", 1)
+            near = eventim.search("Korn", 1, area=essen)
+        cities = {r["city"] for r in near["results"]}
+        self.assertEqual(cities, {"Köln"})
+        self.assertEqual(
+            near["hidden"], len(everywhere["results"]) - len(near["results"])
+        )
+        self.assertEqual(everywhere["hidden"], 0)
+
     def test_search_dedupes_same_show(self):
         """Search dedupes same show."""
         results = self.search("korn", "Korn")["results"]

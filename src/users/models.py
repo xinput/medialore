@@ -422,6 +422,12 @@ class User(AbstractUser):
         help_text="Region to show watch providers for",
     )
 
+    # Concert search is limited to this area unless the user turns it off
+    concert_home = models.CharField(max_length=200, blank=True, default="")
+    concert_home_lat = models.FloatField(null=True, blank=True)
+    concert_home_lon = models.FloatField(null=True, blank=True)
+    concert_radius_km = models.PositiveIntegerField(default=150)
+
     # Calendar preferences
     calendar_layout = models.CharField(
         max_length=20,

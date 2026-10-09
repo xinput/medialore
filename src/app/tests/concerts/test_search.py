@@ -64,7 +64,20 @@ class ConcertSearchTests(TestCase):
         self.assertEqual(data["upcoming"]["results"], UPCOMING)
         self.assertEqual(data["past"]["results"], PAST)
         self.assertIsNone(data["upcoming"]["error"])
-        past.assert_called_once_with("Korn", 2, year=2024, city="Berlin")
+        past.assert_called_once_with("Korn", 2, year=2024, city="Berlin", area=None)
+
+    def test_area_passed_to_both_unless_city_typed(self):
+        """The home area limits both sections; a typed city replaces it for past."""
+        area = (51.45, 7.01, 150)
+        with (
+            patch.object(eventim, "search", return_value=page(UPCOMING)) as up,
+            patch.object(setlistfm, "search", return_value=page(PAST)) as past,
+        ):
+            concert_search.concert_search("Korn", 1, 1, area=area)
+            concert_search.concert_search("Korn", 1, 1, city="Berlin", area=area)
+        self.assertEqual(up.call_args_list[0].kwargs["area"], area)
+        self.assertEqual(past.call_args_list[0].kwargs["area"], area)
+        self.assertIsNone(past.call_args_list[1].kwargs["area"])
 
     def test_one_provider_down(self):
         """A failing provider leaves the other section intact."""

@@ -16,6 +16,7 @@ from django.views.decorators.http import require_GET, require_http_methods, requ
 from django_celery_beat.models import PeriodicTask
 
 import app
+from app.concerts import geo
 from app.models import Item, MediaTypes
 from app.providers import tmdb
 from events.models import PushSubscription
@@ -293,6 +294,34 @@ def get_instance_title_language_name():
         return settings.TMDB_LANG
 
 
+MIN_RADIUS_KM = 10
+MAX_RADIUS_KM = 2000
+
+
+def _update_concert_area(request):
+    """Store the concert search area; geocode the home city when it changed."""
+    user = request.user
+    try:
+        radius = int(request.POST.get("concert_radius_km", user.concert_radius_km))
+    except ValueError:
+        radius = user.concert_radius_km
+    user.concert_radius_km = min(max(radius, MIN_RADIUS_KM), MAX_RADIUS_KM)
+
+    home = request.POST.get("concert_home", user.concert_home).strip()
+    if not home:
+        user.concert_home = ""
+        user.concert_home_lat = user.concert_home_lon = None
+        return
+    if home == user.concert_home and user.concert_home_lat is not None:
+        return
+    found = geo.geocode(home)
+    if found is None:
+        messages.error(request, f'Could not find "{home}". Search area unchanged.')
+        return
+    user.concert_home = home
+    user.concert_home_lat, user.concert_home_lon, _ = found
+
+
 @require_http_methods(["GET", "POST"])
 def preferences(request):
     """Render the preferences settings page."""
@@ -363,6 +392,8 @@ def preferences(request):
         request.user.watch_provider_region = provider_region
     else:
         request.user.watch_provider_region = "UNSET"
+
+    _update_concert_area(request)
 
     # Update user preferences for each media type
     for media_type in media_types:

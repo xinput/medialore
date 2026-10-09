@@ -32,6 +32,7 @@ def _section(run, source):
             "total_pages": 0,
             "total_results": 0,
             "results": [],
+            "hidden": 0,
             "error": f"{Sources(source).label} is unavailable right now.",
         }
     for result in data["results"]:
@@ -39,17 +40,26 @@ def _section(run, source):
     return {**data, "error": None}
 
 
-def concert_search(query, page_upcoming, page_past, year=None, city=None):
-    """Return {"upcoming": section, "past": section} for the query."""
+def concert_search(
+    query, page_upcoming, page_past, year=None, city=None, area=None
+):
+    """Return {"upcoming": section, "past": section} for the query.
+
+    area (lat, lon, radius_km) limits both sections to the user's home area;
+    a city typed for past shows replaces it there.
+    """
+    past_area = None if city else area
     with ThreadPoolExecutor(max_workers=2) as pool:
         upcoming = pool.submit(
             _section,
-            lambda: eventim.search(query, page_upcoming),
+            lambda: eventim.search(query, page_upcoming, area=area),
             Sources.EVENTIM.value,
         )
         past = pool.submit(
             _section,
-            lambda: setlistfm.search(query, page_past, year=year, city=city),
+            lambda: setlistfm.search(
+                query, page_past, year=year, city=city, area=past_area
+            ),
             Sources.SETLISTFM.value,
         )
         return {"upcoming": upcoming.result(), "past": past.result()}

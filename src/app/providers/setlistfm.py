@@ -16,6 +16,7 @@ from django.conf import settings
 from django.core.cache import cache
 
 from app import helpers
+from app.concerts import geo
 from app.concerts.text import norm_name
 from app.models import MediaTypes, Sources
 from app.providers import services
@@ -28,6 +29,8 @@ ARTIST_CACHE_TIMEOUT = 60 * 60 * 24 * 7
 EVENT_CACHE_TIMEOUT = 60 * 60 * 6
 # A festival day of a big festival rarely has more than 100 setlists.
 MAX_DAY_PAGES = 5
+# Setlists read for a search limited to the user's area (100 shows)
+AREA_PAGES = 5
 STAGE_RE = re.compile(r"\b(stage|bühne|buhne|tent|zelt)\b", re.IGNORECASE)
 
 
@@ -198,47 +201,85 @@ def metadata_from_setlists(raws):
     }
 
 
-def search(query, page, year=None, city=None):
-    """Search past concerts of an act, one result per venue and date."""
+def _setlist_page(artist, page, year, city):
+    """Return (setlists, total) of one API page for an artist."""
+    params = {"artistMbid": artist["mbid"], "p": page}
+    if year:
+        params["year"] = year
+    if city:
+        params["cityName"] = city
+    response = _get("/search/setlists", params)
+    return response.get("setlist") or [], response.get("total") or 0
+
+
+def _search_result(raw_group):
+    metadata = metadata_from_setlists(raw_group)
+    concert = metadata["concert"]
+    return {
+        "media_id": metadata["media_id"],
+        "source": metadata["source"],
+        "media_type": metadata["media_type"],
+        "title": metadata["title"],
+        "image": metadata["image"],
+        "date": concert["date"],
+        "city": concert["city"],
+        "lat": concert["lat"],
+        "lon": concert["lon"],
+    }
+
+
+def _grouped_results(raws):
+    groups = {}
+    for raw in raws:
+        groups.setdefault(_media_id(raw), []).append(raw)
+    return [_search_result(group) for group in groups.values()]
+
+
+def _search_near(artist, page, year, city, area):
+    """Search the first API pages and keep the shows inside the area.
+
+    setlist.fm cannot filter by distance, so up to AREA_PAGES pages are read
+    and paginated here.
+    """
+    raws = []
+    for api_page in range(1, AREA_PAGES + 1):
+        page_raws, total = _setlist_page(artist, api_page, year, city)
+        raws.extend(page_raws)
+        if api_page * RESULTS_PER_PAGE >= total:
+            break
+    results = _grouped_results(raws)
+    nearby = [r for r in results if geo.is_near(area, r["lat"], r["lon"])]
+    start = (page - 1) * RESULTS_PER_PAGE
+    data = helpers.format_search_response(
+        page, RESULTS_PER_PAGE, len(nearby), nearby[start : start + RESULTS_PER_PAGE]
+    )
+    return {**data, "hidden": len(results) - len(nearby)}
+
+
+def search(query, page, year=None, city=None, area=None):
+    """Search past concerts of an act, one result per venue and date.
+
+    area (lat, lon, radius_km) keeps only shows near the user's home.
+    """
     cache_key = (
         f"search_{Sources.SETLISTFM.value}_{MediaTypes.CONCERT.value}"
-        f"_{query}_{page}_{year}_{city}"
+        f"_{query}_{page}_{year}_{city}_{area}"
     )
     data = cache.get(cache_key)
     if data is not None:
         return data
 
     artist = resolve_artist(query)
-    raws = []
-    total = 0
-    if artist:
-        params = {"artistMbid": artist["mbid"], "p": page}
-        if year:
-            params["year"] = year
-        if city:
-            params["cityName"] = city
-        response = _get("/search/setlists", params)
-        raws = response.get("setlist") or []
-        total = response.get("total") or 0
-
-    groups = {}
-    for raw in raws:
-        groups.setdefault(_media_id(raw), []).append(raw)
-    results = []
-    for raw_group in groups.values():
-        metadata = metadata_from_setlists(raw_group)
-        results.append(
-            {
-                "media_id": metadata["media_id"],
-                "source": metadata["source"],
-                "media_type": metadata["media_type"],
-                "title": metadata["title"],
-                "image": metadata["image"],
-                "date": metadata["concert"]["date"],
-                "city": metadata["concert"]["city"],
-            }
+    if not artist:
+        data = {**helpers.format_search_response(page, RESULTS_PER_PAGE, 0, [])}
+    elif area:
+        data = _search_near(artist, page, year, city, area)
+    else:
+        raws, total = _setlist_page(artist, page, year, city)
+        data = helpers.format_search_response(
+            page, RESULTS_PER_PAGE, total, _grouped_results(raws)
         )
-    data = helpers.format_search_response(page, RESULTS_PER_PAGE, total, results)
+    data.setdefault("hidden", 0)
     cache.set(cache_key, data)
     return data
 

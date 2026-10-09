@@ -481,6 +481,9 @@
   .-mt-1 {
     margin-top: calc(var(--spacing) * -1);
   }
+  .-mt-2 {
+    margin-top: calc(var(--spacing) * -2);
+  }
   .-mt-\[3px\] {
     margin-top: calc(3px * -1);
   }
@@ -516,6 +519,9 @@
   }
   .mt-auto {
     margin-top: auto;
+  }
+  .-mr-1 {
+    margin-right: calc(var(--spacing) * -1);
   }
   .-mr-1\.5 {
     margin-right: calc(var(--spacing) * -1.5);
@@ -3309,6 +3315,11 @@
   .\@max-\[210px\]\:flex-col {
     @container (width < 210px) {
       flex-direction: column;
+    }
+  }
+  .\@lg\:w-48 {
+    @container (width >= 32rem) {
+      width: calc(var(--spacing) * 48);
     }
   }
   .\@lg\:w-auto {

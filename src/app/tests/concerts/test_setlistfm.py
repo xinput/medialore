@@ -73,6 +73,20 @@ class SetlistfmProvider(TestCase):
         self.assertEqual(first["city"], "Gelsenkirchen")
         self.assertEqual(first["source"], "setlistfm")
 
+    def test_search_area_reads_more_pages_and_filters(self):
+        """With an area, several pages are read and far shows are hidden."""
+        gelsenkirchen = (51.5547, 7.0678, 50)
+        data = setlistfm.search("Rammstein", 1, area=gelsenkirchen)
+        self.assertTrue(data["results"])
+        self.assertEqual({r["city"] for r in data["results"]}, {"Gelsenkirchen"})
+        self.assertGreater(data["hidden"], 0)
+        pages = [
+            c.kwargs["params"]["p"]
+            for c in self.api.call_args_list
+            if "artistMbid" in c.kwargs["params"]
+        ]
+        self.assertGreater(len(pages), 1)
+
     def test_event_full_bill(self):
         """Venue and date give every act of the show."""
         data = setlistfm.event("4bd78fbe_2024-07-31")
