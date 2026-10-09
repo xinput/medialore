@@ -166,8 +166,10 @@ class AttendanceCardFormat(TestCase):
     def test_card_date_format(self):
         """Past Planning concert date follows the user's format."""
         user = get_user_model().objects.create_user(
-            username="a", password="x", date_format="d/m/Y"
-        )  # noqa: S106
+            username="a",
+            password="x",  # noqa: S106
+            date_format="d/m/Y",
+        )
         self.client.force_login(user)
         event = make_event(date=datetime.date(2024, 7, 31))
         Concert.objects.create(item=event.item, user=user, status=Status.PLANNING.value)
