@@ -7,9 +7,11 @@ venue or city. Otherwise the act's Deezer artist picture is used. The
 detail page offers every candidate to pick from by hand.
 """
 
+import base64
+import binascii
 import logging
 import re
-from urllib.parse import urljoin
+from urllib.parse import parse_qs, urljoin, urlsplit
 
 import requests
 from django.conf import settings
@@ -119,6 +121,49 @@ def _degoog_images(query):
         return []
 
 
+def _proxied_url(proxy_url):
+    """Return the original URL behind a degoog /api/proxy/image URL."""
+    return (parse_qs(urlsplit(proxy_url).query).get("url") or [""])[0]
+
+
+def _brave_source(thumbnail_url):
+    """Return the image URL a Brave thumbnail was made from, or "".
+
+    The path is /<sig>/<option>:.../<option>:.../<base64url of the source,
+    split by slashes>.
+    """
+    parts = urlsplit(thumbnail_url)
+    if parts.hostname != "imgs.search.brave.com":
+        return ""
+    segments = parts.path.strip("/").split("/")
+    options = [i for i, segment in enumerate(segments) if ":" in segment]
+    if not options:
+        return ""
+    encoded = "".join(segments[options[-1] + 1 :])
+    try:
+        padded = encoded + "=" * (-len(encoded) % 4)
+        return base64.urlsafe_b64decode(padded).decode()
+    except (binascii.Error, UnicodeDecodeError):
+        return ""
+
+
+def _hit_images(base, hit):
+    """Return (image_url, thumbnail_url) of a hit, both absolute.
+
+    degoog sometimes pairs a hit's thumbnail with another hit's full image.
+    The thumbnail is what the user sees, so when the full image is not the
+    one the thumbnail was made from, the thumbnail is downloaded instead.
+    """
+    image = urljoin(base, hit.get("imageUrl") or "") if hit.get("imageUrl") else ""
+    thumb = urljoin(base, hit.get("thumbnail") or "") if hit.get("thumbnail") else ""
+    if not thumb:
+        return image, image
+    source = _brave_source(_proxied_url(thumb))
+    if not image or (source and source != _proxied_url(image)):
+        return thumb, thumb
+    return image, thumb
+
+
 def search_candidates(event):
     """Return poster candidates from the web, best first."""
     if not enabled():
@@ -127,7 +172,7 @@ def search_candidates(event):
     found = {}
     for query in queries(event):
         for hit in _degoog_images(query):
-            image_url = urljoin(base, hit.get("imageUrl") or "")
+            image_url, thumbnail = _hit_images(base, hit)
             if image_url in found or not posters.allowed(image_url):
                 continue
             title = hit.get("title") or ""
@@ -136,7 +181,7 @@ def search_candidates(event):
                 continue
             found[image_url] = {
                 "image_url": image_url,
-                "thumbnail": urljoin(base, hit.get("thumbnail") or "") or image_url,
+                "thumbnail": thumbnail,
                 "title": title,
                 "page_url": hit.get("url") or "",
                 "score": points,

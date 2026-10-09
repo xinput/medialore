@@ -3,6 +3,7 @@
 import datetime
 import importlib
 from unittest.mock import MagicMock, patch
+from urllib.parse import quote
 
 from django.apps import apps as django_apps
 from django.contrib.auth import get_user_model
@@ -113,6 +114,33 @@ class Candidates(PosterTestCase):
         self.assertEqual(candidates[0]["image_url"], DEGOOG + PROXY.format(name="best"))
         self.assertTrue(artwork.is_confident(event, candidates[0]))
         self.assertFalse(artwork.is_confident(event, candidates[1]))
+
+    def test_mismatched_full_image_uses_thumbnail(self):
+        """Degoog paired this thumbnail with a Billy Joel image: keep what is shown."""
+        brave = (
+            "https://imgs.search.brave.com/9Kf7/rs:fit:500:0:1:0/g:ce/"
+            "aHR0cHM6Ly91c2Vy/Y29udGVudC5vbmUv/d3Avd3d3LnBhcmFu/b3lkLW1hZ2F6aW4u/"
+            "ZGUvd3AtY29udGVu/dC91cGxvYWRzLzIw/MjYvMDUvb3VyLW1p/cmFnZS1mcmFjdHVy/"
+            "ZWQtbWluZHMtdG91/ci0yMDI3LXBhcmFu/b3lkLWpwZy53ZWJw"
+        )
+        thumb = f"/api/proxy/image?url={quote(brave, safe='')}&sig=t"
+        joel = "https://www.prints4u.net/wp-content/uploads/2024/03/Billy-Joel-008.jpg"
+        wrong = hit("BABYMETAL 2023 Cologne poster")
+        wrong["imageUrl"] = f"/api/proxy/image?url={quote(joel, safe='')}&sig=j"
+        wrong["thumbnail"] = thumb
+        right = hit("BABYMETAL 2023 Palladium poster", "ok")
+        source = (
+            "https://usercontent.one/wp/www.paranoyd-magazin.de/wp-content/uploads/"
+            "2026/05/our-mirage-fractured-minds-tour-2027-paranoyd-jpg.webp"
+        )
+        right["imageUrl"] = f"/api/proxy/image?url={quote(source, safe='')}&sig=s"
+        right["thumbnail"] = thumb
+        event = imported_event()
+        candidates, _ = self.search(event, [wrong])
+        self.assertEqual(candidates[0]["image_url"], DEGOOG + thumb)
+        candidates, _ = self.search(event, [right])
+        self.assertEqual(candidates[0]["image_url"], DEGOOG + right["imageUrl"])
+        self.assertEqual(candidates[0]["thumbnail"], DEGOOG + thumb)
 
     def test_skips_foreign_image_urls(self):
         """Only images behind the degoog proxy are offered."""
