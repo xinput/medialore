@@ -136,6 +136,11 @@ def _media_id(raw):
     return f"{raw['venue']['id']}_{to_iso(raw['eventDate'])}"
 
 
+def concert_title(artist, tour, venue):
+    """Return "Band - Tour", or "Band @ Venue" when there is no tour."""
+    return f"{artist} - {tour}" if tour else f"{artist} @ {venue}"
+
+
 def metadata_from_setlists(raws):
     """Build concert metadata from the setlists of one venue and date."""
     # The act with the most songs headlines; ties keep the API order.
@@ -144,7 +149,11 @@ def metadata_from_setlists(raws):
     venue = headliner["venue"]
     city = venue.get("city") or {}
     coords = city.get("coords") or {}
-    title = f"{headliner['artist']['name']} @ {venue['name']}"
+    title = concert_title(
+        headliner["artist"]["name"],
+        (headliner.get("tour") or {}).get("name") or "",
+        venue["name"],
+    )
     setlists = {}
     for raw in ordered:
         setlists.setdefault(raw["artist"]["name"], parse_setlist(raw))

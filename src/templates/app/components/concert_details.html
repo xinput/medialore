@@ -58,10 +58,24 @@
         </label>
       </form>
     {% endif %}
+    {% if current_instance %}
+      <button type="button"
+              class="chip h-10 px-4"
+              hx-get="{% url 'concert_poster_candidates' current_instance.item.id %}?next={{ request.get_full_path|urlencode }}"
+              hx-target="#poster-candidates"
+              hx-indicator="#poster-candidates-indicator">
+        Find poster
+        <span id="poster-candidates-indicator" class="htmx-indicator ml-2">
+          <span class="inline-block h-4 w-4 animate-spin rounded-full border-b-2 border-accent"></span>
+        </span>
+      </button>
+    {% endif %}
     {% if not concert.eventim_listed %}
       <span class="chip h-8 px-3 text-muted">No longer listed on Eventim</span>
     {% endif %}
   </div>
+
+  <div id="poster-candidates"></div>
 
   {% if concert.info %}<p class="text-sm text-muted text-pretty">{{ concert.info }}</p>{% endif %}
 

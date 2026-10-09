@@ -5,6 +5,7 @@ from celery import shared_task
 from django.conf import settings
 from django.utils import timezone
 
+from app.concerts import artwork as concert_artwork
 from app.concerts import refresh as concert_refresh
 from app.concerts import sync as concert_sync
 from app.models import UserMessage
@@ -53,3 +54,20 @@ def refresh_eventim_concerts():
             logger.exception("Eventim refresh crashed for %s", event)
     logger.info("Eventim refresh: %s events changed.", changed)
     return changed
+
+
+# Each search makes up to two degoog queries and a few downloads.
+POSTER_SEARCH_BATCH = 40
+
+
+@shared_task(name="Find concert posters")
+def find_concert_posters():
+    """Search posters for concerts that came without one (setlist.fm imports)."""
+    found = 0
+    for event in concert_artwork.events_without_poster(POSTER_SEARCH_BATCH):
+        try:
+            found += concert_artwork.find_poster(event)
+        except Exception:  # one bad event must not stop the nightly run
+            logger.exception("Poster search crashed for %s", event)
+    logger.info("Concert poster search: %s posters stored.", found)
+    return found

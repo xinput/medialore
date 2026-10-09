@@ -37,6 +37,8 @@ class ConcertEvent(models.Model):
     ticket_url = models.URLField(blank=True, default="")
     poster = models.CharField(max_length=64, blank=True, default="")
     poster_source_url = models.URLField(blank=True, default="")
+    # Set once the web/artist poster search ran, so it is not repeated nightly
+    poster_searched_at = models.DateTimeField(null=True, blank=True)
     eventim_listed = models.BooleanField(default=True)
     info = models.TextField(blank=True, default="")
     setlists = models.JSONField(default=dict, blank=True)

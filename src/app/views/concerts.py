@@ -5,13 +5,13 @@ import re
 
 from django.contrib import messages
 from django.http import FileResponse, Http404
-from django.shortcuts import get_object_or_404
+from django.shortcuts import get_object_or_404, render
 from django.utils import timezone
-from django.views.decorators.http import require_POST
+from django.views.decorators.http import require_GET, require_POST
 
 from app import helpers
-from app.concerts import sync
-from app.concerts.posters import poster_dir, poster_url, store_uploaded_poster
+from app.concerts import artwork, sync
+from app.concerts.posters import allowed, poster_dir, store_uploaded_poster
 from app.models import Concert, ConcertEvent, Status
 
 FILENAME_RE = re.compile(r"^\d+\.webp$")
@@ -91,9 +91,46 @@ def concert_poster_upload(request, item_id):
     if not filename:
         messages.error(request, "Poster must be an image of at most 10 MB")
         return helpers.redirect_back(request)
-    event.poster = filename
-    event.save(update_fields=["poster"])
-    event.item.image = poster_url(filename)
-    event.item.save(update_fields=["image"])
+    artwork.set_poster(event, filename)
     messages.success(request, "Poster updated")
+    return helpers.redirect_back(request)
+
+
+@require_GET
+def concert_poster_candidates(request, item_id):
+    """Return poster choices from the web and the headliner's picture."""
+    event = _tracked_event(request, item_id)
+    candidates = artwork.search_candidates(event)
+    picture = artwork.artist_picture(artwork.headliner(event))
+    if picture:
+        candidates.insert(
+            0,
+            {
+                "image_url": picture,
+                "thumbnail": picture,
+                "title": f"{artwork.headliner(event)} (artist picture)",
+                "page_url": "",
+            },
+        )
+    return render(
+        request,
+        "app/components/concert_poster_candidates.html",
+        {
+            "event": event,
+            "candidates": candidates,
+            "search_enabled": artwork.enabled(),
+            "next": request.GET.get("next", ""),
+        },
+    )
+
+
+@require_POST
+def concert_poster_pick(request, item_id):
+    """Store one of the offered poster choices."""
+    event = _tracked_event(request, item_id)
+    url = request.POST.get("url", "")
+    if allowed(url) and artwork.store_choice(event, url):
+        messages.success(request, "Poster updated")
+    else:
+        messages.error(request, "That image could not be loaded")
     return helpers.redirect_back(request)

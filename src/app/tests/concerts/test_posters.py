@@ -231,7 +231,9 @@ class PosterUpload(PosterTestCase):
         self.item.refresh_from_db()
         with Image.open(self.dir / self.event.poster) as image:
             self.assertEqual(image.size, (400, 600))
-        self.assertEqual(self.item.image, f"/media/concerts/{self.item.pk}.webp")
+        self.assertRegex(
+            self.item.image, rf"^/media/concerts/{self.item.pk}\.webp\?v=\d+$"
+        )
 
     def test_upload_requires_tracking(self):
         """Users who do not track the concert get a 404."""

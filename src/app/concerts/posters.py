@@ -1,8 +1,9 @@
 """Download, store and remove concert posters.
 
 Eventim drops a product (and maybe its image) after the event, so posters
-are copied to disk when a concert is tracked. Only Eventim's own image paths
-are fetched, which keeps this from becoming a way to make the server fetch
+are copied to disk when a concert is tracked. Only a few known image paths
+are fetched (Eventim, Deezer artist pictures, the configured degoog image
+proxy), which keeps this from becoming a way to make the server fetch
 arbitrary URLs.
 """
 
@@ -18,8 +19,13 @@ from PIL import Image, UnidentifiedImageError
 
 logger = logging.getLogger(__name__)
 
-ALLOWED_HOST = "www.eventim.de"
-ALLOWED_PATH_PREFIX = "/obj/"
+# (host, path prefix) pairs that may be fetched over https
+ALLOWED_SOURCES = (
+    ("www.eventim.de", "/obj/"),
+    ("cdn-images.dzcdn.net", "/images/artist/"),
+    ("e-cdns-images.dzcdn.net", "/images/artist/"),
+)
+DEGOOG_PROXY_PATH = "/api/proxy/image"
 MAX_BYTES = 10 * 1024 * 1024
 TIMEOUT = 10
 UPLOAD_MAX_SIDE = 1200
@@ -31,16 +37,37 @@ def poster_dir():
 
 
 def poster_url(filename):
-    """Return the URL that serves a stored poster."""
-    return reverse("concert_poster", args=[filename])
+    """Return the URL that serves a stored poster.
+
+    Posters are cached for a year under a fixed name, so the file's mtime
+    is added to make browsers load a replaced poster.
+    """
+    url = reverse("concert_poster", args=[filename])
+    try:
+        version = int((poster_dir() / filename).stat().st_mtime)
+    except OSError:
+        return url
+    return f"{url}?v={version}"
 
 
-def _allowed(url):
+def _degoog_proxy(parts):
+    degoog = urlsplit(settings.DEGOOG_URL or "")
+    return bool(
+        degoog.hostname
+        and parts.scheme == degoog.scheme
+        and parts.netloc == degoog.netloc
+        and parts.path == DEGOOG_PROXY_PATH
+    )
+
+
+def allowed(url):
+    """Return True for image URLs the server may download."""
     parts = urlsplit(url or "")
-    return (
-        parts.scheme == "https"
-        and parts.hostname == ALLOWED_HOST
-        and parts.path.startswith(ALLOWED_PATH_PREFIX)
+    if _degoog_proxy(parts):
+        return True
+    return parts.scheme == "https" and any(
+        parts.hostname == host and parts.path.startswith(prefix)
+        for host, prefix in ALLOWED_SOURCES
     )
 
 
@@ -83,13 +110,14 @@ def store_uploaded_poster(item, upload):
         return ""
 
 
-def download_poster(item, url):
+def download_poster(item, url, *, max_side=None, accept=None):
     """Store the poster of an item as WebP; return its filename or "".
 
+    accept(image) can reject an image (wrong shape) before it is stored.
     Never raises for network or image problems: the concert is tracked
     either way and the poster can be retried later.
     """
-    if not _allowed(url):
+    if not allowed(url):
         logger.warning("Concert poster %s: host or path not allowed", url)
         return ""
     try:
@@ -107,7 +135,8 @@ def download_poster(item, url):
             logger.warning("Concert poster %s: larger than %s bytes", url, MAX_BYTES)
             return ""
         with Image.open(io.BytesIO(body)) as image:
-            return _save_webp(image, item)
+            accepted = accept is None or accept(image)
+            return _save_webp(image, item, max_side=max_side) if accepted else ""
     except (requests.RequestException, UnidentifiedImageError, OSError) as error:
         logger.warning("Concert poster %s: %s", url, error)
         return ""

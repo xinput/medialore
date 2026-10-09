@@ -401,6 +401,11 @@ CONCERT_POSTER_DIR = config(
     default=str(BASE_DIR / "db" / "media" / "concerts"),
 )
 
+# degoog instance used to find posters of imported concerts by image search
+# (https://github.com/degoog-org/degoog). Empty disables the search; the
+# artist picture from Deezer is used instead.
+DEGOOG_URL = config("DEGOOG_URL", default="").rstrip("/")
+
 # Eventim market used for upcoming concerts (public search API, no key)
 EVENTIM_WEB_ID = config("EVENTIM_WEB_ID", default="web__eventim-de")
 
@@ -602,6 +607,10 @@ CELERY_BEAT_SCHEDULE = {
     "sync_concert_setlists": {
         "task": "Sync concert setlists",
         "schedule": crontab(hour=4, minute=0),
+    },
+    "find_concert_posters": {
+        "task": "Find concert posters",
+        "schedule": crontab(hour=4, minute=30),
     },
     "cleanup_user_messages": {
         "task": "Cleanup user messages",

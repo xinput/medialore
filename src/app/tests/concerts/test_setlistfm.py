@@ -68,7 +68,7 @@ class SetlistfmProvider(TestCase):
             self.assertRegex(media_id, r"^[0-9a-f]{7,8}_\d{4}-\d{2}-\d{2}$")
         self.assertIn("4bd78fbe_2024-07-31", ids)
         first = results[0]
-        self.assertEqual(first["title"], "Rammstein @ Veltins-Arena")
+        self.assertEqual(first["title"], "Rammstein - Stadium Tour")
         self.assertEqual(first["date"], "2024-07-31")
         self.assertEqual(first["city"], "Gelsenkirchen")
         self.assertEqual(first["source"], "setlistfm")
@@ -77,7 +77,7 @@ class SetlistfmProvider(TestCase):
         """Venue and date give every act of the show."""
         data = setlistfm.event("4bd78fbe_2024-07-31")
         concert = data["concert"]
-        self.assertEqual(data["title"], "Rammstein @ Veltins-Arena")
+        self.assertEqual(data["title"], "Rammstein - Stadium Tour")
         self.assertEqual(
             [a["name"] for a in concert["artists"]], ["Rammstein", "ABÉLARD"]
         )
@@ -104,6 +104,17 @@ class SetlistfmProvider(TestCase):
         self.assertEqual(setlist["venue_id"], "4bd78fbe")
         self.assertEqual(setlist["date"], "2024-07-31")
         self.assertTrue(setlist["url"].startswith("https://www.setlist.fm/"))
+
+    def test_concert_title(self):
+        """The tour names the concert; the venue is the fallback."""
+        self.assertEqual(
+            setlistfm.concert_title("Architects", "The Classic Symptoms Tour", "X"),
+            "Architects - The Classic Symptoms Tour",
+        )
+        self.assertEqual(
+            setlistfm.concert_title("Architects", "", "Palladium"),
+            "Architects @ Palladium",
+        )
 
     def test_date_conversion(self):
         """setlist.fm dd-MM-yyyy becomes ISO, and back for the request."""

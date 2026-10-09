@@ -1,0 +1,32 @@
+{# Poster choices for a concert: headliner picture and web image search hits #}
+<section aria-labelledby="poster-choices" class="space-y-3 text-start">
+  <h2 id="poster-choices" class="section-title">Choose a poster</h2>
+  {% if candidates %}
+    <ul class="grid grid-cols-3 gap-3 sm:grid-cols-4">
+      {% for candidate in candidates %}
+        <li>
+          <form method="post"
+                action="{% url 'concert_poster_pick' event.item_id %}?next={{ next|urlencode }}">
+            {% csrf_token %}
+            <input type="hidden" name="url" value="{{ candidate.image_url }}">
+            <button type="submit"
+                    class="group block w-full cursor-pointer text-start"
+                    title="{{ candidate.title }}">
+              <img src="{{ candidate.thumbnail }}"
+                   alt="{{ candidate.title }}"
+                   loading="lazy"
+                   referrerpolicy="no-referrer"
+                   class="aspect-[2/3] w-full rounded-lg bg-surface-raised object-cover ring-accent group-hover:ring-2 group-focus-visible:ring-2">
+              <span class="mt-1 block truncate text-xs text-muted">{{ candidate.title }}</span>
+            </button>
+          </form>
+        </li>
+      {% endfor %}
+    </ul>
+  {% else %}
+    <p class="text-sm text-muted">No pictures found. You can upload your own poster.</p>
+  {% endif %}
+  {% if not search_enabled %}
+    <p class="text-xs text-muted">Web search is off. Set DEGOOG_URL to search for posters.</p>
+  {% endif %}
+</section>

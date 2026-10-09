@@ -197,9 +197,13 @@ class SetlistfmImportView(TestCase):
     @override_settings(SETLISTFM_API="test-key")
     def test_task_runs_importer(self):
         """The Celery task runs the importer and reports counts."""
-        with patch.object(
-            importer_module, "importer", return_value=({"concert": 2}, "")
-        ) as run:
+        with (
+            patch.object(
+                importer_module, "importer", return_value=({"concert": 2}, "")
+            ) as run,
+            patch.object(tasks.app_tasks.find_concert_posters, "delay") as posters,
+        ):
             message = tasks.import_setlistfm("example-user", self.user.id, "new")
         run.assert_called_once()
+        posters.assert_called_once()
         self.assertEqual(message, "Imported 2 Concerts.")

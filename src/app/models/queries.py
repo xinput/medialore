@@ -201,8 +201,36 @@ class MediaManager(models.Manager):
             return self._sort_animeseries_media_list(queryset, sort_filter)
         if media_type == MediaTypes.ANIME_SEASON.value:
             return self._sort_season_media_list(queryset, sort_filter)
+        if media_type == MediaTypes.CONCERT.value and sort_filter == "end_date":
+            return self._sort_concerts_by_end_date(queryset)
 
         return self._sort_generic_media_list(queryset, sort_filter)
+
+    def _sort_concerts_by_end_date(self, queryset):
+        """Upcoming concerts first (soonest first), then past ones (newest first).
+
+        Planned concerts have no end_date yet, so the event's last day decides.
+        """
+        last_day = models.functions.Coalesce(
+            "item__concert_event__end_date",
+            "item__concert_event__date",
+        )
+        upcoming = models.Q(concert_last_day__gte=timezone.localdate())
+        return queryset.annotate(
+            concert_last_day=last_day,
+            concert_upcoming=models.Case(
+                models.When(upcoming, then=models.Value(0)),
+                default=models.Value(1),
+            ),
+        ).order_by(
+            "concert_upcoming",
+            models.Case(models.When(upcoming, then="concert_last_day")).asc(
+                nulls_last=True
+            ),
+            models.F("concert_last_day").desc(nulls_last=True),
+            models.F("end_date").desc(nulls_last=True),
+            models.functions.Lower("item__title"),
+        )
 
     def _sort_tv_media_list(self, queryset, sort_filter):
         """Sort TV media list based on the sort criteria."""
