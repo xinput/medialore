@@ -179,6 +179,7 @@
   "Event": "{{#if_equals NotificationType 'PlaybackStart'}}Play{{/if_equals}}{{#if_equals NotificationType 'PlaybackStop'}}Stop{{/if_equals}}",
   "Item": {
     "Type": "{{ItemType}}",
+    "Name": "{{Name}}",
     "ProviderIds": {
       "Tmdb": "{{Provider_tmdb}}",
       "Imdb": "{{Provider_imdb}}",
@@ -237,7 +238,7 @@
                       {# djlint:on #}
                       <li>Payload format: Default</li>
                       <li>Listen to events only for: Your Jellyfin User</li>
-                      <li>Events: Play, Stop, MarkPlayed and MarkUnplayed</li>
+                      <li>Events: Play, Pause, Resume, Stop, MarkPlayed and MarkUnplayed (Pause and Resume keep the Now Playing banner up to date)</li>
                     </ul>
                   </li>
                 </ol>

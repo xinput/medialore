@@ -3,13 +3,9 @@ import logging
 import re
 from enum import StrEnum
 
-from django.conf import settings
+from app.models import MediaTypes
 
-import events.models
-from app.models import MediaTypes, Sources
-from app.providers import services as provider_services
-from app.providers import tvdb as tvdb_provider
-
+from . import now_playing
 from .base import BaseWebhookProcessor
 
 logger = logging.getLogger(__name__)
@@ -76,7 +72,7 @@ class PlexWebhookProcessor(BaseWebhookProcessor):
     def _update_now_playing(self, payload, user, event_type):
         """Create, update, or delete the user's live now-playing row."""
         if event_type in {PlexEvent.MEDIA_STOP, PlexEvent.MEDIA_SCROBBLE}:
-            events.models.NowPlaying.objects.filter(user=user).delete()
+            now_playing.clear_now_playing(user)
             return
 
         media_type = self._get_media_type(payload)
@@ -86,12 +82,9 @@ class PlexWebhookProcessor(BaseWebhookProcessor):
         metadata = payload["Metadata"]
         if media_type == MediaTypes.TV.value:
             title = metadata.get("grandparentTitle", "")
-            season_number = metadata.get("parentIndex")
-            episode_number = metadata.get("index")
-            subtitle = (
-                f"S{season_number:02d}E{episode_number:02d}"
-                if season_number is not None and episode_number is not None
-                else ""
+            subtitle = now_playing.episode_subtitle(
+                metadata.get("parentIndex"),
+                metadata.get("index"),
             )
         else:
             title = metadata.get("title", "")
@@ -100,64 +93,16 @@ class PlexWebhookProcessor(BaseWebhookProcessor):
         duration = metadata.get("duration")
         view_offset = metadata.get("viewOffset")
         progress = view_offset / duration if duration and view_offset is not None else 0
-        progress = max(0.0, min(1.0, progress))
 
-        state = (
-            events.models.NowPlaying.State.PAUSED
-            if event_type == PlexEvent.MEDIA_PAUSE
-            else events.models.NowPlaying.State.PLAYING
+        now_playing.save_now_playing(
+            user,
+            media_type=media_type,
+            title=title,
+            subtitle=subtitle,
+            progress=progress,
+            paused=event_type == PlexEvent.MEDIA_PAUSE,
+            ids=self._extract_external_ids(payload),
         )
-
-        ids = self._extract_external_ids(payload)
-        image = self._get_now_playing_image(media_type, ids)
-
-        events.models.NowPlaying.objects.update_or_create(
-            user=user,
-            defaults={
-                "title": title,
-                "subtitle": subtitle,
-                "image": image,
-                "media_type": media_type,
-                "state": state,
-                "progress": progress,
-            },
-        )
-
-    def _get_now_playing_image(self, media_type, ids):
-        """Best-effort poster lookup for the now-playing banner."""
-        if media_type == MediaTypes.MOVIE.value:
-            tmdb_id = ids.get("tmdb_id")
-            if tmdb_id:
-                try:
-                    return provider_services.get_media_metadata(
-                        MediaTypes.MOVIE.value,
-                        tmdb_id,
-                        Sources.TMDB.value,
-                    )["image"]
-                except Exception:
-                    logger.exception("Failed to fetch movie image for now playing")
-            return settings.IMG_NONE
-
-        if media_type == MediaTypes.TV.value:
-            tvdb_episode_id = ids.get("tvdb_id")
-            if tvdb_episode_id:
-                try:
-                    tvdb_episode = tvdb_provider.episode_by_id(int(tvdb_episode_id))
-                    if tvdb_episode:
-                        media_id = tvdb_provider.series_tmdb_id(
-                            tvdb_episode["series_id"],
-                        )
-                        if media_id:
-                            return provider_services.get_media_metadata(
-                                MediaTypes.TV.value,
-                                media_id,
-                                Sources.TMDB.value,
-                            )["image"]
-                except Exception:
-                    logger.exception("Failed to fetch TV image for now playing")
-            return settings.IMG_NONE
-
-        return settings.IMG_NONE
 
     def _is_supported_event(self, event_type):
         return event_type in {PlexEvent.MEDIA_PLAY, PlexEvent.MEDIA_SCROBBLE}

@@ -21,6 +21,7 @@ from app.models import (
     Status,
     UserMessage,
 )
+from events.models import NowPlaying
 from integrations.webhooks.jellyfin import JellyfinWebhookProcessor
 
 
@@ -1096,3 +1097,154 @@ class JellyfinWebhookTests(TestCase):
         result = JellyfinWebhookProcessor()._get_episode_number(payload)
 
         self.assertEqual(result, 7)
+
+
+@patch("integrations.webhooks.base.BaseWebhookProcessor._process_media")
+@patch(
+    "app.providers.services.get_media_metadata",
+    return_value={"image": "https://image.tmdb.org/poster.jpg"},
+)
+class JellyfinNowPlayingTests(TestCase):
+    """The live "now playing" banner, fed by the Jellyfin webhooks plugin."""
+
+    def setUp(self):
+        """Set up a user and the webhook URL."""
+        self.client = Client()
+        credentials = {"username": "testuser", "token": "test-token"}
+        self.user = get_user_model().objects.create_superuser(**credentials)
+        self.url = reverse("jellyfin_webhook", kwargs={"token": "test-token"})
+
+    def _post(self, event, item=None, position=250, *, paused=False, series=None):
+        payload = {
+            "Event": event,
+            "Item": item
+            or {
+                "Type": "Movie",
+                "Name": "The Matrix",
+                "ProductionYear": 1999,
+                "RunTimeTicks": 1000,
+                "ProviderIds": {"Tmdb": "603"},
+                "UserData": {"Played": False},
+            },
+            "Session": {"PlayState": {"PositionTicks": position, "IsPaused": paused}},
+        }
+        if series is not None:
+            payload["Series"] = series
+        response = self.client.post(
+            self.url,
+            data=json.dumps(payload),
+            content_type="application/json",
+        )
+        self.assertEqual(response.status_code, 200)
+
+    def test_play_creates_now_playing(self, mock_metadata, _mock_process):
+        """Play shows the banner with title, progress and poster."""
+        self._post("Play")
+
+        now_playing = NowPlaying.objects.get(user=self.user)
+        self.assertEqual(now_playing.title, "The Matrix")
+        self.assertEqual(now_playing.subtitle, "")
+        self.assertEqual(now_playing.media_type, MediaTypes.MOVIE.value)
+        self.assertEqual(now_playing.state, NowPlaying.State.PLAYING)
+        self.assertAlmostEqual(now_playing.progress, 0.25)
+        self.assertEqual(now_playing.image, "https://image.tmdb.org/poster.jpg")
+        mock_metadata.assert_called_once_with(
+            MediaTypes.MOVIE.value,
+            "603",
+            Sources.TMDB.value,
+        )
+
+    def test_pause_sets_paused(self, _mock_metadata, _mock_process):
+        """Pause keeps the banner and marks it paused."""
+        self._post("Play")
+        self._post("Pause", position=500, paused=True)
+
+        now_playing = NowPlaying.objects.get(user=self.user)
+        self.assertEqual(now_playing.state, NowPlaying.State.PAUSED)
+        self.assertAlmostEqual(now_playing.progress, 0.5)
+
+    def test_resume_sets_playing(self, _mock_metadata, _mock_process):
+        """Resume switches the banner back to playing."""
+        self._post("Pause", paused=True)
+        self._post("Resume", position=600)
+
+        now_playing = NowPlaying.objects.get(user=self.user)
+        self.assertEqual(now_playing.state, NowPlaying.State.PLAYING)
+        self.assertAlmostEqual(now_playing.progress, 0.6)
+
+    def test_stop_clears_now_playing(self, _mock_metadata, _mock_process):
+        """Stop removes the banner."""
+        self._post("Play")
+        self._post("Stop")
+
+        self.assertFalse(NowPlaying.objects.filter(user=self.user).exists())
+
+    def test_scrobble_clears_now_playing(self, _mock_metadata, _mock_process):
+        """Scrobble (watched threshold reached) removes the banner, like Plex."""
+        self._post("Play")
+        self._post("Scrobble")
+
+        self.assertFalse(NowPlaying.objects.filter(user=self.user).exists())
+
+    def test_episode_title_subtitle_and_series_poster(
+        self,
+        mock_metadata,
+        _mock_process,
+    ):
+        """An episode shows the series name, SxxEyy and the series poster."""
+        self._post(
+            "Play",
+            item={
+                "Type": "Episode",
+                "Name": "Pilot",
+                "SeriesName": "Friends",
+                "ParentIndexNumber": 1,
+                "IndexNumber": 2,
+                "RunTimeTicks": 2000,
+                "ProviderIds": {"Tvdb": "303822"},
+                "UserData": {"Played": False},
+            },
+            position=500,
+            series={"ProviderIds": {"Tmdb": "1668"}},
+        )
+
+        now_playing = NowPlaying.objects.get(user=self.user)
+        self.assertEqual(now_playing.title, "Friends")
+        self.assertEqual(now_playing.subtitle, "S01E02")
+        self.assertEqual(now_playing.media_type, MediaTypes.TV.value)
+        self.assertAlmostEqual(now_playing.progress, 0.25)
+        mock_metadata.assert_called_once_with(
+            MediaTypes.TV.value,
+            "1668",
+            Sources.TMDB.value,
+        )
+
+    def test_missing_play_state_means_no_progress(
+        self,
+        _mock_metadata,
+        _mock_process,
+    ):
+        """A payload without Session.PlayState still shows the banner at 0."""
+        payload = {
+            "Event": "Play",
+            "Item": {
+                "Type": "Movie",
+                "Name": "The Matrix",
+                "ProviderIds": {"Tmdb": "603"},
+                "UserData": {"Played": False},
+            },
+        }
+        self.client.post(
+            self.url,
+            data=json.dumps(payload),
+            content_type="application/json",
+        )
+
+        self.assertEqual(NowPlaying.objects.get(user=self.user).progress, 0)
+
+    def test_pause_and_resume_do_not_track(self, _mock_metadata, mock_process):
+        """Pause and Resume only drive the banner, not the watch history."""
+        self._post("Pause", paused=True)
+        self._post("Resume")
+
+        mock_process.assert_not_called()

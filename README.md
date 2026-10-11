@@ -95,7 +95,7 @@ Yamtrack tracks anime as flat MyAnimeList entries (one entry per MAL season/cour
 ### 🔌 Integrations
 
 - **Seerr (Overseerr/Jellyseerr) webhook** (new): approved requests (`MEDIA_APPROVED`, `MEDIA_AUTO_APPROVED`) are added as Planning. It uses the same per-user token as the Plex/Jellyfin/Emby webhooks: `/webhook/seerr/<token>`. Anime detection applies here too.
-- **Plex/Jellyfin/Emby webhooks**: TVDB anime episode handling, anime movie detection, Now Playing updates, and a fix so rewatching a completed show does not re-fire the completion toast.
+- **Plex/Jellyfin/Emby webhooks**: TVDB anime episode handling, anime movie detection, Now Playing updates (Plex and Jellyfin), and a fix so rewatching a completed show does not re-fire the completion toast.
 - **Trakt import**: largely rewritten (about 870 changed lines). It reconciles watch history without duplicating existing watches, reuses existing TV/season rows, imports anime episodes into TVDB anime series, and detects anime movies.
 - **Marquee import** (new): `manage.py marquee_to_csv` converts a Marquee JSON export into the native CSV import format.
 - **Imports in general**: `progressed_at` and history are backdated to the real watch date instead of the import run time. CSV-imported movies no longer land at `progress=0`.
