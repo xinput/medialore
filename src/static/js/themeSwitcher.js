@@ -1,6 +1,6 @@
 (function () {
   var STORAGE_KEY = 'almanac-theme';
-  var META_COLORS = { light: '#f3f7f7', dark: '#0a1012' };
+  var META_COLORS = { light: '#F5F7FA', dark: '#0B0F14' };
 
   function systemIsDark() {
     return window.matchMedia('(prefers-color-scheme: dark)').matches;

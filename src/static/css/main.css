@@ -96,23 +96,23 @@
     --default-mono-font-family: var(--font-mono);
     --breakpoint-xs: 30rem;
     --font-display: "Manrope", "Inter", ui-sans-serif, system-ui, sans-serif;
-    --color-canvas: #0a1012;
-    --color-surface: #0e1619;
-    --color-surface-raised: #141f23;
-    --color-surface-input: #18252a;
-    --color-surface-hover: #1f2d32;
-    --color-border: #22333a;
-    --color-primary: #e6eeee;
-    --color-secondary: #b7c6c6;
-    --color-muted: #96abab;
-    --color-faint: #6c8284;
-    --color-accent: #2ec4a9;
-    --color-accent-strong: #26ab93;
-    --color-accent-soft: #123430;
-    --color-accent-2: #4a9eff;
-    --color-accent-2-soft: #132a45;
+    --color-canvas: #0B0F14;
+    --color-surface: #0F141A;
+    --color-surface-raised: #1A1F26;
+    --color-surface-input: #161B22;
+    --color-surface-hover: #232A33;
+    --color-border: #262D36;
+    --color-primary: #E5E7EB;
+    --color-secondary: #C9CDD3;
+    --color-muted: #9CA3AF;
+    --color-faint: #848C99;
+    --color-accent: #00E5AB;
+    --color-accent-strong: #00C896;
+    --color-accent-soft: #0A2926;
+    --color-accent-2: #3B82F6;
+    --color-accent-2-soft: #13213A;
     --color-star: #e7a63e;
-    --color-on-accent: #06100f;
+    --color-on-accent: #0B0F14;
     --radius-card: 16px;
     --radius-control: 10px;
   }
@@ -1399,19 +1399,19 @@
     background-color: var(--color-accent-soft);
   }
   .bg-accent\/25 {
-    background-color: color-mix(in srgb, #2ec4a9 25%, transparent);
+    background-color: color-mix(in srgb, #00E5AB 25%, transparent);
     @supports (color: color-mix(in lab, red, red)) {
       background-color: color-mix(in oklab, var(--color-accent) 25%, transparent);
     }
   }
   .bg-accent\/50 {
-    background-color: color-mix(in srgb, #2ec4a9 50%, transparent);
+    background-color: color-mix(in srgb, #00E5AB 50%, transparent);
     @supports (color: color-mix(in lab, red, red)) {
       background-color: color-mix(in oklab, var(--color-accent) 50%, transparent);
     }
   }
   .bg-accent\/75 {
-    background-color: color-mix(in srgb, #2ec4a9 75%, transparent);
+    background-color: color-mix(in srgb, #00E5AB 75%, transparent);
     @supports (color: color-mix(in lab, red, red)) {
       background-color: color-mix(in oklab, var(--color-accent) 75%, transparent);
     }
@@ -1543,13 +1543,13 @@
     background-color: var(--color-surface-raised);
   }
   .bg-surface-raised\/40 {
-    background-color: color-mix(in srgb, #141f23 40%, transparent);
+    background-color: color-mix(in srgb, #1A1F26 40%, transparent);
     @supports (color: color-mix(in lab, red, red)) {
       background-color: color-mix(in oklab, var(--color-surface-raised) 40%, transparent);
     }
   }
   .bg-surface-raised\/70 {
-    background-color: color-mix(in srgb, #141f23 70%, transparent);
+    background-color: color-mix(in srgb, #1A1F26 70%, transparent);
     @supports (color: color-mix(in lab, red, red)) {
       background-color: color-mix(in oklab, var(--color-surface-raised) 70%, transparent);
     }
@@ -1581,21 +1581,21 @@
     background-image: linear-gradient(var(--tw-gradient-stops));
   }
   .from-canvas\/30 {
-    --tw-gradient-from: color-mix(in srgb, #0a1012 30%, transparent);
+    --tw-gradient-from: color-mix(in srgb, #0B0F14 30%, transparent);
     @supports (color: color-mix(in lab, red, red)) {
       --tw-gradient-from: color-mix(in oklab, var(--color-canvas) 30%, transparent);
     }
     --tw-gradient-stops: var(--tw-gradient-via-stops, var(--tw-gradient-position), var(--tw-gradient-from) var(--tw-gradient-from-position), var(--tw-gradient-to) var(--tw-gradient-to-position));
   }
   .from-surface-raised\/30 {
-    --tw-gradient-from: color-mix(in srgb, #141f23 30%, transparent);
+    --tw-gradient-from: color-mix(in srgb, #1A1F26 30%, transparent);
     @supports (color: color-mix(in lab, red, red)) {
       --tw-gradient-from: color-mix(in oklab, var(--color-surface-raised) 30%, transparent);
     }
     --tw-gradient-stops: var(--tw-gradient-via-stops, var(--tw-gradient-position), var(--tw-gradient-from) var(--tw-gradient-from-position), var(--tw-gradient-to) var(--tw-gradient-to-position));
   }
   .via-canvas\/80 {
-    --tw-gradient-via: color-mix(in srgb, #0a1012 80%, transparent);
+    --tw-gradient-via: color-mix(in srgb, #0B0F14 80%, transparent);
     @supports (color: color-mix(in lab, red, red)) {
       --tw-gradient-via: color-mix(in oklab, var(--color-canvas) 80%, transparent);
     }
@@ -1603,7 +1603,7 @@
     --tw-gradient-stops: var(--tw-gradient-via-stops);
   }
   .via-surface-raised\/85 {
-    --tw-gradient-via: color-mix(in srgb, #141f23 85%, transparent);
+    --tw-gradient-via: color-mix(in srgb, #1A1F26 85%, transparent);
     @supports (color: color-mix(in lab, red, red)) {
       --tw-gradient-via: color-mix(in oklab, var(--color-surface-raised) 85%, transparent);
     }
@@ -3253,7 +3253,7 @@
   }
   .lg\:from-canvas\/70 {
     @media (width >= 64rem) {
-      --tw-gradient-from: color-mix(in srgb, #0a1012 70%, transparent);
+      --tw-gradient-from: color-mix(in srgb, #0B0F14 70%, transparent);
       @supports (color: color-mix(in lab, red, red)) {
         --tw-gradient-from: color-mix(in oklab, var(--color-canvas) 70%, transparent);
       }
@@ -3262,7 +3262,7 @@
   }
   .lg\:via-canvas\/85 {
     @media (width >= 64rem) {
-      --tw-gradient-via: color-mix(in srgb, #0a1012 85%, transparent);
+      --tw-gradient-via: color-mix(in srgb, #0B0F14 85%, transparent);
       @supports (color: color-mix(in lab, red, red)) {
         --tw-gradient-via: color-mix(in oklab, var(--color-canvas) 85%, transparent);
       }
@@ -3399,45 +3399,51 @@
 :root {
   --gradient-accent: linear-gradient(135deg, var(--color-accent), var(--color-accent-2));
   --tabbar-height: 60px;
+  --wordmark-e-from: #00E5AB;
+  --wordmark-e-to: #3B82F6;
 }
 :root[data-theme="light"] {
-  --color-canvas: #f3f7f7;
-  --color-surface: #ffffff;
-  --color-surface-raised: #ffffff;
-  --color-surface-input: #eef3f3;
-  --color-surface-hover: #e5eded;
-  --color-border: #d3dfdf;
-  --color-primary: #0f1c1b;
-  --color-secondary: #3e5150;
-  --color-muted: #536767;
-  --color-faint: #889b9b;
-  --color-accent: #0f8571;
-  --color-accent-strong: #0b6f5e;
-  --color-accent-soft: #dcf0ec;
-  --color-accent-2: #2a6fd0;
-  --color-accent-2-soft: #e1ecfb;
+  --color-canvas: #F5F7FA;
+  --color-surface: #FFFFFF;
+  --color-surface-raised: #FFFFFF;
+  --color-surface-input: #EEF1F5;
+  --color-surface-hover: #E6EAF0;
+  --color-border: #D8DDE5;
+  --color-primary: #0B0F14;
+  --color-secondary: #3A414C;
+  --color-muted: #4B5563;
+  --color-faint: #6B7280;
+  --color-accent: #007A5E;
+  --color-accent-strong: #006650;
+  --color-accent-soft: #DDF3EC;
+  --color-accent-2: #2563EB;
+  --color-accent-2-soft: #E3ECFD;
   --color-star: #a86d17;
-  --color-on-accent: #ffffff;
+  --color-on-accent: #FFFFFF;
+  --wordmark-e-from: #007A5E;
+  --wordmark-e-to: #2563EB;
 }
 @media (prefers-color-scheme: light) {
   :root:not([data-theme]) {
-    --color-canvas: #f3f7f7;
-    --color-surface: #ffffff;
-    --color-surface-raised: #ffffff;
-    --color-surface-input: #eef3f3;
-    --color-surface-hover: #e5eded;
-    --color-border: #d3dfdf;
-    --color-primary: #0f1c1b;
-    --color-secondary: #3e5150;
-    --color-muted: #536767;
-    --color-faint: #889b9b;
-    --color-accent: #0f8571;
-    --color-accent-strong: #0b6f5e;
-    --color-accent-soft: #dcf0ec;
-    --color-accent-2: #2a6fd0;
-    --color-accent-2-soft: #e1ecfb;
+    --color-canvas: #F5F7FA;
+    --color-surface: #FFFFFF;
+    --color-surface-raised: #FFFFFF;
+    --color-surface-input: #EEF1F5;
+    --color-surface-hover: #E6EAF0;
+    --color-border: #D8DDE5;
+    --color-primary: #0B0F14;
+    --color-secondary: #3A414C;
+    --color-muted: #4B5563;
+    --color-faint: #6B7280;
+    --color-accent: #007A5E;
+    --color-accent-strong: #006650;
+    --color-accent-soft: #DDF3EC;
+    --color-accent-2: #2563EB;
+    --color-accent-2-soft: #E3ECFD;
     --color-star: #a86d17;
-    --color-on-accent: #ffffff;
+    --color-on-accent: #FFFFFF;
+    --wordmark-e-from: #007A5E;
+    --wordmark-e-to: #2563EB;
   }
 }
 @layer base {
@@ -3888,7 +3894,7 @@
     }
     height: calc(var(--tabbar-height) + env(safe-area-inset-bottom));
     padding: 4px max(4px, env(safe-area-inset-right)) env(safe-area-inset-bottom) max(4px, env(safe-area-inset-left));
-    background: color-mix(in srgb, #0e1619 92%, transparent);
+    background: color-mix(in srgb, #0F141A 92%, transparent);
     @supports (color: color-mix(in lab, red, red)) {
       background: color-mix(in srgb, var(--color-surface) 92%, transparent);
     }
@@ -4212,7 +4218,7 @@
 }
 .statusbar-scrim {
   height: env(safe-area-inset-top);
-  background: color-mix(in srgb, #0a1012 88%, transparent);
+  background: color-mix(in srgb, #0B0F14 88%, transparent);
   @supports (color: color-mix(in lab, red, red)) {
     background: color-mix(in srgb, var(--color-canvas) 88%, transparent);
   }
