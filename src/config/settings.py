@@ -20,6 +20,16 @@ from decouple import (
 from django.core.cache import CacheKeyWarning
 from django.core.exceptions import ImproperlyConfigured
 
+
+def env_with_legacy(new, old, default=None):
+    """Return env var new, else the 1.x name old, else default.
+
+    Empty values count as unset, so `NEW=` in a compose file does not hide
+    an old setting. The ALMANAC_* fallbacks are removed in 3.0.
+    """
+    return config(new, default="") or config(old, default="") or default
+
+
 BASE_URL = config("BASE_URL", default=None)
 if BASE_URL:
     FORCE_SCRIPT_NAME = BASE_URL
@@ -148,8 +158,13 @@ MIDDLEWARE = [
     "app.middleware.ProviderAPIErrorMiddleware",
 ]
 
-ALMANAC_AUTO_LOGIN_USERNAME = config("ALMANAC_AUTO_LOGIN_USERNAME", default=None)
-if ALMANAC_AUTO_LOGIN_USERNAME:
+MEDIALORE_AUTO_LOGIN_USERNAME = env_with_legacy(
+    "MEDIALORE_AUTO_LOGIN_USERNAME",
+    "ALMANAC_AUTO_LOGIN_USERNAME",
+)
+# 1.x name, kept for code that still reads it. Remove in 3.0.
+ALMANAC_AUTO_LOGIN_USERNAME = MEDIALORE_AUTO_LOGIN_USERNAME
+if MEDIALORE_AUTO_LOGIN_USERNAME:
     _index = MIDDLEWARE.index("django.contrib.auth.middleware.AuthenticationMiddleware")
     # This allows auto-login if the user is not already authenticated.
     MIDDLEWARE.insert(_index + 1, "app.middleware.AutoLoginMiddleware")
