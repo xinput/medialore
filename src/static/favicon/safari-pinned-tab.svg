@@ -1,5 +1,10 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
-  <path fill="#000000" fill-rule="evenodd"
-        d="M24 12 H76 A10 10 0 0 1 86 22 V52 A10 10 0 0 1 76 62 H24 A10 10 0 0 1 14 52 V22 A10 10 0 0 1 24 12 Z
-           M28 20 H72 A6 6 0 0 1 78 26 V48 A6 6 0 0 1 72 54 H28 A6 6 0 0 1 22 48 V26 A6 6 0 0 1 28 20 Z" />
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs>
+    <clipPath id="pt-front"><rect x="-60" y="138" width="376" height="200" transform="rotate(-20 128 138)"/></clipPath>
+    <mask id="pt-back" maskUnits="userSpaceOnUse" x="0" y="0" width="256" height="256"><rect width="256" height="256" fill="#fff"/><circle cx="128" cy="116" r="78" fill="#000"/></mask>
+    <mask id="pt-cut" maskUnits="userSpaceOnUse" x="0" y="0" width="256" height="256"><rect width="256" height="256" fill="#fff"/><g clip-path="url(#pt-front)"><g transform="rotate(-20 128 138)" fill="#000" stroke="#000" stroke-width="14"><path fill-rule="evenodd" d="M4,141 a124,42 0 1,0 248,0 a124,42 0 1,0 -248,0 Z M28,131 a100,18 0 1,0 200,0 a100,18 0 1,0 -200,0 Z"/></g></g></mask>
+  </defs>
+  <g mask="url(#pt-back)"><path transform="rotate(-20 128 138)" fill="#000000" fill-rule="evenodd" d="M4,141 a124,42 0 1,0 248,0 a124,42 0 1,0 -248,0 Z M28,131 a100,18 0 1,0 200,0 a100,18 0 1,0 -200,0 Z"/></g>
+  <circle cx="128" cy="116" r="78" fill="#000000" mask="url(#pt-cut)"/>
+  <g clip-path="url(#pt-front)"><path transform="rotate(-20 128 138)" fill="#000000" fill-rule="evenodd" d="M4,141 a124,42 0 1,0 248,0 a124,42 0 1,0 -248,0 Z M28,131 a100,18 0 1,0 200,0 a100,18 0 1,0 -200,0 Z"/></g>
 </svg>

@@ -1,27 +1,39 @@
-"""Generate all favicon/PWA icon assets from the Almanac logo mark.
+"""Generate all favicon/PWA icon assets from the Medialore SVG masters.
 
-Regenerates every raster file listed in the redesign spec
-(.planning/superpowers/specs/2026-08-17-teal-charcoal-redesign-design.md) from
-the bookshelf mark geometry - the same shapes as the evenodd path in
-src/templates/app/icons/logo.svg, hand-drawn at each target resolution
-since no SVG rasterizer is installed.
+Renders assets/emblem-reel-planet.svg (app icons, splash screens),
+assets/emblem-favicon.svg (16/32/48 px cut without reel holes) and
+assets/wordmark.svg (splash screens) with Playwright Chromium, because the
+emblem uses masks and gradients that Pillow cannot draw. Pillow only writes
+favicon.ico from the rendered PNGs.
 
-Run from the repo root:
+Run from the repo root (needs `uv run playwright install chromium` once):
     uv run python scripts/generate_favicon_assets.py
 """
 
 from __future__ import annotations
 
-import math
+import io
+import re
 from pathlib import Path
 
-from PIL import Image, ImageDraw
+from PIL import Image
+from playwright.sync_api import sync_playwright
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 FAVICON_DIR = REPO_ROOT / "src" / "static" / "favicon"
+ASSETS_DIR = REPO_ROOT / "assets"
+EMBLEM_SVG = ASSETS_DIR / "emblem-reel-planet.svg"
+FAVICON_SVG = ASSETS_DIR / "emblem-favicon.svg"
+WORDMARK_SVG = ASSETS_DIR / "wordmark.svg"
 
-MARK_COLOR = (31, 132, 120)  # #1f8478, --color-accent-strong
-CANVAS_COLOR = (10, 16, 18)  # #0a1012, matches site.webmanifest theme_color
+CANVAS_HEX = "#0B0F14"  # --color-canvas, matches site.webmanifest theme_color
+CANVAS_COLOR = (11, 15, 20)
+
+# Maskable icons: launchers crop to a circle of 80% of the icon.
+MASKABLE_SAFE_FRACTION = 0.8
+# Emblem share of a full-bleed (non-maskable) icon and of a maskable one.
+ICON_EMBLEM_FRACTION = 0.84
+MASKABLE_EMBLEM_FRACTION = 0.56
 
 # iOS launch images: (width, height, css width, css height, pixel ratio),
 # portrait. iOS shows a white screen while an installed web app starts
@@ -39,165 +51,144 @@ SPLASH_SIZES: list[tuple[int, int, int, int, int]] = [
     (828, 1792, 414, 896, 2),
     (750, 1334, 375, 667, 2),
 ]
-SPLASH_MARK_RATIO = 0.3  # logo size relative to the screen width
-
-VIEWBOX = 100
-CENTER = (50.0, 50.0)
-
-# Same coordinates as the evenodd path in src/templates/app/icons/logo.svg.
-# Boxes are (x0, y0, x1, y1); FRAME_*_R are corner radii for those two boxes.
-FRAME_OUTER: tuple[float, float, float, float] = (14.0, 12.0, 86.0, 62.0)
-FRAME_OUTER_R = 10.0
-FRAME_INNER: tuple[float, float, float, float] = (22.0, 20.0, 78.0, 54.0)
-FRAME_INNER_R = 6.0
-
-SPINES: list[tuple[float, float, float, float]] = [
-    (30.0, 34.0, 38.0, 54.0),
-    (44.0, 24.0, 52.0, 54.0),
-    (60.0, 38.0, 68.0, 54.0),
-]
-
-BASELINE_BARS: list[tuple[float, float, float, float]] = [
-    (18.0, 68.0, 82.0, 71.0),
-    (18.0, 75.0, 82.0, 78.0),
-]
-
-RIBBON_TAIL: list[tuple[float, float]] = [
-    (44.0, 78.0),
-    (56.0, 78.0),
-    (56.0, 94.0),
-    (50.0, 87.0),
-    (44.0, 94.0),
-]
-
-# Bounding corners of the whole mark (frame + ribbon tail), used to derive
-# the safe-zone scale factor - same approach as the previous mark.
-_BOUNDS = [(14.0, 12.0), (86.0, 12.0), (86.0, 94.0), (14.0, 94.0)]
-SAFE_RADIUS = 40.0  # 80% of half the 100-unit viewBox
-
-_max_bounds_dist = max(math.hypot(x - CENTER[0], y - CENTER[1]) for x, y in _BOUNDS)
-_SAFE_SCALE = SAFE_RADIUS / _max_bounds_dist
+SPLASH_EMBLEM_RATIO = 0.3  # emblem size relative to the shorter side
+SPLASH_WORDMARK_RATIO = 0.5  # wordmark width relative to the screen width
+SPLASH_GAP_RATIO = 0.04  # gap between emblem and wordmark, of the height
+WORDMARK_ASPECT = 710 / 100  # wordmark.svg viewBox
 
 
-def _scale_box(
-    box: tuple[float, float, float, float], factor: float
-) -> tuple[float, float, float, float]:
-    x0, y0, x1, y1 = box
-    cx, cy = CENTER
+def _inner(svg: str) -> tuple[str, str]:
+    """Return (viewBox, body) of a standalone SVG document."""
+    view_box = re.search(r'viewBox="([^"]+)"', svg).group(1)
+    body = svg[svg.index(">", svg.index("<svg")) + 1 : svg.rindex("</svg>")]
+    return view_box, body
+
+
+def _nest(svg: str, x: float, y: float, w: float, h: float) -> str:
+    view_box, body = _inner(svg)
     return (
-        cx + (x0 - cx) * factor,
-        cy + (y0 - cy) * factor,
-        cx + (x1 - cx) * factor,
-        cy + (y1 - cy) * factor,
+        f'<svg x="{x}" y="{y}" width="{w}" height="{h}" viewBox="{view_box}">'
+        f"{body}</svg>"
     )
 
 
-def _scale_points(
-    points: list[tuple[float, float]], factor: float
-) -> list[tuple[float, float]]:
-    cx, cy = CENTER
-    return [(cx + (x - cx) * factor, cy + (y - cy) * factor) for x, y in points]
+def compose(size: tuple[int, int], parts: list[str]) -> str:
+    """Return one SVG of the given pixel size holding the nested parts."""
+    w, h = size
+    return (
+        f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" '
+        f'viewBox="0 0 {w} {h}">{"".join(parts)}</svg>'
+    )
 
 
-def render_mark(
-    size: int,
-    *,
-    safe_zone: bool,
-    canvas: tuple[int, int, int] | None,
+def centred_emblem_svg(
+    size: int, fraction: float, source: Path = EMBLEM_SVG
+) -> str:
+    """Return a square SVG with the emblem centred at fraction of its size."""
+    side = size * fraction
+    offset = (size - side) / 2
+    emblem = _nest(source.read_text(), offset, offset, side, side)
+    return compose((size, size), [emblem])
+
+
+def maskable_svg(size: int = 192) -> str:
+    """Return the maskable icon: emblem inside the 80% safe circle."""
+    return centred_emblem_svg(size, MASKABLE_EMBLEM_FRACTION)
+
+
+def splash_svg(width: int, height: int) -> str:
+    """Return a splash screen: emblem above the wordmark, centred."""
+    emblem = min(width, height) * SPLASH_EMBLEM_RATIO
+    mark_w = width * SPLASH_WORDMARK_RATIO
+    mark_h = mark_w / WORDMARK_ASPECT
+    gap = height * SPLASH_GAP_RATIO
+    top = (height - (emblem + gap + mark_h)) / 2
+    return compose(
+        (width, height),
+        [
+            _nest(
+                EMBLEM_SVG.read_text(), (width - emblem) / 2, top, emblem, emblem
+            ),
+            _nest(
+                WORDMARK_SVG.read_text(),
+                (width - mark_w) / 2,
+                top + emblem + gap,
+                mark_w,
+                mark_h,
+            ),
+        ],
+    )
+
+
+def render_svg(
+    svg: str, size: tuple[int, int], background: str | None
 ) -> Image.Image:
-    """Render the mark at `size`x`size`.
+    """Rasterize svg at exactly size pixels with Chromium.
 
-    `canvas=None` produces a transparent RGBA image. Otherwise the mark is
-    composited onto an opaque RGB square of that color (required for
-    apple-touch-icon/android-chrome - iOS renders transparency as black).
-    `safe_zone=True` scales the whole mark down to fit Android's 80%
-    maskable safe-zone circle.
+    background None gives an RGBA image with a transparent background;
+    a hex colour gives an opaque RGB image filled with it.
     """
-    mode = "RGB" if canvas is not None else "RGBA"
-    bg = canvas if canvas is not None else (0, 0, 0, 0)
-    img = Image.new(mode, (size, size), bg)
-    draw = ImageDraw.Draw(img)
-
-    factor = _SAFE_SCALE if safe_zone else 1.0
-    px_scale = size / VIEWBOX
-
-    def px_box(
-        box: tuple[float, float, float, float],
-    ) -> tuple[float, float, float, float]:
-        x0, y0, x1, y1 = _scale_box(box, factor)
-        return (x0 * px_scale, y0 * px_scale, x1 * px_scale, y1 * px_scale)
-
-    def px_points(points: list[tuple[float, float]]) -> list[tuple[float, float]]:
-        return [(x * px_scale, y * px_scale) for x, y in _scale_points(points, factor)]
-
-    draw.rounded_rectangle(
-        px_box(FRAME_OUTER), radius=FRAME_OUTER_R * factor * px_scale, fill=MARK_COLOR
+    w, h = size
+    fill = background or "transparent"
+    html = (
+        "<!doctype html><html><head><style>"
+        f"html,body{{margin:0;padding:0;background:{fill};}}"
+        "svg{display:block;width:100%;height:100%;}"
+        f"</style></head><body>{svg}</body></html>"
     )
-    draw.rounded_rectangle(
-        px_box(FRAME_INNER), radius=FRAME_INNER_R * factor * px_scale, fill=bg
-    )
-
-    for spine in SPINES:
-        draw.rectangle(px_box(spine), fill=MARK_COLOR)
-
-    for bar in BASELINE_BARS:
-        draw.rectangle(px_box(bar), fill=MARK_COLOR)
-
-    draw.polygon(px_points(RIBBON_TAIL), fill=MARK_COLOR)
-
-    return img
+    with sync_playwright() as pw:
+        browser = pw.chromium.launch()
+        page = browser.new_page(
+            viewport={"width": w, "height": h}, device_scale_factor=1
+        )
+        page.set_content(html)
+        png = page.screenshot(omit_background=background is None, full_page=False)
+        browser.close()
+    img = Image.open(io.BytesIO(png))
+    return img.convert("RGBA") if background is None else img.convert("RGB")
 
 
 def generate(output_dir: Path = FAVICON_DIR) -> None:
-    """Generate all favicon and PWA asset files to the output directory."""
+    """Generate all favicon and PWA icon files to the output directory."""
     output_dir.mkdir(parents=True, exist_ok=True)
-
-    render_mark(16, safe_zone=False, canvas=None).save(output_dir / "favicon-16x16.png")
-    render_mark(32, safe_zone=False, canvas=None).save(output_dir / "favicon-32x32.png")
-
-    render_mark(48, safe_zone=False, canvas=None).save(
+    small = {
+        px: render_svg(centred_emblem_svg(px, 1.0, FAVICON_SVG), (px, px), None)
+        for px in (16, 32, 48)
+    }
+    small[16].save(output_dir / "favicon-16x16.png")
+    small[32].save(output_dir / "favicon-32x32.png")
+    small[48].save(
         output_dir / "favicon.ico",
-        format="ICO",
         sizes=[(16, 16), (32, 32), (48, 48)],
+        append_images=[small[16], small[32]],
     )
-
-    render_mark(180, safe_zone=False, canvas=CANVAS_COLOR).save(
-        output_dir / "apple-touch-icon.png"
-    )
-    render_mark(192, safe_zone=False, canvas=CANVAS_COLOR).save(
-        output_dir / "android-chrome-192x192.png"
-    )
-    render_mark(512, safe_zone=False, canvas=CANVAS_COLOR).save(
-        output_dir / "android-chrome-512x512.png"
-    )
-    render_mark(192, safe_zone=True, canvas=CANVAS_COLOR).save(
-        output_dir / "android-chrome-192x192-maskable.png"
-    )
-    render_mark(512, safe_zone=True, canvas=CANVAS_COLOR).save(
-        output_dir / "android-chrome-512x512-maskable.png"
-    )
-
-
-def render_splash(width: int, height: int) -> Image.Image:
-    """Render an opaque launch image with the mark centred on the canvas."""
-    img = Image.new("RGB", (width, height), CANVAS_COLOR)
-    mark_size = round(width * SPLASH_MARK_RATIO)
-    mark = render_mark(mark_size, safe_zone=False, canvas=None)
-    img.paste(mark, ((width - mark_size) // 2, (height - mark_size) // 2), mark)
-    return img
-
-
-def generate_splash(output_dir: Path = FAVICON_DIR) -> None:
-    """Generate the iOS launch images to the output directory."""
-    output_dir.mkdir(parents=True, exist_ok=True)
-    for width, height, *_ in SPLASH_SIZES:
-        render_splash(width, height).save(
-            output_dir / f"splash-{width}x{height}.png",
-            optimize=True,
+    for px, name in (
+        (180, "apple-touch-icon.png"),
+        (192, "android-chrome-192x192.png"),
+        (512, "android-chrome-512x512.png"),
+    ):
+        svg = centred_emblem_svg(px, ICON_EMBLEM_FRACTION)
+        render_svg(svg, (px, px), CANVAS_HEX).save(output_dir / name)
+    for px in (192, 512):
+        render_svg(maskable_svg(px), (px, px), CANVAS_HEX).save(
+            output_dir / f"android-chrome-{px}x{px}-maskable.png"
         )
 
 
-if __name__ == "__main__":
+def generate_splash(output_dir: Path = FAVICON_DIR) -> None:
+    """Generate one iOS launch image per SPLASH_SIZES entry."""
+    for width, height, *_ in SPLASH_SIZES:
+        render_svg(splash_svg(width, height), (width, height), CANVAS_HEX).save(
+            output_dir / f"splash-{width}x{height}.png", optimize=True
+        )
+
+
+def main() -> None:
+    """Write every icon and splash image."""
     generate()
     generate_splash()
     print(f"Wrote favicon assets to {FAVICON_DIR}")  # noqa: T201
+
+
+if __name__ == "__main__":
+    main()
