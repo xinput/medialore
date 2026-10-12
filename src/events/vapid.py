@@ -63,4 +63,4 @@ def get_vapid_subject():
     parsed = urlparse(base_url)
     if parsed.scheme == "https" and parsed.netloc:
         return f"https://{parsed.netloc}"
-    return "mailto:almanac@localhost"
+    return "mailto:medialore@localhost"

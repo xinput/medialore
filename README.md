@@ -1,8 +1,8 @@
 <!-- --8<-- [start:docs-index-intro] -->
 
-# Almanac
+# Medialore
 
-Almanac is a self hosted media tracker for movies, tv shows, anime, manga, video games, books, comics, and board games.
+Medialore is a self hosted media tracker for movies, tv shows, anime, manga, video games, books, comics, and board games.
 
 <!-- --8<-- [end:docs-index-intro] -->
 
@@ -29,7 +29,7 @@ Personal fork — originally based on [Yamtrack](https://github.com/FuzzyGrim/Ya
 
 ## 🐳 Installing with Docker
 
-Update the environment values in `docker-compose.yml`, then start Almanac:
+Update the environment values in `docker-compose.yml`, then start Medialore:
 
 ```bash
 docker compose up -d
@@ -43,14 +43,14 @@ Development instructions are available in [`docs/development.md`](docs/developme
 
 ## 🔀 What is different from Yamtrack
 
-Almanac was forked from Yamtrack `dev` at commit [`32f47fe`](https://github.com/FuzzyGrim/Yamtrack/commit/32f47fed) ("add time-to-beat stats to game details page", 2026-05-29, Yamtrack v0.25.3). The fork was imported as a single squashed commit, so there is no shared git history with upstream. Compared to that base, Almanac changes roughly 330 files (about +46,000 / −3,400 lines, including tests and design docs). Almanac versioning restarted at 1.0.0.
+Medialore was forked from Yamtrack `dev` at commit [`32f47fe`](https://github.com/FuzzyGrim/Yamtrack/commit/32f47fed) ("add time-to-beat stats to game details page", 2026-05-29, Yamtrack v0.25.3). The fork was imported as a single squashed commit, so there is no shared git history with upstream. Compared to that base, Medialore changes roughly 330 files (about +46,000 / −3,400 lines, including tests and design docs). Medialore versioning restarted at 1.0.0.
 
 ### 🏷️ Branding and identity
 
-- Renamed from Yamtrack to Almanac everywhere: settings, templates, Docker paths (`/yamtrack` → `/almanac`), container names (`almanac`, `almanac-redis`) and docs.
-- Environment variables renamed: `YAMTRACK_AUTO_LOGIN_USERNAME` → `ALMANAC_AUTO_LOGIN_USERNAME`, `YAMTRACK_IPV6_ENABLED` → `ALMANAC_IPV6_ENABLED`. Existing Yamtrack `.env` files need these renamed.
-- New logo (bookshelf mark) with regenerated favicon and PWA icons (`scripts/generate_favicon_assets.py`). The Google Fonts dependency is gone.
-- Full visual redesign with a charcoal/teal palette, pill buttons, hover underline on cards instead of the fold mark, and shared `btn-primary` / `btn-secondary` / `btn-danger` button styles.
+- Renamed from Yamtrack to Almanac (1.0), then to Medialore (2.0.0): settings, templates, container names (`medialore`, `medialore-redis`), the image (`ghcr.io/xinput/medialore`) and docs. Docker paths stay `/almanac` (`/yamtrack` → `/almanac` in 1.0) and the Postgres defaults stay `almanac`, so existing volumes and databases keep working.
+- Environment variables: `MEDIALORE_AUTO_LOGIN_USERNAME` and `MEDIALORE_IPV6_ENABLED`. The 1.x names `ALMANAC_AUTO_LOGIN_USERNAME` and `ALMANAC_IPV6_ENABLED` still work as aliases until 3.0. Existing Yamtrack `.env` files need `YAMTRACK_*` renamed.
+- Medialore identity shared with Tunelore: the Tunelore palette (teal `#00E5AB` to blue `#3B82F6` on `#0B0F14`), the reel-planet emblem and the MEDIALORE wordmark with the gradient E (`assets/`). Favicon, PWA icons and iOS launch images are rendered from the SVG masters (`scripts/generate_favicon_assets.py`). The Google Fonts dependency is gone.
+- Full visual redesign with tonal surfaces, pill buttons, hover underline on cards instead of the fold mark, and shared `btn-primary` / `btn-secondary` / `btn-danger` button styles.
 
 ### 🎨 Themes and UI
 
@@ -71,7 +71,7 @@ Almanac was forked from Yamtrack `dev` at commit [`32f47fe`](https://github.com/
 
 ### 🎌 Anime: TVDB-backed series
 
-Yamtrack tracks anime as flat MyAnimeList entries (one entry per MAL season/cour). Almanac adds a TVDB-backed anime model that mirrors TV shows:
+Yamtrack tracks anime as flat MyAnimeList entries (one entry per MAL season/cour). Medialore adds a TVDB-backed anime model that mirrors TV shows:
 
 - New media types `animeseries`, `animeseason` and `animeepisode`, with their own models, history tables, preferences (enabled / layout / sort / status) and calendar support (`events/calendar/anime_series.py`).
 - TVDB is a full metadata provider: search, series, seasons (official ordering only), episodes, genres, studios, runtime, external links and translations.
@@ -79,7 +79,7 @@ Yamtrack tracks anime as flat MyAnimeList entries (one entry per MAL season/cour
 - `/username/anime` shows flat MAL anime, TVDB anime series and anime movies on one merged page.
 - Release calendar and notifications handle anime series the same way as TV: a dropped season stops events for that season and later ones.
 
-**Anime detection.** Almanac uses AniBridge mapping data (TVDB, TMDB, IMDb and AniDB to MAL) to detect anime wherever media enters the system:
+**Anime detection.** Medialore uses AniBridge mapping data (TVDB, TMDB, IMDb and AniDB to MAL) to detect anime wherever media enters the system:
 
 - Plex, Jellyfin and Emby webhooks route TVDB anime episodes to the new anime models and anime movies to `anime` instead of `movie`.
 - Trakt and IMDb imports detect anime shows and anime movies.
@@ -123,7 +123,7 @@ Yamtrack tracks anime as flat MyAnimeList entries (one entry per MAL season/cour
 
 ### 🛠️ Maintenance commands
 
-Almanac adds management commands for data migration and repair. They are mostly one-off fixes for data created by earlier bugs or by the flat anime model:
+Medialore adds management commands for data migration and repair. They are mostly one-off fixes for data created by earlier bugs or by the flat anime model:
 
 | Command | Purpose |
 |---|---|
@@ -142,15 +142,15 @@ Almanac adds management commands for data migration and repair. They are mostly 
 
 ### 🚀 Deployment and CI
 
-- Docker image is `ghcr.io/xinput/almanac:latest`. The compose files pull `:latest`, and the setup docs say to copy the compose files from this repo instead of downloading them from upstream.
+- Docker image is `ghcr.io/xinput/medialore:latest`. The compose files pull `:latest`, and the setup docs say to copy the compose files from this repo instead of downloading them from upstream.
 - Every push to `main` auto-bumps the patch version, tags it, creates a GitHub release and builds the Docker image (`.github/workflows/release.yml`). Image builds run only on version tags. An optional self-hosted runner workflow exists but is paused.
 - Removed upstream workflows: app tests, docs build, CodeQL and stale-issue bot. Dependabot runs weekly instead of daily.
 - Docs dependencies (`mike`, `zensical`) are out of the default `uv sync` group. The Docker builder stage installs `git` for `uv sync --locked`.
 - Ruff config: `CPY` rule ignored, lint backlog cleared, and trailing optional positional arguments made keyword-only across the codebase.
 
-### ⏳ Upstream changes not in Almanac
+### ⏳ Upstream changes not in Medialore
 
-Almanac does not track upstream. Yamtrack changes after the fork point (v0.25.3 → v0.26.3 at the time of writing) are **not** included unless reimplemented. Notable ones:
+Medialore does not track upstream. Yamtrack changes after the fork point (v0.25.3 → v0.26.3 at the time of writing) are **not** included unless reimplemented. Notable ones:
 
 - Journal page, and a media details page redesigned with section tabs.
 - Trakt import from an export zip file.
@@ -166,5 +166,5 @@ To see the current upstream difference:
 git remote add upstream https://github.com/FuzzyGrim/Yamtrack.git
 git fetch upstream
 git log --oneline 32f47fed..upstream/dev   # upstream changes since the fork
-git diff --stat 32f47fed HEAD              # Almanac changes since the fork
+git diff --stat 32f47fed HEAD              # Medialore changes since the fork
 ```

@@ -1,4 +1,4 @@
-// "Install Almanac" card on Home.
+// "Install Medialore" card on Home.
 // Chromium (Android, desktop) fires beforeinstallprompt: show an Install
 // button that opens the browser's install dialog. iOS Safari has no install
 // API, so it gets "Share, then Add to Home Screen" instructions instead.

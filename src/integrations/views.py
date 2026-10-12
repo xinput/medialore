@@ -470,7 +470,7 @@ def export_csv(request):
     response = StreamingHttpResponse(
         streaming_content=exports.generate_rows(request.user),
         content_type="text/csv",
-        headers={"Content-Disposition": f'attachment; filename="almanac_{now}.csv"'},
+        headers={"Content-Disposition": f'attachment; filename="medialore_{now}.csv"'},
     )
     logger.info("User %s started CSV export", request.user.username)
     return response
@@ -575,7 +575,7 @@ def seerr_webhook(request, token):
 
     Seerr only supports one global webhook config for the whole instance
     (unlike Plex/Jellyfin/Emby, which can be configured per person from
-    within each of those apps), so whichever almanac user pastes their own
+    within each of those apps), so whichever Medialore user pastes their own
     token into Seerr's webhook URL is the one every approved request lands
     on - same token, same regenerate flow, same URL shape as the other
     three webhooks.

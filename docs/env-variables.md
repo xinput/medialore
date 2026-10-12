@@ -1,6 +1,6 @@
 # Environment Variables
 
-This page outlines the environment variables used in the Almanac project.
+This page outlines the environment variables used in the Medialore project.
 
 ## Media Sources
 
@@ -30,17 +30,17 @@ See [media-imports](media-imports.md).
 
 | Name               | Notes                                                                                                                                                                                                |
 | ------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `REDIS_URL`        | Default to `redis://localhost:6379`. Set this to your Redis server URL, in the format of `redis://{service}:{port}`. In the Docker Compose examples this is `redis://redis:6379`. If Almanac shares a Docker network with another container or service named `redis`, use the Almanac Redis container name instead: `redis://almanac-redis:6379`. |
+| `REDIS_URL`        | Default to `redis://localhost:6379`. Set this to your Redis server URL, in the format of `redis://{service}:{port}`. In the Docker Compose examples this is `redis://redis:6379`. If Medialore shares a Docker network with another container or service named `redis`, use the Medialore Redis container name instead: `redis://medialore-redis:6379`. |
 | `CELERY_REDIS_URL` | Default to the value of `REDIS_URL`. Set this to your Redis server URL for Celery if you need a different value than `REDIS_URL`.                                                                    |
 | `REDIS_PREFIX`     | Optional prefix for Redis keys and channels to enable isolation when sharing a Redis instance across multiple applications. Useful for ACL-based permission control.                                 |
 | `SECRET`           | [Secret key](https://docs.djangoproject.com/en/stable/ref/settings/#secret-key) used for cryptographic signing. Should be a random string.                                                           |
-| `URLS`             | Shortcut to set both the `CSRF` and `ALLOWED_HOSTS` settings. Comma-separated list of URLs (e.g., `https://almanac.mydomain.com`).                                                                  |
-| `ALLOWED_HOSTS`    | Comma-separated list of host/domain names that this Django site can serve (e.g., `almanac.mydomain.com`). Default to `*` for all hosts.                                                             |
-| `CSRF`             | Comma-separated list of trusted origins for `POST` requests when using reverse proxies (e.g., `https://almanac.mydomain.com`).                                                                      |
+| `URLS`             | Shortcut to set both the `CSRF` and `ALLOWED_HOSTS` settings. Comma-separated list of URLs (e.g., `https://medialore.mydomain.com`).                                                                  |
+| `ALLOWED_HOSTS`    | Comma-separated list of host/domain names that this Django site can serve (e.g., `medialore.mydomain.com`). Default to `*` for all hosts.                                                             |
+| `CSRF`             | Comma-separated list of trusted origins for `POST` requests when using reverse proxies (e.g., `https://medialore.mydomain.com`).                                                                      |
 | `REGISTRATION`     | Default to `True`. Set to `False` to disable user registration.                                                                                                                                      |
 | `DEBUG`            | Default to `False`. Set to `True` for debugging.                                                                                                                                                     |
 | `ADMIN_ENABLED`    | Default to `False`. Set to `True` to enable the Django admin interface.                                                                                                                              |
-| `TRACK_TIME`       | Default to `True`. Set to `False` to disable time tracking in Almanac.                                                                                                                              |
+| `TRACK_TIME`       | Default to `True`. Set to `False` to disable time tracking in Medialore.                                                                                                                              |
 
 ## User and System Configuration
 
@@ -64,7 +64,7 @@ See [media-imports](media-imports.md).
 | --------------------------------- | --------------------------------------------------------------------------------------------------------------- |
 | `HEALTHCHECK_CELERY_PING_TIMEOUT` | Default to `1`. Increases the timeout for the health check ping to Celery. This is useful for slow connections. |
 
-## PostgreSQL Environment Variables (Almanac Container)
+## PostgreSQL Environment Variables (Medialore Container)
 
 | Name          | Notes                                                                                                    |
 | ------------- | -------------------------------------------------------------------------------------------------------- |
@@ -76,7 +76,7 @@ See [media-imports](media-imports.md).
 
 **Note:** Check the example `docker-compose.postgres.yml` in the root directory of the repo for a PostgreSQL configuration example.
 
-### External PostgreSQL database with SSL (Almanac Container)
+### External PostgreSQL database with SSL (Medialore Container)
 
 | Name               | Notes                                                                                                                                                                                                                                         |
 | ------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -85,7 +85,7 @@ See [media-imports](media-imports.md).
 
 ## Docker Secrets Support
 
-Almanac supports reading sensitive configuration values from Docker secrets files. The following environment variables can alternatively be provided as secrets:
+Medialore supports reading sensitive configuration values from Docker secrets files. The following environment variables can alternatively be provided as secrets:
 
 | Environment Variable      | Secret File Equivalent         |
 | ------------------------- | ------------------------------ |
@@ -109,7 +109,7 @@ Almanac supports reading sensitive configuration values from Docker secrets file
 
 | Name       | Notes                                                                                                                  |
 | ---------- | ---------------------------------------------------------------------------------------------------------------------- |
-| `BASE_URL` | To host Almanac under a subpath like `https://example.com/almanac`, set this to `/almanac`, without trailing slash. |
+| `BASE_URL` | To host Medialore under a subpath like `https://example.com/medialore`, set this to `/medialore`, without trailing slash. |
 
 ## Self-signed certificates
 

@@ -489,9 +489,9 @@ def get_season_first_air_date(episodes, season_number):
 
 
 def process_series(response, media_id):
-    """Shape a TVDB series/extended response into Almanac's anime metadata.
+    """Shape a TVDB series/extended response into Medialore's anime metadata.
 
-    Shapes the response into Almanac's anime metadata contract.
+    Shapes the response into Medialore's anime metadata contract.
     """
     translation = get_translation("series", media_id, settings.TMDB_LANG)
     title = translation["name"] or response["name"]

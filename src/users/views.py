@@ -208,9 +208,9 @@ def test_notification(request):
 
         # Send test notification
         result = apobj.notify(
-            title="Almanac Test Notification",
+            title="Medialore Test Notification",
             body=(
-                "This is a test notification from Almanac. "
+                "This is a test notification from Medialore. "
                 "If you're seeing this, your notifications are working correctly!"
             ),
         )
@@ -267,7 +267,7 @@ def test_push(request):
     """Send a test Web Push notification to all of the user's subscriptions."""
     sent = send_push_to_user(
         request.user,
-        title="Almanac Test Push",
+        title="Medialore Test Push",
         body="This is a test push notification. If you're seeing this, it's working!",
         url="/",
     )

@@ -1,4 +1,4 @@
-"""WSGI config for almanac project.
+"""WSGI config for Medialore project.
 
 It exposes the WSGI callable as a module-level variable named ``application``.
 

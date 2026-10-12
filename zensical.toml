@@ -1,10 +1,10 @@
 [project]
-site_name = "Almanac Documentation"
-site_url = "https://xinput.github.io/almanac/"
+site_name = "Medialore Documentation"
+site_url = "https://xinput.github.io/medialore/"
 site_author = "xinput"
-site_description = "Almanac is a self hosted media tracker for movies, tv shows, anime, manga, video games, books, comics, and board games."
-repo_name = "xinput/almanac"
-repo_url = "https://github.com/xinput/almanac"
+site_description = "Medialore is a self hosted media tracker for movies, tv shows, anime, manga, video games, books, comics, and board games."
+repo_name = "xinput/medialore"
+repo_url = "https://github.com/xinput/medialore"
 copyright = "Copyright &copy; 2026 xinput"
 edit_uri = "edit/dev/docs/"
 extra_css = ["stylesheets/extra.css"]

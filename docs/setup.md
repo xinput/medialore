@@ -1,10 +1,10 @@
 # Setup
 
-This page covers running Almanac with Docker.
+This page covers running Medialore with Docker.
 
 ## Docker
 
-The Docker setup uses a built Almanac image. Copy the Compose file to your target host, adjust the environment values, and start the containers.
+The Docker setup uses a built Medialore image. Copy the Compose file to your target host, adjust the environment values, and start the containers.
 
 ## Prerequisites
 
@@ -26,17 +26,17 @@ Open the Compose file and replace the example secret:
 SECRET=longstring
 ```
 
-Use a long random value for `SECRET`. If you are running Almanac behind a reverse proxy, also set `URLS` to the public origin:
+Use a long random value for `SECRET`. If you are running Medialore behind a reverse proxy, also set `URLS` to the public origin:
 
 ```yaml
-URLS=https://almanac.mydomain.com
+URLS=https://medialore.mydomain.com
 ```
 
 The URL must include the protocol (`https` or `http`) and should not include a trailing slash or application path. Multiple origins can be separated with commas.
 
 For the full list of supported settings, see [Environment Variables](env-variables.md).
 
-## 3) Start Almanac
+## 3) Start Medialore
 
 For SQLite:
 
@@ -54,7 +54,7 @@ If your system uses the older Compose command, replace `docker compose` with `do
 
 ## 4) Open the app
 
-Open Almanac at:
+Open Medialore at:
 
 ```text
 http://localhost:8000
@@ -64,29 +64,29 @@ If you changed the port mapping in the Compose file, use the port you configured
 
 ## Reverse Proxy Setup
 
-When using a reverse proxy, `URLS` tells Almanac which public origins it should trust. This is required for CSRF protection, OAuth redirects, and webhook integrations.
+When using a reverse proxy, `URLS` tells Medialore which public origins it should trust. This is required for CSRF protection, OAuth redirects, and webhook integrations.
 
 Example:
 
 ```yaml
 services:
-  almanac:
+  medialore:
     environment:
-      - URLS=https://almanac.mydomain.com
+      - URLS=https://medialore.mydomain.com
 ```
 
 If you see `403 Forbidden` behind a proxy, check that `URLS` exactly matches the public URL you use in the browser.
 
 ## Troubleshooting
 
-Check the Almanac container logs:
+Check the Medialore container logs:
 
 ```bash
-docker logs -f almanac
+docker logs -f medialore
 ```
 
 Check the Redis container logs:
 
 ```bash
-docker logs -f almanac-redis
+docker logs -f medialore-redis
 ```

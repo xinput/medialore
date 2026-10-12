@@ -3,7 +3,7 @@
 {% load app_tags %}
 
 {% block title %}
-  Preferences - Almanac
+  Preferences - Medialore
 {% endblock title %}
 
 {% block settings_content %}
@@ -11,7 +11,7 @@
     <div class="flex flex-col @lg:flex-row @lg:items-center @lg:justify-between gap-3">
       <div>
         <p class="font-medium">Theme</p>
-        <p class="text-sm text-faint mt-1">Choose how Almanac looks on this device</p>
+        <p class="text-sm text-faint mt-1">Choose how Medialore looks on this device</p>
       </div>
       <div class="flex rounded-md overflow-hidden border border-border self-start shrink-0"
            x-data="{ active: (window.AlmanacTheme ? window.AlmanacTheme.get() : 'system') }">

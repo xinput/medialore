@@ -21,7 +21,7 @@ class Command(BaseCommand):
     HistoricalRecords is configured with cascade_delete_history, so no audit
     trail survived either.
 
-    This reads a CSV produced by Almanac's own data export (Settings ->
+    This reads a CSV produced by Medialore's own data export (Settings ->
     Export Data) and, for every exported row that is a Movie whose TMDB id
     maps to a MAL id (i.e. should be an Anime row) and has no matching Movie
     or Anime instance in the database for this user and end_date, recreates

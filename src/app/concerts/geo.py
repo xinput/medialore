@@ -9,7 +9,7 @@ from django.core.cache import cache
 logger = logging.getLogger(__name__)
 
 NOMINATIM_URL = "https://nominatim.openstreetmap.org/search"
-USER_AGENT = "Almanac (self-hosted media tracker)"
+USER_AGENT = "Medialore (self-hosted media tracker)"
 TIMEOUT = 10
 EARTH_RADIUS_KM = 6371.0
 GEOCODE_CACHE_TIMEOUT = 60 * 60 * 24 * 30

@@ -8,19 +8,19 @@
     <meta charset="UTF-8">
     <meta name="viewport"
           content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <meta name="keywords" content="Almanac, Media Tracker">
-    <meta name="description" content="Search and track media on Almanac.">
+    <meta name="keywords" content="Medialore, Media Tracker">
+    <meta name="description" content="Search and track media on Medialore.">
 
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style"
           content="black-translucent">
-    <meta name="mobile-web-app-title" content="Almanac">
+    <meta name="mobile-web-app-title" content="Medialore">
 
     <title>
       {% block title %}
-        Almanac
+        Medialore
       {% endblock title %}
     </title>
 
@@ -255,7 +255,7 @@
                       aria-hidden="true">{{ user.username|first|upper }}</span>
                 <div class="min-w-0 flex-1">
                   <div class="truncate text-sm font-semibold">{{ user.username }}</div>
-                  <div class="truncate text-xs text-muted tabular">Almanac {{ APP_VERSION }}</div>
+                  <div class="truncate text-xs text-muted tabular">Medialore {{ APP_VERSION }}</div>
                 </div>
                 <a href="{{ account_url }}"
                    class="grid h-9 w-9 place-items-center rounded-lg {% if '/settings/' in request.path %}text-accent{% else %}text-muted hover:bg-surface-hover hover:text-primary{% endif %}"
@@ -367,7 +367,7 @@
                           aria-hidden="true">{{ user.username|first|upper }}</span>
                     <div>
                       <div class="font-semibold">{{ user.username }}</div>
-                      <div class="text-xs text-muted tabular">Almanac {{ APP_VERSION }}</div>
+                      <div class="text-xs text-muted tabular">Medialore {{ APP_VERSION }}</div>
                     </div>
                   </div>
                   <div class="h-px bg-border"></div>
@@ -418,7 +418,7 @@
          class="toast-region fixed right-0 left-0 lg:left-64 z-50 flex justify-center px-4 pointer-events-none">
       <div class="pointer-events-auto flex w-full max-w-md items-center gap-3 rounded-2xl border border-border bg-surface-raised px-4 py-3 shadow-xl">
         {% include "app/icons/circle-spinning-clockwise.svg" with classes="w-5 h-5 text-accent shrink-0" %}
-        <span class="flex-1 text-sm">A new version of Almanac is ready.</span>
+        <span class="flex-1 text-sm">A new version of Medialore is ready.</span>
         <button type="button"
                 id="update-reload"
                 class="text-sm font-semibold text-accent hover:underline cursor-pointer">Reload</button>

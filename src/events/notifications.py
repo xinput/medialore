@@ -76,7 +76,7 @@ def send_releases():
     result = send_notifications(
         events=events,
         users=users,
-        title="🔔 Almanac: New Releases Available! 🔔",
+        title="🔔 Medialore: New Releases Available! 🔔",
     )
 
     # Mark events as notified
@@ -131,7 +131,7 @@ def send_daily_digest():
     if not events.exists():
         return "No releases scheduled for today"
 
-    title = "📆 Almanac: Today's Releases 📆"
+    title = "📆 Medialore: Today's Releases 📆"
 
     result = send_notifications(
         events=events,

@@ -15,7 +15,7 @@ APPROVED_NOTIFICATION_TYPES = frozenset({"MEDIA_APPROVED", "MEDIA_AUTO_APPROVED"
 
 
 class SeerrWebhookProcessor:
-    """Add an approved Seerr request to almanac as Planning.
+    """Add an approved Seerr request to Medialore as Planning.
 
     Unlike the Plex/Jellyfin/Emby processors, this doesn't fit the play/
     pause/scrobble state machine BaseWebhookProcessor is built around - a

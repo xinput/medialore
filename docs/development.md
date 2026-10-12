@@ -1,6 +1,6 @@
 # Development
 
-This page covers working on Almanac from source.
+This page covers working on Medialore from source.
 
 ## Prerequisites
 

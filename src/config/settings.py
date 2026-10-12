@@ -1,4 +1,4 @@
-"""Django settings for Almanac project."""
+"""Django settings for Medialore project."""
 
 import json
 import sys
@@ -328,7 +328,7 @@ LOGIN_REDIRECT_URL = "home"
 
 AUTH_USER_MODEL = "users.User"
 
-# Almanac settings
+# Medialore settings
 
 # For CSV imports
 FILE_UPLOAD_MAX_MEMORY_SIZE = 10 * 1024 * 1024  # 10 MB
