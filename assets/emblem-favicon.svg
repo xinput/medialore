@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-label="Medialore">
+  <!-- 16/32 px cut of emblem-reel-planet.svg: sphere and ring only. The reel
+       holes, hub and shine close up below 32 px, so they are left out. -->
+  <defs>
+    <linearGradient id="mf-sphere" x1="74" y1="50" x2="182" y2="186" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#5CF0CB"/><stop offset=".5" stop-color="#00E5AB"/><stop offset="1" stop-color="#3B82F6"/></linearGradient>
+    <linearGradient id="mf-ring" x1="12" y1="170" x2="244" y2="110" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#00CC99"/><stop offset=".55" stop-color="#1EAAD0"/><stop offset="1" stop-color="#3B82F6"/></linearGradient>
+    <clipPath id="mf-front"><rect x="-60" y="138" width="376" height="200" transform="rotate(-20 128 138)"/></clipPath>
+    <mask id="mf-back" maskUnits="userSpaceOnUse" x="0" y="0" width="256" height="256"><rect width="256" height="256" fill="#fff"/><circle cx="128" cy="116" r="78" fill="#000"/></mask>
+    <!-- gap between sphere and front ring, so they stay apart at 16 px -->
+    <mask id="mf-cut" maskUnits="userSpaceOnUse" x="0" y="0" width="256" height="256"><rect width="256" height="256" fill="#fff"/><g clip-path="url(#mf-front)"><g transform="rotate(-20 128 138)" fill="#000" stroke="#000" stroke-width="14" stroke-linejoin="round"><path fill-rule="evenodd" d="M4,141 a124,42 0 1,0 248,0 a124,42 0 1,0 -248,0 Z M28,131 a100,18 0 1,0 200,0 a100,18 0 1,0 -200,0 Z"/></g></g></mask>
+  </defs>
+  <g mask="url(#mf-back)"><g transform="rotate(-20 128 138)" fill="url(#mf-ring)"><path fill-rule="evenodd" d="M4,141 a124,42 0 1,0 248,0 a124,42 0 1,0 -248,0 Z M28,131 a100,18 0 1,0 200,0 a100,18 0 1,0 -200,0 Z"/></g></g>
+  <circle cx="128" cy="116" r="78" fill="url(#mf-sphere)" mask="url(#mf-cut)"/>
+  <g clip-path="url(#mf-front)"><g transform="rotate(-20 128 138)" fill="url(#mf-ring)"><path fill-rule="evenodd" d="M4,141 a124,42 0 1,0 248,0 a124,42 0 1,0 -248,0 Z M28,131 a100,18 0 1,0 200,0 a100,18 0 1,0 -200,0 Z"/></g></g>
+</svg>

@@ -9,8 +9,10 @@
     </div>
     <div class="w-full max-w-[420px]">
       <div class="mb-7 flex flex-col items-center gap-2 text-center">
-        {% include "app/icons/logo.svg" with classes="w-14 h-14" %}
-        <h1 class="font-display text-[28px] font-extrabold tracking-tight">almanac</h1>
+        <h1 class="m-0">
+          {% include "app/components/brand_lockup.html" with size="lg" id_suffix="login" %}
+        </h1>
+        <p class="text-[15px] text-muted">Your media. Your history. All in one place.</p>
         <p class="text-sm text-muted">
           {% block content_title %}
           {% endblock content_title %}
@@ -20,7 +22,7 @@
         {% block content %}
         {% endblock content %}
       </div>
-      <p class="mt-6 text-center text-xs uppercase tracking-[0.14em] text-faint">Everything you watch, read and play</p>
+      <p class="mt-6 text-center text-xs uppercase tracking-[0.14em] text-faint">Track · Discover · Experience</p>
     </div>
   </div>
 {% endblock body %}

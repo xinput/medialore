@@ -1,0 +1,23 @@
+{# Medialore lockup: emblem + wordmark. size: sm (phone header), md (sidebar), lg (login). #}
+{% if size == "lg" %}
+  <div class="flex flex-col items-center gap-4 text-primary"
+       role="img"
+       aria-label="Medialore">
+    {% include "app/icons/logo.svg" with classes="w-28 h-28" id_suffix=id_suffix %}
+    {% include "app/icons/wordmark.svg" with classes="h-8 w-auto" id_suffix=id_suffix %}
+  </div>
+{% elif size == "sm" %}
+  <span class="flex items-center gap-2 text-primary"
+        role="img"
+        aria-label="Medialore">
+    {% include "app/icons/logo.svg" with classes="w-7 h-7 shrink-0" id_suffix=id_suffix %}
+    {% include "app/icons/wordmark.svg" with classes="h-4 w-auto" id_suffix=id_suffix %}
+  </span>
+{% else %}
+  <span class="flex items-center gap-2.5 text-primary"
+        role="img"
+        aria-label="Medialore">
+    {% include "app/icons/logo.svg" with classes="w-8 h-8 shrink-0" id_suffix=id_suffix %}
+    {% include "app/icons/wordmark.svg" with classes="h-[18px] w-auto" id_suffix=id_suffix %}
+  </span>
+{% endif %}

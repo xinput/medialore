@@ -1,14 +1,17 @@
-Medialore palette
-=================
-Primary purple     #8B5CF6
-Secondary blue    #3B82F6
-Dark background   #0B0F14
-Surface           #1A1F26
-Text              #E5E7EB
-Music accent      #EC4899
+Medialore palette (identical to Tunelore)
+=========================================
+Teal (primary accent)   #00E5AB
+Blue (secondary)        #3B82F6
+Dark background         #0B0F14
+Surface                 #1A1F26
+Text                    #E5E7EB
+Muted text              #9CA3AF
+
+Gradient: linear-gradient(135deg, #00E5AB, #3B82F6). Text on the gradient: #0B0F14.
+Light theme: canvas #F5F7FA, text #0B0F14, accent #007A5E, accent-2 #2563EB, text on accent #FFFFFF.
 
 Brand line: Track / Discover / Experience
-Tagline: Your media. All in one place.
-Extended tagline: Your media. Your history. All in one place.
+Tagline: Your media. Your history. All in one place.
 
-Style notes: Tunelore-inspired geometric uppercase wordmark; the E is a three-bar purple-to-blue gradient. Dark UI foundation, crisp flat emblem forms, gradients without glow.
+Style notes: Tunelore geometric uppercase wordmark; the E is a three-bar teal-to-blue gradient.
+Dark UI foundation, crisp flat emblem forms, gradients without glow.

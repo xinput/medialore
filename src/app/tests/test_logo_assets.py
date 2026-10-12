@@ -1,52 +1,64 @@
-"""Regression tests for the static logo SVG assets.
+"""Regression tests for the Medialore brand SVG assets.
 
-These are plain file-content checks (not Django template rendering) —
+These are plain file-content checks (not Django template rendering) -
 the SVGs are static files included verbatim via {% include %}, so the
 file contents *are* the behavior.
 """
 
+import re
 from pathlib import Path
 
 REPO_ROOT = Path(__file__).resolve().parents[3]
+ASSETS = REPO_ROOT / "assets"
+ICONS = REPO_ROOT / "src" / "templates" / "app" / "icons"
 
-LOGO_SVG = REPO_ROOT / "src" / "templates" / "app" / "icons" / "logo.svg"
-SAFARI_PINNED_TAB_SVG = (
-    REPO_ROOT / "src" / "static" / "favicon" / "safari-pinned-tab.svg"
-)
+EMBLEM_MASTER = ASSETS / "emblem-reel-planet.svg"
+WORDMARK_MASTER = ASSETS / "wordmark.svg"
+FAVICON_CUT = ASSETS / "emblem-favicon.svg"
+LOGO_SVG = ICONS / "logo.svg"
+WORDMARK_SVG = ICONS / "wordmark.svg"
 
-EXPECTED_LOGO_SVG = (
-    '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" '
-    'class="{{ classes }}">\n'
-    '  <path fill="#1f8478" fill-rule="evenodd"\n'
-    '        d="M24 12 H76 A10 10 0 0 1 86 22 V52 A10 10 0 0 1 76 62 H24'
-    " A10 10 0 0 1 14 52 V22 A10 10 0 0 1 24 12 Z\n"
-    "           M28 20 H72 A6 6 0 0 1 78 26 V48 A6 6 0 0 1 72 54 H28"
-    " A6 6 0 0 1 22 48 V26 A6 6 0 0 1 28 20 Z\n"
-    "           M30 34 H38 V54 H30 Z\n"
-    "           M44 24 H52 V54 H44 Z\n"
-    "           M60 38 H68 V54 H60 Z\n"
-    "           M18 68 H82 V71 H18 Z\n"
-    "           M18 75 H82 V78 H18 Z\n"
-    '           M44 78 H56 V94 L50 87 L44 94 Z" />\n'
-    "</svg>\n"
-)
-
-EXPECTED_SAFARI_PINNED_TAB_SVG = (
-    '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">\n'
-    '  <path fill="#000000" fill-rule="evenodd"\n'
-    '        d="M24 12 H76 A10 10 0 0 1 86 22 V52 A10 10 0 0 1 76 62 H24'
-    " A10 10 0 0 1 14 52 V22 A10 10 0 0 1 24 12 Z\n"
-    "           M28 20 H72 A6 6 0 0 1 78 26 V48 A6 6 0 0 1 72 54 H28"
-    ' A6 6 0 0 1 22 48 V26 A6 6 0 0 1 28 20 Z" />\n'
-    "</svg>\n"
-)
+PURPLE = ("#8B5CF6", "#7C3AED", "#9F6BFF", "#6D5CF6")
 
 
-def test_logo_svg_is_the_bookshelf_mark():
-    """Test the home-screen icon SVG matches the bookshelf mark exactly."""
-    assert LOGO_SVG.read_text() == EXPECTED_LOGO_SVG  # noqa: S101
+def test_emblem_master_uses_tunelore_gradient():
+    """Test the emblem master carries the teal-to-blue stops and no purple."""
+    svg = EMBLEM_MASTER.read_text().upper()
+    for colour in ("#5CF0CB", "#00E5AB", "#3B82F6", "#00CC99", "#1EAAD0"):
+        assert colour in svg  # noqa: S101
+    for colour in PURPLE:
+        assert colour not in svg  # noqa: S101
 
 
-def test_safari_pinned_tab_svg_is_monochrome_outer_ribbon_only():
-    """Test the Safari pinned-tab SVG matches the monochrome ribbon exactly."""
-    assert SAFARI_PINNED_TAB_SVG.read_text() == EXPECTED_SAFARI_PINNED_TAB_SVG  # noqa: S101
+def test_wordmark_master_e_gradient():
+    """Test the wordmark master's E goes from Tunelore teal to blue."""
+    stops = re.findall(r'stop-color="(#[0-9A-Fa-f]{6})"', WORDMARK_MASTER.read_text())
+    assert [s.upper() for s in stops] == ["#00E5AB", "#3B82F6"]  # noqa: S101
+
+
+def test_emblem_include_ids_take_suffix():
+    """Test every id in the emblem include is suffixed and every ref resolves."""
+    svg = LOGO_SVG.read_text()
+    ids = re.findall(r'id="([^"]+)"', svg)
+    assert ids  # noqa: S101
+    for element_id in ids:
+        assert re.fullmatch(r"ml-[a-z]+-\{\{ id_suffix \}\}", element_id)  # noqa: S101
+    for ref in re.findall(r"url\(#([^)]+)\)", svg):
+        assert ref in ids  # noqa: S101
+
+
+def test_wordmark_letters_use_current_color():
+    """Test the wordmark letters follow the text colour and the E uses vars."""
+    svg = WORDMARK_SVG.read_text()
+    assert "#E5E7EB" not in svg.upper()  # noqa: S101
+    assert 'fill="currentColor"' in svg  # noqa: S101
+    assert 'stroke="currentColor"' in svg  # noqa: S101
+    assert "var(--wordmark-e-from)" in svg  # noqa: S101
+    assert "var(--wordmark-e-to)" in svg  # noqa: S101
+
+
+def test_favicon_cut_has_no_reel_holes():
+    """Test the 16/32 px cut drops the reel holes (r=16 mask circles)."""
+    svg = FAVICON_CUT.read_text()
+    assert 'r="16"' not in svg  # noqa: S101
+    assert "<circle" in svg  # noqa: S101

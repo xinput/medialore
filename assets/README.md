@@ -1,12 +1,14 @@
 # Medialore logo package
 
-A compact first-pass identity package based on the **Almanac Rebrand** notes in Affine and the Tunelore wordmark style.
+Medialore is the sibling of Tunelore: same palette, same wordmark style, its own emblem.
 
 ## Included
 
-- `emblem-reel-planet.svg` — Option A, film-reel planet with a tilted orbital ring; purple-to-blue gradient.
-- `emblem-m-shield.svg` — Option B, M shield with a play mark; blue-to-purple gradient.
-- `wordmark.svg` — MEDIALORE in geometric custom caps, with Tunelore's signature three-bar gradient E.
-- `palette.txt` — palette and brand language.
+- `emblem-reel-planet.svg`: film-reel planet with a tilted orbital ring; teal-to-blue gradient.
+- `emblem-favicon.svg`: the 16/32 px cut of the emblem (sphere and ring only; the reel holes close up at that size).
+- `wordmark.svg`: MEDIALORE in geometric custom caps, with Tunelore's three-bar teal-to-blue E.
+- `palette.txt`: palette and brand language.
 
-The Affine notes did not record a final emblem selection, so both proposed symbols are included for review. The SVGs are editable vector masters; the wordmark uses shapes and paths rather than an external font.
+The SVGs are editable vector masters; the wordmark uses shapes and paths rather than a font.
+`src/templates/app/icons/logo.svg` and `wordmark.svg` are built from these masters, and
+`scripts/generate_favicon_assets.py` renders every app icon and splash screen from them.

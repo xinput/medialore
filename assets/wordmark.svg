@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 710 100" role="img" aria-label="Medialore">
-  <defs><linearGradient id="ml-wg" x1="98" y1="14" x2="152" y2="86" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#8B5CF6"/><stop offset="1" stop-color="#3B82F6"/></linearGradient></defs>
+  <defs><linearGradient id="ml-wg" x1="98" y1="14" x2="152" y2="86" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#00E5AB"/><stop offset="1" stop-color="#3B82F6"/></linearGradient></defs>
   <g fill="#E5E7EB">
     <rect x="0" y="14" width="13" height="72"/><rect x="59" y="14" width="13" height="72"/><polygon points="0,14 15,14 43,66 29,66"/><polygon points="72,14 57,14 29,66 43,66"/>
     <rect x="178" y="14" width="13" height="72"/><rect x="267" y="14" width="13" height="72"/>
