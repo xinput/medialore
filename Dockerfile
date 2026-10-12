@@ -24,6 +24,8 @@ RUN uv sync --locked
 # --- Final stage: minimal runtime image ---
 FROM python:3.12-alpine3.23
 
+LABEL org.opencontainers.image.title="Medialore"
+
 # https://stackoverflow.com/questions/58701233/docker-logs-erroneously-appears-empty-until-container-stops
 ENV PYTHONUNBUFFERED=1
 

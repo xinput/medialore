@@ -29,7 +29,7 @@ jobs:
     # checks the author, not the message, so a version bumped by hand is
     # still released (see the Bump version step).
     if: |
-      github.repository == 'xinput/almanac' &&
+      github.repository == 'xinput/medialore' &&
       github.event.workflow_run.conclusion == 'success' &&
       github.event.workflow_run.event == 'push' &&
       github.event.workflow_run.head_commit.author.email != '41898282+github-actions[bot]@users.noreply.github.com'
@@ -85,7 +85,7 @@ jobs:
           sed -i "0,/^version = \"${current}\"/s//version = \"${new}\"/" pyproject.toml
 
           awk -v old="version = \"${current}\"" -v new="version = \"${new}\"" '
-            /^name = "almanac"$/ { found=1 }
+            /^name = "medialore"$/ { found=1 }
             found && $0 == old { $0 = new; found=0 }
             { print }
           ' uv.lock > uv.lock.tmp && mv uv.lock.tmp uv.lock

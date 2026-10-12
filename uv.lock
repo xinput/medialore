@@ -110,141 +110,6 @@ wheels = [
 ]
 
 [[package]]
-name = "almanac"
-version = "1.0.49"
-source = { virtual = "." }
-dependencies = [
-    { name = "aiohttp" },
-    { name = "apprise" },
-    { name = "beautifulsoup4" },
-    { name = "celery" },
-    { name = "croniter" },
-    { name = "defusedxml" },
-    { name = "django" },
-    { name = "django-allauth", extra = ["socialaccount"] },
-    { name = "django-celery-beat" },
-    { name = "django-celery-results" },
-    { name = "django-debug-toolbar" },
-    { name = "django-health-check", extra = ["celery", "redis"] },
-    { name = "django-model-utils" },
-    { name = "django-redis" },
-    { name = "django-select2" },
-    { name = "django-simple-history" },
-    { name = "django-widget-tweaks" },
-    { name = "gunicorn" },
-    { name = "icalendar" },
-    { name = "pillow" },
-    { name = "psycopg", extra = ["binary", "pool"] },
-    { name = "python-decouple" },
-    { name = "pywebpush" },
-    { name = "redis", extra = ["hiredis"] },
-    { name = "requests" },
-    { name = "requests-ratelimiter" },
-    { name = "supervisor" },
-    { name = "unidecode" },
-]
-
-[package.dev-dependencies]
-dev = [
-    { name = "coverage" },
-    { name = "django-upgrade" },
-    { name = "djlint" },
-    { name = "fakeredis", extra = ["lua"] },
-    { name = "pre-commit" },
-    { name = "pytest-django" },
-    { name = "pytest-playwright" },
-    { name = "pytest-recording" },
-    { name = "pytest-xdist" },
-    { name = "ruff" },
-    { name = "tblib" },
-]
-docs = [
-    { name = "mike" },
-    { name = "zensical" },
-]
-lint = [
-    { name = "django-upgrade" },
-    { name = "djlint" },
-    { name = "pre-commit" },
-    { name = "ruff" },
-]
-test = [
-    { name = "coverage" },
-    { name = "fakeredis", extra = ["lua"] },
-    { name = "pytest-django" },
-    { name = "pytest-playwright" },
-    { name = "pytest-recording" },
-    { name = "pytest-xdist" },
-    { name = "tblib" },
-]
-
-[package.metadata]
-requires-dist = [
-    { name = "aiohttp", specifier = "~=3.13.5" },
-    { name = "apprise", specifier = "~=1.9.9" },
-    { name = "beautifulsoup4", specifier = "~=4.14.3" },
-    { name = "celery", specifier = "~=5.6.3" },
-    { name = "croniter", specifier = "~=6.2.2" },
-    { name = "defusedxml", specifier = "~=0.7.1" },
-    { name = "django", specifier = "~=5.2.13" },
-    { name = "django-allauth", extras = ["socialaccount"], specifier = "~=65.16.1" },
-    { name = "django-celery-beat", specifier = "~=2.9.0" },
-    { name = "django-celery-results", specifier = "~=2.6.0" },
-    { name = "django-debug-toolbar", specifier = "~=6.3.0" },
-    { name = "django-health-check", extras = ["celery", "redis"], specifier = "~=4.4.1" },
-    { name = "django-model-utils", specifier = "~=5.0.0" },
-    { name = "django-redis", specifier = "~=6.0.0" },
-    { name = "django-select2", specifier = "~=8.4.8" },
-    { name = "django-simple-history", specifier = "~=3.11.0" },
-    { name = "django-widget-tweaks", specifier = "~=1.5.1" },
-    { name = "gunicorn", specifier = "~=25.3.0" },
-    { name = "icalendar", specifier = "~=7.0.3" },
-    { name = "pillow", specifier = "~=12.2.0" },
-    { name = "psycopg", extras = ["binary", "pool"], specifier = "~=3.3.4" },
-    { name = "python-decouple", specifier = "~=3.8" },
-    { name = "pywebpush", specifier = "~=2.1.0" },
-    { name = "redis", extras = ["hiredis"], specifier = "~=7.4.0" },
-    { name = "requests", specifier = "~=2.33.1" },
-    { name = "requests-ratelimiter", specifier = "~=0.9.3" },
-    { name = "supervisor", specifier = "~=4.3.0" },
-    { name = "unidecode", specifier = "~=1.4.0" },
-]
-
-[package.metadata.requires-dev]
-dev = [
-    { name = "coverage", specifier = "~=7.13.5" },
-    { name = "django-upgrade", specifier = "~=1.30.0" },
-    { name = "djlint", specifier = "~=1.36.4" },
-    { name = "fakeredis", extras = ["lua"], specifier = "~=2.35.1" },
-    { name = "pre-commit", specifier = "~=4.5.1" },
-    { name = "pytest-django", specifier = "~=4.12.0" },
-    { name = "pytest-playwright", specifier = "~=0.7.2" },
-    { name = "pytest-recording", specifier = "~=0.13" },
-    { name = "pytest-xdist", specifier = "~=3.8" },
-    { name = "ruff", specifier = "~=0.15.10" },
-    { name = "tblib", specifier = "~=3.2.2" },
-]
-docs = [
-    { name = "mike", git = "https://github.com/squidfunk/mike.git" },
-    { name = "zensical", specifier = "==0.0.42" },
-]
-lint = [
-    { name = "django-upgrade", specifier = "~=1.30.0" },
-    { name = "djlint", specifier = "~=1.36.4" },
-    { name = "pre-commit", specifier = "~=4.5.1" },
-    { name = "ruff", specifier = "~=0.15.10" },
-]
-test = [
-    { name = "coverage", specifier = "~=7.13.5" },
-    { name = "fakeredis", extras = ["lua"], specifier = "~=2.35.1" },
-    { name = "pytest-django", specifier = "~=4.12.0" },
-    { name = "pytest-playwright", specifier = "~=0.7.2" },
-    { name = "pytest-recording", specifier = "~=0.13" },
-    { name = "pytest-xdist", specifier = "~=3.8" },
-    { name = "tblib", specifier = "~=3.2.2" },
-]
-
-[[package]]
 name = "amqp"
 version = "5.3.1"
 source = { registry = "https://pypi.org/simple" }
@@ -1446,6 +1311,141 @@ wheels = [
     { url = "https://files.pythonhosted.org/packages/fb/df/5bd7a48c256faecd1d36edc13133e51397e41b73bb77e1a69deab746ebac/markupsafe-3.0.3-cp314-cp314t-win32.whl", hash = "sha256:915c04ba3851909ce68ccc2b8e2cd691618c4dc4c4232fb7982bca3f41fd8c3d", size = 14819, upload-time = "2025-09-27T18:37:26.285Z" },
     { url = "https://files.pythonhosted.org/packages/1a/8a/0402ba61a2f16038b48b39bccca271134be00c5c9f0f623208399333c448/markupsafe-3.0.3-cp314-cp314t-win_amd64.whl", hash = "sha256:4faffd047e07c38848ce017e8725090413cd80cbc23d86e55c587bf979e579c9", size = 15426, upload-time = "2025-09-27T18:37:27.316Z" },
     { url = "https://files.pythonhosted.org/packages/70/bc/6f1c2f612465f5fa89b95bead1f44dcb607670fd42891d8fdcd5d039f4f4/markupsafe-3.0.3-cp314-cp314t-win_arm64.whl", hash = "sha256:32001d6a8fc98c8cb5c947787c5d08b0a50663d139f1305bac5885d98d9b40fa", size = 14146, upload-time = "2025-09-27T18:37:28.327Z" },
+]
+
+[[package]]
+name = "medialore"
+version = "2.0.0"
+source = { virtual = "." }
+dependencies = [
+    { name = "aiohttp" },
+    { name = "apprise" },
+    { name = "beautifulsoup4" },
+    { name = "celery" },
+    { name = "croniter" },
+    { name = "defusedxml" },
+    { name = "django" },
+    { name = "django-allauth", extra = ["socialaccount"] },
+    { name = "django-celery-beat" },
+    { name = "django-celery-results" },
+    { name = "django-debug-toolbar" },
+    { name = "django-health-check", extra = ["celery", "redis"] },
+    { name = "django-model-utils" },
+    { name = "django-redis" },
+    { name = "django-select2" },
+    { name = "django-simple-history" },
+    { name = "django-widget-tweaks" },
+    { name = "gunicorn" },
+    { name = "icalendar" },
+    { name = "pillow" },
+    { name = "psycopg", extra = ["binary", "pool"] },
+    { name = "python-decouple" },
+    { name = "pywebpush" },
+    { name = "redis", extra = ["hiredis"] },
+    { name = "requests" },
+    { name = "requests-ratelimiter" },
+    { name = "supervisor" },
+    { name = "unidecode" },
+]
+
+[package.dev-dependencies]
+dev = [
+    { name = "coverage" },
+    { name = "django-upgrade" },
+    { name = "djlint" },
+    { name = "fakeredis", extra = ["lua"] },
+    { name = "pre-commit" },
+    { name = "pytest-django" },
+    { name = "pytest-playwright" },
+    { name = "pytest-recording" },
+    { name = "pytest-xdist" },
+    { name = "ruff" },
+    { name = "tblib" },
+]
+docs = [
+    { name = "mike" },
+    { name = "zensical" },
+]
+lint = [
+    { name = "django-upgrade" },
+    { name = "djlint" },
+    { name = "pre-commit" },
+    { name = "ruff" },
+]
+test = [
+    { name = "coverage" },
+    { name = "fakeredis", extra = ["lua"] },
+    { name = "pytest-django" },
+    { name = "pytest-playwright" },
+    { name = "pytest-recording" },
+    { name = "pytest-xdist" },
+    { name = "tblib" },
+]
+
+[package.metadata]
+requires-dist = [
+    { name = "aiohttp", specifier = "~=3.13.5" },
+    { name = "apprise", specifier = "~=1.9.9" },
+    { name = "beautifulsoup4", specifier = "~=4.14.3" },
+    { name = "celery", specifier = "~=5.6.3" },
+    { name = "croniter", specifier = "~=6.2.2" },
+    { name = "defusedxml", specifier = "~=0.7.1" },
+    { name = "django", specifier = "~=5.2.13" },
+    { name = "django-allauth", extras = ["socialaccount"], specifier = "~=65.16.1" },
+    { name = "django-celery-beat", specifier = "~=2.9.0" },
+    { name = "django-celery-results", specifier = "~=2.6.0" },
+    { name = "django-debug-toolbar", specifier = "~=6.3.0" },
+    { name = "django-health-check", extras = ["celery", "redis"], specifier = "~=4.4.1" },
+    { name = "django-model-utils", specifier = "~=5.0.0" },
+    { name = "django-redis", specifier = "~=6.0.0" },
+    { name = "django-select2", specifier = "~=8.4.8" },
+    { name = "django-simple-history", specifier = "~=3.11.0" },
+    { name = "django-widget-tweaks", specifier = "~=1.5.1" },
+    { name = "gunicorn", specifier = "~=25.3.0" },
+    { name = "icalendar", specifier = "~=7.0.3" },
+    { name = "pillow", specifier = "~=12.2.0" },
+    { name = "psycopg", extras = ["binary", "pool"], specifier = "~=3.3.4" },
+    { name = "python-decouple", specifier = "~=3.8" },
+    { name = "pywebpush", specifier = "~=2.1.0" },
+    { name = "redis", extras = ["hiredis"], specifier = "~=7.4.0" },
+    { name = "requests", specifier = "~=2.33.1" },
+    { name = "requests-ratelimiter", specifier = "~=0.9.3" },
+    { name = "supervisor", specifier = "~=4.3.0" },
+    { name = "unidecode", specifier = "~=1.4.0" },
+]
+
+[package.metadata.requires-dev]
+dev = [
+    { name = "coverage", specifier = "~=7.13.5" },
+    { name = "django-upgrade", specifier = "~=1.30.0" },
+    { name = "djlint", specifier = "~=1.36.4" },
+    { name = "fakeredis", extras = ["lua"], specifier = "~=2.35.1" },
+    { name = "pre-commit", specifier = "~=4.5.1" },
+    { name = "pytest-django", specifier = "~=4.12.0" },
+    { name = "pytest-playwright", specifier = "~=0.7.2" },
+    { name = "pytest-recording", specifier = "~=0.13" },
+    { name = "pytest-xdist", specifier = "~=3.8" },
+    { name = "ruff", specifier = "~=0.15.10" },
+    { name = "tblib", specifier = "~=3.2.2" },
+]
+docs = [
+    { name = "mike", git = "https://github.com/squidfunk/mike.git" },
+    { name = "zensical", specifier = "==0.0.42" },
+]
+lint = [
+    { name = "django-upgrade", specifier = "~=1.30.0" },
+    { name = "djlint", specifier = "~=1.36.4" },
+    { name = "pre-commit", specifier = "~=4.5.1" },
+    { name = "ruff", specifier = "~=0.15.10" },
+]
+test = [
+    { name = "coverage", specifier = "~=7.13.5" },
+    { name = "fakeredis", extras = ["lua"], specifier = "~=2.35.1" },
+    { name = "pytest-django", specifier = "~=4.12.0" },
+    { name = "pytest-playwright", specifier = "~=0.7.2" },
+    { name = "pytest-recording", specifier = "~=0.13" },
+    { name = "pytest-xdist", specifier = "~=3.8" },
+    { name = "tblib", specifier = "~=3.2.2" },
 ]
 
 [[package]]

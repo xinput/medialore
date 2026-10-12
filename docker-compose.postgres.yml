@@ -1,7 +1,7 @@
 services:
-  almanac:
-    container_name: almanac
-    image: ghcr.io/xinput/almanac:main
+  medialore:
+    container_name: medialore
+    image: ghcr.io/xinput/medialore:main
     restart: unless-stopped
     depends_on:
       - db
@@ -23,7 +23,7 @@ services:
 
   db:
     image: postgres:16-alpine
-    container_name: almanac-db
+    container_name: medialore-db
     environment:
       - POSTGRES_DB=almanac
       - POSTGRES_USER=almanac
@@ -33,7 +33,7 @@ services:
     restart: unless-stopped
 
   redis:
-    container_name: almanac-redis
+    container_name: medialore-redis
     image: redis:8-alpine
     restart: unless-stopped
     volumes:

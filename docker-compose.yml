@@ -1,7 +1,7 @@
 services:
-  almanac:
-    container_name: almanac
-    image: ghcr.io/xinput/almanac:latest
+  medialore:
+    container_name: medialore
+    image: ghcr.io/xinput/medialore:latest
     restart: unless-stopped
     depends_on:
       - redis
@@ -15,7 +15,7 @@ services:
       - "8000:8000"
 
   redis:
-    container_name: almanac-redis
+    container_name: medialore-redis
     image: redis:8-alpine
     restart: unless-stopped
     volumes:
