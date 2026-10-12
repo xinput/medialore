@@ -52,6 +52,16 @@ docker compose -f docker-compose.postgres.yml up -d
 
 If your system uses the older Compose command, replace `docker compose` with `docker-compose`.
 
+### Upgrading from Almanac 1.x
+
+Medialore 2.0 renames the compose service and containers from `almanac` to `medialore`. Data paths (`/almanac/db`) and the PostgreSQL names stay the same, so your data is kept. If you use the compose file from this repo, start it once with:
+
+```bash
+docker compose up -d --remove-orphans
+```
+
+This removes the old `almanac` container, which would otherwise keep port 8000. If you only change `image:` in your own compose file to `ghcr.io/xinput/medialore:latest`, a normal `docker compose pull && docker compose up -d` is enough.
+
 ## 4) Open the app
 
 Open Medialore at:

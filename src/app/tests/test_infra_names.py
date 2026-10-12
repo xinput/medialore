@@ -50,3 +50,13 @@ def test_compose_keeps_data_paths():
     postgres = (REPO_ROOT / "docker-compose.postgres.yml").read_text()
     assert "POSTGRES_DB=almanac" in postgres  # noqa: S101
     assert "DB_NAME=almanac" in postgres  # noqa: S101
+
+
+def test_setup_docs_explain_upgrade_from_almanac():
+    """Test upgraders are told to remove the orphaned 1.x container.
+
+    The compose service key changed from almanac to medialore, so a plain
+    `docker compose up -d` leaves the old container holding port 8000.
+    """
+    setup = (REPO_ROOT / "docs" / "setup.md").read_text()
+    assert "docker compose up -d --remove-orphans" in setup  # noqa: S101
