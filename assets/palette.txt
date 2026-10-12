@@ -1,0 +1,14 @@
+Medialore palette
+=================
+Primary purple     #8B5CF6
+Secondary blue    #3B82F6
+Dark background   #0B0F14
+Surface           #1A1F26
+Text              #E5E7EB
+Music accent      #EC4899
+
+Brand line: Track / Discover / Experience
+Tagline: Your media. All in one place.
+Extended tagline: Your media. Your history. All in one place.
+
+Style notes: Tunelore-inspired geometric uppercase wordmark; the E is a three-bar purple-to-blue gradient. Dark UI foundation, crisp flat emblem forms, gradients without glow.

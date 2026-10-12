@@ -18,3 +18,4 @@ TODO.txt
 .cache
 .superpowers
 src/node_modules
+.DS_Store
