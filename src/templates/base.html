@@ -29,7 +29,22 @@
 
     <script>
       (function () {
-        var t = localStorage.getItem('almanac-theme');
+        // Runs before the stylesheet, on every page. Also carries the 1.x
+        // "almanac-theme" key over to "medialore-theme" once.
+        var t = null;
+        try {
+          t = localStorage.getItem('medialore-theme');
+          if (t === null) {
+            var legacy = localStorage.getItem('almanac-theme');
+            if (legacy !== null) {
+              localStorage.setItem('medialore-theme', legacy);
+              localStorage.removeItem('almanac-theme');
+              t = legacy;
+            }
+          }
+        } catch (e) {
+          t = null;
+        }
         var root = document.documentElement;
         if (t === 'light' || t === 'dark') {
           root.setAttribute('data-theme', t);

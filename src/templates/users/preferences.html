@@ -14,17 +14,17 @@
         <p class="text-sm text-faint mt-1">Choose how Medialore looks on this device</p>
       </div>
       <div class="flex rounded-md overflow-hidden border border-border self-start shrink-0"
-           x-data="{ active: (window.AlmanacTheme ? window.AlmanacTheme.get() : 'system') }">
+           x-data="{ active: (window.MedialoreTheme ? window.MedialoreTheme.get() : 'system') }">
         <button type="button"
-                @click="active = 'light'; window.AlmanacTheme.set('light')"
+                @click="active = 'light'; window.MedialoreTheme.set('light')"
                 :class="active === 'light' ? 'bg-accent text-on-accent' : 'bg-surface-raised text-muted hover:bg-surface-hover'"
                 class="px-3 py-1.5 text-sm transition-colors cursor-pointer">Light</button>
         <button type="button"
-                @click="active = 'dark'; window.AlmanacTheme.set('dark')"
+                @click="active = 'dark'; window.MedialoreTheme.set('dark')"
                 :class="active === 'dark' ? 'bg-accent text-on-accent' : 'bg-surface-raised text-muted hover:bg-surface-hover'"
                 class="px-3 py-1.5 text-sm transition-colors cursor-pointer border-x border-border">Dark</button>
         <button type="button"
-                @click="active = 'system'; window.AlmanacTheme.set('system')"
+                @click="active = 'system'; window.MedialoreTheme.set('system')"
                 :class="active === 'system' ? 'bg-accent text-on-accent' : 'bg-surface-raised text-muted hover:bg-surface-hover'"
                 class="px-3 py-1.5 text-sm transition-colors cursor-pointer">System</button>
       </div>

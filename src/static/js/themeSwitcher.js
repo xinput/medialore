@@ -1,5 +1,5 @@
 (function () {
-  var STORAGE_KEY = 'almanac-theme';
+  var STORAGE_KEY = 'medialore-theme';
   var META_COLORS = { light: '#F5F7FA', dark: '#0B0F14' };
 
   function systemIsDark() {
@@ -26,21 +26,35 @@
     }
   }
 
+  // Storage can throw (Safari private mode, blocked site data): the theme
+  // then only lasts for the page view.
+  function readStored() {
+    try {
+      return localStorage.getItem(STORAGE_KEY);
+    } catch (e) {
+      return null;
+    }
+  }
+
   function setTheme(pref) {
-    localStorage.setItem(STORAGE_KEY, pref);
+    try {
+      localStorage.setItem(STORAGE_KEY, pref);
+    } catch (e) {
+      // not persisted
+    }
     applyTheme(pref);
   }
 
   function getTheme() {
-    var stored = localStorage.getItem(STORAGE_KEY);
+    var stored = readStored();
     return stored === 'light' || stored === 'dark' ? stored : 'system';
   }
 
-  applyTheme(localStorage.getItem(STORAGE_KEY));
+  applyTheme(readStored());
 
   window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', function () {
     if (getTheme() === 'system') applyTheme('system');
   });
 
-  window.AlmanacTheme = { get: getTheme, set: setTheme };
+  window.MedialoreTheme = { get: getTheme, set: setTheme };
 })();

@@ -1,4 +1,4 @@
-const CACHE_NAME = 'almanac-v4';
+const CACHE_NAME = 'medialore-v1';
 const OFFLINE_URL = '/offline';
 const urlsToCache = [
   OFFLINE_URL,

@@ -64,3 +64,18 @@ class CsvExportFilenameTest(TestCase):
         assert response["Content-Disposition"].startswith(  # noqa: S101
             'attachment; filename="medialore_'
         )
+
+
+def test_theme_api_renamed():
+    """Test the theme API is window.MedialoreTheme everywhere."""
+    for root in (TEMPLATES, SRC / "static" / "js"):
+        for path in [*root.rglob("*.html"), *root.rglob("*.js")]:
+            assert "AlmanacTheme" not in path.read_text(), path  # noqa: S101
+    preferences = (TEMPLATES / "users" / "preferences.html").read_text()
+    assert "window.MedialoreTheme" in preferences  # noqa: S101
+
+
+def test_service_worker_cache_name():
+    """Test the service worker cache is renamed (old caches get deleted)."""
+    source = (SRC / "static" / "js" / "serviceworker.js").read_text()
+    assert "const CACHE_NAME = 'medialore-v1';" in source  # noqa: S101
