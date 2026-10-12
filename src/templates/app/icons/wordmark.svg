@@ -1,5 +1,5 @@
-{# MEDIALORE wordmark. Master: assets/wordmark.svg. Letters follow the text
-   colour; the E gradient comes from --wordmark-e-from/to (input.css). #}
+{% comment %}MEDIALORE wordmark. Master: assets/wordmark.svg. Letters follow the text
+   colour; the E gradient comes from --wordmark-e-from/to (input.css).{% endcomment %}
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 710 100" class="{{ classes }}" aria-hidden="true" focusable="false">
   <defs><linearGradient id="ml-wg-{{ id_suffix }}" x1="98" y1="14" x2="152" y2="86" gradientUnits="userSpaceOnUse"><stop offset="0" style="stop-color: var(--wordmark-e-from)"/><stop offset="1" style="stop-color: var(--wordmark-e-to)"/></linearGradient></defs>
   <g fill="currentColor">

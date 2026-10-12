@@ -1,5 +1,5 @@
-{# Medialore emblem (reel planet). Master: assets/emblem-reel-planet.svg.
-   Pass a unique id_suffix: two emblems on one page must not share ids. #}
+{% comment %}Medialore emblem (reel planet). Master: assets/emblem-reel-planet.svg.
+   Pass a unique id_suffix: two emblems on one page must not share ids.{% endcomment %}
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" class="{{ classes }}" aria-hidden="true" focusable="false">
   <defs>
     <linearGradient id="ml-sphere-{{ id_suffix }}" x1="74" y1="50" x2="182" y2="186" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#5CF0CB"/><stop offset=".5" stop-color="#00E5AB"/><stop offset="1" stop-color="#3B82F6"/></linearGradient>

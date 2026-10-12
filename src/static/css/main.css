@@ -871,8 +871,17 @@
   .w-\[44\%\] {
     width: 44%;
   }
+  .w-\[114px\] {
+    width: 114px;
+  }
   .w-\[120px\] {
     width: 120px;
+  }
+  .w-\[128px\] {
+    width: 128px;
+  }
+  .w-\[227px\] {
+    width: 227px;
   }
   .w-\[250px\] {
     width: 250px;
@@ -885,9 +894,6 @@
   }
   .w-\[min\(340px\,calc\(100vw-2rem\)\)\] {
     width: min(340px, calc(100vw - 2rem));
-  }
-  .w-auto {
-    width: auto;
   }
   .w-full {
     width: 100%;

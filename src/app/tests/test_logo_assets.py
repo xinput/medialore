@@ -122,7 +122,7 @@ def test_icons_contain_teal():
     img = _open("android-chrome-512x512.png").convert("RGB").crop((128, 128, 384, 384))
     assert any(  # noqa: S101
         all(abs(c - t) <= TEAL_TOLERANCE for c, t in zip(px, TEAL, strict=True))
-        for px in img.getdata()
+        for px in img.get_flattened_data()
     )
 
 

@@ -30,3 +30,13 @@ class BrandTemplateTest(TestCase):
         assert 'aria-label="Medialore"' in html  # noqa: S101
         assert "Your media. Your history. All in one place." in html  # noqa: S101
         assert ">almanac<" not in html.lower()  # noqa: S101
+
+    def test_lockup_renders_no_template_comment_text(self):
+        """Test the SVG includes leave no comment text in the page.
+
+        Django's {# #} comments are single-line only; a multi-line one is
+        rendered as text and widens the phone header past the screen.
+        """
+        html = self.client.get(reverse("account_login")).content.decode()
+        assert "{#" not in html  # noqa: S101
+        assert "#}" not in html  # noqa: S101
