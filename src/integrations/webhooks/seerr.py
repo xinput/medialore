@@ -59,20 +59,70 @@ class SeerrWebhookProcessor:
         self._add_as_planning(model, media_type, tmdb_id, user)
 
     def _handle_tv(self, tmdb_id, user):
-        """Handle an approved TV request."""
+        """Handle an approved TV request, detecting anime like _process_tv.
+
+        Anime series are TVDB-native in Medialore, so an anime request lands
+        as a TVDB AnimeSeries instead of a TMDB TV show - the same place
+        Plex/Jellyfin scrobbles of that show end up.
+        """
+        if user.anime_enabled:
+            tvdb_id = self._get_anime_tvdb_id(tmdb_id)
+            if tvdb_id:
+                self._add_as_planning(
+                    app.models.AnimeSeries,
+                    MediaTypes.ANIME_SERIES.value,
+                    tvdb_id,
+                    user,
+                    source=Sources.TVDB.value,
+                )
+                return
+
         self._add_as_planning(app.models.TV, MediaTypes.TV.value, tmdb_id, user)
 
-    def _add_as_planning(self, model, media_type, tmdb_id, user):
-        """Create (or leave alone, if already tracked) a Planning row for this item."""
+    def _get_anime_tvdb_id(self, tmdb_id):
+        """Return the TVDB series ID if AniBridge maps any of its seasons to anime."""
         metadata = services.get_media_metadata(
-            media_type,
+            MediaTypes.TV.value,
             tmdb_id,
             Sources.TMDB.value,
             [None],
         )
+        tvdb_id = metadata.get("tvdb_id")
+        if not tvdb_id:
+            return None
+
+        # Season 0 (specials) alone doesn't make a show anime.
+        prefix = f"tvdb_show:{tvdb_id}:s"
+        mapping_data = anime_mappings.fetch_mapping_data()
+        is_anime = any(
+            key.startswith(prefix) and key != f"{prefix}0" for key in mapping_data
+        )
+        if not is_anime:
+            return None
+
+        logger.info(
+            "Detected anime Seerr request: TMDB %s -> TVDB %s", tmdb_id, tvdb_id
+        )
+        return str(tvdb_id)
+
+    def _add_as_planning(
+        self,
+        model,
+        media_type,
+        media_id,
+        user,
+        source=Sources.TMDB.value,
+    ):
+        """Create (or leave alone, if already tracked) a Planning row for this item."""
+        metadata = services.get_media_metadata(
+            media_type,
+            media_id,
+            source,
+            [None],
+        )
         item, _ = app.models.Item.objects.update_or_create(
-            media_id=tmdb_id,
-            source=Sources.TMDB.value,
+            media_id=media_id,
+            source=source,
             media_type=media_type,
             defaults={
                 "title": metadata["title"],

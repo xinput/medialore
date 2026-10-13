@@ -5,7 +5,17 @@ from django.contrib.auth import get_user_model
 from django.test import TestCase
 from django.urls import reverse
 
-from app.models import TV, Anime, Item, Movie, Sources, Status
+from app.models import (
+    TV,
+    Anime,
+    AnimeSeason,
+    AnimeSeries,
+    Item,
+    MediaTypes,
+    Movie,
+    Sources,
+    Status,
+)
 
 
 class SeerrWebhookTests(TestCase):
@@ -91,6 +101,109 @@ class SeerrWebhookTests(TestCase):
         self.assertEqual(response.status_code, 200)
         tv = TV.objects.get(item__media_id="1396", user=self.user)
         self.assertEqual(tv.status, Status.PLANNING.value)
+
+    @patch("app.providers.anime_mappings.fetch_mapping_data")
+    @patch("app.providers.services.get_media_metadata")
+    def test_approved_anime_tv_goes_to_anime_series(
+        self,
+        mock_get_metadata,
+        mock_fetch_mapping,
+    ):
+        """Test a TV request whose TVDB show AniBridge maps is added as AnimeSeries."""
+        mock_get_metadata.return_value = {
+            "title": "Akame ga Kill!",
+            "image": "http://example.com/akame.jpg",
+            "tvdb_id": 280329,
+            "related": {
+                "seasons": [
+                    {"season_number": 1, "image": "http://example.com/s1.jpg"},
+                ],
+            },
+        }
+        mock_fetch_mapping.return_value = {"tvdb_show:280329:s1": {"mal:22199": {}}}
+        self.user.anime_enabled = True
+        self.user.save()
+
+        response = self._post(
+            {
+                "notification_type": "MEDIA_APPROVED",
+                "media_type": "tv",
+                "tmdb_id": "61374",
+            },
+        )
+
+        self.assertEqual(response.status_code, 200)
+        series = AnimeSeries.objects.get(user=self.user)
+        self.assertEqual(series.status, Status.PLANNING.value)
+        self.assertEqual(series.item.media_id, "280329")
+        self.assertEqual(series.item.source, Sources.TVDB.value)
+        self.assertEqual(series.item.media_type, MediaTypes.ANIME_SERIES.value)
+        season = AnimeSeason.objects.get(related_series=series)
+        self.assertEqual(season.item.season_number, 1)
+        self.assertEqual(season.status, Status.PLANNING.value)
+        self.assertFalse(TV.objects.exists())
+
+    @patch("app.providers.anime_mappings.fetch_mapping_data")
+    @patch("app.providers.services.get_media_metadata")
+    def test_tv_with_only_specials_mapped_stays_tv(
+        self,
+        mock_get_metadata,
+        mock_fetch_mapping,
+    ):
+        """Test a show with only season 0 in AniBridge is not treated as anime."""
+        mock_get_metadata.return_value = {
+            "title": "Some Show",
+            "image": "http://example.com/show.jpg",
+            "tvdb_id": 1234,
+        }
+        mock_fetch_mapping.return_value = {
+            "tvdb_show:1234:s0": {"mal:1": {}},
+            "tvdb_show:12345:s1": {"mal:2": {}},
+        }
+        self.user.anime_enabled = True
+        self.user.save()
+
+        response = self._post(
+            {
+                "notification_type": "MEDIA_APPROVED",
+                "media_type": "tv",
+                "tmdb_id": "999",
+            },
+        )
+
+        self.assertEqual(response.status_code, 200)
+        tv = TV.objects.get(item__media_id="999", user=self.user)
+        self.assertEqual(tv.status, Status.PLANNING.value)
+        self.assertFalse(AnimeSeries.objects.exists())
+
+    @patch("app.providers.anime_mappings.fetch_mapping_data")
+    @patch("app.providers.services.get_media_metadata")
+    def test_anime_tv_stays_tv_when_anime_disabled(
+        self,
+        mock_get_metadata,
+        mock_fetch_mapping,
+    ):
+        """Test anime detection is skipped for users with anime disabled."""
+        mock_get_metadata.return_value = {
+            "title": "Akame ga Kill!",
+            "image": "http://example.com/akame.jpg",
+            "tvdb_id": 280329,
+        }
+        self.user.anime_enabled = False
+        self.user.save()
+
+        response = self._post(
+            {
+                "notification_type": "MEDIA_APPROVED",
+                "media_type": "tv",
+                "tmdb_id": "61374",
+            },
+        )
+
+        self.assertEqual(response.status_code, 200)
+        self.assertTrue(TV.objects.filter(item__media_id="61374").exists())
+        self.assertFalse(AnimeSeries.objects.exists())
+        mock_fetch_mapping.assert_not_called()
 
     @patch("app.providers.anime_mappings.get_mal_id_from_tmdb_movie")
     @patch("app.providers.anime_mappings.fetch_mapping_data")
