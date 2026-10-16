@@ -66,7 +66,11 @@ def find_concert_posters():
 
     Posters whose file went missing are restored or searched again first.
     """
-    repaired = concert_artwork.repair_missing_files()
+    try:
+        repaired = concert_artwork.repair_missing_files()
+    except Exception:  # the search below must run even if the repair fails
+        logger.exception("Concert poster repair crashed")
+        repaired = 0
     if repaired:
         logger.warning("Concert posters: %s files were missing.", repaired)
     found = 0

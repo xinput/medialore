@@ -476,6 +476,28 @@ def export_csv(request):
     return response
 
 
+def _process_webhook(processor, data, user, source):
+    """Run a webhook processor; answer 400 for a body it cannot use.
+
+    Media servers send test pings and partial payloads. A bad body is the
+    sender's problem, so it gets a 400 instead of a 500 with a traceback.
+    """
+    try:
+        payload = json.loads(data)
+    except (TypeError, ValueError):
+        logger.warning("%s webhook: payload is not JSON", source)
+        return HttpResponse("Invalid JSON payload", status=400)
+    if not isinstance(payload, dict):
+        logger.warning("%s webhook: payload is not a JSON object", source)
+        return HttpResponse("Invalid JSON payload", status=400)
+    try:
+        processor.process_payload(payload, user)
+    except (KeyError, TypeError, AttributeError):
+        logger.warning("%s webhook: unexpected payload", source, exc_info=True)
+        return HttpResponse("Unexpected payload", status=400)
+    return HttpResponse(status=200)
+
+
 @login_not_required
 @csrf_exempt
 @require_POST
@@ -497,10 +519,7 @@ def jellyfin_webhook(request, token):
         logger.warning("Missing payload in Jellyfin webhook request")
         return HttpResponse("Missing payload", status=400)
 
-    payload = json.loads(data)
-    processor = jellyfin.JellyfinWebhookProcessor()
-    processor.process_payload(payload, user)
-    return HttpResponse(status=200)
+    return _process_webhook(jellyfin.JellyfinWebhookProcessor(), data, user, "Jellyfin")
 
 
 @login_not_required
@@ -530,10 +549,7 @@ def plex_webhook(request, token):
         logger.warning("Missing payload in Plex webhook request")
         return HttpResponse("Missing payload", status=400)
 
-    payload = json.loads(data)
-    processor = plex.PlexWebhookProcessor()
-    processor.process_payload(payload, user)
-    return HttpResponse(status=200)
+    return _process_webhook(plex.PlexWebhookProcessor(), data, user, "Plex")
 
 
 @login_not_required
@@ -561,10 +577,7 @@ def emby_webhook(request, token):
         logger.warning("Missing payload in Emby webhook request")
         return HttpResponse("Missing payload", status=400)
 
-    payload = json.loads(data)
-    processor = emby.EmbyWebhookProcessor()
-    processor.process_payload(payload, user)
-    return HttpResponse(status=200)
+    return _process_webhook(emby.EmbyWebhookProcessor(), data, user, "Emby")
 
 
 @login_not_required
@@ -594,10 +607,7 @@ def seerr_webhook(request, token):
         logger.warning("Missing payload in Seerr webhook request")
         return HttpResponse("Missing payload", status=400)
 
-    payload = json.loads(data)
-    processor = seerr.SeerrWebhookProcessor()
-    processor.process_payload(payload, user)
-    return HttpResponse(status=200)
+    return _process_webhook(seerr.SeerrWebhookProcessor(), data, user, "Seerr")
 
 
 @require_POST

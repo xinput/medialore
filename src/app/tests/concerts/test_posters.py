@@ -217,6 +217,14 @@ class PosterUpload(PosterTestCase):
         self.event.refresh_from_db()
         self.assertEqual(self.event.poster, "")
 
+    def test_upload_rejects_decompression_bomb(self):
+        """An image with too many pixels is refused, not a server error."""
+        with patch.object(Image, "MAX_IMAGE_PIXELS", 100):
+            response = self.upload(png_bytes((300, 300)))
+        self.assertEqual(response.status_code, 302)
+        self.event.refresh_from_db()
+        self.assertEqual(self.event.poster, "")
+
     def test_upload_rejects_over_10mb(self):
         """Files over 10 MB are refused."""
         self.upload(b"x" * (10 * 1024 * 1024 + 1))

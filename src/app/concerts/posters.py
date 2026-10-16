@@ -105,7 +105,8 @@ def store_uploaded_poster(item, upload):
     try:
         with Image.open(upload) as image:
             return _save_webp(image, item, max_side=UPLOAD_MAX_SIDE)
-    except (UnidentifiedImageError, OSError) as error:
+    # DecompressionBombError (too many pixels) is not an OSError.
+    except (UnidentifiedImageError, OSError, Image.DecompressionBombError) as error:
         logger.warning("Uploaded concert poster for %s: %s", item, error)
         return ""
 
@@ -137,7 +138,12 @@ def download_poster(item, url, *, max_side=None, accept=None):
         with Image.open(io.BytesIO(body)) as image:
             accepted = accept is None or accept(image)
             return _save_webp(image, item, max_side=max_side) if accepted else ""
-    except (requests.RequestException, UnidentifiedImageError, OSError) as error:
+    except (
+        requests.RequestException,
+        UnidentifiedImageError,
+        OSError,
+        Image.DecompressionBombError,
+    ) as error:
         logger.warning("Concert poster %s: %s", url, error)
         return ""
 

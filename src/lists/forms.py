@@ -27,3 +27,14 @@ class CustomListForm(forms.ModelForm):
                 },
             ),
         }
+
+    def __init__(self, *args, user=None, **kwargs):
+        """Leave out collaborators unless the user owns the list.
+
+        Collaborators may rename the list, but only the owner decides who
+        else has access.
+        """
+        super().__init__(*args, **kwargs)
+        instance = self.instance
+        if user is not None and instance.pk and instance.owner_id != user.id:
+            del self.fields["collaborators"]

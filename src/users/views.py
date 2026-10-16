@@ -31,6 +31,7 @@ from users.models import (
     TitleLanguageChoices,
     WeekStartDayChoices,
 )
+from users.notification_urls import allowed_notification_urls
 
 logger = logging.getLogger(__name__)
 
@@ -201,6 +202,14 @@ def test_notification(request):
         ]
         if not notification_urls:
             messages.error(request, "No notification URLs configured.")
+            return redirect("notifications")
+
+        notification_urls = allowed_notification_urls(request.user, notification_urls)
+        if not notification_urls:
+            messages.error(
+                request,
+                "Your notification URLs point to internal addresses and were skipped.",
+            )
             return redirect("notifications")
 
         for url in notification_urls:
@@ -457,14 +466,17 @@ def about(request):
 def delete_import_schedule(request):
     """Delete an import schedule."""
     task_name = request.POST.get("task_name")
+    # Compare the parsed user_id: a substring match on '"user_id": 1' also
+    # matches the tasks of users 10, 11, 100 and so on.
+    task = PeriodicTask.objects.filter(name=task_name).first()
     try:
-        task = PeriodicTask.objects.get(
-            name=task_name,
-            kwargs__contains=f'"user_id": {request.user.id}',
-        )
+        owner_id = json.loads(task.kwargs).get("user_id") if task else None
+    except (TypeError, ValueError, AttributeError):
+        owner_id = None
+    if owner_id == request.user.id:
         task.delete()
         messages.success(request, "Import schedule deleted.")
-    except PeriodicTask.DoesNotExist:
+    else:
         messages.error(request, "Import schedule not found.")
     return redirect("import_data")
 

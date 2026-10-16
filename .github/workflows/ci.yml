@@ -49,6 +49,9 @@ jobs:
         run: uv run djlint --lint src/templates
 
       - name: Check for missing migrations
+        # A throwaway key: the medialore.E001 system check refuses the default.
+        env:
+          SECRET: ci-only-not-a-real-secret-key-0123456789
         run: uv run python src/manage.py makemigrations --check --dry-run
 
   test:

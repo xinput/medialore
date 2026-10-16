@@ -9,7 +9,8 @@ from django.test import TestCase
 from django.urls import reverse
 from django.utils import timezone
 
-from app.concerts import sync
+from app.concerts import artwork, sync
+from app.concerts.access import SHARED_EDIT_DENIED, can_edit_shared
 from app.models import Concert, ConcertEvent, Status
 from app.tests.concerts.test_details_view import SETLISTS
 from app.tests.concerts.test_sync import make_event
@@ -115,6 +116,40 @@ class ConcertActions(TestCase):
         """Users who do not track the concert get a 404."""
         response = self.post("concert_hide_stage", {"venue_id": "s2"}, user=self.other)
         self.assertEqual(response.status_code, 404)
+
+    def track_as_other(self):
+        """Let the second user track the same concert."""
+        Concert.objects.create(
+            item=self.event.item, user=self.other, status=Status.COMPLETED.value
+        )
+
+    def test_hide_stage_refused_when_shared(self):
+        """A stage cannot be hidden for everyone while others track the concert."""
+        self.event.setlists = {"B": stage_setlist("B", "2024-07-31", "s2", "Club")}
+        self.event.save()
+        self.track_as_other()
+        response = self.post("concert_hide_stage", {"venue_id": "s2"})
+        self.event.refresh_from_db()
+        self.assertEqual(set(self.event.setlists), {"B"})
+        self.assertIn(SHARED_EDIT_DENIED, self.messages(response))
+
+    def test_poster_pick_refused_when_shared(self):
+        """One user's poster pick does not replace everyone's poster."""
+        self.track_as_other()
+        with patch.object(artwork, "store_choice") as store_choice:
+            response = self.post(
+                "concert_poster_pick", {"url": "https://example.com/p.jpg"}
+            )
+        store_choice.assert_not_called()
+        self.assertIn(SHARED_EDIT_DENIED, self.messages(response))
+
+    def test_superuser_may_edit_shared(self):
+        """The administrator can still fix a shared concert."""
+        self.track_as_other()
+        self.user.is_superuser = True
+        self.user.save()
+        self.assertTrue(can_edit_shared(self.user, self.event.item_id))
+        self.assertFalse(can_edit_shared(self.other, self.event.item_id))
 
     def detail(self):
         """Fetch the detail page of the test concert."""

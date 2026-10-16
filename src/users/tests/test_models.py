@@ -372,6 +372,29 @@ class UserGetImportTasksTests(TestCase):
         self.assertEqual(import_tasks["schedules"][1]["source"], "anilist")
         self.assertEqual(import_tasks["schedules"][1]["username"], "testuser")
 
+    @patch("users.helpers.get_next_run_info")
+    def test_get_import_tasks_includes_setlistfm(self, mock_get_next_run_info):
+        """A setlist.fm schedule shows up, so it can be seen and deleted."""
+        mock_get_next_run_info.return_value = {
+            "next_run": timezone.now() + timedelta(days=1),
+            "frequency": "Daily at midnight",
+            "mode": "new",
+        }
+        PeriodicTask.objects.create(
+            name="Import from setlist.fm for testuser at 03:00:00 daily",
+            task="Import from setlist.fm",
+            kwargs=(
+                f'{{"username": "testuser", "user_id": {self.user.id}, "mode": "new"}}'
+            ),
+            crontab=self.crontab,
+            enabled=True,
+        )
+
+        schedules = self.user.get_import_tasks()["schedules"]
+
+        self.assertEqual(len(schedules), 1)
+        self.assertEqual(schedules[0]["source"], "setlistfm")
+
     @patch("users.helpers.process_task_result")
     @patch("users.helpers.get_next_run_info")
     def test_get_import_tasks_empty(

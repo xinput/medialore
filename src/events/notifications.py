@@ -20,6 +20,7 @@ from app.models import (
 from app.templatetags import app_tags
 from events.models import INACTIVE_TRACKING_STATUSES, Event
 from events.vapid import get_vapid_keys, get_vapid_subject
+from users.notification_urls import allowed_notification_urls
 
 logger = logging.getLogger(__name__)
 
@@ -528,6 +529,10 @@ def send_user_notification(user, urls, title, body):
         title: Notification title
         body: Notification body
     """
+    urls = allowed_notification_urls(user, urls)
+    if not urls:
+        return
+
     apobj = apprise.Apprise()
     for url in urls:
         apobj.add(url)

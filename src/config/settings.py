@@ -83,9 +83,12 @@ def secret(key, default=undefined, **kwargs):
 # See https://docs.djangoproject.com/en/stable/howto/deployment/checklist/
 
 # SECURITY WARNING: keep the secret key used in production secret!
+# Public values: the old built-in default and the example in the compose files.
+# app.checks refuses to start with them unless DEBUG is on.
+INSECURE_SECRET_KEYS = ("ifx7bdUWo5EwC2NQNihjRjOrW00Cdv5Y", "longstring")
 SECRET_KEY = config(
     "SECRET",
-    default=secret("SECRET_FILE", default="ifx7bdUWo5EwC2NQNihjRjOrW00Cdv5Y"),
+    default=secret("SECRET_FILE", default=INSECURE_SECRET_KEYS[0]),
 )
 
 
