@@ -215,6 +215,9 @@ def upcoming_concerts(user, limit):
     items = list(concerts[:limit])
     for concert in items:
         event = concert.item.concert_event
-        line = format_date_line(event.date, date_format=user.date_format)
-        concert.item.subtitle = f"{line} · {event.city}" if event.city else line
+        # The date goes in a badge on the poster, like a show's next episode,
+        # so the line under the title has room for the full name and the city.
+        concert.starts_at = event.starts_at()
+        concert.date_line = format_date_line(event.date, date_format=user.date_format)
+        concert.item.subtitle = event.city or concert.date_line
     return {"items": items, "total": concerts.count()}
