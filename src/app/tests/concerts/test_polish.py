@@ -105,15 +105,39 @@ class ConcertPagesPolish(TestCase):
         Movie.objects.create(item=movie, user=self.user, status=Status.PLANNING.value)
         self.assertContains(self.client.get(reverse("home")), "2 planned")
 
-    def test_rail_card_shows_date_and_city(self):
-        """Concert cards on home show date and city."""
-        day = timezone.localdate() + datetime.timedelta(days=5)
+    def test_rail_card_shows_date_badge_and_city(self):
+        """The date is a badge on the poster; the line below shows the city."""
+        day = timezone.localdate() + datetime.timedelta(days=12)
         event = make_event(date=day, city="Berlin")
         Concert.objects.create(
             item=event.item, user=self.user, status=Status.PLANNING.value
         )
         response = self.client.get(reverse("home"))
-        self.assertContains(response, f"{day:%a}, {day.isoformat()} · Berlin")
+        badge = f'<span class="tabular">{day.day} {day:%b}</span>'
+        self.assertContains(response, badge, html=True)
+        self.assertContains(response, f'title="{day:%a}, {day.isoformat()}"')
+        self.assertNotContains(response, f"{day.isoformat()} · Berlin")
+        self.assertContains(response, "Berlin")
+
+    def test_rail_card_without_city_keeps_the_date_line(self):
+        """No city: the line below the title still says something useful."""
+        day = timezone.localdate() + datetime.timedelta(days=12)
+        event = make_event(date=day, city="")
+        Concert.objects.create(
+            item=event.item, user=self.user, status=Status.PLANNING.value
+        )
+        response = self.client.get(reverse("home"))
+        # once in the badge tooltip, once under the title
+        self.assertContains(response, f"{day:%a}, {day.isoformat()}", count=2)
+
+    def test_rail_card_title_wraps(self):
+        """Concert names wrap instead of being cut off."""
+        event = make_event(date=timezone.localdate() + datetime.timedelta(days=3))
+        Concert.objects.create(
+            item=event.item, user=self.user, status=Status.PLANNING.value
+        )
+        response = self.client.get(reverse("home"))
+        self.assertContains(response, "block break-words text-[13px]")
 
 
 class FestivalLineup(TestCase):

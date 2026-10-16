@@ -91,6 +91,13 @@
               </span>
             {% endif %}
 
+            {% if home_status == "upcoming_concerts" and media.starts_at %}
+              <span class="poster-badge text-sky-300" title="{{ media.date_line }}">
+                {% include "app/icons/calendar.svg" with classes="w-3 h-3 shrink-0" %}
+                <span class="tabular">{{ media.starts_at|release_day }}</span>
+              </span>
+            {% endif %}
+
             {% if media.is_rewatching %}
               <span class="poster-badge left-auto right-2 px-1.5 text-white"
                     title="You've already watched further into this season before">
@@ -145,8 +152,9 @@
                 {% endcomment %}
                 {% include "app/components/recent_episode_link.html" with media=media %}
               {% else %}
+                {# concert names carry the tour, so they wrap instead of being cut #}
                 <a href="{{ media.item|media_url }}"
-                   class="block truncate text-[13px] font-semibold text-primary hover:text-accent"
+                   class="block {% if home_status == "upcoming_concerts" %}break-words{% else %}truncate{% endif %} text-[13px] font-semibold text-primary hover:text-accent"
                    title="{{ media|display_title:request.user }}">{{ media|display_title:request.user }}</a>
               {% endif %}
 
