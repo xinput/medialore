@@ -13,17 +13,22 @@ WORKFLOWS = REPO_ROOT / ".github" / "workflows"
 COMPOSE_FILES = ["docker-compose.yml", "docker-compose.postgres.yml"]
 
 
+def _project():
+    return tomllib.loads((REPO_ROOT / "pyproject.toml").read_text())["project"]
+
+
 def test_pyproject_name_and_version():
-    """Test the package is medialore 2.0.0."""
-    project = tomllib.loads((REPO_ROOT / "pyproject.toml").read_text())["project"]
+    """Test the package is medialore 2.x (Release bumps the patch version)."""
+    project = _project()
     assert project["name"] == "medialore"  # noqa: S101
-    assert project["version"] == "2.0.0"  # noqa: S101
+    assert re.fullmatch(r"2\.\d+\.\d+", project["version"])  # noqa: S101
 
 
 def test_uv_lock_names_medialore():
-    """Test uv.lock pins the renamed package at 2.0.0."""
+    """Test uv.lock pins the renamed package at the pyproject version."""
     lock = (REPO_ROOT / "uv.lock").read_text()
-    assert re.search(r'name = "medialore"\nversion = "2\.0\.0"', lock)  # noqa: S101
+    version = re.escape(_project()["version"])
+    assert re.search(rf'name = "medialore"\nversion = "{version}"', lock)  # noqa: S101
 
 
 def test_release_workflow_matches_package_name():
