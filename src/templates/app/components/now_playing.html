@@ -44,7 +44,7 @@
         {% if now_playing.subtitle or now_playing.device %}
           <p class="truncate text-sm text-muted">
             {% if now_playing.subtitle %}<span class="tabular">{{ now_playing.subtitle }}</span>{% endif %}
-            {% if now_playing.subtitle and now_playing.device %}<span aria-hidden="true">&middot;</span>{% endif %}
+            {% if now_playing.subtitle and now_playing.device %}<span aria-hidden="true">·</span>{% endif %}
             {% if now_playing.device %}
               <span title="Playing on {{ now_playing.device }}">on {{ now_playing.device }}</span>
             {% endif %}
