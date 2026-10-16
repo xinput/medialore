@@ -102,6 +102,9 @@ class PlexWebhookProcessor(BaseWebhookProcessor):
             progress=progress,
             paused=event_type == PlexEvent.MEDIA_PAUSE,
             ids=self._extract_external_ids(payload),
+            device=now_playing.device_label(
+                (payload.get("Player") or {}).get("title"),
+            ),
         )
 
     def _is_supported_event(self, event_type):

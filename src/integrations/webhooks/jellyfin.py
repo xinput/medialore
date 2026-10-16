@@ -81,7 +81,8 @@ class JellyfinWebhookProcessor(BaseWebhookProcessor):
             title = item.get("Name", "")
             subtitle = ""
 
-        play_state = (payload.get("Session") or {}).get("PlayState") or {}
+        session = payload.get("Session") or {}
+        play_state = session.get("PlayState") or {}
         position = play_state.get("PositionTicks")
         runtime = item.get("RunTimeTicks")
         progress = position / runtime if runtime and position is not None else 0
@@ -96,6 +97,10 @@ class JellyfinWebhookProcessor(BaseWebhookProcessor):
             paused=event_type == JellyfinEvent.PAUSE,
             ids=self._extract_external_ids(payload),
             series_tmdb_id=series_ids.get("Tmdb"),
+            device=now_playing.device_label(
+                session.get("DeviceName"),
+                session.get("Client"),
+            ),
         )
 
     def _is_supported_event(self, event_type, user=None):

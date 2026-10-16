@@ -336,6 +336,8 @@ class NowPlaying(models.Model):
     media_type = models.CharField(max_length=10)
     state = models.CharField(max_length=10, choices=State, default=State.PLAYING)
     progress = models.FloatField(default=0)
+    # Player that sent the event, e.g. "iPhone (Jellyfin Mobile)".
+    device = models.CharField(max_length=100, blank=True)
     updated_at = models.DateTimeField(auto_now=True)
 
     def __str__(self):
