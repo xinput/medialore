@@ -1,7 +1,7 @@
 name: Docker Image
 
-# GitHub-hosted build for both PR preview and tag/release. Minutes reset —
-# self-hosted runner (docker-image-self-hosted.yml) is paused again.
+# Build for both PR preview and tag/release, on the self-hosted runner
+# "medialore" (homelab repo, stacks/github-runners on runner-host).
 
 on:
   workflow_dispatch:
@@ -18,7 +18,7 @@ env:
 
 jobs:
   build:
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64, docker]
     if: github.actor != 'dependabot[bot]'
     permissions:
       contents: read

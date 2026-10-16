@@ -37,7 +37,7 @@ jobs:
     # blocked. Self-hosted's base image doesn't ship git/gh CLI the way
     # GitHub-hosted runners do, so the next step installs whichever is
     # missing before anything else needs them.
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64, docker]
     steps:
       - name: Ensure git and GitHub CLI are installed
         run: |
