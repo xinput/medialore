@@ -297,7 +297,7 @@ class MigrateAnimeToSeriesTests(TestCase):
             "Clean Show",
             progress=9,
             score=8,
-            notes="should not overwrite the season",
+            notes="second cour",
         )
 
         out = StringIO()
@@ -306,9 +306,50 @@ class MigrateAnimeToSeriesTests(TestCase):
         self.assertEqual(Anime.objects.count(), 0)
         self.assertEqual(AnimeEpisode.objects.filter(related_season=season).count(), 9)
         season.refresh_from_db()
-        self.assertIsNone(season.score)
-        self.assertEqual(season.notes, "")
+        # The legacy score fills the empty season score, the notes are kept.
+        self.assertEqual(season.score, 8)
+        self.assertEqual(season.notes, "second cour")
         self.assertIn("MERGED (+8 episodes into existing season)", out.getvalue())
+
+    @patch("app.providers.services.get_media_metadata")
+    @patch("app.providers.anime_mappings.fetch_mapping_data")
+    def test_apply_merge_keeps_season_score_and_appends_notes(
+        self,
+        mock_fetch,
+        mock_get_metadata,
+    ):
+        """An existing season score wins; legacy notes are appended, not lost."""
+        mock_fetch.return_value = {"tvdb_show:500:s1": {"mal:100": {}}}
+        mock_get_metadata.side_effect = _get_media_metadata_side_effect
+        _series, season = self._create_existing_season(500, 1, [1])
+        season.score = 6
+        season.notes = "first cour"
+        season.save()
+
+        self._create_anime(100, "Clean Show", progress=9, score=9, notes="second cour")
+        call_command("migrate_anime_to_series", "--apply", stdout=StringIO())
+
+        season.refresh_from_db()
+        self.assertEqual(season.score, 6)
+        self.assertEqual(season.notes, "first cour\n\nsecond cour")
+
+    @patch("app.providers.services.get_media_metadata")
+    @patch("app.providers.anime_mappings.fetch_mapping_data")
+    def test_apply_keeps_start_date(self, mock_fetch, mock_get_metadata):
+        """The first episode carries the legacy start_date, so the season keeps it."""
+        mock_fetch.return_value = {"tvdb_show:500:s1": {"mal:100": {}}}
+        mock_get_metadata.side_effect = _get_media_metadata_side_effect
+        start_date = datetime(2023, 10, 1, tzinfo=UTC)
+        end_date = datetime(2024, 1, 1, tzinfo=UTC)
+        self._create_anime(
+            100, "Clean Show", progress=9, start_date=start_date, end_date=end_date
+        )
+
+        call_command("migrate_anime_to_series", "--apply", stdout=StringIO())
+
+        season = AnimeSeason.objects.get(item__season_number=1)
+        self.assertEqual(season.start_date, start_date)
+        self.assertEqual(season.end_date, end_date)
 
     @patch("app.providers.services.get_media_metadata")
     @patch("app.providers.anime_mappings.fetch_mapping_data")

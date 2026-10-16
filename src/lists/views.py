@@ -62,6 +62,7 @@ def lists(request):
         custom_list.form = CustomListForm(
             instance=custom_list,
             auto_id=f"id_{i}_%s",
+            user=request.user,
         )
 
     if request.headers.get("HX-Request"):
@@ -188,7 +189,7 @@ def list_detail(request, list_id):
     if not request.headers.get("HX-Request"):
         context.update(
             {
-                "form": CustomListForm(instance=custom_list),
+                "form": CustomListForm(instance=custom_list, user=request.user),
                 "media_types": [
                     mt
                     for mt in MediaTypes.values
@@ -227,7 +228,7 @@ def edit(request):
     list_id = request.POST.get("list_id")
     custom_list = get_object_or_404(CustomList, id=list_id)
     if custom_list.user_can_edit(request.user):
-        form = CustomListForm(request.POST, instance=custom_list)
+        form = CustomListForm(request.POST, instance=custom_list, user=request.user)
         if form.is_valid():
             form.save()
             logger.info("%s list edited successfully.", custom_list)

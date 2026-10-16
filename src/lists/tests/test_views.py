@@ -572,6 +572,36 @@ class EditListViewTest(TestCase):
         self.assertEqual(self.list.name, "Updated List")
         self.assertEqual(self.list.description, "Updated Description")
 
+    def test_edit_list_collaborator_cannot_change_collaborators(self):
+        """A collaborator cannot remove others or add new users."""
+        users = get_user_model().objects
+        other = users.create_user(username="other", password="x")  # noqa: S106
+        stranger = users.create_user(username="stranger", password="x")  # noqa: S106
+        self.list.collaborators.add(other)
+        self.client.login(**self.collaborator_credentials)
+        self.client.post(
+            reverse("list_edit"),
+            {
+                "list_id": self.list.id,
+                "name": "Updated List",
+                "description": "",
+                "collaborators": [self.collaborator.id, stranger.id],
+            },
+        )
+        self.list.refresh_from_db()
+        self.assertEqual(self.list.name, "Updated List")
+        self.assertEqual(set(self.list.collaborators.all()), {self.collaborator, other})
+
+    def test_edit_list_owner_changes_collaborators(self):
+        """The owner still manages collaborators."""
+        self.client.login(**self.credentials)
+        self.client.post(
+            reverse("list_edit"),
+            {"list_id": self.list.id, "name": "Test List", "collaborators": []},
+        )
+        self.list.refresh_from_db()
+        self.assertEqual(self.list.collaborators.count(), 0)
+
 
 class DeleteListViewTest(TestCase):
     """Test the delete view."""

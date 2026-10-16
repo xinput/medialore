@@ -9,6 +9,7 @@ from django.views.decorators.http import require_GET, require_POST
 
 from app import helpers, metadata_sync
 from app.concerts import display as concert_display
+from app.concerts.access import can_edit_shared
 from app.models import (
     BasicMedia,
     ConcertEvent,
@@ -95,16 +96,7 @@ def media_details(request, source, media_type, media_id, title):
 
     concert = None
     if media_type == MediaTypes.CONCERT.value:
-        concert = concert_display.detail_context(
-            media_metadata, request.user.date_format
-        )
-        media_metadata["details"] = concert_display.details_card(media_metadata)
-        if (
-            current_instance is not None
-            and current_instance.status == Status.PLANNING.value
-            and not concert["upcoming"]
-        ):
-            concert["confirm"] = [current_instance]
+        concert = _concert_context(request, media_metadata, current_instance)
 
     context = {
         "concert": concert,
@@ -116,6 +108,17 @@ def media_details(request, source, media_type, media_id, title):
         "watch_provider_region": request.user.watch_provider_region,
     }
     return render(request, "app/media_details.html", context)
+
+
+def _concert_context(request, media_metadata, current_instance):
+    """Build the concert block of the details page."""
+    concert = concert_display.detail_context(media_metadata, request.user.date_format)
+    media_metadata["details"] = concert_display.details_card(media_metadata)
+    if current_instance is not None:
+        if current_instance.status == Status.PLANNING.value and not concert["upcoming"]:
+            concert["confirm"] = [current_instance]
+        concert["can_edit"] = can_edit_shared(request.user, current_instance.item_id)
+    return concert
 
 
 @require_GET

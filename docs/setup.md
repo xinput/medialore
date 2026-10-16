@@ -20,13 +20,13 @@ If you prefer PostgreSQL, copy `docker-compose.postgres.yml` instead. Keep its `
 
 ## 2) Update the environment values
 
-Open the Compose file and replace the example secret:
+Create a `.env` file next to the Compose file with a long random secret. Compose refuses to start without it:
 
-```yaml
-SECRET=longstring
+```bash
+echo "SECRET=$(openssl rand -hex 32)" > .env
 ```
 
-Use a long random value for `SECRET`. If you are running Medialore behind a reverse proxy, also set `URLS` to the public origin:
+Medialore also refuses to start with the old example value `longstring`. Changing `SECRET` logs everyone out, and Trakt has to be connected again. If you are running Medialore behind a reverse proxy, also set `URLS` to the public origin:
 
 ```yaml
 URLS=https://medialore.mydomain.com

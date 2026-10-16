@@ -7,6 +7,7 @@ from django.contrib.auth.forms import (
 from django.core.exceptions import ValidationError
 
 from .models import User
+from .notification_urls import is_internal_url
 
 
 class CustomLoginForm(LoginForm):
@@ -115,6 +116,12 @@ class NotificationSettingsForm(forms.ModelForm):
         for url in urls:
             if not apobj.add(url):
                 message = f"'{url}' is not a valid Apprise URL."
+                raise ValidationError(message)
+            if not self.instance.is_superuser and is_internal_url(url):
+                message = (
+                    f"'{url}' points to an internal address. Only an "
+                    "administrator can send notifications to internal hosts."
+                )
                 raise ValidationError(message)
 
         return notification_urls

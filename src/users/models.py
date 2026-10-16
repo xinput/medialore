@@ -745,6 +745,7 @@ class User(AbstractUser):
             "steam": "Import from Steam",
             "imdb": "Import from IMDB",
             "goodreads": "Import from GoodReads",
+            "setlistfm": "Import from setlist.fm",
         }
 
         # Reverse mapping to get source from task name

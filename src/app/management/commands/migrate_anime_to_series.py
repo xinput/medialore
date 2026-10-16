@@ -184,20 +184,46 @@ class Command(BaseCommand):
             episode_number,
         )
 
-        for episode_n in missing:
+        for index, episode_n in enumerate(missing):
             item = season.get_episode_item(episode_n, season_metadata)
+            # A season's start date is its earliest episode date, so the first
+            # episode carries the legacy start_date and the rest its end_date.
+            watched = anime.end_date
+            if index == 0 and len(missing) > 1 and anime.start_date:
+                watched = anime.start_date
             episode = AnimeEpisode(
                 related_season=season,
                 item=item,
-                end_date=anime.end_date,
+                end_date=watched,
             )
             AnimeEpisode.save_base(episode)
+
+        if not created_season:
+            self._merge_rating_and_notes(season, anime)
 
         self._apply_series_status_rollup(series, anime.status)
 
         anime.delete()
 
         return created_season, len(missing)
+
+    @staticmethod
+    def _merge_rating_and_notes(season, anime):
+        """Keep a merged legacy row's score and notes instead of dropping them.
+
+        The season keeps its own score and status; the legacy score only fills
+        an empty one. Legacy notes are appended, so nothing is lost.
+        """
+        fields = []
+        if season.score is None and anime.score is not None:
+            season.score = anime.score
+            fields.append("score")
+        notes = (anime.notes or "").strip()
+        if notes and notes not in (season.notes or ""):
+            season.notes = f"{season.notes}\n\n{notes}" if season.notes else notes
+            fields.append("notes")
+        if fields:
+            bulk_update_with_history([season], AnimeSeason, fields=fields)
 
     @staticmethod
     def _get_or_create_series(anime, tvdb_id):
@@ -246,11 +272,10 @@ class Command(BaseCommand):
         exists) because the episode-creation step needs season_metadata's
         "episodes" list either way.
 
-        score/notes/status are only set when the season is newly created.
-        When a second legacy row merges into an already-existing season, its
-        own score/notes/status are NOT applied - whichever row created the
-        season already supplied those, and there's no principled way to pick
-        a winner between two independent legacy entries' ratings/notes.
+        score/notes/status are set when the season is newly created. When a
+        second legacy row merges into an existing season, the season keeps its
+        status and score; _merge_rating_and_notes fills an empty score and
+        appends the legacy notes.
         """
         series_with_seasons_metadata = providers.services.get_media_metadata(
             "anime_series_with_seasons",

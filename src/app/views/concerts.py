@@ -11,6 +11,7 @@ from django.views.decorators.http import require_GET, require_POST
 
 from app import helpers
 from app.concerts import artwork, sync
+from app.concerts.access import SHARED_EDIT_DENIED, can_edit_shared
 from app.concerts.posters import allowed, poster_dir, store_uploaded_poster
 from app.models import Concert, ConcertEvent, Status
 
@@ -55,6 +56,9 @@ def concert_refresh(request, item_id):
 def concert_hide_stage(request, item_id):
     """Remove a stage that does not belong to the festival."""
     event = _tracked_event(request, item_id)
+    if not can_edit_shared(request.user, item_id):
+        messages.error(request, SHARED_EDIT_DENIED)
+        return helpers.redirect_back(request)
     venue_id = request.POST.get("venue_id", "")
     if venue_id and venue_id not in event.hidden_venues:
         event.hidden_venues.append(venue_id)
@@ -86,6 +90,9 @@ def concert_attendance(request, media_id):
 def concert_poster_upload(request, item_id):
     """Replace a concert's poster with an uploaded image."""
     event = _tracked_event(request, item_id)
+    if not can_edit_shared(request.user, item_id):
+        messages.error(request, SHARED_EDIT_DENIED)
+        return helpers.redirect_back(request)
     upload = request.FILES.get("poster")
     filename = store_uploaded_poster(event.item, upload) if upload else ""
     if not filename:
@@ -128,6 +135,9 @@ def concert_poster_candidates(request, item_id):
 def concert_poster_pick(request, item_id):
     """Store one of the offered poster choices."""
     event = _tracked_event(request, item_id)
+    if not can_edit_shared(request.user, item_id):
+        messages.error(request, SHARED_EDIT_DENIED)
+        return helpers.redirect_back(request)
     url = request.POST.get("url", "")
     if allowed(url) and artwork.store_choice(event, url):
         messages.success(request, "Poster updated")

@@ -9,4 +9,5 @@ class AppConfig(AppConfig):
 
     def ready(self):
         """Import signals when the app is ready."""
+        import app.checks  # noqa: PLC0415
         import app.signals  # noqa: F401, PLC0415
