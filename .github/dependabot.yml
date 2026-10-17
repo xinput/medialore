@@ -1,22 +1,31 @@
+# Monthly update PRs. Nothing merges on its own: every PR runs the full CI
+# test suite, and a red one is left for a manual fix.
+# Minor and patch updates come as one grouped PR per ecosystem. Major updates
+# (Django, redis, Python, actions) come as separate PRs, so one breaking
+# major cannot hold back the others.
+# Security updates are a separate repository setting and are not delayed by
+# this schedule.
 version: 2
 updates:
   - package-ecosystem: "github-actions"
     directory: "/"
     schedule:
-      interval: "weekly"
+      interval: "monthly"
     groups:
-      # Group all GitHub Actions together
-      actions:
+      actions-minor-and-patch:
+        applies-to: version-updates
         patterns:
           - "*"
+        update-types:
+          - "minor"
+          - "patch"
 
   - package-ecosystem: "uv"
     directory: "/"
     schedule:
-      interval: "weekly"
-    open-pull-requests-limit: 30
+      interval: "monthly"
+    open-pull-requests-limit: 10
     groups:
-      # General group for all minor and patch updates
       minor-and-patch:
         applies-to: version-updates
         patterns:
@@ -28,7 +37,7 @@ updates:
   - package-ecosystem: "docker"
     directory: "/"
     schedule:
-      interval: "weekly"
+      interval: "monthly"
     groups:
       minor-and-patch:
         applies-to: version-updates
@@ -41,7 +50,7 @@ updates:
   - package-ecosystem: "docker-compose"
     directory: "/"
     schedule:
-      interval: "weekly"
+      interval: "monthly"
     groups:
       minor-and-patch:
         applies-to: version-updates
