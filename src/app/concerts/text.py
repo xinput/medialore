@@ -45,6 +45,47 @@ def norm_name(s):
     return " ".join(s.split())
 
 
+# English exonyms of German-speaking cities; setlist.fm and Eventim use
+# different spellings ("Cologne" vs "Köln").
+CITY_ALIASES = {
+    "cologne": "koln",
+    "munich": "munchen",
+    "nuremberg": "nurnberg",
+    "hanover": "hannover",
+    "brunswick": "braunschweig",
+    "vienna": "wien",
+}
+
+
+def city_key(city):
+    """Normalize a city for comparing: "Nürburg/Eifel" -> "nurburg".
+
+    English exonyms map to the local name: "Cologne" -> "koln".
+    """
+    key = norm_name((city or "").split("/")[0])
+    return CITY_ALIASES.get(key, key)
+
+
+def venue_key(venue, city):
+    """Return a (venue, city) key that ignores the city spelled into the name.
+
+    "E-Werk Köln", "E-Werk, Cologne" and "E-Werk" in Köln share one key; an
+    E-Werk in Erlangen keeps its own.
+    """
+    city = city_key(city)
+    name = norm_name(venue)
+    forms = {city} | {alias for alias, key in CITY_ALIASES.items() if key == city}
+    for form in sorted(filter(None, forms), key=len, reverse=True):
+        city_re = re.escape(form)
+        stripped = re.sub(
+            rf"^{city_re}[\s,:\u2013-]+|[\s,(\u2013-]+{city_re}\)?$", "", name
+        ).strip()
+        if stripped and stripped != name:
+            name = stripped
+            break
+    return name, city
+
+
 def _without_names(name, names):
     rest = name or ""
     for other in names:

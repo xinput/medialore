@@ -125,7 +125,13 @@ class JellyfinWebhookProcessor(BaseWebhookProcessor):
         if payload["Event"] == JellyfinEvent.MARK_UNPLAYED:
             return False
 
-        return payload["Item"]["UserData"]["Played"]
+        # UserData.Played still holds the last watch, so a Play of a movie seen
+        # before is a start, and a Stop that keeps a resume position is a pause.
+        if payload["Event"] == JellyfinEvent.PLAY:
+            return False
+
+        user_data = payload["Item"]["UserData"]
+        return bool(user_data["Played"]) and not user_data.get("PlaybackPositionTicks")
 
     def _is_unplayed(self, payload):
         return payload["Event"] == JellyfinEvent.MARK_UNPLAYED

@@ -1017,6 +1017,53 @@ class JellyfinWebhookTests(TestCase):
         self.assertEqual(movie[0].status, Status.COMPLETED.value)
         self.assertEqual(movie[1].status, Status.COMPLETED.value)
 
+    @patch("app.providers.tmdb.movie")
+    def test_paused_rewatch_stays_one_entry(self, mock_movie):
+        """A movie played before keeps one entry across a pause to the next day.
+
+        Jellyfin sends UserData.Played from the last watch on every event, so
+        Play must not complete it, and a Stop with a resume position is a pause.
+        """
+        mock_movie.return_value = {
+            "title": "Independence Day",
+            "title_en": "Independence Day",
+            "image": "",
+            "max_progress": 1,
+        }
+
+        def send(event, position):
+            payload = {
+                "Event": event,
+                "Item": {
+                    "Name": "Independence Day",
+                    "Type": "Movie",
+                    "ProviderIds": {"Tmdb": "602"},
+                    "UserData": {
+                        "Played": True,
+                        "PlaybackPositionTicks": position,
+                    },
+                },
+            }
+            response = self.client.post(
+                self.url,
+                data=json.dumps(payload),
+                content_type="application/json",
+            )
+            self.assertEqual(response.status_code, 200)
+
+        send("Play", 0)
+        send("Stop", 36_000_000_000)
+        movie = Movie.objects.get(item__media_id="602")
+        self.assertEqual(movie.status, Status.IN_PROGRESS.value)
+        self.assertIsNotNone(movie.start_date)
+
+        send("Play", 36_000_000_000)
+        send("Stop", 0)
+        movie = Movie.objects.get(item__media_id="602")
+        self.assertEqual(movie.status, Status.COMPLETED.value)
+        self.assertIsNotNone(movie.start_date)
+        self.assertIsNotNone(movie.end_date)
+
     def test_extract_external_ids(self):
         """Test extracting external IDs from provider payload."""
         payload = {

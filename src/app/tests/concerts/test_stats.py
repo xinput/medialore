@@ -95,6 +95,23 @@ class ConcertStats(TestCase):
             [{"name": "Cologne", "count": 2}, {"name": "Dortmund", "count": 1}],
         )
 
+    def test_venue_spellings_merge(self):
+        """A venue with the city in its name counts as the same venue."""
+        self.concert(datetime.date(2024, 5, 1), venue_name="E-Werk", city="Köln")
+        self.concert(datetime.date(2024, 6, 1), venue_name="E-Werk Köln", city="Köln")
+        self.concert(
+            datetime.date(2024, 7, 1), venue_name="E-Werk, Cologne", city="Cologne"
+        )
+        self.concert(datetime.date(2024, 8, 1), venue_name="E-Werk", city="Erlangen")
+        stats = concert_stats(self.user, None, None)
+        self.assertEqual(
+            stats["top_venues"],
+            [
+                {"name": "E-Werk (Köln)", "count": 3},
+                {"name": "E-Werk (Erlangen)", "count": 1},
+            ],
+        )
+
     def test_songs_skip_tapes_and_empty(self):
         """Tapes and empty names are not heard songs."""
         self.concert(
