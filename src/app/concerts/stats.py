@@ -5,6 +5,7 @@ from collections import Counter
 
 from django.utils import timezone
 
+from app.concerts.text import venue_key
 from app.models import Concert, Status
 
 TOP_N = 10
@@ -21,6 +22,32 @@ def _top(counter):
     """Return the TOP_N entries, most first, ties by name."""
     ranked = sorted(counter.items(), key=lambda pair: (-pair[1], pair[0]))
     return [{"name": name, "count": count} for name, count in ranked[:TOP_N]]
+
+
+def _venue_counts(events):
+    """Count concerts per venue, merging spellings like "E-Werk" and "E-Werk Köln".
+
+    Each venue is shown by its shortest spelling; venues of the same name in
+    different cities get the city added: "E-Werk (Erlangen)".
+    """
+    counts, labels = Counter(), {}
+    for event in events:
+        if not event.venue_name:
+            continue
+        key = venue_key(event.venue_name, event.city)
+        counts[key] += 1
+        name = event.venue_name
+        if key not in labels or (len(name), name) < (
+            len(labels[key][0]),
+            labels[key][0],
+        ):
+            labels[key] = (name, event.city)
+    shared = Counter(name for name, _ in labels.values())
+    venues = Counter()
+    for key, count in counts.items():
+        name, city = labels[key]
+        venues[f"{name} ({city})" if shared[name] > 1 and city else name] += count
+    return venues
 
 
 def _acts(event):
@@ -58,12 +85,10 @@ def concert_stats(user, start_date, end_date):
     if not events:
         return None
 
-    years, artists, venues, cities, songs = (Counter() for _ in range(5))
+    years, artists, cities, songs = (Counter() for _ in range(4))
     for event in events:
         years[event.date.year] += 1
         artists.update(_acts(event))
-        if event.venue_name:
-            venues[event.venue_name] += 1
         if event.city:
             cities[event.city] += 1
         _count_songs(event, songs)
@@ -76,7 +101,7 @@ def concert_stats(user, start_date, end_date):
                 {"year": year, "count": years[year]} for year in sorted(years)
             ],
             "top_artists": _top(artists),
-            "top_venues": _top(venues),
+            "top_venues": _top(_venue_counts(events)),
             "top_cities": _top(cities),
             "top_songs": [
                 {"song": name, "artist": act, "count": count}
