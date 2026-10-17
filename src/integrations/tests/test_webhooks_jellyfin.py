@@ -22,6 +22,7 @@ from app.models import (
     UserMessage,
 )
 from events.models import NowPlaying
+from integrations.webhooks import now_playing as now_playing_helpers
 from integrations.webhooks.jellyfin import JellyfinWebhookProcessor
 
 
@@ -1114,7 +1115,16 @@ class JellyfinNowPlayingTests(TestCase):
         self.user = get_user_model().objects.create_superuser(**credentials)
         self.url = reverse("jellyfin_webhook", kwargs={"token": "test-token"})
 
-    def _post(self, event, item=None, position=250, *, paused=False, series=None):
+    def _post(
+        self,
+        event,
+        item=None,
+        position=250,
+        *,
+        paused=False,
+        series=None,
+        session=None,
+    ):
         payload = {
             "Event": event,
             "Item": item
@@ -1126,7 +1136,10 @@ class JellyfinNowPlayingTests(TestCase):
                 "ProviderIds": {"Tmdb": "603"},
                 "UserData": {"Played": False},
             },
-            "Session": {"PlayState": {"PositionTicks": position, "IsPaused": paused}},
+            "Session": {
+                "PlayState": {"PositionTicks": position, "IsPaused": paused},
+                **(session or {}),
+            },
         }
         if series is not None:
             payload["Series"] = series
@@ -1153,6 +1166,22 @@ class JellyfinNowPlayingTests(TestCase):
             "603",
             Sources.TMDB.value,
         )
+
+    def test_play_stores_device(self, _mock_metadata, _mock_process):
+        """The banner names the device and client that is playing."""
+        self._post(
+            "Play",
+            session={"DeviceName": "Living Room TV", "Client": "Jellyfin Android TV"},
+        )
+
+        now_playing = NowPlaying.objects.get(user=self.user)
+        self.assertEqual(now_playing.device, "Living Room TV (Jellyfin Android TV)")
+
+    def test_play_without_device_leaves_it_empty(self, _mock_metadata, _mock_process):
+        """A payload without device fields stores an empty device."""
+        self._post("Play")
+
+        self.assertEqual(NowPlaying.objects.get(user=self.user).device, "")
 
     def test_pause_sets_paused(self, _mock_metadata, _mock_process):
         """Pause keeps the banner and marks it paused."""
@@ -1248,3 +1277,28 @@ class JellyfinNowPlayingTests(TestCase):
         self._post("Resume")
 
         mock_process.assert_not_called()
+
+
+class DeviceLabelTests(TestCase):
+    """device_label() joins the device name and client."""
+
+    def test_name_and_client(self):
+        """Both parts give "name (client)"."""
+        self.assertEqual(
+            now_playing_helpers.device_label("iPhone", "Jellyfin Mobile"),
+            "iPhone (Jellyfin Mobile)",
+        )
+
+    def test_same_name_and_client(self):
+        """An identical client is not repeated."""
+        self.assertEqual(now_playing_helpers.device_label("Infuse", "infuse"), "Infuse")
+
+    def test_one_part_or_none(self):
+        """Either part alone is used; nothing gives an empty string."""
+        self.assertEqual(now_playing_helpers.device_label(None, "Kodi"), "Kodi")
+        self.assertEqual(now_playing_helpers.device_label("TV"), "TV")
+        self.assertEqual(now_playing_helpers.device_label(None, None), "")
+
+    def test_long_label_is_cut_to_field_length(self):
+        """A label never exceeds the model field."""
+        self.assertEqual(len(now_playing_helpers.device_label("x" * 300)), 100)

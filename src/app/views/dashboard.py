@@ -111,19 +111,24 @@ SECTION_DISPLAY = {
 }
 
 
-def now_playing(request):
-    """Return the live now-playing banner partial for the current user, if any."""
+def _current_now_playing(user):
+    """Return the user's banner row, deleting it first if it went stale."""
     try:
-        playing = request.user.now_playing
+        playing = user.now_playing
     except NowPlaying.DoesNotExist:
-        playing = None
+        return None
 
-    if playing and (timezone.now() - playing.updated_at) > timezone.timedelta(
+    if (timezone.now() - playing.updated_at) > timezone.timedelta(
         hours=NOW_PLAYING_STALE_HOURS,
     ):
         playing.delete()
-        playing = None
+        return None
+    return playing
 
+
+def now_playing(request):
+    """Return the live now-playing banner partial for the current user, if any."""
+    playing = _current_now_playing(request.user)
     return render(request, "app/components/now_playing.html", {"now_playing": playing})
 
 
@@ -208,10 +213,7 @@ def home(request):
         },
     )
 
-    try:
-        playing = request.user.now_playing
-    except NowPlaying.DoesNotExist:
-        playing = None
+    playing = _current_now_playing(request.user)
 
     concerts = concert_display.upcoming_concerts(request.user, items_limit)
     if concerts["total"]:

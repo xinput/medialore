@@ -77,3 +77,34 @@ class NowPlayingViewTests(TestCase):
         self.assertEqual(response.status_code, 200)
         self.assertNotContains(response, "Stale Title")
         self.assertFalse(NowPlaying.objects.filter(pk=playing.pk).exists())
+
+    def test_now_playing_shows_device(self):
+        """The banner says which device is playing."""
+        NowPlaying.objects.create(
+            user=self.user,
+            title="Verify Title XYZ",
+            subtitle="S01E02",
+            media_type="episode",
+            device="iPhone (Jellyfin Mobile)",
+        )
+
+        response = self.client.get(reverse("now_playing"))
+
+        self.assertContains(response, "on iPhone (Jellyfin Mobile)")
+        self.assertContains(response, "S01E02")
+
+    def test_home_drops_stale_now_playing(self):
+        """Home does not render a banner the poll would delete as stale."""
+        playing = NowPlaying.objects.create(
+            user=self.user,
+            title="Old Title XYZ",
+            media_type="movie",
+        )
+        NowPlaying.objects.filter(pk=playing.pk).update(
+            updated_at=timezone.now() - timezone.timedelta(hours=5),
+        )
+
+        response = self.client.get(reverse("home"))
+
+        self.assertNotContains(response, "Old Title XYZ")
+        self.assertFalse(NowPlaying.objects.filter(pk=playing.pk).exists())

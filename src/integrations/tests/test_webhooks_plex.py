@@ -530,6 +530,35 @@ class PlexWebhookTests(TestCase):
         self.assertEqual(now_playing.state, NowPlaying.State.PLAYING)
         self.assertAlmostEqual(now_playing.progress, 0.25)
 
+    @patch("integrations.webhooks.base.BaseWebhookProcessor._process_media")
+    @patch(
+        "app.providers.services.get_media_metadata",
+        return_value={"image": "https://image.tmdb.org/poster.jpg"},
+    )
+    def test_play_stores_player_title_as_device(self, _mock_metadata, _mock_process):
+        """The banner names the Plex player that is playing."""
+        payload = {
+            "event": "media.play",
+            "Account": {"title": "testuser"},
+            "Player": {"title": "Plex Web (Chrome)", "uuid": "abc"},
+            "Metadata": {
+                "type": "movie",
+                "title": "The Matrix",
+                "Guid": [{"id": "tmdb://603"}],
+            },
+        }
+        response = self.client.post(
+            self.url,
+            data={"payload": json.dumps(payload)},
+            format="multipart",
+        )
+        self.assertEqual(response.status_code, 200)
+
+        self.assertEqual(
+            NowPlaying.objects.get(user=self.user).device,
+            "Plex Web (Chrome)",
+        )
+
     def test_pause_updates_now_playing_state(self):
         """Test media.pause sets state to paused without deleting the row."""
         play_payload = {

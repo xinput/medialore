@@ -24,6 +24,17 @@ def episode_subtitle(season_number, episode_number):
     return f"S{season_number:02d}E{episode_number:02d}"
 
 
+def device_label(name, client=None):
+    """Return "iPhone (Jellyfin Mobile)", or whichever part is set."""
+    name = (name or "").strip()
+    client = (client or "").strip()
+    if name and client and client.lower() != name.lower():
+        label = f"{name} ({client})"
+    else:
+        label = name or client
+    return label[: events.models.NowPlaying._meta.get_field("device").max_length]
+
+
 def _tmdb_image(media_type, tmdb_id):
     return provider_services.get_media_metadata(
         media_type,
@@ -76,6 +87,7 @@ def save_now_playing(
     paused,
     ids,
     series_tmdb_id=None,
+    device="",
 ):
     """Create or update the user's banner."""
     events.models.NowPlaying.objects.update_or_create(
@@ -91,5 +103,6 @@ def save_now_playing(
                 else events.models.NowPlaying.State.PLAYING
             ),
             "progress": max(0.0, min(1.0, progress)),
+            "device": device,
         },
     )
