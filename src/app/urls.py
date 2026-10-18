@@ -1,4 +1,5 @@
 from django.urls import path, re_path, register_converter
+from django.views.generic import RedirectView
 
 from app import converters, views
 
@@ -8,7 +9,12 @@ register_converter(converters.SourceChecker, "source")
 
 urlpatterns = [
     path("", views.home, name="home"),
-    path("recently-watched", views.recently_watched, name="recently_watched"),
+    path("timeline", views.timeline, name="timeline"),
+    # Old name of the Timeline page; kept so bookmarks keep working
+    path(
+        "recently-watched",
+        RedirectView.as_view(pattern_name="timeline", query_string=True),
+    ),
     path(
         "episode-label/<media_type:media_type>/<int:instance_id>",
         views.episode_label,

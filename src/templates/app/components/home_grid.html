@@ -91,6 +91,14 @@
               </span>
             {% endif %}
 
+            {% if media.run_count %}
+              {# Timeline with "Group episodes of a show": one card per run #}
+              <span class="poster-badge poster-badge-end"
+                    title="{{ media.run_count }} episodes in a row">
+                <span class="tabular">{{ media.run_count }} ep</span>
+              </span>
+            {% endif %}
+
             {% if home_status == "upcoming_concerts" and media.starts_at %}
               <span class="poster-badge text-sky-300" title="{{ media.date_line }}">
                 {% include "app/icons/calendar.svg" with classes="w-3 h-3 shrink-0" %}
@@ -144,7 +152,15 @@
 
           <div class="mt-2 flex items-start gap-1">
             <div class="min-w-0 flex-1">
-              {% if home_status == "recently_watched" and recent_episode %}
+              {% if media.run_count %}
+                {% with unit=media.item.media_type|short_unit first=media.run_first %}
+                  <a href="{{ media.item|media_url }}"
+                     class="line-clamp-2 block text-[13px] font-semibold leading-snug text-primary hover:text-accent"
+                     title="{{ media.run_count }} episodes">
+                    S{{ first.item.season_number }}{{ unit }}{{ first.last_watched_episode_number }}–{% if first.item.season_number != media.item.season_number %}S{{ media.item.season_number }}{% endif %}{{ unit }}{{ media.last_watched_episode_number }}
+                  </a>
+                {% endwith %}
+              {% elif home_status == "recently_watched" and recent_episode %}
                 {% comment %}
                 progress caps at the highest known episode once Completed - use
                 the episode actually watched last, so rewatching an earlier
@@ -170,7 +186,9 @@
                       {{ media.item.media_type|media_type_readable }}
                     {% endif %}
                   </span>
-                  <span class="shrink-0 tabular">{{ media.progressed_at|release_day }}</span>
+                  {# end_date is the watch date the list is sorted by; a movie's progressed_at is when the row last changed #}
+                  <span class="shrink-0 tabular"
+                        {% if media.run_count %}title="{{ media.run_started_at|release_day }}–{{ media.progressed_at|release_day }}"{% endif %}>{{ media.end_date|default:media.progressed_at|release_day }}</span>
                 </div>
               {% elif home_status != "recently_watched" %}
                 <div class="truncate text-xs text-muted">

@@ -15,7 +15,7 @@ from app.views.dashboard import (  # noqa: F401
     mark_user_messages_shown,
     now_playing,
     progress_edit,
-    recently_watched,
+    timeline,
 )
 from app.views.details import (  # noqa: F401
     media_details,

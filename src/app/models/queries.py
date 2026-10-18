@@ -458,6 +458,17 @@ class MediaManager(models.Manager):
         offset=0,
         excluded_media_types=None,
     ):
+        """Return one page of recently_watched_entries as {items, total}."""
+        combined = self.recently_watched_entries(
+            user,
+            excluded_media_types=excluded_media_types,
+        )
+        return {
+            "items": combined[offset : offset + items_limit],
+            "total": len(combined),
+        }
+
+    def recently_watched_entries(self, user, *, excluded_media_types=None):
         """Get a single flat, cross-media-type "recently watched" list.
 
         Unlike get_home_status_flat, this ignores status entirely (any
@@ -467,10 +478,9 @@ class MediaManager(models.Manager):
         item) rather than the user's chosen sort_by.
 
         Episode-level expansion (see _expand_recently_watched_episodes)
-        means this list can run into the thousands, so pagination is a
-        fixed-size `offset`/`items_limit` window rather than "everything
-        after the first page" - the latter previously made "load more"
-        try to fetch and render every remaining item in one go.
+        means this list can run into the thousands, so callers page it:
+        get_recently_watched by a fixed offset window, the Timeline page
+        by month (see app.timeline).
         """
         media_types = self._get_media_types_to_process(user, specific_media_type=None)
         if excluded_media_types is not None:
@@ -515,14 +525,7 @@ class MediaManager(models.Manager):
                 media.item.title.lower(),
             ),
         )
-
-        total_count = len(combined)
-        paginated_list = combined[offset : offset + items_limit]
-
-        return {
-            "items": paginated_list,
-            "total": total_count,
-        }
+        return combined
 
     def _expand_recently_watched_episodes(self, media_list):
         """Turn each season into one entry per watched episode.

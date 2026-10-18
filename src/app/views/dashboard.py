@@ -1,4 +1,4 @@
-"""Home page: Now Playing, In Progress, Planning and Recently Watched."""
+"""Home page: Now Playing, In Progress, Planning and Timeline; the Timeline page."""
 
 from django.db.models import prefetch_related_objects
 from django.http import Http404, HttpResponse
@@ -9,6 +9,7 @@ from django.utils.text import slugify
 from django.views.decorators.http import require_GET, require_POST
 
 from app import helpers
+from app import timeline as timeline_helpers
 from app.concerts import display as concert_display
 from app.models import (
     SEASON_MEDIA_TYPES,
@@ -101,7 +102,7 @@ SECTION_DISPLAY = {
         "browse_media_type": MediaTypes.CONCERT.value,
     },
     RECENTLY_WATCHED_KEY: {
-        "label": "Recently watched",
+        "label": "Timeline",
         "icon": "app/icons/history.svg",
         "count_icon": "app/icons/history.svg",
         "empty_title": "Nothing watched yet",
@@ -146,8 +147,8 @@ def home(request):
 
     # Every section is one flat cross-media-type list, so a "load more" HTMX
     # request only ever needs a status, never a media_type. Recently
-    # Watched isn't handled here - its "load more" lives on its own
-    # paginated page (see recently_watched()) since episode-level
+    # Watched isn't handled here - its "load more" lives on the Timeline
+    # page (see timeline()) since episode-level
     # expansion can make that list run into the thousands.
     if request.headers.get("HX-Request"):
         media_list = BasicMedia.objects.get_home_status_flat(
@@ -252,63 +253,42 @@ def home(request):
     return render(request, "app/home.html", context)
 
 
-RECENTLY_WATCHED_PAGE_SIZE = 20
-
-
 @require_GET
 @services.cache_only()
-def recently_watched(request):
-    """Dedicated page listing every Recently Watched item.
+def timeline(request):
+    """Everything watched, grouped by month, newest month first.
 
-    Split out from the dashboard because episode-level expansion (one card
-    per watched episode, not per season) can make this list huge. Paged in
-    fixed 20-item batches via "Load more" - fetching and rendering
-    thousands of items in one shot was the whole problem this page fixes.
+    One month renders at a time; its "Load <month>" button fetches the
+    next older one over HTMX. ?runs=1 merges back-to-back episodes of a
+    show into one card.
     """
-    if request.headers.get("HX-Request"):
-        offset = int(request.GET.get("offset", 0))
-        media_list = BasicMedia.objects.get_recently_watched(
-            user=request.user,
-            items_limit=RECENTLY_WATCHED_PAGE_SIZE,
-            offset=offset,
-            excluded_media_types=DASHBOARD_EXCLUDED_MEDIA_TYPES,
-        )
-        next_offset = offset + RECENTLY_WATCHED_PAGE_SIZE
-        section_id = slugify(RECENTLY_WATCHED_KEY)
-        context = {
-            "media_list": media_list,
-            "home_status": RECENTLY_WATCHED_KEY,
-            "section_id": section_id,
-            "next_offset": next_offset,
-            "has_more": next_offset < media_list["total"],
-        }
-        return render(
-            request,
-            "app/components/recently_watched_load_more.html",
-            context,
-        )
-
-    media_list = BasicMedia.objects.get_recently_watched(
-        user=request.user,
-        items_limit=RECENTLY_WATCHED_PAGE_SIZE,
+    entries = BasicMedia.objects.recently_watched_entries(
+        request.user,
         excluded_media_types=DASHBOARD_EXCLUDED_MEDIA_TYPES,
     )
-    section = {
-        "key": RECENTLY_WATCHED_KEY,
-        "id": slugify(RECENTLY_WATCHED_KEY),
-        "display": SECTION_DISPLAY[RECENTLY_WATCHED_KEY],
-        "media_list": media_list,
-        "count": media_list["total"],
-        "paginated_load_more": True,
-        "load_more_url": (
-            f"{reverse('recently_watched')}?offset={RECENTLY_WATCHED_PAGE_SIZE}"
-        ),
-    }
+    months = timeline_helpers.group_by_month(entries)
+    index = timeline_helpers.find_month(months, request.GET.get("month"))
+    runs = request.GET.get("runs") == "1"
+
+    month = months[index] if months else None
+    if month and runs:
+        month.entries = timeline_helpers.collapse_runs(month.entries)
+
     context = {
-        "section": section,
-        "items_limit": RECENTLY_WATCHED_PAGE_SIZE,
+        "month": month,
+        "next_month": months[index + 1] if index + 1 < len(months) else None,
+        "runs": runs,
+        "home_status": RECENTLY_WATCHED_KEY,
     }
-    return render(request, "app/recently_watched.html", context)
+    if request.headers.get("HX-Request"):
+        return render(request, "app/components/timeline_month.html", context)
+
+    context |= {
+        "months": months,
+        "total": len(entries),
+        "display": SECTION_DISPLAY[RECENTLY_WATCHED_KEY],
+    }
+    return render(request, "app/timeline.html", context)
 
 
 @require_GET

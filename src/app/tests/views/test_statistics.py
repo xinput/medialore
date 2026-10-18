@@ -1,12 +1,6 @@
-import datetime
-from unittest.mock import patch
-
 from django.contrib.auth import get_user_model
 from django.test import TestCase
 from django.urls import reverse
-
-from app.models import Item, MediaTypes, Movie, Sources, Status
-from app.views.statistics import TIMELINE_PREVIEW_MONTHS
 
 
 class StatisticsViewTests(TestCase):
@@ -32,7 +26,6 @@ class StatisticsViewTests(TestCase):
         self.assertIn("score_distribution", response.context)
         self.assertIn("status_distribution", response.context)
         self.assertIn("status_pie_chart_data", response.context)
-        self.assertIn("timeline", response.context)
 
     def test_statistics_view_custom_date_range(self):
         """Test the statistics view with custom date range."""
@@ -52,7 +45,6 @@ class StatisticsViewTests(TestCase):
         self.assertIn("score_distribution", response.context)
         self.assertIn("status_distribution", response.context)
         self.assertIn("status_pie_chart_data", response.context)
-        self.assertIn("timeline", response.context)
 
     def test_statistics_view_invalid_date_format(self):
         """Test the statistics view with invalid date format."""
@@ -73,48 +65,9 @@ class StatisticsViewTests(TestCase):
 
         self.assertTrue(date_is_none)
 
-    def _create_movies_in_months(self, months):
-        """Create one completed movie per month, starting January 2025."""
-        for month in range(1, months + 1):
-            item = Item.objects.create(
-                media_id=str(month),
-                source=Sources.TMDB.value,
-                media_type=MediaTypes.MOVIE.value,
-                title=f"Movie {month}",
-            )
-            with patch(
-                "app.models.providers.services.get_media_metadata",
-                return_value={"max_progress": 1},
-            ):
-                Movie.objects.create(
-                    user=self.user,
-                    item=item,
-                    status=Status.COMPLETED.value,
-                    end_date=datetime.datetime(2025, month, 15, tzinfo=datetime.UTC),
-                )
+    def test_statistics_links_to_timeline_instead_of_media_timeline(self):
+        """The old Media Timeline section is gone; a card links to Timeline."""
+        response = self.client.get(reverse("statistics"))
 
-    def test_statistics_view_timeline_shows_preview(self):
-        """Only the newest months of the timeline render until Load all is used."""
-        self._create_movies_in_months(TIMELINE_PREVIEW_MONTHS + 2)
-
-        response = self.client.get(
-            reverse("statistics") + "?start-date=all&end-date=all",
-        )
-
-        timeline = response.context["timeline"]
-        self.assertEqual(len(timeline), TIMELINE_PREVIEW_MONTHS)
-        self.assertEqual(next(iter(timeline)), "May 2025")
-        self.assertTrue(response.context["timeline_has_more"])
-        self.assertContains(response, "Load all")
-
-    def test_statistics_view_timeline_load_all(self):
-        """timeline=all renders every month and hides the Load all button."""
-        self._create_movies_in_months(TIMELINE_PREVIEW_MONTHS + 2)
-
-        response = self.client.get(
-            reverse("statistics") + "?start-date=all&end-date=all&timeline=all",
-        )
-
-        self.assertEqual(len(response.context["timeline"]), TIMELINE_PREVIEW_MONTHS + 2)
-        self.assertFalse(response.context["timeline_has_more"])
-        self.assertNotContains(response, "Load all")
+        self.assertNotContains(response, "Media Timeline")
+        self.assertContains(response, f'href="{reverse("timeline")}"')
