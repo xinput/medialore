@@ -1,3 +1,4 @@
+import datetime
 from unittest.mock import patch
 
 from django.conf import settings
@@ -436,7 +437,7 @@ class HomeViewTests(TestCase):
         }
         self.assertIn("recently_watched", sections_by_key)
         recently_watched = sections_by_key["recently_watched"]
-        self.assertEqual(recently_watched["display"]["label"], "Recently watched")
+        self.assertEqual(recently_watched["display"]["label"], "Timeline")
 
         movies = recently_watched["media_list"]["items"]
         titles_in_order = [movie.item.title for movie in movies]
@@ -562,7 +563,7 @@ class HomeViewTests(TestCase):
 
         self.assertContains(response, "Continue")
         self.assertContains(response, "Planning")
-        self.assertContains(response, "Recently watched")
+        self.assertContains(response, "Timeline")
 
     def test_home_view_last_watched_caption_only_on_recently_watched_cards(self):
         """Test the last-watched caption appears exactly once per item.
@@ -865,7 +866,7 @@ class HomeViewTests(TestCase):
 
         response = self.client.get(reverse("home"))
 
-        self.assertContains(response, f'href="{reverse("recently_watched")}"')
+        self.assertContains(response, f'href="{reverse("timeline")}"')
         self.assertNotContains(response, "load_status=recently_watched")
 
     def test_home_rails_and_no_remote_placeholder(self):
@@ -883,8 +884,8 @@ class HomeViewTests(TestCase):
         self.assertIn('loading="lazy"', content)
 
 
-class RecentlyWatchedPageViewTests(TestCase):
-    """Test the dedicated Recently Watched page."""
+class TimelinePageViewTests(TestCase):
+    """Test the Timeline page (everything watched, grouped by month)."""
 
     def setUp(self):
         """Create a user, log in, and mock provider metadata for Movie."""
@@ -900,113 +901,159 @@ class RecentlyWatchedPageViewTests(TestCase):
         }
         self.addCleanup(metadata_patcher.stop)
 
-    def test_recently_watched_page_loads(self):
-        """Test the page renders its own template with a section in context."""
-        movie_item = Item.objects.create(
-            media_id="8001",
+    def _movie(self, media_id, title, end_date):
+        item = Item.objects.create(
+            media_id=media_id,
             source=Sources.TMDB.value,
             media_type=MediaTypes.MOVIE.value,
-            title="Dedicated Page Movie",
+            title=title,
             image="http://example.com/image.jpg",
         )
         Movie.objects.create(
-            item=movie_item,
+            item=item,
             user=self.user,
             status=Status.COMPLETED.value,
+            end_date=end_date,
         )
 
-        response = self.client.get(reverse("recently_watched"))
+    def _two_months(self):
+        self._movie(
+            "1",
+            "October Movie",
+            datetime.datetime(2026, 10, 16, 20, tzinfo=datetime.UTC),
+        )
+        self._movie(
+            "2",
+            "September Movie",
+            datetime.datetime(2026, 9, 27, 20, tzinfo=datetime.UTC),
+        )
+
+    def test_timeline_shows_newest_month_first(self):
+        """Only the newest month renders; a button loads the next older one."""
+        self._two_months()
+
+        response = self.client.get(reverse("timeline"))
 
         self.assertEqual(response.status_code, 200)
-        self.assertTemplateUsed(response, "app/recently_watched.html")
-        self.assertContains(response, "Dedicated Page Movie")
+        self.assertTemplateUsed(response, "app/timeline.html")
+        self.assertContains(response, '<h1 class="page-title">Timeline</h1>', html=True)
+        self.assertContains(response, "October 2026")
+        self.assertContains(response, "October Movie")
+        self.assertNotContains(response, "September Movie")
+        self.assertContains(response, "Load September 2026")
+        self.assertContains(response, f"{reverse('timeline')}?month=2026-09")
 
-    def test_recently_watched_page_initial_load_more_button_targets_page_size_offset(
-        self,
-    ):
-        """Test the initial page's "Load more" button asks for the next batch.
-
-        Not "load all" - the whole point is bounding how many items (and
-        provider metadata lookups) get fetched and rendered per click.
-        """
-        for i in range(1, 26):
-            movie_item = Item.objects.create(
-                media_id=f"initial-{i}",
-                source=Sources.TMDB.value,
-                media_type=MediaTypes.MOVIE.value,
-                title=f"Initial Movie {i}",
-                image="http://example.com/image.jpg",
-            )
-            Movie.objects.create(
-                item=movie_item,
-                user=self.user,
-                status=Status.COMPLETED.value,
-            )
-
-        response = self.client.get(reverse("recently_watched"))
-
-        self.assertContains(
-            response,
-            f"{reverse('recently_watched')}?offset=20",
-        )
-        self.assertNotContains(response, "Load all")
-
-    def test_recently_watched_page_htmx_load_more_returns_next_batch(self):
-        """Test clicking "Load more" fetches just the next 20 items."""
-        for i in range(1, 26):
-            movie_item = Item.objects.create(
-                media_id=f"page-{i}",
-                source=Sources.TMDB.value,
-                media_type=MediaTypes.MOVIE.value,
-                title=f"Page Movie {i}",
-                image="http://example.com/image.jpg",
-            )
-            Movie.objects.create(
-                item=movie_item,
-                user=self.user,
-                status=Status.COMPLETED.value,
-            )
+    def test_timeline_htmx_loads_the_requested_month(self):
+        """The Load button's request returns that month and no further button."""
+        self._two_months()
 
         response = self.client.get(
-            reverse("recently_watched") + "?offset=20",
+            reverse("timeline") + "?month=2026-09",
             headers={"hx-request": "true"},
         )
 
-        self.assertEqual(response.status_code, 200)
-        self.assertTemplateUsed(
-            response,
-            "app/components/recently_watched_load_more.html",
-        )
-        self.assertEqual(response.context["home_status"], "recently_watched")
-        self.assertEqual(len(response.context["media_list"]["items"]), 5)
-        # Exhausted after this batch (25 total, offset 20 + 20-item page
-        # covers the rest) - no further "Load more" button should render.
-        self.assertFalse(response.context["has_more"])
-        self.assertNotContains(response, "Load more")
+        self.assertTemplateUsed(response, "app/components/timeline_month.html")
+        self.assertContains(response, "September Movie")
+        self.assertNotContains(response, "October Movie")
+        self.assertIsNone(response.context["next_month"])
 
-    def test_recently_watched_page_htmx_load_more_keeps_button_when_more_remain(self):
-        """Test the "Load more" button reappears with the next offset baked in."""
-        for i in range(1, 46):
-            movie_item = Item.objects.create(
-                media_id=f"more-{i}",
+    def test_timeline_month_without_entries_falls_back_to_older_month(self):
+        """A month with nothing watched shows the next older month instead."""
+        self._two_months()
+
+        response = self.client.get(reverse("timeline") + "?month=2026-09-xx")
+        self.assertEqual(response.context["month"].key, "2026-10")
+
+        response = self.client.get(reverse("timeline") + "?month=2026-10")
+        self.assertEqual(response.context["month"].key, "2026-10")
+
+        self._movie(
+            "3", "July Movie", datetime.datetime(2026, 7, 2, tzinfo=datetime.UTC)
+        )
+        response = self.client.get(reverse("timeline") + "?month=2026-08")
+        self.assertEqual(response.context["month"].key, "2026-07")
+
+    def test_timeline_runs_toggle_is_off_by_default(self):
+        """Without ?runs=1 the checkbox is unchecked and Load keeps it off."""
+        self._two_months()
+
+        response = self.client.get(reverse("timeline"))
+        self.assertFalse(response.context["runs"])
+        self.assertNotContains(response, "runs=1")
+
+        response = self.client.get(reverse("timeline") + "?runs=1")
+        self.assertTrue(response.context["runs"])
+        self.assertContains(response, "?month=2026-09&amp;runs=1")
+
+    def test_timeline_runs_render_one_card_per_run(self):
+        """?runs=1 shows back-to-back episodes as one card with a count."""
+
+        def metadata(media_type, *_args, **_kwargs):
+            if media_type in ("tv_with_seasons", MediaTypes.TV.value):
+                return {
+                    "title": "Run Show",
+                    "image": "http://example.com/image.jpg",
+                    "details": {"seasons": 1},
+                    "season/1": {
+                        "episodes": [{"episode_number": n} for n in (1, 2, 3)],
+                    },
+                    "related": {"seasons": [{"season_number": 1}]},
+                }
+            return {"max_progress": None}
+
+        with patch("app.providers.services.get_media_metadata", side_effect=metadata):
+            season_item = Item.objects.create(
+                media_id="run",
                 source=Sources.TMDB.value,
-                media_type=MediaTypes.MOVIE.value,
-                title=f"More Movie {i}",
+                media_type=MediaTypes.SEASON.value,
+                title="Run Show",
                 image="http://example.com/image.jpg",
+                season_number=1,
             )
-            Movie.objects.create(
-                item=movie_item,
+            season = Season.objects.create(
+                item=season_item,
                 user=self.user,
-                status=Status.COMPLETED.value,
+                status=Status.IN_PROGRESS.value,
             )
+            for number, day in ((1, 10), (2, 11)):
+                episode_item = Item.objects.create(
+                    media_id="run",
+                    source=Sources.TMDB.value,
+                    media_type=MediaTypes.EPISODE.value,
+                    title="Run Show",
+                    image="http://example.com/image.jpg",
+                    season_number=1,
+                    episode_number=number,
+                )
+                Episode.objects.create(
+                    item=episode_item,
+                    related_season=season,
+                    end_date=datetime.datetime(2026, 10, day, 20, tzinfo=datetime.UTC),
+                )
 
-        response = self.client.get(
-            reverse("recently_watched") + "?offset=20",
-            headers={"hx-request": "true"},
-        )
+            flat = self.client.get(reverse("timeline"))
+            grouped = self.client.get(reverse("timeline") + "?runs=1")
 
-        self.assertTrue(response.context["has_more"])
-        self.assertContains(
+        self.assertEqual(len(flat.context["month"].items), 2)
+        self.assertEqual(len(grouped.context["month"].items), 1)
+        self.assertEqual(grouped.context["month"].watched_count, 2)
+        self.assertContains(grouped, "2 ep")
+        self.assertContains(grouped, "S1E1\N{EN DASH}E2")
+        self.assertContains(grouped, 'title="10 Oct\N{EN DASH}11 Oct"')
+
+    def test_timeline_empty(self):
+        """No watched media shows the empty state, not a month."""
+        response = self.client.get(reverse("timeline"))
+
+        self.assertIsNone(response.context["month"])
+        self.assertContains(response, "Nothing watched yet")
+
+    def test_old_recently_watched_url_redirects(self):
+        """/recently-watched bookmarks land on the Timeline page."""
+        response = self.client.get("/recently-watched?month=2026-09")
+
+        self.assertRedirects(
             response,
-            f"{reverse('recently_watched')}?offset=40",
+            reverse("timeline") + "?month=2026-09",
+            fetch_redirect_response=False,
         )

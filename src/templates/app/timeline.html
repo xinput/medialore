@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+{% load app_tags %}
+
+{% block title %}
+  Timeline - Medialore
+{% endblock title %}
+
+{% block content %}
+  <div class="space-y-6">
+    <div>
+      <a href="{% url 'home' %}"
+         class="inline-flex items-center gap-1.5 text-sm font-medium text-muted transition-colors hover:text-primary">
+        {% include "app/icons/chevron-left.svg" with classes="w-4 h-4" %}
+        Home
+      </a>
+      <div class="mt-2 flex items-baseline justify-between gap-4">
+        <h1 class="page-title">Timeline</h1>
+        <span class="text-sm text-muted tabular">{{ total }} item{{ total|pluralize }}</span>
+      </div>
+    </div>
+
+    {% if month %}
+      <form method="get"
+            action="{% url 'timeline' %}"
+            x-data
+            class="flex flex-wrap items-center justify-between gap-3">
+        <label class="flex min-h-11 cursor-pointer items-center gap-2 text-sm font-medium">
+          <input type="checkbox"
+                 name="runs"
+                 value="1"
+                 class="h-5 w-5 accent-accent"
+                 {% if runs %}checked{% endif %}
+                 @change="$el.form.submit()">
+          Group episodes of a show
+        </label>
+        <label class="flex items-center gap-2 text-sm text-muted">
+          <span>Month</span>
+          <select name="month"
+                  class="min-h-11 rounded-lg border border-border bg-surface-raised px-2 text-sm text-primary"
+                  @change="$el.form.submit()">
+            {% for option in months %}
+              <option value="{{ option.key }}"
+                      {% if option.key == month.key %}selected{% endif %}>
+                {{ option.start|date:"M Y" }} ({{ option.watched_count }})
+              </option>
+            {% endfor %}
+          </select>
+        </label>
+        <noscript>
+          <button type="submit" class="btn-secondary">Show</button>
+        </noscript>
+      </form>
+
+      <div class="space-y-6">
+        {% include "app/components/timeline_month.html" %}
+      </div>
+    {% else %}
+      <div class="card flex flex-wrap items-center justify-between gap-3 px-4 py-3">
+        <div class="min-w-0">
+          <div class="text-sm font-semibold">{{ display.empty_title }}</div>
+          <div class="text-xs text-muted">{{ display.empty_body }}</div>
+        </div>
+        <a href="{{ display.browse_media_type|sample_search }}"
+           class="btn-secondary">
+          {% include "app/icons/magnifying-glass.svg" with classes="h-4 w-4" %}
+          Browse media
+        </a>
+      </div>
+    {% endif %}
+  </div>
+{% endblock content %}

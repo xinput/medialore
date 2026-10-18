@@ -6,7 +6,7 @@
     <div class="flex items-center gap-3">
       <span class="text-sm text-muted tabular">{{ section.count }} item{{ section.count|pluralize }}</span>
       {% if section.link_to_full_page and section.media_list.items %}
-        <a href="{% if section.full_page_url %}{{ section.full_page_url }}{% else %}{% url 'recently_watched' %}{% endif %}"
+        <a href="{% if section.full_page_url %}{{ section.full_page_url }}{% else %}{% url 'timeline' %}{% endif %}"
            class="see-all">See all</a>
       {% endif %}
       {% if rail and section.key != Status.IN_PROGRESS.value and section.media_list.items %}
@@ -41,23 +41,8 @@
       {% if section.media_list.total > items_limit and not rail or section.media_list.total > items_limit and not section.link_to_full_page %}
         <div id="load-more-area-{{ section.id }}" class="mt-5 flex justify-center">
           {% if section.link_to_full_page %}
-            <a href="{% if section.full_page_url %}{{ section.full_page_url }}{% else %}{% url 'recently_watched' %}{% endif %}"
+            <a href="{% if section.full_page_url %}{{ section.full_page_url }}{% else %}{% url 'timeline' %}{% endif %}"
                class="btn-secondary">View all ({{ section.media_list.total }})</a>
-          {% elif section.paginated_load_more %}
-            <button id="load-more-{{ section.id }}"
-                    hx-get="{{ section.load_more_url }}"
-                    hx-target="this"
-                    hx-swap="outerHTML"
-                    hx-indicator="#loading-indicator-{{ section.id }}"
-                    hx-trigger="click"
-                    type="button"
-                    class="btn-secondary">Load more</button>
-            <div id="loading-indicator-{{ section.id }}"
-                 class="htmx-indicator hidden text-center">
-              <div class="inline-flex items-center justify-center">
-                <div class="h-8 w-8 animate-spin rounded-full border-b-2 border-accent"></div>
-              </div>
-            </div>
           {% else %}
             <button hx-get="{{ section.load_more_url }}"
                     hx-target="#media-grid-{{ section.id }}"

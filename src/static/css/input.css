@@ -326,6 +326,11 @@
   @apply truncate;
 }
 
+/* Second badge in the top-right corner, beside a next-release badge */
+.poster-badge-end {
+  @apply left-auto right-2;
+}
+
 .progress-track {
   @apply h-1 rounded-full bg-surface-hover overflow-hidden;
 }

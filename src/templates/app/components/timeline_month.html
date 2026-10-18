@@ -1,0 +1,27 @@
+{% load app_tags %}
+{# One month of the Timeline page; its button swaps itself for the next older month #}
+<section class="space-y-4" aria-labelledby="month-{{ month.key }}">
+  <div class="sticky top-[env(safe-area-inset-top)] z-10 -mx-4 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 border-b border-border bg-canvas px-4 py-3 lg:mx-0 lg:px-0">
+    <h2 id="month-{{ month.key }}" class="section-title">{{ month.start|date:"F Y" }}</h2>
+    <span class="text-sm text-muted tabular">
+      {{ month.watched_count }} watched{% if month.movie_count %} · {{ month.movie_count }} movie{{ month.movie_count|pluralize }}{% endif %}{% if month.episode_count %} · {{ month.episode_count }} episode{{ month.episode_count|pluralize }}{% endif %}
+    </span>
+  </div>
+  <div id="media-grid-{{ month.key }}" class="media-grid">
+    {% include "app/components/home_grid.html" with media_list=month home_status=home_status %}
+  </div>
+</section>
+
+{% if next_month %}
+  <div id="load-next-month" class="flex justify-center">
+    <button hx-get="{% url 'timeline' %}?month={{ next_month.key }}{% if runs %}&amp;runs=1{% endif %}"
+            hx-target="#load-next-month"
+            hx-swap="outerHTML"
+            hx-indicator="#load-next-month-indicator"
+            type="button"
+            class="btn-secondary">Load {{ next_month.start|date:"F Y" }}</button>
+    <div id="load-next-month-indicator" class="htmx-indicator hidden">
+      <div class="h-8 w-8 animate-spin rounded-full border-b-2 border-accent"></div>
+    </div>
+  </div>
+{% endif %}
