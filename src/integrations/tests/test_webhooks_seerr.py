@@ -145,6 +145,47 @@ class SeerrWebhookTests(TestCase):
 
     @patch("app.providers.anime_mappings.fetch_mapping_data")
     @patch("app.providers.services.get_media_metadata")
+    def test_anime_sequel_tmdb_show_goes_to_its_tvdb_series(
+        self,
+        mock_get_metadata,
+        mock_fetch_mapping,
+    ):
+        """Test a sequel TMDB lists as its own show lands on the TVDB series.
+
+        TMDB has Cyberpunk: Edgerunners 2 as show 326788, TVDB as season 2 of
+        384541, and TMDB's metadata carries no TVDB ID for it.
+        """
+        mock_get_metadata.return_value = {
+            "title": "Cyberpunk: Edgerunners",
+            "image": "http://example.com/edgerunners.jpg",
+            "related": {
+                "seasons": [
+                    {"season_number": 2, "image": "http://example.com/s2.jpg"},
+                ],
+            },
+        }
+        mock_fetch_mapping.return_value = {
+            "tmdb_show:326788:s1": {"tvdb_show:384541:s2": {"1-10": "1-10"}},
+        }
+        self.user.anime_enabled = True
+        self.user.save()
+
+        response = self._post(
+            {
+                "notification_type": "MEDIA_APPROVED",
+                "media_type": "tv",
+                "tmdb_id": "326788",
+            },
+        )
+
+        self.assertEqual(response.status_code, 200)
+        series = AnimeSeries.objects.get(user=self.user)
+        self.assertEqual(series.item.media_id, "384541")
+        self.assertEqual(series.item.source, Sources.TVDB.value)
+        self.assertFalse(TV.objects.exists())
+
+    @patch("app.providers.anime_mappings.fetch_mapping_data")
+    @patch("app.providers.services.get_media_metadata")
     def test_tv_with_only_specials_mapped_stays_tv(
         self,
         mock_get_metadata,

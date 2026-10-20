@@ -81,6 +81,18 @@ class SeerrWebhookProcessor:
 
     def _get_anime_tvdb_id(self, tmdb_id):
         """Return the TVDB series ID if AniBridge maps any of its seasons to anime."""
+        mapping_data = anime_mappings.fetch_mapping_data()
+
+        # A sequel TMDB lists as its own show (Cyberpunk: Edgerunners 2) is
+        # a later season of the original series on TVDB, so TMDB's own TVDB
+        # ID can be missing or point elsewhere. AniBridge knows the pairing.
+        tvdb_id = anime_mappings.get_tvdb_id_from_tmdb_show(mapping_data, tmdb_id)
+        if tvdb_id:
+            logger.info(
+                "Detected anime Seerr request: TMDB %s -> TVDB %s", tmdb_id, tvdb_id
+            )
+            return str(tvdb_id)
+
         metadata = services.get_media_metadata(
             MediaTypes.TV.value,
             tmdb_id,
@@ -93,7 +105,6 @@ class SeerrWebhookProcessor:
 
         # Season 0 (specials) alone doesn't make a show anime.
         prefix = f"tvdb_show:{tvdb_id}:s"
-        mapping_data = anime_mappings.fetch_mapping_data()
         is_anime = any(
             key.startswith(prefix) and key != f"{prefix}0" for key in mapping_data
         )

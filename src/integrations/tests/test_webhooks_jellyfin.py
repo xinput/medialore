@@ -2,6 +2,7 @@ import json
 from unittest.mock import patch
 
 from django.contrib.auth import get_user_model
+from django.core.cache import cache
 from django.test import Client, TestCase
 from django.urls import reverse
 from django.utils import timezone
@@ -21,6 +22,7 @@ from app.models import (
     Status,
     UserMessage,
 )
+from app.providers import anime_mappings
 from events.models import NowPlaying
 from integrations.webhooks import now_playing as now_playing_helpers
 from integrations.webhooks.jellyfin import JellyfinWebhookProcessor
@@ -914,6 +916,119 @@ class JellyfinWebhookTests(TestCase):
             item__episode_number=1,
         )
         self.assertIsNotNone(episode.end_date)
+
+    @patch("integrations.webhooks.base.BaseWebhookProcessor._handle_tv_episode")
+    @patch("integrations.webhooks.base.BaseWebhookProcessor._handle_anime_episode")
+    @patch("app.providers.tmdb.find")
+    def test_anime_sequel_found_via_tmdb_goes_to_tvdb_anime_season(
+        self,
+        mock_tmdb_find,
+        mock_handle_anime_episode,
+        mock_handle_tv_episode,
+    ):
+        """Test a TMDB-resolved anime episode is recorded on its TVDB season.
+
+        Jellyfin knows Cyberpunk: Edgerunners 2 as TMDB show 326788 season 1;
+        Medialore tracks it as TVDB 384541 season 2, as AniBridge pairs them.
+        """
+        mock_tmdb_find.return_value = {
+            "tv_episode_results": [
+                {"show_id": 326788, "season_number": 1, "episode_number": 5},
+            ],
+        }
+        mapping = dict(cache.get(anime_mappings.CACHE_KEY))
+        mapping["tmdb_show:326788:s1"] = {"tvdb_show:384541:s2": {"1-10": "1-10"}}
+        cache.set(anime_mappings.CACHE_KEY, mapping)
+        payload = {
+            "Event": "Stop",
+            "Item": {
+                "Type": "Episode",
+                "Name": "Episode 5",
+                "ProviderIds": {"Imdb": "tt99999999"},
+                "SeriesName": "Cyberpunk: Edgerunners 2",
+                "ParentIndexNumber": 1,
+                "IndexNumber": 5,
+                "UserData": {"Played": True},
+            },
+        }
+
+        response = self.client.post(
+            self.url,
+            data=json.dumps(payload),
+            content_type="application/json",
+        )
+
+        self.assertEqual(response.status_code, 200)
+        mock_handle_anime_episode.assert_called_once_with(
+            384541,
+            2,
+            5,
+            payload,
+            self.user,
+        )
+        mock_handle_tv_episode.assert_not_called()
+
+    @patch("integrations.webhooks.base.BaseWebhookProcessor._handle_tv_episode")
+    @patch("integrations.webhooks.base.BaseWebhookProcessor._handle_anime_episode")
+    @patch("integrations.webhooks.tv.tvdb_provider.episode_by_id")
+    def test_tvdb_episode_of_tracked_anime_series_stays_anime(
+        self,
+        mock_tvdb_episode,
+        mock_handle_anime_episode,
+        mock_handle_tv_episode,
+    ):
+        """Test a series the user added as anime stays anime without a mapping."""
+        mock_tvdb_episode.return_value = {
+            "episode_id": 777,
+            "series_id": 384541,
+            "season_number": 2,
+            "episode_number": 5,
+        }
+        series_item = Item.objects.create(
+            media_id="384541",
+            source=Sources.TVDB.value,
+            media_type=MediaTypes.ANIME_SERIES.value,
+            title="Cyberpunk: Edgerunners",
+            image="http://example.com/edgerunners.jpg",
+        )
+        # bulk_create skips save(), which would fetch TVDB metadata.
+        AnimeSeries.objects.bulk_create(
+            [
+                AnimeSeries(
+                    item=series_item,
+                    user=self.user,
+                    status=Status.IN_PROGRESS.value,
+                ),
+            ],
+        )
+        payload = {
+            "Event": "Stop",
+            "Item": {
+                "Type": "Episode",
+                "Name": "Episode 5",
+                "ProviderIds": {"Tvdb": "777"},
+                "SeriesName": "Cyberpunk: Edgerunners",
+                "ParentIndexNumber": 2,
+                "IndexNumber": 5,
+                "UserData": {"Played": True},
+            },
+        }
+
+        response = self.client.post(
+            self.url,
+            data=json.dumps(payload),
+            content_type="application/json",
+        )
+
+        self.assertEqual(response.status_code, 200)
+        mock_handle_anime_episode.assert_called_once_with(
+            384541,
+            2,
+            5,
+            payload,
+            self.user,
+        )
+        mock_handle_tv_episode.assert_not_called()
 
     def test_ignored_event_types(self):
         """Test webhook ignores irrelevant event types."""
