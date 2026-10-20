@@ -44,17 +44,19 @@
           {% include "app/icons/edit.svg" with classes="w-4 h-4 shrink-0" %}
         </button>
 
-        {# Track Modal #}
-        <div x-show="trackOpen"
-             @keydown.escape.window="trackOpen = false"
-             class="fixed inset-0 bg-black/50 flex items-center justify-center z-50">
-          <div class="w-152 max-h-[90vh] px-4 md:px-0 relative z-60"
-               @click.outside="trackOpen = false"
-               @click.stop>
-            {# stop click propagation to avoid resetting the modal because this one doesn't have click once #}
-            <div id="{% component_id 'track' media current_instance.id %}"></div>
+        {# Track Modal: teleported to body, the isolated hero would trap its z-index below later sections #}
+        <template x-teleport="body">
+          <div x-show="trackOpen"
+               @keydown.escape.window="trackOpen = false"
+               class="fixed inset-0 bg-black/50 flex items-center justify-center z-50">
+            <div class="w-152 max-h-[90vh] px-4 md:px-0 relative z-60"
+                 @click.outside="trackOpen = false"
+                 @click.stop>
+              {# stop click propagation to avoid resetting the modal because this one doesn't have click once #}
+              <div id="{% component_id 'track' media current_instance.id %}"></div>
+            </div>
           </div>
-        </div>
+        </template>
       </div>
     </div>
 
