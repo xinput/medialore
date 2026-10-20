@@ -38,6 +38,12 @@ updates:
     directory: "/"
     schedule:
       interval: "monthly"
+    # The runtime stage must use the same Python minor as the uv builder
+    # stage (its venv is copied over) and .python-version. Dependabot cannot
+    # read the builder tag, so Python minor bumps are done by hand.
+    ignore:
+      - dependency-name: "python"
+        update-types: ["version-update:semver-minor"]
     groups:
       minor-and-patch:
         applies-to: version-updates
