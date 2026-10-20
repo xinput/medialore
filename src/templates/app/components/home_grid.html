@@ -78,7 +78,8 @@
               {% endif %}
             </a>
 
-            {% if media.next_event and not media.next_event.is_max_datetime %}
+            {# the Timeline is a log of past watches, so it leaves out what airs next #}
+            {% if media.next_event and not media.next_event.is_max_datetime and not on_timeline %}
               <span class="poster-badge {% if home_status == Status.PLANNING.value %}text-sky-300{% else %}text-teal-200{% endif %}"
                     title="Next release: {{ media.next_event.datetime|natural_day:user }}">
                 {% include "app/icons/clock.svg" with classes="w-3 h-3 shrink-0" %}
