@@ -1,6 +1,6 @@
 """Tests for the concert polish fixes."""
 
-import datetime
+import datetime as dt
 from unittest.mock import patch
 
 from django.contrib.auth import get_user_model
@@ -78,12 +78,12 @@ class ConcertPagesPolish(TestCase):
         """The date line follows the user's date format, weekday kept."""
         self.user.date_format = "d/m/Y"
         self.user.save()
-        event = make_event(date=datetime.date(2024, 7, 31))
+        event = make_event(date=dt.date(2024, 7, 31))
         self.assertContains(self.client.get(details_url(event.item)), "Wed, 31/07/2024")
 
     def test_no_progress_for_concerts(self):
         """Concerts have no progress line."""
-        event = make_event(date=datetime.date(2024, 7, 31))
+        event = make_event(date=dt.date(2024, 7, 31))
         Concert.objects.create(
             item=event.item, user=self.user, status=Status.COMPLETED.value
         )
@@ -91,7 +91,7 @@ class ConcertPagesPolish(TestCase):
 
     def test_header_counts_concerts(self):
         """Planned count includes concerts."""
-        event = make_event(date=timezone.localdate() + datetime.timedelta(days=5))
+        event = make_event(date=timezone.localdate() + dt.timedelta(days=5))
         Concert.objects.create(
             item=event.item, user=self.user, status=Status.PLANNING.value
         )
@@ -107,7 +107,7 @@ class ConcertPagesPolish(TestCase):
 
     def test_rail_card_shows_date_badge_and_city(self):
         """The date is a badge on the poster; the line below shows the city."""
-        day = timezone.localdate() + datetime.timedelta(days=12)
+        day = timezone.localdate() + dt.timedelta(days=12)
         event = make_event(date=day, city="Berlin")
         Concert.objects.create(
             item=event.item, user=self.user, status=Status.PLANNING.value
@@ -121,7 +121,7 @@ class ConcertPagesPolish(TestCase):
 
     def test_rail_card_without_city_keeps_the_date_line(self):
         """No city: the line below the title still says something useful."""
-        day = timezone.localdate() + datetime.timedelta(days=12)
+        day = timezone.localdate() + dt.timedelta(days=12)
         event = make_event(date=day, city="")
         Concert.objects.create(
             item=event.item, user=self.user, status=Status.PLANNING.value
@@ -132,7 +132,7 @@ class ConcertPagesPolish(TestCase):
 
     def test_rail_card_title_wraps(self):
         """Concert names wrap instead of being cut off."""
-        event = make_event(date=timezone.localdate() + datetime.timedelta(days=3))
+        event = make_event(date=timezone.localdate() + dt.timedelta(days=3))
         Concert.objects.create(
             item=event.item, user=self.user, status=Status.PLANNING.value
         )
@@ -195,6 +195,6 @@ class AttendanceCardFormat(TestCase):
             date_format="d/m/Y",
         )
         self.client.force_login(user)
-        event = make_event(date=datetime.date(2024, 7, 31))
+        event = make_event(date=dt.date(2024, 7, 31))
         Concert.objects.create(item=event.item, user=user, status=Status.PLANNING.value)
         self.assertContains(self.client.get(reverse("home")), "Wed, 31/07/2024")

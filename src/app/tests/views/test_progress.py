@@ -1,4 +1,4 @@
-import datetime
+import datetime as dt
 from unittest.mock import patch
 
 from django.contrib.auth import get_user_model
@@ -56,7 +56,7 @@ class ProgressEditSeason(TestCase):
         episode = Episode(
             item=item_ep,
             related_season=self.season,
-            end_date=datetime.datetime(2023, 6, 1, 0, 0, tzinfo=datetime.UTC),
+            end_date=dt.datetime(2023, 6, 1, 0, 0, tzinfo=dt.UTC),
         )
         Episode.save_base(episode)
 
@@ -151,7 +151,7 @@ class ProgressEditAnimeSeason(TestCase):
         episode = AnimeEpisode(
             item=item_ep,
             related_season=self.season,
-            end_date=datetime.datetime(2023, 6, 1, 0, 0, tzinfo=datetime.UTC),
+            end_date=dt.datetime(2023, 6, 1, 0, 0, tzinfo=dt.UTC),
         )
         AnimeEpisode.save_base(episode)
 
@@ -368,7 +368,7 @@ class ProgressEditPersistentMessages(TestCase):
         episode = Episode(
             item=item_ep,
             related_season=self.season,
-            end_date=datetime.datetime(2023, 6, 1, 0, 0, tzinfo=datetime.UTC),
+            end_date=dt.datetime(2023, 6, 1, 0, 0, tzinfo=dt.UTC),
         )
         Episode.save_base(episode)
 

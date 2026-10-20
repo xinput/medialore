@@ -6,7 +6,7 @@ collected by city and date, because in a big city that also returns
 unrelated concerts (the user can hide those stages).
 """
 
-import datetime
+import datetime as dt
 import logging
 
 from django.db.models import Q
@@ -30,9 +30,9 @@ def last_day(event):
 def is_due(event, today):
     """Return True when a check is due that has not run yet."""
     passed = [
-        last_day(event) + datetime.timedelta(days=offset)
+        last_day(event) + dt.timedelta(days=offset)
         for offset in CHECK_OFFSETS
-        if last_day(event) + datetime.timedelta(days=offset) <= today
+        if last_day(event) + dt.timedelta(days=offset) <= today
     ]
     if not passed:
         return False
@@ -81,7 +81,7 @@ def _days(event):
     day = event.date
     while day <= last_day(event):
         yield day.isoformat()
-        day += datetime.timedelta(days=1)
+        day += dt.timedelta(days=1)
 
 
 def _collect(event, city):

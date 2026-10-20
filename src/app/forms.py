@@ -1,4 +1,4 @@
-import datetime
+import datetime as dt
 import math
 import zoneinfo
 from datetime import timedelta
@@ -391,7 +391,7 @@ class ConcertForm(MediaForm):
     concert= when there is no tracked instance yet.
     """
 
-    END_TIME = datetime.time(23, 0)
+    END_TIME = dt.time(23, 0)
     # Without a known event (should not happen) any event status is fine
     STATUSES = (Status.PLANNING, Status.COMPLETED, Status.DROPPED)
 
@@ -432,19 +432,19 @@ def _concert_timing(event, concert):
     if event is not None:
         day, time, last_day = event.date, event.time, event.end_date
     elif concert and concert.get("date"):
-        day = datetime.date.fromisoformat(concert["date"])
+        day = dt.date.fromisoformat(concert["date"])
         time = concert.get("time")
-        time = datetime.time.fromisoformat(time) if time else None
+        time = dt.time.fromisoformat(time) if time else None
         last_day = (
-            datetime.date.fromisoformat(concert["end_date"])
+            dt.date.fromisoformat(concert["end_date"])
             if concert.get("end_date")
             else None
         )
     else:
         return None
     last_day = last_day or day
-    start = datetime.datetime.combine(day, time or DEFAULT_START, tzinfo=tz)
-    end = datetime.datetime.combine(last_day, ConcertForm.END_TIME, tzinfo=tz)
+    start = dt.datetime.combine(day, time or DEFAULT_START, tzinfo=tz)
+    end = dt.datetime.combine(last_day, ConcertForm.END_TIME, tzinfo=tz)
     return start, end, last_day >= timezone.localdate()
 
 

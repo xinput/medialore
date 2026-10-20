@@ -14,7 +14,7 @@
     <p class="text-sm text-muted mb-4">Your export will include all your media items.</p>
     <form method="get" action="{% url 'export_csv' %}">
       {% csrf_token %}
-      <button class="btn-primary">
+      <button type="submit" class="btn-primary">
         Export as CSV
       </button>
     </form>

@@ -1,6 +1,6 @@
 """Tests for the user's order of the home sections."""
 
-import datetime
+import datetime as dt
 from unittest.mock import patch
 
 from django.contrib.auth import get_user_model
@@ -72,7 +72,7 @@ class HomeSectionOrder(TestCase):
         )
         ConcertEvent.objects.create(
             item=item,
-            date=timezone.localdate() + datetime.timedelta(days=5),
+            date=timezone.localdate() + dt.timedelta(days=5),
             venue_name="Hall",
             city="Essen",
         )

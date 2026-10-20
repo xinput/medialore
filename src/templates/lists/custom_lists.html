@@ -16,7 +16,7 @@
         <h1 class="page-title mb-2">Lists</h1>
         <p class="text-muted">Organize and share your media lists</p>
       </div>
-      <button @click="showModal = true" class="btn-primary">
+      <button type="button" @click="showModal = true" class="btn-primary">
         {% include "app/icons/plus.svg" with classes="w-5 h-5 mr-2" %}
         New List
       </button>
@@ -96,7 +96,7 @@
           </div>
           <h3 class="text-xl font-semibold mb-2">No Lists Created Yet</h3>
           <p class="text-muted mb-6">Create custom lists to organize your media collection and share with friends.</p>
-          <button @click="showModal = true" class="btn-primary">Create Your First List</button>
+          <button type="button" @click="showModal = true" class="btn-primary">Create Your First List</button>
         </div>
       </div>
     {% endif %}

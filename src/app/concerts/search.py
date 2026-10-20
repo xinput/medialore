@@ -1,6 +1,6 @@
 """Search upcoming (Eventim) and past (setlist.fm) concerts together."""
 
-import datetime
+import datetime as dt
 import logging
 from concurrent.futures import ThreadPoolExecutor
 
@@ -14,7 +14,7 @@ logger = logging.getLogger(__name__)
 def _subtitle(result):
     """Return "Sat 14 Nov 2026 · Berlin" for a result."""
     try:
-        day = datetime.date.fromisoformat(result.get("date") or "")
+        day = dt.date.fromisoformat(result.get("date") or "")
     except ValueError:
         return result.get("city") or ""
     parts = [day.strftime("%a %-d %b %Y"), result.get("city") or ""]
@@ -40,9 +40,7 @@ def _section(run, source):
     return {**data, "error": None}
 
 
-def concert_search(
-    query, page_upcoming, page_past, year=None, city=None, area=None
-):
+def concert_search(query, page_upcoming, page_past, *, year=None, city=None, area=None):
     """Return {"upcoming": section, "past": section} for the query.
 
     area (lat, lon, radius_km) limits both sections to the user's home area;

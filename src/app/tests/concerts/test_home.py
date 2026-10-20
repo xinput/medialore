@@ -1,6 +1,6 @@
 """Tests for concerts on the home page."""
 
-import datetime
+import datetime as dt
 
 from django.contrib.auth import get_user_model
 from django.test import TestCase
@@ -13,7 +13,7 @@ from app.tests.concerts.test_sync import make_event
 
 def day(offset):
     """Return today plus offset days."""
-    return timezone.localdate() + datetime.timedelta(days=offset)
+    return timezone.localdate() + dt.timedelta(days=offset)
 
 
 class HomeConcerts(TestCase):

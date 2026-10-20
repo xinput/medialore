@@ -1,6 +1,6 @@
 """Tests for concerts in the calendar and notifications."""
 
-import datetime
+import datetime as dt
 from unittest.mock import patch
 
 from django.contrib.auth import get_user_model
@@ -22,9 +22,7 @@ class ConcertCalendar(TestCase):
     def setUp(self):
         """Set up test data."""
         self.user = get_user_model().objects.create_user(username="a", password="x")  # noqa: S106
-        self.event = make_event(
-            date=datetime.date(2027, 6, 4), time=datetime.time(19, 0)
-        )
+        self.event = make_event(date=dt.date(2027, 6, 4), time=dt.time(19, 0))
         Concert.objects.create(
             item=self.event.item, user=self.user, status=Status.PLANNING.value
         )
@@ -45,7 +43,7 @@ class ConcertCalendar(TestCase):
     def test_date_change_moves_event(self):
         """A new date moves the existing calendar event."""
         self.fetch()
-        self.event.date = datetime.date(2027, 6, 5)
+        self.event.date = dt.date(2027, 6, 5)
         self.event.save()
         self.fetch()
         events = Event.objects.filter(item=self.event.item)
@@ -86,7 +84,7 @@ class ConcertNotifications(TestCase):
         """No "new release" push when a concert starts."""
         calendar_event = Event.objects.create(
             item=self.event.item,
-            datetime=timezone.now() - datetime.timedelta(minutes=10),
+            datetime=timezone.now() - dt.timedelta(minutes=10),
         )
         with patch.object(notifications, "send_notifications") as send:
             notifications.send_releases()

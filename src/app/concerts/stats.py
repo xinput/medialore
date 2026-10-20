@@ -1,6 +1,6 @@
 """Statistics over the concerts a user attended."""
 
-import datetime
+import datetime as dt
 from collections import Counter
 
 from django.utils import timezone
@@ -13,7 +13,7 @@ DATED_KEY_SEPARATOR = " · "
 
 
 def _as_date(value):
-    if isinstance(value, datetime.datetime):
+    if isinstance(value, dt.datetime):
         return timezone.localdate(value) if timezone.is_aware(value) else value.date()
     return value
 

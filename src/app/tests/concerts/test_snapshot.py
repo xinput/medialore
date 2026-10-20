@@ -1,7 +1,7 @@
 """Tests for concert metadata snapshots and the track flow."""
 
 import copy
-import datetime
+import datetime as dt
 from unittest.mock import patch
 
 from django.conf import settings
@@ -110,8 +110,8 @@ class SnapshotTests(TestCase):
         media = self.track(self.user, eventim_metadata())
         event = ConcertEvent.objects.get()
         self.assertEqual(event.item, media.item)
-        self.assertEqual(event.date, datetime.date(2027, 6, 4))
-        self.assertEqual(event.time, datetime.time(19, 0))
+        self.assertEqual(event.date, dt.date(2027, 6, 4))
+        self.assertEqual(event.time, dt.time(19, 0))
         self.assertEqual(event.poster, f"{media.item.pk}.webp")
         media.item.refresh_from_db()
         self.assertEqual(media.item.image, f"/media/concerts/{media.item.pk}.webp")

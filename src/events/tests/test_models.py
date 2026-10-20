@@ -1,4 +1,4 @@
-import datetime
+import datetime as dt
 from unittest.mock import patch
 
 from django.contrib.auth import get_user_model
@@ -85,8 +85,8 @@ class EventModelTests(TestCase):
 
         # Create events
         self.now = timezone.now()
-        self.tomorrow = self.now + datetime.timedelta(days=1)
-        self.next_week = self.now + datetime.timedelta(days=7)
+        self.tomorrow = self.now + dt.timedelta(days=1)
+        self.next_week = self.now + dt.timedelta(days=7)
 
         self.season_event = Event.objects.create(
             item=self.season_item,
@@ -223,10 +223,10 @@ class EventManagerTests(TestCase):
 
         # Use fixed dates instead of timezone.now()
         # Base date: April 15, 2025 at noon UTC
-        self.base_date = datetime.datetime(2025, 4, 15, 12, 0, 0, tzinfo=datetime.UTC)
-        self.yesterday = self.base_date - datetime.timedelta(days=1)  # April 14
-        self.tomorrow = self.base_date + datetime.timedelta(days=1)  # April 16
-        self.next_week = self.base_date + datetime.timedelta(days=7)  # April 22
+        self.base_date = dt.datetime(2025, 4, 15, 12, 0, 0, tzinfo=dt.UTC)
+        self.yesterday = self.base_date - dt.timedelta(days=1)  # April 14
+        self.tomorrow = self.base_date + dt.timedelta(days=1)  # April 16
+        self.next_week = self.base_date + dt.timedelta(days=7)  # April 22
 
         # Create events with fixed dates
         self.past_event = Event.objects.create(
@@ -273,7 +273,7 @@ class EventManagerTests(TestCase):
         """Test the get_user_events method."""
         # Use fixed dates for testing
         today = self.base_date.date()  # April 15
-        next_week = today + datetime.timedelta(days=7)  # April 22
+        next_week = today + dt.timedelta(days=7)  # April 22
 
         # Get events for the user
         events = Event.objects.get_user_events(self.user, today, next_week)
@@ -293,7 +293,7 @@ class EventManagerTests(TestCase):
         self.assertEqual(other_events.count(), 1)
 
         # Test with a different date range
-        tomorrow = today + datetime.timedelta(days=1)  # April 16
+        tomorrow = today + dt.timedelta(days=1)  # April 16
         limited_events = Event.objects.get_user_events(self.user, today, tomorrow)
 
         self.assertEqual(limited_events.count(), 2)
@@ -364,8 +364,8 @@ class EventManagerAnimeTests(TestCase):
             status=Status.IN_PROGRESS.value,
         )
 
-        self.base_date = datetime.datetime(2025, 4, 15, 12, 0, 0, tzinfo=datetime.UTC)
-        self.tomorrow = self.base_date + datetime.timedelta(days=1)
+        self.base_date = dt.datetime(2025, 4, 15, 12, 0, 0, tzinfo=dt.UTC)
+        self.tomorrow = self.base_date + dt.timedelta(days=1)
 
         self.season_one_event = Event.objects.create(
             item=self.season_one_item,
@@ -381,7 +381,7 @@ class EventManagerAnimeTests(TestCase):
     def test_get_user_events_includes_anime_season_events(self):
         """Anime season events should appear for an active anime series."""
         today = self.base_date.date()
-        next_week = today + datetime.timedelta(days=7)
+        next_week = today + dt.timedelta(days=7)
 
         events = Event.objects.get_user_events(self.user, today, next_week)
 
@@ -395,7 +395,7 @@ class EventManagerAnimeTests(TestCase):
         )
 
         today = self.base_date.date()
-        next_week = today + datetime.timedelta(days=7)
+        next_week = today + dt.timedelta(days=7)
 
         events = Event.objects.get_user_events(self.user, today, next_week)
 
@@ -409,7 +409,7 @@ class EventManagerAnimeTests(TestCase):
         )
 
         today = self.base_date.date()
-        next_week = today + datetime.timedelta(days=7)
+        next_week = today + dt.timedelta(days=7)
 
         events = Event.objects.get_user_events(self.user, today, next_week)
 

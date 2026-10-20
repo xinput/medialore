@@ -122,14 +122,14 @@
                  aria-hidden="true"
                  tabindex="-1"></a>
               <div class="relative flex items-center gap-2">
-                <button class="grid h-10 w-10 place-items-center rounded-full bg-black/60 text-white backdrop-blur hover:bg-black/80 cursor-pointer"
+                <button type="button" class="grid h-10 w-10 place-items-center rounded-full bg-black/60 text-white backdrop-blur hover:bg-black/80 cursor-pointer"
                         title="Add to tracker"
                         hx-get="{% media_view_url 'track_modal' media.item %}"
                         hx-vals='{"return_url": "{{ request.get_full_path|urlencode }}", "instance_id": "{{ instance_id }}"}'
                         hx-target="#{% component_id 'track' media.item instance_id %}"
                         hx-trigger="click once"
                         @click="trackOpen = true">{% include "app/icons/edit.svg" with classes="w-4 h-4" %}</button>
-                <button class="grid h-10 w-10 place-items-center rounded-full bg-black/60 text-white backdrop-blur hover:bg-black/80 cursor-pointer"
+                <button type="button" class="grid h-10 w-10 place-items-center rounded-full bg-black/60 text-white backdrop-blur hover:bg-black/80 cursor-pointer"
                         title="Add to custom lists"
                         hx-get="{% media_view_url 'lists_modal' media.item %}"
                         hx-vals='{"return_url": "{{ request.get_full_path|urlencode }}"}'
@@ -138,7 +138,7 @@
                         @click="listsOpen = true">
                   {% include "app/icons/list-add.svg" with classes="w-4 h-4" %}
                 </button>
-                <button class="grid h-10 w-10 place-items-center rounded-full bg-black/60 text-white backdrop-blur hover:bg-black/80 cursor-pointer"
+                <button type="button" class="grid h-10 w-10 place-items-center rounded-full bg-black/60 text-white backdrop-blur hover:bg-black/80 cursor-pointer"
                         title="View your activity history"
                         hx-get="{% media_view_url 'history_modal' media.item %}"
                         hx-vals='{"return_url": "{{ request.get_full_path|urlencode }}"}'

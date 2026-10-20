@@ -1,6 +1,6 @@
 """Tests for concert statistics."""
 
-import datetime
+import datetime as dt
 
 from django.contrib.auth import get_user_model
 from django.test import TestCase
@@ -43,13 +43,11 @@ class ConcertStats(TestCase):
 
     def test_counts_only_completed_in_range(self):
         """Completed concerts in the range only."""
-        self.concert(datetime.date(2023, 5, 1))
-        self.concert(datetime.date(2024, 5, 1))
-        self.concert(datetime.date(2024, 6, 1), status=Status.PLANNING.value)
-        self.concert(datetime.date(2019, 5, 1))
-        stats = concert_stats(
-            self.user, datetime.date(2023, 1, 1), datetime.date(2024, 12, 31)
-        )
+        self.concert(dt.date(2023, 5, 1))
+        self.concert(dt.date(2024, 5, 1))
+        self.concert(dt.date(2024, 6, 1), status=Status.PLANNING.value)
+        self.concert(dt.date(2019, 5, 1))
+        stats = concert_stats(self.user, dt.date(2023, 1, 1), dt.date(2024, 12, 31))
         self.assertEqual(stats["count"], 2)
         self.assertEqual(
             stats["per_year"], [{"year": 2023, "count": 1}, {"year": 2024, "count": 1}]
@@ -57,37 +55,35 @@ class ConcertStats(TestCase):
 
     def test_accepts_aware_datetimes(self):
         """The statistics view passes aware datetimes."""
-        self.concert(datetime.date(2024, 5, 1))
-        start = datetime.datetime(2024, 1, 1, tzinfo=datetime.UTC)
-        end = datetime.datetime(2024, 12, 31, 23, 59, tzinfo=datetime.UTC)
+        self.concert(dt.date(2024, 5, 1))
+        start = dt.datetime(2024, 1, 1, tzinfo=dt.UTC)
+        end = dt.datetime(2024, 12, 31, 23, 59, tzinfo=dt.UTC)
         self.assertEqual(concert_stats(self.user, start, end)["count"], 1)
 
     def test_top_artists_strip_dated_keys(self):
         """An act on two festival days counts once per concert."""
         self.concert(
-            datetime.date(2024, 6, 7),
+            dt.date(2024, 6, 7),
             setlists={
                 "Green Day": setlist(song("A")),
                 "Green Day · 2024-06-08": setlist(song("B")),
             },
         )
-        self.concert(
-            datetime.date(2024, 7, 1), setlists={"Green Day": setlist(song("A"))}
-        )
+        self.concert(dt.date(2024, 7, 1), setlists={"Green Day": setlist(song("A"))})
         stats = concert_stats(self.user, None, None)
         self.assertEqual(stats["top_artists"][0], {"name": "Green Day", "count": 2})
 
     def test_artists_fallback_without_setlists(self):
         """Without setlists the lineup counts."""
-        self.concert(datetime.date(2024, 5, 1))
+        self.concert(dt.date(2024, 5, 1))
         stats = concert_stats(self.user, None, None)
         self.assertEqual(stats["top_artists"], [{"name": "KoRn", "count": 1}])
 
     def test_top_venues_and_cities(self):
         """Venues and cities are counted per concert."""
-        self.concert(datetime.date(2024, 5, 1), venue_name="Palladium", city="Cologne")
-        self.concert(datetime.date(2024, 6, 1), venue_name="Palladium", city="Cologne")
-        self.concert(datetime.date(2024, 7, 1), venue_name="FZW", city="Dortmund")
+        self.concert(dt.date(2024, 5, 1), venue_name="Palladium", city="Cologne")
+        self.concert(dt.date(2024, 6, 1), venue_name="Palladium", city="Cologne")
+        self.concert(dt.date(2024, 7, 1), venue_name="FZW", city="Dortmund")
         stats = concert_stats(self.user, None, None)
         self.assertEqual(stats["top_venues"][0], {"name": "Palladium", "count": 2})
         self.assertEqual(
@@ -97,12 +93,10 @@ class ConcertStats(TestCase):
 
     def test_venue_spellings_merge(self):
         """A venue with the city in its name counts as the same venue."""
-        self.concert(datetime.date(2024, 5, 1), venue_name="E-Werk", city="Köln")
-        self.concert(datetime.date(2024, 6, 1), venue_name="E-Werk Köln", city="Köln")
-        self.concert(
-            datetime.date(2024, 7, 1), venue_name="E-Werk, Cologne", city="Cologne"
-        )
-        self.concert(datetime.date(2024, 8, 1), venue_name="E-Werk", city="Erlangen")
+        self.concert(dt.date(2024, 5, 1), venue_name="E-Werk", city="Köln")
+        self.concert(dt.date(2024, 6, 1), venue_name="E-Werk Köln", city="Köln")
+        self.concert(dt.date(2024, 7, 1), venue_name="E-Werk, Cologne", city="Cologne")
+        self.concert(dt.date(2024, 8, 1), venue_name="E-Werk", city="Erlangen")
         stats = concert_stats(self.user, None, None)
         self.assertEqual(
             stats["top_venues"],
@@ -115,7 +109,7 @@ class ConcertStats(TestCase):
     def test_songs_skip_tapes_and_empty(self):
         """Tapes and empty names are not heard songs."""
         self.concert(
-            datetime.date(2024, 5, 1),
+            dt.date(2024, 5, 1),
             setlists={
                 "KoRn": setlist(
                     song("Blind"),
@@ -125,9 +119,7 @@ class ConcertStats(TestCase):
                 )
             },
         )
-        self.concert(
-            datetime.date(2024, 6, 1), setlists={"KoRn": setlist(song("Blind"))}
-        )
+        self.concert(dt.date(2024, 6, 1), setlists={"KoRn": setlist(song("Blind"))})
         stats = concert_stats(self.user, None, None)
         self.assertEqual(stats["songs_total"], 3)
         self.assertEqual(
@@ -137,7 +129,7 @@ class ConcertStats(TestCase):
 
     def test_all_time_range(self):
         """No bounds: everything."""
-        self.concert(datetime.date(2019, 5, 1))
+        self.concert(dt.date(2019, 5, 1))
         self.assertEqual(concert_stats(self.user, None, None)["count"], 1)
 
 
@@ -158,7 +150,7 @@ class StatisticsPage(TestCase):
 
     def test_statistics_page_shows_concerts(self):
         """Section with artist and songs total."""
-        self.add(timezone.localdate() - datetime.timedelta(days=30))
+        self.add(timezone.localdate() - dt.timedelta(days=30))
         response = self.client.get(reverse("statistics"))
         self.assertContains(response, "Concerts")
         self.assertContains(response, "KoRn")
@@ -171,7 +163,7 @@ class StatisticsPage(TestCase):
 
     def test_statistics_range_all(self):
         """The all-time range includes old concerts."""
-        self.add(datetime.date(2019, 5, 1))
+        self.add(dt.date(2019, 5, 1))
         response = self.client.get(
             reverse("statistics"), {"start-date": "all", "end-date": "all"}
         )

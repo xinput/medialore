@@ -1,6 +1,6 @@
 """Tests for the concert detail page."""
 
-import datetime
+import datetime as dt
 
 from django.contrib.auth import get_user_model
 from django.test import TestCase
@@ -102,7 +102,7 @@ class ConcertDetailPage(TestCase):
             image="",
         )
         values = {
-            "date": datetime.date(2024, 7, 31),
+            "date": dt.date(2024, 7, 31),
             "venue_name": "Veltins-Arena",
             "city": "Gelsenkirchen",
             "country": "DE",
@@ -170,7 +170,7 @@ class ConcertDetailPage(TestCase):
 
     def test_tickets_button_only_upcoming(self):
         """Tickets link only for upcoming shows."""
-        future = timezone.localdate() + datetime.timedelta(days=30)
+        future = timezone.localdate() + dt.timedelta(days=30)
         item = self.make(
             source=Sources.EVENTIM.value,
             date=future,
@@ -180,7 +180,7 @@ class ConcertDetailPage(TestCase):
         response = self.page(item)
         self.assertContains(response, ">Tickets<")
         self.assertNotContains(response, "Setlist not on setlist.fm yet")
-        ConcertEvent.objects.update(date=datetime.date(2024, 7, 31))
+        ConcertEvent.objects.update(date=dt.date(2024, 7, 31))
         response = self.page(item)
         self.assertNotContains(response, ">Tickets<")
 

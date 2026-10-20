@@ -46,7 +46,7 @@
         {% if request.user == user %}
           <div class="relative flex items-center gap-2">
             {% if item.media_type == MediaTypes.EPISODE.value %}
-              <button @click="trackOpen = true"
+              <button type="button" @click="trackOpen = true"
                       class="grid h-10 w-10 place-items-center rounded-full bg-black/60 text-white backdrop-blur hover:bg-black/80 cursor-pointer"
                       title="{% if media %}Watched{% else %}Mark as watched{% endif %}">
                 {% if media %}
@@ -56,7 +56,7 @@
                 {% endif %}
               </button>
             {% else %}
-              <button class="grid h-10 w-10 place-items-center rounded-full bg-black/60 text-white backdrop-blur hover:bg-black/80 cursor-pointer"
+              <button type="button" class="grid h-10 w-10 place-items-center rounded-full bg-black/60 text-white backdrop-blur hover:bg-black/80 cursor-pointer"
                       title="Add to tracker"
                       hx-get="{% media_view_url 'track_modal' item %}"
                       hx-vals='{"return_url": "{{ request.get_full_path|urlencode }}", "instance_id": "{{ media.id }}"}'
@@ -64,14 +64,14 @@
                       hx-trigger="click once"
                       @click="trackOpen = true">{% include "app/icons/edit.svg" with classes="w-4 h-4" %}</button>
             {% endif %}
-            <button class="grid h-10 w-10 place-items-center rounded-full bg-black/60 text-white backdrop-blur hover:bg-black/80 cursor-pointer"
+            <button type="button" class="grid h-10 w-10 place-items-center rounded-full bg-black/60 text-white backdrop-blur hover:bg-black/80 cursor-pointer"
                     title="Add to custom lists"
                     hx-get="{% media_view_url 'lists_modal' item %}"
                     hx-vals='{"return_url": "{{ request.get_full_path|urlencode }}"}'
                     hx-target="#{% component_id 'lists' item %}"
                     hx-trigger="click once"
                     @click="listsOpen = true">{% include "app/icons/list-add.svg" with classes="w-4 h-4" %}</button>
-            <button class="grid h-10 w-10 place-items-center rounded-full bg-black/60 text-white backdrop-blur hover:bg-black/80 cursor-pointer"
+            <button type="button" class="grid h-10 w-10 place-items-center rounded-full bg-black/60 text-white backdrop-blur hover:bg-black/80 cursor-pointer"
                     title="View your activity history"
                     hx-get="{% media_view_url 'history_modal' item %}"
                     hx-vals='{"return_url": "{{ request.get_full_path|urlencode }}"}'

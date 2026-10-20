@@ -1,5 +1,5 @@
 import calendar
-import datetime
+import datetime as dt
 import heapq
 import itertools
 import logging
@@ -492,9 +492,9 @@ def get_activity_data(user, start_date, end_date):
     # update start_date values from historical records if not provided
     if start_date is None:
         dates = [item["date"] for item in combined_data]
-        start_date = datetime.datetime.combine(
+        start_date = dt.datetime.combine(
             min(dates) if dates else timezone.localdate(),
-            datetime.time.min,
+            dt.time.min,
         )
         start_date_aligned = get_aligned_week_start(
             start_date,
@@ -508,7 +508,7 @@ def get_activity_data(user, start_date, end_date):
         date_counts[date] = date_counts.get(date, 0) + item["count"]
 
     date_range = [
-        start_date_aligned.date() + datetime.timedelta(days=x)
+        start_date_aligned.date() + dt.timedelta(days=x)
         for x in range((end_date.date() - start_date_aligned.date()).days + 1)
     ]
 
@@ -567,7 +567,7 @@ def get_aligned_week_start(datetime_obj, *, week_start_sunday=False):
         days_to_subtract = (datetime_obj.weekday() + 1) % 7
     else:
         days_to_subtract = datetime_obj.weekday()  # 0=Monday, 6=Sunday
-    return datetime_obj - datetime.timedelta(days=days_to_subtract)
+    return datetime_obj - dt.timedelta(days=days_to_subtract)
 
 
 def get_level(count):

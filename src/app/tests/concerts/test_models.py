@@ -1,4 +1,4 @@
-import datetime
+import datetime as dt
 import zoneinfo
 
 from django.conf import settings
@@ -22,7 +22,7 @@ def make_event(**overrides):
     )
     fields = {
         "item": item,
-        "date": datetime.date(2027, 6, 4),
+        "date": dt.date(2027, 6, 4),
         "venue_name": "Turbinenhalle",
         "city": "Oberhausen",
     }
@@ -54,18 +54,14 @@ class ConcertEventModel(TestCase):
     def test_starts_at_uses_time_or_2000(self):
         """Starts at uses time or 2000."""
         tz = zoneinfo.ZoneInfo(settings.TIME_ZONE)
-        event = make_event(time=datetime.time(19, 0))
-        self.assertEqual(
-            event.starts_at(), datetime.datetime(2027, 6, 4, 19, 0, tzinfo=tz)
-        )
+        event = make_event(time=dt.time(19, 0))
+        self.assertEqual(event.starts_at(), dt.datetime(2027, 6, 4, 19, 0, tzinfo=tz))
         event.time = None
-        self.assertEqual(
-            event.starts_at(), datetime.datetime(2027, 6, 4, 20, 0, tzinfo=tz)
-        )
+        self.assertEqual(event.starts_at(), dt.datetime(2027, 6, 4, 20, 0, tzinfo=tz))
 
     def test_completed_sets_end_date_to_event(self):
         """Completed sets end date to event."""
-        event = make_event(time=datetime.time(19, 30))
+        event = make_event(time=dt.time(19, 30))
         concert = Concert.objects.create(
             item=event.item, user=self.user, status=Status.PLANNING.value
         )
@@ -77,7 +73,7 @@ class ConcertEventModel(TestCase):
     def test_completed_keeps_explicit_end_date(self):
         """Completed keeps explicit end date."""
         event = make_event()
-        chosen = datetime.datetime(2027, 6, 5, 1, 0, tzinfo=datetime.UTC)
+        chosen = dt.datetime(2027, 6, 5, 1, 0, tzinfo=dt.UTC)
         concert = Concert.objects.create(
             item=event.item,
             user=self.user,
@@ -128,10 +124,10 @@ class ConcertFormTiming(TestCase):
         self.assertEqual(form.initial["status"], Status.COMPLETED.value)
         tz = zoneinfo.ZoneInfo(settings.TIME_ZONE)
         self.assertEqual(
-            form.initial["start_date"], datetime.datetime(2025, 6, 5, 19, 30, tzinfo=tz)
+            form.initial["start_date"], dt.datetime(2025, 6, 5, 19, 30, tzinfo=tz)
         )
         self.assertEqual(
-            form.initial["end_date"], datetime.datetime(2025, 6, 5, 23, 0, tzinfo=tz)
+            form.initial["end_date"], dt.datetime(2025, 6, 5, 23, 0, tzinfo=tz)
         )
         self.assertNotIn("progress", form.fields)
 
@@ -139,11 +135,11 @@ class ConcertFormTiming(TestCase):
         """Without a time the show starts at 20:00; end is the last day."""
         form = ConcertForm(concert={"date": "2025-06-05", "end_date": "2025-06-07"})
         self.assertEqual(form.initial["start_date"].hour, 20)
-        self.assertEqual(form.initial["end_date"].date(), datetime.date(2025, 6, 7))
+        self.assertEqual(form.initial["end_date"].date(), dt.date(2025, 6, 7))
 
     def test_upcoming_event_only_planning_without_dates(self):
         """Upcoming: Planning only, no dates."""
-        day = (timezone.localdate() + datetime.timedelta(days=30)).isoformat()
+        day = (timezone.localdate() + dt.timedelta(days=30)).isoformat()
         form = ConcertForm(concert={"date": day})
         self.assertEqual(
             [c[0] for c in form.fields["status"].choices], [Status.PLANNING.value]
@@ -152,7 +148,7 @@ class ConcertFormTiming(TestCase):
 
     def test_existing_dropped_keeps_its_status(self):
         """A concert answered "No" in "Did you go?" can still be edited."""
-        event = make_event(date=datetime.date(2025, 1, 1))
+        event = make_event(date=dt.date(2025, 1, 1))
         concert = Concert.objects.create(
             item=event.item, user=self.user, status=Status.DROPPED.value
         )
@@ -164,7 +160,7 @@ class ConcertFormTiming(TestCase):
 
     def test_save_rejects_planning_for_past_event(self):
         """The POST is validated against the same choices."""
-        event = make_event(date=datetime.date(2025, 1, 1))
+        event = make_event(date=dt.date(2025, 1, 1))
         concert = Concert(item=event.item, user=self.user)
         form = ConcertForm(
             {

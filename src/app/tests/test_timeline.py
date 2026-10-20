@@ -1,4 +1,4 @@
-import datetime
+import datetime as dt
 from types import SimpleNamespace
 
 from django.test import SimpleTestCase, override_settings
@@ -9,7 +9,7 @@ from app.models.queries import RecentlyWatchedEpisodeEntry
 
 
 def _at(month, day, hour=20):
-    return datetime.datetime(2026, month, day, hour, tzinfo=datetime.UTC)
+    return dt.datetime(2026, month, day, hour, tzinfo=dt.UTC)
 
 
 def _movie(title, when):
@@ -57,11 +57,7 @@ class GroupByMonthTests(SimpleTestCase):
     def test_month_uses_local_time(self):
         """23:30 UTC on 30 Sep is already October in Berlin."""
         months = timeline.group_by_month(
-            [
-                _movie(
-                    "Late", datetime.datetime(2026, 9, 30, 23, 30, tzinfo=datetime.UTC)
-                )
-            ],
+            [_movie("Late", dt.datetime(2026, 9, 30, 23, 30, tzinfo=dt.UTC))],
         )
 
         self.assertEqual(months[0].key, "2026-10")
@@ -73,9 +69,9 @@ class FindMonthTests(SimpleTestCase):
     def setUp(self):
         """Three months with a gap in August."""
         self.months = [
-            timeline.TimelineMonth(datetime.date(2026, 10, 1)),
-            timeline.TimelineMonth(datetime.date(2026, 9, 1)),
-            timeline.TimelineMonth(datetime.date(2026, 7, 1)),
+            timeline.TimelineMonth(dt.date(2026, 10, 1)),
+            timeline.TimelineMonth(dt.date(2026, 9, 1)),
+            timeline.TimelineMonth(dt.date(2026, 7, 1)),
         ]
 
     def test_lookups(self):
@@ -123,7 +119,7 @@ class CollapseRunsTests(SimpleTestCase):
     def test_month_counts_every_episode_of_a_run(self):
         """A run of three counts as three watched episodes."""
         month = timeline.TimelineMonth(
-            datetime.date(2026, 10, 1),
+            dt.date(2026, 10, 1),
             timeline.collapse_runs(
                 [_episode("1", 8, n, _at(10, 20 - n)) for n in (3, 2, 1)],
             ),

@@ -1,6 +1,6 @@
 """Tests for sorting the concert library by end date."""
 
-import datetime
+import datetime as dt
 
 from django.contrib.auth import get_user_model
 from django.test import TestCase
@@ -28,15 +28,15 @@ class ConcertEndDateSort(TestCase):
             password="12345",  # noqa: S106
         )
         today = timezone.localdate()
-        self.add("past_old", today - datetime.timedelta(days=400), Status.COMPLETED)
-        self.add("next_year", today + datetime.timedelta(days=300), Status.PLANNING)
-        self.add("past_new", today - datetime.timedelta(days=10), Status.COMPLETED)
-        self.add("next_week", today + datetime.timedelta(days=7), Status.PLANNING)
+        self.add("past_old", today - dt.timedelta(days=400), Status.COMPLETED)
+        self.add("next_year", today + dt.timedelta(days=300), Status.PLANNING)
+        self.add("past_new", today - dt.timedelta(days=10), Status.COMPLETED)
+        self.add("next_week", today + dt.timedelta(days=7), Status.PLANNING)
         self.add(
             "festival_now",
-            today - datetime.timedelta(days=1),
+            today - dt.timedelta(days=1),
             Status.PLANNING,
-            end=today + datetime.timedelta(days=1),
+            end=today + dt.timedelta(days=1),
         )
 
     def add(self, title, day, status, end=None):

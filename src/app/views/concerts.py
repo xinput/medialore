@@ -1,6 +1,6 @@
 """Views for concert-only pages and actions."""
 
-import datetime
+import datetime as dt
 import re
 
 from django.contrib import messages
@@ -16,7 +16,7 @@ from app.concerts.posters import allowed, poster_dir, store_uploaded_poster
 from app.models import Concert, ConcertEvent, Status
 
 FILENAME_RE = re.compile(r"^\d+\.webp$")
-REFRESH_INTERVAL = datetime.timedelta(minutes=5)
+REFRESH_INTERVAL = dt.timedelta(minutes=5)
 
 
 def concert_poster(request, filename):  # noqa: ARG001

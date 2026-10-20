@@ -27,7 +27,7 @@
            src="{{ media.image|image_or_placeholder }}">
 
       <div x-data="{ trackOpen: false }">
-        <button class="mt-4 h-11 w-full {% if user_medias %}btn-primary{% else %}btn-secondary bg-surface-raised{% endif %}"
+        <button type="button" class="mt-4 h-11 w-full {% if user_medias %}btn-primary{% else %}btn-secondary bg-surface-raised{% endif %}"
                 hx-get="{% media_view_url 'track_modal' media %}"
                 hx-vals='{"return_url": "{{ request.get_full_path|urlencode }}", "instance_id": "{{ current_instance.id }}"}'
                 hx-target="#{% component_id 'track' media current_instance.id %}"
@@ -76,7 +76,7 @@
                x-data="{ open: false }"
                @click.away="open = false"
                @keydown.escape.window="open = false">
-            <button @click="open = !open" class="btn-secondary bg-surface-raised/70">
+            <button type="button" @click="open = !open" class="btn-secondary bg-surface-raised/70">
               <span class="text-sm font-medium">{{ media.season_title }}</span>
               <div class="w-4 h-4" :class="{ 'rotate-180': open }">{% include "app/icons/chevron-down.svg" %}</div>
             </button>
@@ -136,7 +136,7 @@
           <p x-ref="synopsisText"
              :class="isExpanded ? '' : '{% if media.media_type == MediaTypes.SEASON.value or media.media_type == MediaTypes.ANIME_SEASON.value %}line-clamp-4{% else %}line-clamp-5{% endif %}'"
              class="text-secondary text-pretty">{{ media.synopsis|linebreaksbr|safe }}</p>
-          <button x-show="isClamped"
+          <button type="button" x-show="isClamped"
                   @click="isExpanded = !isExpanded"
                   class="text-accent hover:text-accent text-sm mt-2 focus:outline-none transition-colors cursor-pointer">
             <span x-text="isExpanded ? 'Show less' : 'Read more'"></span>
@@ -156,7 +156,7 @@
             <p x-ref="notesText"
                :class="isExpanded ? '' : 'line-clamp-2'"
                class="text-secondary italic">"{{ current_instance.notes|linebreaksbr }}"</p>
-            <button x-show="isClamped"
+            <button type="button" x-show="isClamped"
                     @click="isExpanded = !isExpanded"
                     class="text-accent hover:text-accent text-xs mt-1 focus:outline-none transition-colors cursor-pointer">
               <span x-text="isExpanded ? 'Show less' : 'Read more'"></span>
@@ -216,7 +216,7 @@
               <div class="flex justify-between mb-1">
                 {% with rating_range=10|get_range %}
                   {% for rating_value in rating_range %}
-                    <button @click="rating = {{ rating_value }}; showRatingPopup = false; isHovering = false"
+                    <button type="button" @click="rating = {{ rating_value }}; showRatingPopup = false; isHovering = false"
                             @mouseenter="hoverRating = {{ rating_value }}"
                             hx-post="{% url 'update_media_score' media_type current_instance.id %}"
                             hx-headers='{"X-CSRFToken": "{{ csrf_token }}"}'
@@ -250,7 +250,7 @@
 
           {% if media_type != MediaTypes.TV.value and media_type != MediaTypes.SEASON.value and media_type != MediaTypes.ANIME_SERIES.value %}
             <div x-data="{ trackOpen: false }">
-              <button class="grid h-9 w-9 place-items-center rounded-[10px] bg-accent-soft text-accent hover:brightness-110 cursor-pointer"
+              <button type="button" class="grid h-9 w-9 place-items-center rounded-[10px] bg-accent-soft text-accent hover:brightness-110 cursor-pointer"
                       hx-get="{% media_view_url 'track_modal' media %}"
                       hx-vals='{"return_url": "{{ request.get_full_path|urlencode }}", "is_create": true}'
                       hx-target="#{% component_id 'track' media %}"
@@ -302,7 +302,7 @@
 
           {% if user_medias|length > 1 %}
             <div x-data="{ showRepeats: false }">
-              <button @click="showRepeats = !showRepeats" class="btn-secondary w-full">
+              <button type="button" @click="showRepeats = !showRepeats" class="btn-secondary w-full">
                 <div class="lucide lucide-chevron-down w-4 h-4 mr-2 transition-transform"
                      :class="{ 'rotate-180': showRepeats }">{% include "app/icons/chevron-down.svg" %}</div>
                 Show Repeats ({{ user_medias|length|add:"-1" }})
@@ -326,7 +326,7 @@
                       </div>
 
                       <div x-data="{ trackOpen: false }">
-                        <button class="p-1 text-muted hover:text-primary transition-colors cursor-pointer"
+                        <button type="button" class="p-1 text-muted hover:text-primary transition-colors cursor-pointer"
                                 hx-get="{% media_view_url 'track_modal' media %}"
                                 hx-vals='{"return_url": "{{ request.get_full_path|urlencode }}", "instance_id": "{{ user_media.id }}"}'
                                 hx-target="#{% component_id 'track' media user_media.id %}"
@@ -377,7 +377,7 @@
                             <p x-ref="notesText"
                                :class="isExpanded ? '' : 'line-clamp-2'"
                                class="text-xs text-secondary italic">"{{ user_media.notes|linebreaksbr }}"</p>
-                            <button x-show="isClamped"
+                            <button type="button" x-show="isClamped"
                                     @click="isExpanded = !isExpanded"
                                     class="text-accent hover:text-accent text-xs mt-1 focus:outline-none transition-colors cursor-pointer">
                               <span x-text="isExpanded ? 'Show less' : 'Read more'"></span>
@@ -399,7 +399,7 @@
       <div class="mb-6 flex items-center gap-2">
         {# Custom Lists #}
         <div x-data="{ listsOpen: false }">
-          <button class="btn-secondary"
+          <button type="button" class="btn-secondary"
                   title="Add to custom lists"
                   hx-get="{% media_view_url 'lists_modal' media %}"
                   hx-vals='{"return_url": "{{ request.get_full_path|urlencode }}"}'
@@ -423,7 +423,7 @@
 
         {# Activity History #}
         <div x-data="{ historyOpen: false }">
-          <button class="btn-secondary"
+          <button type="button" class="btn-secondary"
                   title="View your activity history"
                   hx-get="{% media_view_url 'history_modal' media %}"
                   hx-vals='{"return_url": "{{ request.get_full_path|urlencode }}"}'
@@ -639,7 +639,7 @@
                         <div class="flex space-x-2">
                           {# Track Episode #}
                           <div x-data="{ trackOpen: false }">
-                            <button @click="trackOpen = true"
+                            <button type="button" @click="trackOpen = true"
                                     title="Track Episode"
                                     class="grid h-10 w-10 place-items-center rounded-full {% if episode.history %}bg-accent text-on-accent{% else %}bg-accent-soft text-accent{% endif %} cursor-pointer hover:brightness-110">
                               {% if episode.history %}
@@ -655,7 +655,7 @@
 
                           {# Lists #}
                           <div x-data="{ listsOpen: false }">
-                            <button class="grid h-10 w-10 place-items-center rounded-full border border-border text-muted hover:bg-surface-hover hover:text-primary cursor-pointer"
+                            <button type="button" class="grid h-10 w-10 place-items-center rounded-full border border-border text-muted hover:bg-surface-hover hover:text-primary cursor-pointer"
                                     title="Add to custom lists"
                                     hx-get="{% media_view_url 'lists_modal' episode %}"
                                     hx-vals='{"return_url": "{{ request.get_full_path|urlencode }}"}'
@@ -677,7 +677,7 @@
 
                           {# History #}
                           <div x-data="{ historyOpen: false }">
-                            <button class="grid h-10 w-10 place-items-center rounded-full border border-border text-muted hover:bg-surface-hover hover:text-primary cursor-pointer"
+                            <button type="button" class="grid h-10 w-10 place-items-center rounded-full border border-border text-muted hover:bg-surface-hover hover:text-primary cursor-pointer"
                                     title="View your activity history"
                                     hx-get="{% media_view_url 'history_modal' episode %}"
                                     hx-vals='{"return_url": "{{ request.get_full_path|urlencode }}"}'
