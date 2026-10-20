@@ -1,7 +1,7 @@
 """Tests for the setlist.fm attended-concerts importer."""
 
 import copy
-import datetime
+import datetime as dt
 import json
 from pathlib import Path
 from unittest.mock import patch
@@ -101,7 +101,7 @@ class SetlistfmImport(TestCase):
         )
         ConcertEvent.objects.create(
             item=item,
-            date=datetime.date(2024, 1, 28),
+            date=dt.date(2024, 1, 28),
             venue_name="Palladium",
             city="Köln",
         )

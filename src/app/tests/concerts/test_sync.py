@@ -1,6 +1,6 @@
 """Tests for the setlist sync after a show."""
 
-import datetime
+import datetime as dt
 from unittest.mock import patch
 
 import requests
@@ -20,6 +20,7 @@ def raw(
     venue_id="v1",
     venue="Uber Arena",
     day="14-11-2026",
+    *,
     songs=3,
     updated="2026-11-15T10:00:00.000+0000",
 ):
@@ -53,7 +54,7 @@ def make_event(**fields):
         image="",
     )
     values = {
-        "date": datetime.date(2026, 11, 14),
+        "date": dt.date(2026, 11, 14),
         "venue_name": "Uber Arena Berlin",
         "city": "Berlin",
         "artists": [{"name": "KoRn", "mbid": "", "headliner": True}],
@@ -67,26 +68,24 @@ class IsDue(TestCase):
 
     def test_is_due_schedule(self):
         """Checks on +1, +3, +7, +14, +30 days, then never."""
-        event = make_event(date=datetime.date(2026, 10, 1))
-        self.assertFalse(sync.is_due(event, datetime.date(2026, 10, 1)))
-        self.assertTrue(sync.is_due(event, datetime.date(2026, 10, 2)))
+        event = make_event(date=dt.date(2026, 10, 1))
+        self.assertFalse(sync.is_due(event, dt.date(2026, 10, 1)))
+        self.assertTrue(sync.is_due(event, dt.date(2026, 10, 2)))
         event.setlists_checked_at = timezone.make_aware(
-            datetime.datetime(2026, 10, 2, 4)  # noqa: DTZ001
+            dt.datetime(2026, 10, 2, 4)  # noqa: DTZ001
         )
-        self.assertFalse(sync.is_due(event, datetime.date(2026, 10, 3)))
-        self.assertTrue(sync.is_due(event, datetime.date(2026, 10, 4)))
+        self.assertFalse(sync.is_due(event, dt.date(2026, 10, 3)))
+        self.assertTrue(sync.is_due(event, dt.date(2026, 10, 4)))
         event.setlists_checked_at = timezone.make_aware(
-            datetime.datetime(2026, 10, 31, 4)  # noqa: DTZ001
+            dt.datetime(2026, 10, 31, 4)  # noqa: DTZ001
         )
-        self.assertFalse(sync.is_due(event, datetime.date(2026, 11, 30)))
+        self.assertFalse(sync.is_due(event, dt.date(2026, 11, 30)))
 
     def test_is_due_uses_end_date(self):
         """Festivals count from their last day."""
-        event = make_event(
-            date=datetime.date(2026, 10, 1), end_date=datetime.date(2026, 10, 3)
-        )
-        self.assertFalse(sync.is_due(event, datetime.date(2026, 10, 3)))
-        self.assertTrue(sync.is_due(event, datetime.date(2026, 10, 4)))
+        event = make_event(date=dt.date(2026, 10, 1), end_date=dt.date(2026, 10, 3))
+        self.assertFalse(sync.is_due(event, dt.date(2026, 10, 3)))
+        self.assertTrue(sync.is_due(event, dt.date(2026, 10, 4)))
 
 
 class SyncEvent(TestCase):
@@ -166,8 +165,8 @@ class SyncEvent(TestCase):
         self.patch("find_event", return_value=[])
         self.patch("festival_day", side_effect=day)
         event = make_event(
-            date=datetime.date(2027, 6, 4),
-            end_date=datetime.date(2027, 6, 6),
+            date=dt.date(2027, 6, 4),
+            end_date=dt.date(2027, 6, 6),
             is_festival=True,
             city="Nürburg/Eifel",
         )
@@ -220,8 +219,8 @@ class SyncEvent(TestCase):
         self.patch("find_event", return_value=[])
         self.patch("festival_day", side_effect=day)
         event = make_event(
-            date=datetime.date(2024, 6, 7),
-            end_date=datetime.date(2024, 6, 8),
+            date=dt.date(2024, 6, 7),
+            end_date=dt.date(2024, 6, 8),
             is_festival=True,
         )
         sync.sync_event(event)
@@ -276,7 +275,7 @@ class NightlyTask(TestCase):
     def tracked(self, media_id, days_ago, status=Status.COMPLETED.value):
         """Create an event tracked by the user."""
         event = make_event(
-            media_id=media_id, date=self.today - datetime.timedelta(days=days_ago)
+            media_id=media_id, date=self.today - dt.timedelta(days=days_ago)
         )
         Concert.objects.create(item=event.item, user=self.user, status=status)
         return event

@@ -1,4 +1,4 @@
-import datetime
+import datetime as dt
 from unittest.mock import patch
 
 from django.contrib.auth import get_user_model
@@ -328,8 +328,8 @@ class EditMedia(TestCase):
             progress=1,
             status=Status.COMPLETED.value,
             notes="Nice",
-            start_date=datetime.datetime(2023, 6, 1, 0, 0, tzinfo=datetime.UTC),
-            end_date=datetime.datetime(2023, 6, 1, 0, 0, tzinfo=datetime.UTC),
+            start_date=dt.datetime(2023, 6, 1, 0, 0, tzinfo=dt.UTC),
+            end_date=dt.datetime(2023, 6, 1, 0, 0, tzinfo=dt.UTC),
         )
 
         self.client.post(
@@ -456,7 +456,7 @@ class DeleteMedia(TestCase):
         self.episode = Episode.objects.create(
             item=self.item_ep,
             related_season=self.season,
-            end_date=datetime.datetime(2023, 6, 1, 0, 0, tzinfo=datetime.UTC),
+            end_date=dt.datetime(2023, 6, 1, 0, 0, tzinfo=dt.UTC),
         )
 
     def test_delete_tv(self):
@@ -570,7 +570,7 @@ class DeleteMedia(TestCase):
         return AnimeEpisode.objects.create(
             item=episode_item,
             related_season=season,
-            end_date=datetime.datetime(2026, 9, 1, 0, 0, tzinfo=datetime.UTC),
+            end_date=dt.datetime(2026, 9, 1, 0, 0, tzinfo=dt.UTC),
         )
 
     def test_unwatch_anime_episode(self):

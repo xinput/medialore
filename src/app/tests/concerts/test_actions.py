@@ -1,6 +1,6 @@
 """Tests for concert actions on the detail page and home."""
 
-import datetime
+import datetime as dt
 from unittest.mock import patch
 
 from django.contrib.auth import get_user_model
@@ -53,7 +53,7 @@ class ConcertActions(TestCase):
         self.user = users.create_user(username="a", password="x")  # noqa: S106
         self.other = users.create_user(username="b", password="x")  # noqa: S106
         self.client.force_login(self.user)
-        self.event = make_event(date=datetime.date(2024, 7, 31), setlists={})
+        self.event = make_event(date=dt.date(2024, 7, 31), setlists={})
         self.concert = Concert.objects.create(
             item=self.event.item, user=self.user, status=Status.COMPLETED.value
         )
@@ -85,7 +85,7 @@ class ConcertActions(TestCase):
 
     def test_refresh_rate_limited(self):
         """A second refresh within 5 minutes makes no API call."""
-        self.event.setlists_checked_at = timezone.now() - datetime.timedelta(minutes=2)
+        self.event.setlists_checked_at = timezone.now() - dt.timedelta(minutes=2)
         self.event.save()
         with patch.object(sync, "sync_event") as sync_event:
             response = self.post("concert_refresh")
@@ -169,7 +169,7 @@ class ConcertActions(TestCase):
     def test_festival_layout(self):
         """Festival setlists are grouped by day and stage."""
         self.event.is_festival = True
-        self.event.end_date = datetime.date(2024, 8, 1)
+        self.event.end_date = dt.date(2024, 8, 1)
         self.event.setlists = {
             "A": stage_setlist("A", "2024-07-31", "s1", "Utopia Stage"),
             "B": stage_setlist("B", "2024-07-31", "s2", "Orbit Stage"),
@@ -192,9 +192,7 @@ class ConcertActions(TestCase):
     def test_refresh_button_only_past(self):
         """Refresh only for past concerts."""
         self.assertContains(self.detail(), "Refresh setlist")
-        ConcertEvent.objects.update(
-            date=timezone.localdate() + datetime.timedelta(days=10)
-        )
+        ConcertEvent.objects.update(date=timezone.localdate() + dt.timedelta(days=10))
         self.assertNotContains(self.detail(), "Refresh setlist")
 
     def test_single_show_keeps_flat_setlists(self):
@@ -215,9 +213,7 @@ class Attendance(TestCase):
         self.user = users.create_user(username="a", password="x")  # noqa: S106
         self.other = users.create_user(username="b", password="x")  # noqa: S106
         self.client.force_login(self.user)
-        self.event = make_event(
-            date=datetime.date(2024, 7, 31), time=datetime.time(19, 30)
-        )
+        self.event = make_event(date=dt.date(2024, 7, 31), time=dt.time(19, 30))
         self.concert = Concert.objects.create(
             item=self.event.item, user=self.user, status=Status.PLANNING.value
         )
@@ -272,7 +268,5 @@ class Attendance(TestCase):
 
     def test_no_prompt_for_future(self):
         """Upcoming Planning concerts are not asked about."""
-        ConcertEvent.objects.update(
-            date=timezone.localdate() + datetime.timedelta(days=3)
-        )
+        ConcertEvent.objects.update(date=timezone.localdate() + dt.timedelta(days=3))
         self.assertNotContains(self.client.get(reverse("home")), "Did you go?")

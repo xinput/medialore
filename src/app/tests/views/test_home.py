@@ -1,4 +1,4 @@
-import datetime
+import datetime as dt
 from unittest.mock import patch
 
 from django.conf import settings
@@ -921,12 +921,12 @@ class TimelinePageViewTests(TestCase):
         self._movie(
             "1",
             "October Movie",
-            datetime.datetime(2026, 10, 16, 20, tzinfo=datetime.UTC),
+            dt.datetime(2026, 10, 16, 20, tzinfo=dt.UTC),
         )
         self._movie(
             "2",
             "September Movie",
-            datetime.datetime(2026, 9, 27, 20, tzinfo=datetime.UTC),
+            dt.datetime(2026, 9, 27, 20, tzinfo=dt.UTC),
         )
 
     def test_timeline_shows_newest_month_first(self):
@@ -968,9 +968,7 @@ class TimelinePageViewTests(TestCase):
         response = self.client.get(reverse("timeline") + "?month=2026-10")
         self.assertEqual(response.context["month"].key, "2026-10")
 
-        self._movie(
-            "3", "July Movie", datetime.datetime(2026, 7, 2, tzinfo=datetime.UTC)
-        )
+        self._movie("3", "July Movie", dt.datetime(2026, 7, 2, tzinfo=dt.UTC))
         response = self.client.get(reverse("timeline") + "?month=2026-08")
         self.assertEqual(response.context["month"].key, "2026-07")
 
@@ -1029,7 +1027,7 @@ class TimelinePageViewTests(TestCase):
                 Episode.objects.create(
                     item=episode_item,
                     related_season=season,
-                    end_date=datetime.datetime(2026, 10, day, 20, tzinfo=datetime.UTC),
+                    end_date=dt.datetime(2026, 10, day, 20, tzinfo=dt.UTC),
                 )
 
             flat = self.client.get(reverse("timeline"))
@@ -1093,9 +1091,7 @@ class TimelinePageViewTests(TestCase):
                     Episode.objects.create(
                         item=episode_item,
                         related_season=season,
-                        end_date=datetime.datetime(
-                            2026, 9, day, 20, tzinfo=datetime.UTC
-                        ),
+                        end_date=dt.datetime(2026, 9, day, 20, tzinfo=dt.UTC),
                     )
             Event.objects.create(
                 item=season_item,

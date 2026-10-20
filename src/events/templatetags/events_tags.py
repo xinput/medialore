@@ -1,4 +1,4 @@
-import datetime
+import datetime as dt
 
 from django import template
 
@@ -20,7 +20,7 @@ def day_of_week(day, month, year):
     year = int(year)
 
     # Create date object
-    date_obj = datetime.date(year, month, day)
+    date_obj = dt.date(year, month, day)
 
     # Get day of week
     return date_obj.strftime("%A")  # Full name (Monday, Tuesday, etc.)

@@ -1,4 +1,4 @@
-import datetime
+import datetime as dt
 from unittest.mock import MagicMock, patch
 from zoneinfo import ZoneInfo
 
@@ -90,7 +90,7 @@ class CalendarOtherTests(CalendarFixturesMixin, TestCase):
         self.assertEqual(len(events_bulk), 1)
         self.assertEqual(events_bulk[0].item, mangaupdates_item)
         self.assertEqual(events_bulk[0].content_number, 100)
-        expected_date = datetime.datetime.min.replace(tzinfo=ZoneInfo("UTC"))
+        expected_date = dt.datetime.min.replace(tzinfo=ZoneInfo("UTC"))
         self.assertEqual(events_bulk[0].datetime, expected_date)
 
     @patch("events.calendar.other.services.get_media_metadata")
@@ -112,7 +112,7 @@ class CalendarOtherTests(CalendarFixturesMixin, TestCase):
         self.assertEqual(len(events_bulk), 1)
         self.assertEqual(
             events_bulk[0].datetime,
-            datetime.datetime.min.replace(tzinfo=ZoneInfo("UTC")),
+            dt.datetime.min.replace(tzinfo=ZoneInfo("UTC")),
         )
 
     @patch("events.calendar.other.services.get_media_metadata")

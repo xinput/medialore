@@ -14,7 +14,7 @@
     <div class="flex items-center gap-2">
       <form method="post" action="{% url 'reload_calendar' %}">
         {% csrf_token %}
-        <button class="btn-secondary h-11 w-11 px-0 sm:h-10 sm:w-auto sm:px-4"
+        <button type="submit" class="btn-secondary h-11 w-11 px-0 sm:h-10 sm:w-auto sm:px-4"
                 title="Fetch new releases"
                 aria-label="Fetch new releases">
           {% include "app/icons/circle-spinning-clockwise.svg" with classes="w-4 h-4" %}

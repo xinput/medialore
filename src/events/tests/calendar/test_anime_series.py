@@ -1,4 +1,4 @@
-import datetime
+import datetime as dt
 from unittest.mock import patch
 
 from django.test import TestCase
@@ -70,7 +70,7 @@ class CalendarAnimeSeriesTests(CalendarFixturesMixin, TestCase):
         self.assertEqual(events_bulk[0].item, season_one_item)
         self.assertEqual(events_bulk[0].content_number, 1)
 
-        expected_date = datetime.datetime.fromisoformat("2026-01-20T22:00:00+00:00")
+        expected_date = dt.datetime.fromisoformat("2026-01-20T22:00:00+00:00")
         self.assertEqual(events_bulk[0].datetime, expected_date)
 
         mock_get_tvmaze_episode_map.assert_called_once_with(

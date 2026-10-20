@@ -1,7 +1,7 @@
 """Tests for the weekly Eventim refresh."""
 
 import copy
-import datetime
+import datetime as dt
 from unittest.mock import patch
 
 import requests
@@ -23,7 +23,7 @@ from events.models import Event
 
 def future(days):
     """Return a date in the future."""
-    return timezone.localdate() + datetime.timedelta(days=days)
+    return timezone.localdate() + dt.timedelta(days=days)
 
 
 class RefreshEvent(TestCase):
@@ -35,8 +35,8 @@ class RefreshEvent(TestCase):
         self.planner = users.create_user(username="a", password="x")  # noqa: S106
         self.done = users.create_user(username="b", password="x")  # noqa: S106
         self.event = make_event(
-            date=datetime.date(2027, 6, 4),
-            time=datetime.time(19, 0),
+            date=dt.date(2027, 6, 4),
+            time=dt.time(19, 0),
             venue_name="Uber Arena",
             city="Berlin",
             media_id="22147185",
@@ -74,7 +74,7 @@ class RefreshEvent(TestCase):
         moved["concert"].update(date="2027-06-05", time="20:00")
         self.assertEqual(self.run_refresh(moved), ["date", "time"])
         self.event.refresh_from_db()
-        self.assertEqual(self.event.date, datetime.date(2027, 6, 5))
+        self.assertEqual(self.event.date, dt.date(2027, 6, 5))
         messages = UserMessage.objects.filter(user=self.planner)
         self.assertEqual(messages.count(), 1)
         self.assertIn("now Sat, 2027-06-05 · 20:00", messages.get().message)

@@ -1,4 +1,4 @@
-import datetime
+import datetime as dt
 from unittest.mock import patch
 from zoneinfo import ZoneInfo
 
@@ -232,7 +232,7 @@ class CalendarAnimeTests(CalendarFixturesMixin, TestCase):
         self.assertEqual(len(result["437"]), 1)
         self.assertEqual(result["437"][0]["episode"], 2)
 
-        start_date = datetime.datetime.fromtimestamp(
+        start_date = dt.datetime.fromtimestamp(
             result["437"][0]["airingAt"],
             tz=ZoneInfo("UTC"),
         )
@@ -275,26 +275,26 @@ class CalendarAnimeTests(CalendarFixturesMixin, TestCase):
         complete_date = {"year": 2024, "month": 3, "day": 28}
         result = anilist_date_parser(complete_date)
 
-        dt = datetime.datetime.fromtimestamp(result, tz=ZoneInfo("UTC"))
-        self.assertEqual(dt.year, 2024)
-        self.assertEqual(dt.month, 3)
-        self.assertEqual(dt.day, 28)
+        parsed = dt.datetime.fromtimestamp(result, tz=ZoneInfo("UTC"))
+        self.assertEqual(parsed.year, 2024)
+        self.assertEqual(parsed.month, 3)
+        self.assertEqual(parsed.day, 28)
 
         partial_date = {"year": 2024, "month": 3, "day": None}
         result = anilist_date_parser(partial_date)
 
-        dt = datetime.datetime.fromtimestamp(result, tz=ZoneInfo("UTC"))
-        self.assertEqual(dt.year, 2024)
-        self.assertEqual(dt.month, 3)
-        self.assertEqual(dt.day, 1)
+        parsed = dt.datetime.fromtimestamp(result, tz=ZoneInfo("UTC"))
+        self.assertEqual(parsed.year, 2024)
+        self.assertEqual(parsed.month, 3)
+        self.assertEqual(parsed.day, 1)
 
         year_only_date = {"year": 2024, "month": None, "day": None}
         result = anilist_date_parser(year_only_date)
 
-        dt = datetime.datetime.fromtimestamp(result, tz=ZoneInfo("UTC"))
-        self.assertEqual(dt.year, 2024)
-        self.assertEqual(dt.month, 1)
-        self.assertEqual(dt.day, 1)
+        parsed = dt.datetime.fromtimestamp(result, tz=ZoneInfo("UTC"))
+        self.assertEqual(parsed.year, 2024)
+        self.assertEqual(parsed.month, 1)
+        self.assertEqual(parsed.day, 1)
 
         missing_year = {"year": None, "month": 3, "day": 28}
         result = anilist_date_parser(missing_year)
@@ -330,7 +330,7 @@ class CalendarAnimeTests(CalendarFixturesMixin, TestCase):
         self.assertEqual(events_bulk[0].item, self.anime_item)
         self.assertEqual(events_bulk[0].content_number, 1)
 
-        expected_date = datetime.datetime.fromtimestamp(870739200, tz=ZoneInfo("UTC"))
+        expected_date = dt.datetime.fromtimestamp(870739200, tz=ZoneInfo("UTC"))
         self.assertEqual(events_bulk[0].datetime, expected_date)
 
     @patch("events.calendar.anime.services.get_media_metadata")

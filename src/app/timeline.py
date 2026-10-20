@@ -1,6 +1,6 @@
 """Timeline page: everything watched, grouped by month."""
 
-import datetime
+import datetime as dt
 from dataclasses import dataclass, field
 from itertools import groupby
 
@@ -19,7 +19,7 @@ def watched_at(entry):
 class TimelineMonth:
     """One month of the timeline, newest entry first."""
 
-    start: datetime.date
+    start: dt.date
     entries: list = field(default_factory=list)
 
     @property
@@ -65,7 +65,7 @@ def group_by_month(entries):
 
     def month_of(entry):
         day = timezone.localdate(watched_at(entry))
-        return datetime.date(day.year, day.month, 1)
+        return dt.date(day.year, day.month, 1)
 
     return [
         TimelineMonth(start, list(month_entries))
@@ -81,7 +81,7 @@ def find_month(months, key):
     """
     try:
         year, month = (int(part) for part in (key or "").split("-"))
-        wanted = datetime.date(year, month, 1)
+        wanted = dt.date(year, month, 1)
     except ValueError:
         return 0
     for index, candidate in enumerate(months):

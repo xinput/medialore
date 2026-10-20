@@ -1,4 +1,4 @@
-import datetime
+import datetime as dt
 from unittest.mock import MagicMock, patch
 from zoneinfo import ZoneInfo
 
@@ -87,7 +87,7 @@ class CalendarTVTests(CalendarFixturesMixin, TestCase):
         self.assertEqual(events_bulk[0].item, self.season_item)
         self.assertEqual(events_bulk[0].content_number, 1)
 
-        expected_date = datetime.datetime.fromisoformat("2008-01-20T22:00:00+00:00")
+        expected_date = dt.datetime.fromisoformat("2008-01-20T22:00:00+00:00")
         self.assertEqual(events_bulk[0].datetime, expected_date)
 
     @patch("events.calendar.tv.get_tvmaze_episode_map")
@@ -280,7 +280,7 @@ class CalendarTVTests(CalendarFixturesMixin, TestCase):
             tvmaze_map={},
         )
 
-        self.assertEqual(result, datetime.datetime.min.replace(tzinfo=ZoneInfo("UTC")))
+        self.assertEqual(result, dt.datetime.min.replace(tzinfo=ZoneInfo("UTC")))
 
     @patch("events.calendar.tv.services.api_request")
     def test_get_tvmaze_response_returns_empty_on_not_found(self, mock_api_request):

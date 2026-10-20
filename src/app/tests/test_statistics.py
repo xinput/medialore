@@ -1,4 +1,4 @@
-import datetime
+import datetime as dt
 from unittest.mock import MagicMock, patch
 
 from django.contrib.auth import get_user_model
@@ -128,13 +128,13 @@ class StatisticsDateFilteringTests(TestCase):
         self.episode1 = Episode.objects.create(
             item=self.episode1_item,
             related_season=self.season,
-            end_date=datetime.datetime(2025, 1, 1, 0, 0, tzinfo=datetime.UTC),
+            end_date=dt.datetime(2025, 1, 1, 0, 0, tzinfo=dt.UTC),
         )
 
         self.episode2 = Episode.objects.create(
             item=self.episode2_item,
             related_season=self.season,
-            end_date=datetime.datetime(2025, 1, 15, 0, 0, tzinfo=datetime.UTC),
+            end_date=dt.datetime(2025, 1, 15, 0, 0, tzinfo=dt.UTC),
         )
 
         # Create movies for different date scenarios
@@ -144,8 +144,8 @@ class StatisticsDateFilteringTests(TestCase):
             item=self.movie1_item,
             status=Status.COMPLETED.value,
             score=7.5,
-            start_date=datetime.datetime(2025, 2, 10, 0, 0, tzinfo=datetime.UTC),
-            end_date=datetime.datetime(2025, 2, 10, 0, 0, tzinfo=datetime.UTC),
+            start_date=dt.datetime(2025, 2, 10, 0, 0, tzinfo=dt.UTC),
+            end_date=dt.datetime(2025, 2, 10, 0, 0, tzinfo=dt.UTC),
         )
 
         # Case 2: Movie with only start date within range
@@ -154,7 +154,7 @@ class StatisticsDateFilteringTests(TestCase):
             item=self.movie2_item,
             status=Status.IN_PROGRESS.value,
             score=8.0,
-            start_date=datetime.datetime(2025, 2, 15, 0, 0, tzinfo=datetime.UTC),
+            start_date=dt.datetime(2025, 2, 15, 0, 0, tzinfo=dt.UTC),
             end_date=None,
         )
 
@@ -165,7 +165,7 @@ class StatisticsDateFilteringTests(TestCase):
             status=Status.COMPLETED.value,
             score=6.5,
             start_date=None,
-            end_date=datetime.datetime(2025, 2, 20, 0, 0, tzinfo=datetime.UTC),
+            end_date=dt.datetime(2025, 2, 20, 0, 0, tzinfo=dt.UTC),
         )
 
         # Case 4: Movie with no dates
@@ -184,8 +184,8 @@ class StatisticsDateFilteringTests(TestCase):
             item=self.movie5_item,
             status=Status.COMPLETED.value,
             score=9.0,
-            start_date=datetime.datetime(2025, 1, 10, 0, 0, tzinfo=datetime.UTC),
-            end_date=datetime.datetime(2025, 1, 15, 0, 0, tzinfo=datetime.UTC),
+            start_date=dt.datetime(2025, 1, 10, 0, 0, tzinfo=dt.UTC),
+            end_date=dt.datetime(2025, 1, 15, 0, 0, tzinfo=dt.UTC),
         )
 
         # Case 6: Movie with dates after range
@@ -194,8 +194,8 @@ class StatisticsDateFilteringTests(TestCase):
             item=self.movie6_item,
             status=Status.PLANNING.value,
             score=None,
-            start_date=datetime.datetime(2025, 3, 10, 0, 0, tzinfo=datetime.UTC),
-            end_date=datetime.datetime(2025, 3, 15, 0, 0, tzinfo=datetime.UTC),
+            start_date=dt.datetime(2025, 3, 10, 0, 0, tzinfo=dt.UTC),
+            end_date=dt.datetime(2025, 3, 15, 0, 0, tzinfo=dt.UTC),
         )
 
         # Case 7: Movie that starts before range but ends within range
@@ -204,8 +204,8 @@ class StatisticsDateFilteringTests(TestCase):
             item=self.movie7_item,
             status=Status.COMPLETED.value,
             score=7.0,
-            start_date=datetime.datetime(2025, 1, 25, 0, 0, tzinfo=datetime.UTC),
-            end_date=datetime.datetime(2025, 2, 5, 0, 0, tzinfo=datetime.UTC),
+            start_date=dt.datetime(2025, 1, 25, 0, 0, tzinfo=dt.UTC),
+            end_date=dt.datetime(2025, 2, 5, 0, 0, tzinfo=dt.UTC),
         )
 
         # Case 8: Movie that starts within range but ends after range
@@ -214,8 +214,8 @@ class StatisticsDateFilteringTests(TestCase):
             item=self.movie8_item,
             status=Status.COMPLETED.value,
             score=8.5,
-            start_date=datetime.datetime(2025, 2, 25, 0, 0, tzinfo=datetime.UTC),
-            end_date=datetime.datetime(2025, 3, 5, 0, 0, tzinfo=datetime.UTC),
+            start_date=dt.datetime(2025, 2, 25, 0, 0, tzinfo=dt.UTC),
+            end_date=dt.datetime(2025, 3, 5, 0, 0, tzinfo=dt.UTC),
         )
 
         # AnimeSeries with a watched episode inside the date-range filter window
@@ -227,7 +227,7 @@ class StatisticsDateFilteringTests(TestCase):
             self.animeseries1,
             media_id="901",
             episode_number=1,
-            end_date=datetime.datetime(2025, 2, 12, 0, 0, tzinfo=datetime.UTC),
+            end_date=dt.datetime(2025, 2, 12, 0, 0, tzinfo=dt.UTC),
         )
 
         # AnimeSeries with a watched episode outside the date-range filter window
@@ -239,7 +239,7 @@ class StatisticsDateFilteringTests(TestCase):
             self.animeseries2,
             media_id="902",
             episode_number=1,
-            end_date=datetime.datetime(2025, 1, 5, 0, 0, tzinfo=datetime.UTC),
+            end_date=dt.datetime(2025, 1, 5, 0, 0, tzinfo=dt.UTC),
         )
 
         # AnimeSeries with no watched episodes at all (start_date/end_date both None)
@@ -321,8 +321,8 @@ class StatisticsDateFilteringTests(TestCase):
 
     def test_date_range_filtering(self):
         """Test filtering with a specific date range."""
-        start_date = datetime.datetime(2025, 2, 1, 0, 0, tzinfo=datetime.UTC)
-        end_date = datetime.datetime(2025, 2, 28, 0, 0, tzinfo=datetime.UTC)
+        start_date = dt.datetime(2025, 2, 1, 0, 0, tzinfo=dt.UTC)
+        end_date = dt.datetime(2025, 2, 28, 0, 0, tzinfo=dt.UTC)
 
         user_media, media_count = statistics.get_user_media(
             self.user,
@@ -376,8 +376,8 @@ class StatisticsDateFilteringTests(TestCase):
     def test_both_dates_filtering(self):
         """Test filtering for media with both start and end dates."""
         # Test case where media has both dates within range
-        start_date = datetime.datetime(2025, 2, 5, 0, 0, tzinfo=datetime.UTC)
-        end_date = datetime.datetime(2025, 2, 15, 0, 0, tzinfo=datetime.UTC)
+        start_date = dt.datetime(2025, 2, 5, 0, 0, tzinfo=dt.UTC)
+        end_date = dt.datetime(2025, 2, 15, 0, 0, tzinfo=dt.UTC)
 
         user_media, _ = statistics.get_user_media(
             self.user,
@@ -397,8 +397,8 @@ class StatisticsDateFilteringTests(TestCase):
 
     def test_start_date_only_filtering(self):
         """Test filtering for media with only start date."""
-        start_date = datetime.datetime(2025, 2, 10, 0, 0, tzinfo=datetime.UTC)
-        end_date = datetime.datetime(2025, 2, 20, 0, 0, tzinfo=datetime.UTC)
+        start_date = dt.datetime(2025, 2, 10, 0, 0, tzinfo=dt.UTC)
+        end_date = dt.datetime(2025, 2, 20, 0, 0, tzinfo=dt.UTC)
 
         user_media, _ = statistics.get_user_media(
             self.user,
@@ -423,7 +423,7 @@ class StatisticsDateFilteringTests(TestCase):
             user=self.user,
             item=outside_item,
             status=Status.IN_PROGRESS.value,
-            start_date=datetime.datetime(2025, 3, 1, 0, 0, tzinfo=datetime.UTC),
+            start_date=dt.datetime(2025, 3, 1, 0, 0, tzinfo=dt.UTC),
             end_date=None,
         )
 
@@ -441,8 +441,8 @@ class StatisticsDateFilteringTests(TestCase):
 
     def test_end_date_only_filtering(self):
         """Test filtering for media with only end date."""
-        start_date = datetime.datetime(2025, 2, 10, 0, 0, tzinfo=datetime.UTC)
-        end_date = datetime.datetime(2025, 2, 20, 0, 0, tzinfo=datetime.UTC)
+        start_date = dt.datetime(2025, 2, 10, 0, 0, tzinfo=dt.UTC)
+        end_date = dt.datetime(2025, 2, 20, 0, 0, tzinfo=dt.UTC)
 
         user_media, _ = statistics.get_user_media(
             self.user,
@@ -468,7 +468,7 @@ class StatisticsDateFilteringTests(TestCase):
             item=outside_item,
             status=Status.COMPLETED.value,
             start_date=None,
-            end_date=datetime.datetime(2025, 3, 1, 0, 0, tzinfo=datetime.UTC),
+            end_date=dt.datetime(2025, 3, 1, 0, 0, tzinfo=dt.UTC),
         )
 
         # Re-run the query
@@ -485,8 +485,8 @@ class StatisticsDateFilteringTests(TestCase):
 
     def test_no_dates_filtering(self):
         """Test that media with no dates is excluded from date-filtered results."""
-        start_date = datetime.datetime(2025, 2, 1, 0, 0, tzinfo=datetime.UTC)
-        end_date = datetime.datetime(2025, 2, 28, 0, 0, tzinfo=datetime.UTC)
+        start_date = dt.datetime(2025, 2, 1, 0, 0, tzinfo=dt.UTC)
+        end_date = dt.datetime(2025, 2, 28, 0, 0, tzinfo=dt.UTC)
 
         user_media, _ = statistics.get_user_media(
             self.user,
@@ -511,8 +511,8 @@ class StatisticsDateFilteringTests(TestCase):
 
     def test_overlapping_ranges(self):
         """Test media with date ranges that overlap with the filter range."""
-        start_date = datetime.datetime(2025, 2, 1, 0, 0, tzinfo=datetime.UTC)
-        end_date = datetime.datetime(2025, 2, 28, 0, 0, tzinfo=datetime.UTC)
+        start_date = dt.datetime(2025, 2, 1, 0, 0, tzinfo=dt.UTC)
+        end_date = dt.datetime(2025, 2, 28, 0, 0, tzinfo=dt.UTC)
 
         user_media, _ = statistics.get_user_media(
             self.user,
@@ -540,8 +540,8 @@ class StatisticsDateFilteringTests(TestCase):
             user=self.user,
             item=spanning_item,
             status=Status.COMPLETED.value,
-            start_date=datetime.datetime(2025, 1, 15, 0, 0, tzinfo=datetime.UTC),
-            end_date=datetime.datetime(2025, 3, 15, 0, 0, tzinfo=datetime.UTC),
+            start_date=dt.datetime(2025, 1, 15, 0, 0, tzinfo=dt.UTC),
+            end_date=dt.datetime(2025, 3, 15, 0, 0, tzinfo=dt.UTC),
         )
 
         # Re-run the query
@@ -558,8 +558,8 @@ class StatisticsDateFilteringTests(TestCase):
 
     def test_date_range_keeps_anime_episode_prefetch(self):
         """Date-filtered anime querysets read their date rollups without queries."""
-        start_date = datetime.datetime(2025, 2, 1, 0, 0, tzinfo=datetime.UTC)
-        end_date = datetime.datetime(2025, 2, 28, 0, 0, tzinfo=datetime.UTC)
+        start_date = dt.datetime(2025, 2, 1, 0, 0, tzinfo=dt.UTC)
+        end_date = dt.datetime(2025, 2, 28, 0, 0, tzinfo=dt.UTC)
 
         user_media, _ = statistics.get_user_media(self.user, start_date, end_date)
         anime_seasons = list(user_media[MediaTypes.ANIME_SEASON.value])
@@ -571,8 +571,8 @@ class StatisticsDateFilteringTests(TestCase):
 
     def test_animeseries_episode_end_date_in_range_included(self):
         """AnimeSeries with a watched episode end_date inside the range is included."""
-        start_date = datetime.datetime(2025, 2, 1, 0, 0, tzinfo=datetime.UTC)
-        end_date = datetime.datetime(2025, 2, 28, 0, 0, tzinfo=datetime.UTC)
+        start_date = dt.datetime(2025, 2, 1, 0, 0, tzinfo=dt.UTC)
+        end_date = dt.datetime(2025, 2, 28, 0, 0, tzinfo=dt.UTC)
 
         user_media, media_count = statistics.get_user_media(
             self.user,
@@ -586,8 +586,8 @@ class StatisticsDateFilteringTests(TestCase):
 
     def test_animeseries_episode_end_date_out_of_range_excluded(self):
         """AnimeSeries with a watched episode end_date outside the range is excluded."""
-        start_date = datetime.datetime(2025, 2, 1, 0, 0, tzinfo=datetime.UTC)
-        end_date = datetime.datetime(2025, 2, 28, 0, 0, tzinfo=datetime.UTC)
+        start_date = dt.datetime(2025, 2, 1, 0, 0, tzinfo=dt.UTC)
+        end_date = dt.datetime(2025, 2, 28, 0, 0, tzinfo=dt.UTC)
 
         user_media, _ = statistics.get_user_media(
             self.user,
@@ -600,8 +600,8 @@ class StatisticsDateFilteringTests(TestCase):
 
     def test_animeseries_no_watched_episodes_excluded_from_date_range(self):
         """AnimeSeries with no watched episodes (start/end_date None) is excluded."""
-        start_date = datetime.datetime(2025, 2, 1, 0, 0, tzinfo=datetime.UTC)
-        end_date = datetime.datetime(2025, 2, 28, 0, 0, tzinfo=datetime.UTC)
+        start_date = dt.datetime(2025, 2, 1, 0, 0, tzinfo=dt.UTC)
+        end_date = dt.datetime(2025, 2, 28, 0, 0, tzinfo=dt.UTC)
 
         user_media, _ = statistics.get_user_media(
             self.user,
@@ -633,8 +633,8 @@ class StatisticsDateFilteringTests(TestCase):
         other_user = get_user_model().objects.create_user(
             **{**self.credentials, "username": "animeseries_empty_user"},
         )
-        start_date = datetime.datetime(2025, 2, 1, 0, 0, tzinfo=datetime.UTC)
-        end_date = datetime.datetime(2025, 2, 28, 0, 0, tzinfo=datetime.UTC)
+        start_date = dt.datetime(2025, 2, 1, 0, 0, tzinfo=dt.UTC)
+        end_date = dt.datetime(2025, 2, 28, 0, 0, tzinfo=dt.UTC)
 
         user_media, media_count = statistics.get_user_media(
             other_user,
@@ -710,13 +710,13 @@ class StatisticsTests(TestCase):
         self.episode1 = Episode.objects.create(
             item=self.episode1_item,
             related_season=self.season,
-            end_date=datetime.datetime(2025, 1, 1, 0, 0, tzinfo=datetime.UTC),
+            end_date=dt.datetime(2025, 1, 1, 0, 0, tzinfo=dt.UTC),
         )
 
         self.episode2 = Episode.objects.create(
             item=self.episode2_item,
             related_season=self.season,
-            end_date=datetime.datetime(2025, 1, 15, 0, 0, tzinfo=datetime.UTC),
+            end_date=dt.datetime(2025, 1, 15, 0, 0, tzinfo=dt.UTC),
         )
 
         # Create a movie with different dates
@@ -725,8 +725,8 @@ class StatisticsTests(TestCase):
             item=self.movie_item,
             status=Status.PLANNING.value,
             score=7.5,
-            start_date=datetime.datetime(2025, 2, 1, 0, 0, tzinfo=datetime.UTC),
-            end_date=datetime.datetime(2025, 2, 1, 0, 0, tzinfo=datetime.UTC),
+            start_date=dt.datetime(2025, 2, 1, 0, 0, tzinfo=dt.UTC),
+            end_date=dt.datetime(2025, 2, 1, 0, 0, tzinfo=dt.UTC),
         )
 
         # Create an anime with different dates
@@ -735,8 +735,8 @@ class StatisticsTests(TestCase):
             item=self.anime_item,
             status=Status.COMPLETED.value,
             score=None,
-            start_date=datetime.datetime(2025, 3, 1, 0, 0, tzinfo=datetime.UTC),
-            end_date=datetime.datetime(2025, 3, 31, 0, 0, tzinfo=datetime.UTC),
+            start_date=dt.datetime(2025, 3, 1, 0, 0, tzinfo=dt.UTC),
+            end_date=dt.datetime(2025, 3, 31, 0, 0, tzinfo=dt.UTC),
         )
 
     def test_get_media_type_distribution(self):
@@ -919,8 +919,8 @@ class StatisticsTests(TestCase):
             item=self.movie_item,
             status=Status.COMPLETED.value,
             score=7.5,
-            start_date=datetime.datetime(2025, 4, 1, 0, 0, tzinfo=datetime.UTC),
-            end_date=datetime.datetime(2025, 4, 1, 0, 0, tzinfo=datetime.UTC),
+            start_date=dt.datetime(2025, 4, 1, 0, 0, tzinfo=dt.UTC),
+            end_date=dt.datetime(2025, 4, 1, 0, 0, tzinfo=dt.UTC),
         )
 
         user_media = {
@@ -988,22 +988,22 @@ class StatisticsTests(TestCase):
     @patch("app.statistics.get_filtered_historical_data")
     def test_get_activity_data(self, mock_get_filtered_data):
         """Test the get_activity_data function."""
-        start_date = datetime.datetime(2025, 1, 1, 0, 0, tzinfo=datetime.UTC)
-        end_date = datetime.datetime(2025, 3, 31, 0, 0, tzinfo=datetime.UTC)
+        start_date = dt.datetime(2025, 1, 1, 0, 0, tzinfo=dt.UTC)
+        end_date = dt.datetime(2025, 3, 31, 0, 0, tzinfo=dt.UTC)
 
         # Mock the historical data
         mock_get_filtered_data.return_value = [
-            {"date": datetime.date(2025, 1, 1), "count": 2},
-            {"date": datetime.date(2025, 1, 2), "count": 1},
-            {"date": datetime.date(2025, 1, 3), "count": 3},
-            {"date": datetime.date(2025, 1, 4), "count": 0},
-            {"date": datetime.date(2025, 1, 5), "count": 5},
-            {"date": datetime.date(2025, 1, 6), "count": 2},
-            {"date": datetime.date(2025, 1, 7), "count": 1},
-            {"date": datetime.date(2025, 1, 8), "count": 4},
-            {"date": datetime.date(2025, 1, 9), "count": 0},
-            {"date": datetime.date(2025, 1, 10), "count": 0},
-            {"date": datetime.date(2025, 3, 31), "count": 3},  # Last day
+            {"date": dt.date(2025, 1, 1), "count": 2},
+            {"date": dt.date(2025, 1, 2), "count": 1},
+            {"date": dt.date(2025, 1, 3), "count": 3},
+            {"date": dt.date(2025, 1, 4), "count": 0},
+            {"date": dt.date(2025, 1, 5), "count": 5},
+            {"date": dt.date(2025, 1, 6), "count": 2},
+            {"date": dt.date(2025, 1, 7), "count": 1},
+            {"date": dt.date(2025, 1, 8), "count": 4},
+            {"date": dt.date(2025, 1, 9), "count": 0},
+            {"date": dt.date(2025, 1, 10), "count": 0},
+            {"date": dt.date(2025, 3, 31), "count": 3},  # Last day
         ]
 
         result = statistics.get_activity_data(self.user, start_date, end_date)
@@ -1036,8 +1036,8 @@ class StatisticsTests(TestCase):
     @patch("app.statistics.apps.get_model")
     def test_get_filtered_historical_data(self, mock_get_model, mock_get_hist_models):
         """Test the get_filtered_historical_data function."""
-        start = datetime.datetime(2025, 1, 1, tzinfo=datetime.UTC)
-        end = datetime.datetime(2025, 3, 31, tzinfo=datetime.UTC)
+        start = dt.datetime(2025, 1, 1, tzinfo=dt.UTC)
+        end = dt.datetime(2025, 3, 31, tzinfo=dt.UTC)
 
         mock_get_hist_models.return_value = ["historicalmodel1", "historicalmodel2"]
 
@@ -1050,18 +1050,18 @@ class StatisticsTests(TestCase):
             return model
 
         model1_ts = [
-            datetime.datetime(2025, 1, 5, 12, tzinfo=datetime.UTC),
-            datetime.datetime(2025, 1, 5, 18, tzinfo=datetime.UTC),
-            datetime.datetime(2025, 1, 10, 9, tzinfo=datetime.UTC),
-            datetime.datetime(2025, 1, 10, 10, tzinfo=datetime.UTC),
-            datetime.datetime(2025, 1, 10, 11, tzinfo=datetime.UTC),
+            dt.datetime(2025, 1, 5, 12, tzinfo=dt.UTC),
+            dt.datetime(2025, 1, 5, 18, tzinfo=dt.UTC),
+            dt.datetime(2025, 1, 10, 9, tzinfo=dt.UTC),
+            dt.datetime(2025, 1, 10, 10, tzinfo=dt.UTC),
+            dt.datetime(2025, 1, 10, 11, tzinfo=dt.UTC),
         ]
         model2_ts = [
-            datetime.datetime(2025, 2, 15, 8, tzinfo=datetime.UTC),
-            datetime.datetime(2025, 3, 20, 17, tzinfo=datetime.UTC),
-            datetime.datetime(2025, 3, 20, 18, tzinfo=datetime.UTC),
-            datetime.datetime(2025, 3, 20, 19, tzinfo=datetime.UTC),
-            datetime.datetime(2025, 3, 20, 20, tzinfo=datetime.UTC),
+            dt.datetime(2025, 2, 15, 8, tzinfo=dt.UTC),
+            dt.datetime(2025, 3, 20, 17, tzinfo=dt.UTC),
+            dt.datetime(2025, 3, 20, 18, tzinfo=dt.UTC),
+            dt.datetime(2025, 3, 20, 19, tzinfo=dt.UTC),
+            dt.datetime(2025, 3, 20, 20, tzinfo=dt.UTC),
         ]
 
         fake_model1 = build_fake_model(model1_ts)
@@ -1073,10 +1073,10 @@ class StatisticsTests(TestCase):
         result = statistics.get_filtered_historical_data(start, end, self.user)
 
         expected = [
-            {"date": datetime.date(2025, 1, 5), "count": 2},
-            {"date": datetime.date(2025, 1, 10), "count": 3},
-            {"date": datetime.date(2025, 2, 15), "count": 1},
-            {"date": datetime.date(2025, 3, 20), "count": 4},
+            {"date": dt.date(2025, 1, 5), "count": 2},
+            {"date": dt.date(2025, 1, 10), "count": 3},
+            {"date": dt.date(2025, 2, 15), "count": 1},
+            {"date": dt.date(2025, 3, 20), "count": 4},
         ]
         self.assertCountEqual(result, expected)
 
@@ -1084,21 +1084,21 @@ class StatisticsTests(TestCase):
         """Test the calculate_day_of_week_stats function."""
         # Create sample date counts
         date_counts = {
-            datetime.date(2025, 1, 1): 2,  # Wednesday
-            datetime.date(2025, 1, 2): 1,  # Thursday
-            datetime.date(2025, 1, 3): 3,  # Friday
-            datetime.date(2025, 1, 4): 0,  # Saturday
-            datetime.date(2025, 1, 5): 5,  # Sunday
-            datetime.date(2025, 1, 6): 2,  # Monday
-            datetime.date(2025, 1, 7): 1,  # Tuesday
-            datetime.date(2025, 1, 8): 4,  # Wednesday
-            datetime.date(2025, 1, 9): 0,  # Thursday
-            datetime.date(2025, 1, 10): 0,  # Friday
-            datetime.date(2025, 1, 12): 5,  # Sunday
-            datetime.date(2025, 1, 19): 3,  # Sunday
+            dt.date(2025, 1, 1): 2,  # Wednesday
+            dt.date(2025, 1, 2): 1,  # Thursday
+            dt.date(2025, 1, 3): 3,  # Friday
+            dt.date(2025, 1, 4): 0,  # Saturday
+            dt.date(2025, 1, 5): 5,  # Sunday
+            dt.date(2025, 1, 6): 2,  # Monday
+            dt.date(2025, 1, 7): 1,  # Tuesday
+            dt.date(2025, 1, 8): 4,  # Wednesday
+            dt.date(2025, 1, 9): 0,  # Thursday
+            dt.date(2025, 1, 10): 0,  # Friday
+            dt.date(2025, 1, 12): 5,  # Sunday
+            dt.date(2025, 1, 19): 3,  # Sunday
         }
 
-        start_date = datetime.date(2025, 1, 1)
+        start_date = dt.date(2025, 1, 1)
 
         most_active_day, percentage = statistics.calculate_day_of_week_stats(
             date_counts,
@@ -1122,22 +1122,22 @@ class StatisticsTests(TestCase):
     def test_calculate_streaks(self):
         """Test the calculate_streaks function."""
         # Create sample date counts
-        today = datetime.date(2025, 3, 31)
-        yesterday = today - datetime.timedelta(days=1)
-        two_days_ago = today - datetime.timedelta(days=2)
+        today = dt.date(2025, 3, 31)
+        yesterday = today - dt.timedelta(days=1)
+        two_days_ago = today - dt.timedelta(days=2)
 
         # Test current streak
         date_counts = {
             today: 1,
             yesterday: 2,
             two_days_ago: 3,
-            datetime.date(2025, 3, 27): 0,
-            datetime.date(2025, 3, 26): 1,
-            datetime.date(2025, 3, 25): 1,
-            datetime.date(2025, 3, 24): 1,
-            datetime.date(2025, 3, 23): 1,
-            datetime.date(2025, 3, 22): 0,
-            datetime.date(2025, 3, 21): 1,
+            dt.date(2025, 3, 27): 0,
+            dt.date(2025, 3, 26): 1,
+            dt.date(2025, 3, 25): 1,
+            dt.date(2025, 3, 24): 1,
+            dt.date(2025, 3, 23): 1,
+            dt.date(2025, 3, 22): 0,
+            dt.date(2025, 3, 21): 1,
         }
 
         current_streak, longest_streak = statistics.calculate_streaks(
@@ -1154,8 +1154,8 @@ class StatisticsTests(TestCase):
         date_counts = {
             yesterday: 2,
             two_days_ago: 3,
-            datetime.date(2025, 3, 27): 0,
-            datetime.date(2025, 3, 26): 1,
+            dt.date(2025, 3, 27): 0,
+            dt.date(2025, 3, 26): 1,
         }
 
         current_streak, longest_streak = statistics.calculate_streaks(
@@ -1199,8 +1199,8 @@ class GetActivityDataWeekStartTests(TestCase):
         """Monday-start users get Monday-led weekday labels."""
         mock_get_filtered_data.return_value = []
         # Wednesday -> Friday range; Monday alignment back to Dec 30, 2024
-        start_date = datetime.datetime(2025, 1, 1, 0, 0, tzinfo=datetime.UTC)
-        end_date = datetime.datetime(2025, 1, 17, 0, 0, tzinfo=datetime.UTC)
+        start_date = dt.datetime(2025, 1, 1, 0, 0, tzinfo=dt.UTC)
+        end_date = dt.datetime(2025, 1, 17, 0, 0, tzinfo=dt.UTC)
 
         result = statistics.get_activity_data(
             self.user_monday,
@@ -1221,8 +1221,8 @@ class GetActivityDataWeekStartTests(TestCase):
         """Sunday-start users get Sunday-led weekday labels and Sunday alignment."""
         mock_get_filtered_data.return_value = []
         # Wednesday start -> aligns back to Sunday 2024-12-29
-        start_date = datetime.datetime(2025, 1, 1, 0, 0, tzinfo=datetime.UTC)
-        end_date = datetime.datetime(2025, 1, 17, 0, 0, tzinfo=datetime.UTC)
+        start_date = dt.datetime(2025, 1, 1, 0, 0, tzinfo=dt.UTC)
+        end_date = dt.datetime(2025, 1, 17, 0, 0, tzinfo=dt.UTC)
 
         result = statistics.get_activity_data(
             self.user_sunday,

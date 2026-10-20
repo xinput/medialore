@@ -1,6 +1,6 @@
 """Snapshot of a concert's event data, kept after the provider drops it."""
 
-import datetime
+import datetime as dt
 import zoneinfo
 
 from django.conf import settings
@@ -9,7 +9,7 @@ from django.db import models
 from app.models.items import Item
 
 # Start time assumed for events whose provider gives only a date.
-DEFAULT_START = datetime.time(20, 0)
+DEFAULT_START = dt.time(20, 0)
 
 
 class ConcertEvent(models.Model):
@@ -51,7 +51,7 @@ class ConcertEvent(models.Model):
 
     def starts_at(self):
         """Return the aware start datetime, 20:00 local when the time is unknown."""
-        return datetime.datetime.combine(
+        return dt.datetime.combine(
             self.date,
             self.time or DEFAULT_START,
             tzinfo=zoneinfo.ZoneInfo(settings.TIME_ZONE),

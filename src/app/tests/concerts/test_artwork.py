@@ -1,6 +1,6 @@
 """Tests for finding posters of concerts that came without one."""
 
-import datetime
+import datetime as dt
 import importlib
 import io
 from unittest.mock import MagicMock, patch
@@ -48,7 +48,7 @@ def json_response(data):
 def imported_event(**overrides):
     """Return a setlist.fm-like event without a poster."""
     fields = {
-        "date": datetime.date(2023, 11, 21),
+        "date": dt.date(2023, 11, 21),
         "venue_name": "Palladium",
         "city": "Cologne",
         "tour_name": "BABYMETAL WORLD TOUR 2023",
@@ -255,7 +255,7 @@ class FindPoster(PosterTestCase):
         )
         ConcertEvent.objects.create(
             item=item,
-            date=datetime.date(2027, 1, 1),
+            date=dt.date(2027, 1, 1),
             venue_name="Hall",
             city="Köln",
             poster_source_url=EVENTIM_POSTER,

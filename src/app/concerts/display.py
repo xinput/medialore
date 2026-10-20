@@ -1,6 +1,6 @@
 """Prepare concert snapshot data for the detail page."""
 
-import datetime
+import datetime as dt
 
 from django.db.models import Q
 from django.utils import formats, timezone
@@ -12,8 +12,8 @@ from app.models import Concert, Status
 def _relative(day, today):
     if day == today:
         return "today"
-    moment = datetime.datetime.combine(day, datetime.time())
-    now = datetime.datetime.combine(today, datetime.time())
+    moment = dt.datetime.combine(day, dt.time())
+    now = dt.datetime.combine(today, dt.time())
     if day > today:
         return f"in {timeuntil(moment, now, depth=1)}"
     return f"{timesince(moment, now, depth=1)} ago"
@@ -76,7 +76,7 @@ def _festival_days(concert, date_format=None):
         grouped.append(
             {
                 "date": iso_day,
-                "label": _day(datetime.date.fromisoformat(iso_day), date_format),
+                "label": _day(dt.date.fromisoformat(iso_day), date_format),
                 "stages": stages,
             }
         )
@@ -106,11 +106,9 @@ def format_date_line(day, end_day=None, time=None, date_format=None):
 def detail_context(metadata, date_format=None):
     """Return the template context for a concert's detail page."""
     concert = metadata["concert"]
-    day = datetime.date.fromisoformat(concert["date"])
+    day = dt.date.fromisoformat(concert["date"])
     last_day = (
-        datetime.date.fromisoformat(concert["end_date"])
-        if concert.get("end_date")
-        else day
+        dt.date.fromisoformat(concert["end_date"]) if concert.get("end_date") else day
     )
     today = timezone.localdate()
     upcoming = last_day >= today

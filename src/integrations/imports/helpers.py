@@ -1,5 +1,5 @@
 import base64
-import datetime
+import datetime as dt
 import hashlib
 import json
 import logging
@@ -382,7 +382,7 @@ def create_import_schedule(
     """Create an import schedule."""
     try:
         import_time = (
-            datetime.datetime.strptime(import_time, "%H:%M")
+            dt.datetime.strptime(import_time, "%H:%M")
             .astimezone(
                 timezone.get_default_timezone(),
             )

@@ -1,6 +1,6 @@
 """Tests for the combined concert search."""
 
-import datetime
+import datetime as dt
 from unittest.mock import patch
 
 from django.contrib.auth import get_user_model
@@ -141,7 +141,7 @@ class ConcertSearchView(TestCase):
         )
         ConcertEvent.objects.create(
             item=item,
-            date=datetime.date(2024, 7, 31),
+            date=dt.date(2024, 7, 31),
             venue_name="Arena AufSchalke",
             city="GELSENKIRCHEN",
         )

@@ -6,7 +6,7 @@ link back to setlist.fm. The API has no event entity: one setlist is one
 act at one venue on one date, so a concert is grouped by venue and date.
 """
 
-import datetime
+import datetime as dt
 import logging
 import re
 from urllib.parse import quote
@@ -70,12 +70,12 @@ def _get(path, params):
 def to_iso(api_date):
     """Convert setlist.fm's dd-MM-yyyy to yyyy-mm-dd."""
     day, month, year = api_date.split("-")
-    return datetime.date(int(year), int(month), int(day)).isoformat()
+    return dt.date(int(year), int(month), int(day)).isoformat()
 
 
 def to_api(iso_date):
     """Convert yyyy-mm-dd to setlist.fm's dd-MM-yyyy."""
-    return datetime.date.fromisoformat(iso_date).strftime("%d-%m-%Y")
+    return dt.date.fromisoformat(iso_date).strftime("%d-%m-%Y")
 
 
 def resolve_artist(name):
@@ -387,7 +387,7 @@ def venue_day(venue_id, iso_date):
 def parse_last_updated(value):
     """Parse setlist.fm's lastUpdated ("2024-08-01T10:00:00.000+0000")."""
     try:
-        return datetime.datetime.strptime(value, "%Y-%m-%dT%H:%M:%S.%f%z")
+        return dt.datetime.strptime(value, "%Y-%m-%dT%H:%M:%S.%f%z")
     except (TypeError, ValueError):
         return None
 
