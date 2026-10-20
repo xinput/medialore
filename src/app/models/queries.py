@@ -38,10 +38,15 @@ class RecentlyWatchedEpisodeEntry:
     lists/history actions) to the wrapped season.
     """
 
-    def __init__(self, media, episode):
-        """Store the wrapped season and the episode this entry represents."""
+    def __init__(self, media, episode, *, is_repeat=False):
+        """Store the wrapped season and the episode this entry represents.
+
+        is_repeat marks a play of an episode that was already watched
+        before, which the cards show as a rewatch.
+        """
         self._media = media
         self._episode = episode
+        self._is_repeat = is_repeat
 
     def __getattr__(self, name):
         """Delegate any attribute not overridden here to the wrapped season."""
@@ -61,6 +66,16 @@ class RecentlyWatchedEpisodeEntry:
     def last_watched_episode_title(self):
         """Return the real title of the episode this entry represents."""
         return self._media._episode_title_for(self._episode)
+
+    @property
+    def is_rewatching(self):
+        """Return True if this play repeats an episode watched before.
+
+        The season-level flag only covers an In Progress season that was
+        already watched further, so a rewatch of a Completed season never
+        showed. A card stands for one play, so it asks about that play.
+        """
+        return self._is_repeat
 
     @property
     def progressed_at(self):
@@ -532,21 +547,43 @@ class MediaManager(models.Manager):
 
         Without this, a season with several episodes watched in one
         sitting would collapse to a single row showing only the last one.
+        A rewatch is a further Episode row for the same episode item, so
+        every play but the first of an episode is marked as a repeat.
         """
-        expanded = []
-        for media in media_list:
-            watched_episodes = sorted(
-                (
+        watched = [
+            (
+                media,
+                [
                     episode
                     for episode in media.episodes.all()
                     if episode.end_date is not None
-                ),
-                key=lambda episode: episode.end_date,
-                reverse=True,
+                ],
             )
+            for media in media_list
+        ]
+        first_play = {}
+        for _media, episodes in watched:
+            for episode in episodes:
+                first = first_play.get(episode.item_id)
+                if first is None or (episode.end_date, episode.pk) < (
+                    first.end_date,
+                    first.pk,
+                ):
+                    first_play[episode.item_id] = episode
+
+        expanded = []
+        for media, episodes in watched:
             expanded.extend(
-                RecentlyWatchedEpisodeEntry(media, episode)
-                for episode in watched_episodes
+                RecentlyWatchedEpisodeEntry(
+                    media,
+                    episode,
+                    is_repeat=first_play[episode.item_id] is not episode,
+                )
+                for episode in sorted(
+                    episodes,
+                    key=lambda episode: episode.end_date,
+                    reverse=True,
+                )
             )
         return expanded
 

@@ -279,6 +279,7 @@ def timeline(request):
         "next_month": months[index + 1] if index + 1 < len(months) else None,
         "runs": runs,
         "home_status": RECENTLY_WATCHED_KEY,
+        "on_timeline": True,
     }
     if request.headers.get("HX-Request"):
         return render(request, "app/components/timeline_month.html", context)

@@ -20,6 +20,7 @@ from app.models import (
     Sources,
     Status,
 )
+from events.models import Event
 from users.models import HomeSortChoices
 
 
@@ -1040,6 +1041,87 @@ class TimelinePageViewTests(TestCase):
         self.assertContains(grouped, "2 ep")
         self.assertContains(grouped, "S1E1\N{EN DASH}E2")
         self.assertContains(grouped, 'title="10 Oct\N{EN DASH}11 Oct"')
+
+    def test_timeline_marks_rewatches_and_hides_next_release(self):
+        """A rewatch of a Completed season shows the badge; no release badge.
+
+        The season-level Rewatching flag only covers In Progress seasons,
+        so a full rewatch of a finished show never showed it. Each card is
+        one play, so plays of an episode watched before count as rewatches.
+        The Timeline is a log of past watches, so it leaves out the next
+        release that Planning cards show.
+        """
+
+        def metadata(media_type, *_args, **_kwargs):
+            if media_type in ("tv_with_seasons", MediaTypes.TV.value):
+                return {
+                    "title": "Finished Show",
+                    "image": "http://example.com/image.jpg",
+                    "details": {"seasons": 1},
+                    "season/1": {
+                        "episodes": [{"episode_number": n} for n in (1, 2)],
+                    },
+                    "related": {"seasons": [{"season_number": 1}]},
+                }
+            return {"max_progress": None}
+
+        with patch("app.providers.services.get_media_metadata", side_effect=metadata):
+            season_item = Item.objects.create(
+                media_id="done",
+                source=Sources.TMDB.value,
+                media_type=MediaTypes.SEASON.value,
+                title="Finished Show",
+                image="http://example.com/image.jpg",
+                season_number=1,
+            )
+            season = Season.objects.create(
+                item=season_item,
+                user=self.user,
+                status=Status.PLANNING.value,
+            )
+            for number in (1, 2):
+                episode_item = Item.objects.create(
+                    media_id="done",
+                    source=Sources.TMDB.value,
+                    media_type=MediaTypes.EPISODE.value,
+                    title="Finished Show",
+                    image="http://example.com/image.jpg",
+                    season_number=1,
+                    episode_number=number,
+                )
+                for day in (number, 10 + number):
+                    Episode.objects.create(
+                        item=episode_item,
+                        related_season=season,
+                        end_date=datetime.datetime(
+                            2026, 9, day, 20, tzinfo=datetime.UTC
+                        ),
+                    )
+            Event.objects.create(
+                item=season_item,
+                content_number=3,
+                datetime=timezone.now() + timezone.timedelta(days=3),
+                notification_sent=False,
+            )
+
+            season.refresh_from_db()
+            self.assertEqual(season.status, Status.COMPLETED.value)
+            response = self.client.get(reverse("timeline"))
+
+        entries = response.context["month"].items
+        self.assertEqual(
+            [
+                (entry.last_watched_episode_number, entry.is_rewatching)
+                for entry in entries
+            ],
+            [(2, True), (1, True), (2, False), (1, False)],
+        )
+        self.assertContains(
+            response, '<span class="sr-only">Rewatching</span>', count=2
+        )
+        # The entries know the next release; only the template leaves it out
+        self.assertIsNotNone(entries[0].next_event)
+        self.assertNotContains(response, "Next release:")
 
     def test_timeline_empty(self):
         """No watched media shows the empty state, not a month."""
