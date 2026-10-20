@@ -58,7 +58,7 @@ jobs:
           fi
 
       - name: Checkout
-        uses: actions/checkout@v6
+        uses: actions/checkout@v7
         with:
           # Release exactly the commit CI tested. If main moved on meanwhile,
           # the bump push below fails and the newer commit's run releases.
