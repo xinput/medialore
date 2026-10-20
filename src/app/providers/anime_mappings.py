@@ -70,6 +70,45 @@ def is_tvdb_anime_season(mapping_data, tvdb_id, season_number):
     return f"tvdb_show:{tvdb_id}:s{season_number}" in mapping_data
 
 
+def get_tvdb_episode_from_tmdb(mapping_data, tmdb_id, season_number, episode_number):
+    """Map a TMDB show episode onto the TVDB anime season AniBridge pairs it with.
+
+    TMDB often splits an anime sequel into its own show (Cyberpunk:
+    Edgerunners 2 is TMDB 326788 season 1) where TVDB keeps it as a later
+    season of the original series (TVDB 384541 season 2). Returns
+    (tvdb_id, season_number, episode_number), or None when AniBridge has no
+    TVDB target for this TMDB season or the episode falls outside its ranges.
+    """
+    targets = mapping_data.get(f"tmdb_show:{tmdb_id}:s{season_number}", {})
+    for target_descriptor, ranges in targets.items():
+        provider, tvdb_id, *rest = target_descriptor.split(":")
+        if provider != "tvdb_show" or not rest:
+            continue
+
+        tvdb_episode_number = _map_episode_number(ranges, episode_number)
+        if tvdb_episode_number is not None:
+            return int(tvdb_id), int(rest[0][1:]), tvdb_episode_number
+
+    return None
+
+
+def get_tvdb_id_from_tmdb_show(mapping_data, tmdb_id):
+    """Return the TVDB series AniBridge maps any non-special TMDB season onto."""
+    prefix = f"tmdb_show:{tmdb_id}:s"
+    for source_descriptor, targets in mapping_data.items():
+        if not source_descriptor.startswith(prefix):
+            continue
+        if source_descriptor == f"{prefix}0":
+            continue
+
+        for target_descriptor in targets:
+            provider, tvdb_id, *_ = target_descriptor.split(":")
+            if provider == "tvdb_show":
+                return int(tvdb_id)
+
+    return None
+
+
 def get_mal_id_from_tmdb_movie(mapping_data, tmdb_movie_id):
     """Find MAL ID from TMDB movie mapping."""
     return _get_mal_mapping(

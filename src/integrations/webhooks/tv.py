@@ -100,7 +100,7 @@ class TVWebhookMixin:
                 mapping_data,
                 tvdb_episode["series_id"],
                 tvdb_episode["season_number"],
-            ):
+            ) or self._tracks_anime_series(tvdb_episode["series_id"], user):
                 logger.info(
                     "Detected anime episode via TVDB ID: %s, Season: %d, Episode: %d",
                     tvdb_episode["series_id"],
@@ -137,7 +137,9 @@ class TVWebhookMixin:
             season_number,
             episode_number,
         )
-        self._handle_tv_episode(media_id, season_number, episode_number, payload, user)
+        self._handle_tmdb_episode(
+            media_id, season_number, episode_number, payload, user
+        )
         return True
 
     def _process_imdb_episode(self, imdb_id, payload, user):
@@ -156,8 +158,53 @@ class TVWebhookMixin:
             season_number,
             episode_number,
         )
-        self._handle_tv_episode(media_id, season_number, episode_number, payload, user)
+        self._handle_tmdb_episode(
+            media_id, season_number, episode_number, payload, user
+        )
         return True
+
+    def _tracks_anime_series(self, tvdb_id, user):
+        """Return whether the user already tracks this TVDB series as anime.
+
+        Covers anime AniBridge doesn't map yet (or a cached mapping older
+        than the show): a show the user added as anime stays anime.
+        """
+        return app.models.AnimeSeries.objects.filter(
+            item__media_id=str(tvdb_id),
+            item__source=Sources.TVDB.value,
+            item__media_type=MediaTypes.ANIME_SERIES.value,
+            user=user,
+        ).exists()
+
+    def _handle_tmdb_episode(
+        self,
+        media_id,
+        season_number,
+        episode_number,
+        payload,
+        user,
+    ):
+        """Handle a TMDB-resolved episode, routing anime to its TVDB season."""
+        if user.anime_enabled:
+            tvdb_target = anime_mappings.get_tvdb_episode_from_tmdb(
+                anime_mappings.fetch_mapping_data(),
+                media_id,
+                season_number,
+                episode_number,
+            )
+            if tvdb_target:
+                logger.info(
+                    "Detected anime via TMDB ID: %s S%02dE%02d. "
+                    "Matching TVDB ID: %s, Season: %d, Episode: %d",
+                    media_id,
+                    season_number,
+                    episode_number,
+                    *tvdb_target,
+                )
+                self._handle_anime_episode(*tvdb_target, payload, user)
+                return
+
+        self._handle_tv_episode(media_id, season_number, episode_number, payload, user)
 
     def _find_tv_media_id(self, external_id, external_source):
         """Find TMDB TV episode metadata from an external ID."""
