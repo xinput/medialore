@@ -39,9 +39,6 @@ jobs:
       - name: Setup Docker buildx
         uses: docker/setup-buildx-action@v4
 
-      - name: Set up QEMU
-        uses: docker/setup-qemu-action@v4
-
       - name: Extract Docker metadata tags
         id: meta
         uses: docker/metadata-action@v6
@@ -72,6 +69,7 @@ jobs:
           cache-from: type=gha
           cache-to: type=gha,mode=max
           provenance: false
-          platforms: linux/amd64,linux/arm64
+          # amd64 only: the app runs on an x86 host. No QEMU emulation needed.
+          platforms: linux/amd64
           build-args: |
             VERSION=${{ steps.get-version.outputs.VERSION }}
