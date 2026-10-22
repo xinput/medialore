@@ -19,3 +19,5 @@ TODO.txt
 .superpowers
 src/node_modules
 .DS_Store
+# Claude Code: personal settings stay local.
+.claude/settings.local.json
