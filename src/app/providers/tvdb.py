@@ -1,4 +1,5 @@
 import logging
+from datetime import datetime
 
 import requests
 from django.conf import settings
@@ -17,6 +18,39 @@ ACCESS_TOKEN_TIMEOUT = 60 * 60 * 24 * 29  # tokens are valid for 1 month
 TMDB_REMOTE_ID_TYPE = 12
 TMDB_REMOTE_ID_SOURCE_NAME = "TheMovieDB.com"
 DEFAULT_TRANSLATION_LANG = "eng"
+# TVDB country codes (ISO 3166-1 alpha-3) mapped to the timezone of the
+# country's main broadcast region, used to place a series' local airsTime.
+COUNTRY_TIMEZONES = {
+    "arg": "America/Argentina/Buenos_Aires",
+    "aus": "Australia/Sydney",
+    "aut": "Europe/Vienna",
+    "bel": "Europe/Brussels",
+    "bra": "America/Sao_Paulo",
+    "can": "America/Toronto",
+    "che": "Europe/Zurich",
+    "chn": "Asia/Shanghai",
+    "deu": "Europe/Berlin",
+    "dnk": "Europe/Copenhagen",
+    "esp": "Europe/Madrid",
+    "fin": "Europe/Helsinki",
+    "fra": "Europe/Paris",
+    "gbr": "Europe/London",
+    "ind": "Asia/Kolkata",
+    "irl": "Europe/Dublin",
+    "ita": "Europe/Rome",
+    "jpn": "Asia/Tokyo",
+    "kor": "Asia/Seoul",
+    "mex": "America/Mexico_City",
+    "nld": "Europe/Amsterdam",
+    "nor": "Europe/Oslo",
+    "nzl": "Pacific/Auckland",
+    "pol": "Europe/Warsaw",
+    "swe": "Europe/Stockholm",
+    "tur": "Europe/Istanbul",
+    "twn": "Asia/Taipei",
+    "usa": "America/New_York",
+    "zaf": "Africa/Johannesburg",
+}
 # TVDB's translation endpoints take 3-letter ISO 639-2 codes, but TMDB_LANG
 # is configured as a 2-letter ISO 639-1 code (TMDB's own convention) - e.g.
 # TMDB_LANG="de" sent as-is 404s against TVDB (no such 2-letter language
@@ -228,13 +262,8 @@ def episode_by_id(episode_id):
     return data
 
 
-def series_tmdb_id(series_id):
-    """Return the TMDB series ID from a TVDB series extended record."""
-    cache_key = f"tvdb_series_tmdb_id_{series_id}"
-    cached_tmdb_id = cache.get(cache_key)
-    if cached_tmdb_id is not None:
-        return cached_tmdb_id
-
+def _series_extended(series_id):
+    """Return the TVDB series extended record, or None when unavailable."""
     access_token = get_access_token()
     if not access_token:
         return None
@@ -262,7 +291,21 @@ def series_tmdb_id(series_id):
         else:
             return None
 
-    remote_ids = response.get("data", {}).get("remoteIds") or []
+    return response.get("data", {})
+
+
+def series_tmdb_id(series_id):
+    """Return the TMDB series ID from a TVDB series extended record."""
+    cache_key = f"tvdb_series_tmdb_id_{series_id}"
+    cached_tmdb_id = cache.get(cache_key)
+    if cached_tmdb_id is not None:
+        return cached_tmdb_id
+
+    series_data = _series_extended(series_id)
+    if series_data is None:
+        return None
+
+    remote_ids = series_data.get("remoteIds") or []
     tmdb_id = next(
         (
             remote_id.get("id")
@@ -281,6 +324,47 @@ def series_tmdb_id(series_id):
 
     cache.set(cache_key, tmdb_id)
     return tmdb_id
+
+
+def series_air_time(series_id):
+    """Return the series' local air time and its timezone, or None.
+
+    TVDB stores air times on the series as a local "HH:MM" string. The timezone
+    is not given, so it is derived from the original country, the same way
+    Sonarr does it.
+    """
+    cache_key = f"tvdb_series_air_time_{series_id}"
+    cached = cache.get(cache_key)
+    if cached is not None:
+        return cached or None
+
+    series_data = _series_extended(series_id)
+    if series_data is None:
+        return None
+
+    air_time = None
+    airs_time = series_data.get("airsTime")
+    country = (
+        series_data.get("originalCountry")
+        or (series_data.get("originalNetwork") or {}).get("country")
+        or ""
+    ).lower()
+    timezone_name = COUNTRY_TIMEZONES.get(country)
+    if airs_time and timezone_name:
+        try:
+            parsed = datetime.strptime(airs_time, "%H:%M").time()  # noqa: DTZ007
+        except ValueError:
+            logger.debug(
+                "TVDB series %s has an unparseable airsTime: %s",
+                series_id,
+                airs_time,
+            )
+        else:
+            air_time = {"time": parsed, "timezone": timezone_name}
+
+    # Cache misses as {} so shows without an air time are not refetched.
+    cache.set(cache_key, air_time or {})
+    return air_time
 
 
 def get_search_result_title(result, lang):

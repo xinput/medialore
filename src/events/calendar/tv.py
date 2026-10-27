@@ -10,7 +10,7 @@ from django.utils import timezone
 from simple_history.utils import bulk_create_with_history
 
 from app.models import TV, Item, MediaTypes, Season, Status
-from app.providers import services, tmdb
+from app.providers import services, tmdb, tvdb
 from events.models import Event
 
 from .helpers import date_parser
@@ -254,12 +254,19 @@ def reopen_completed_tv_with_new_seasons(tv_item, season_items, events_bulk):
 def process_season_episodes(item, metadata, events_bulk):
     """Process episodes for a season and add them to events_bulk."""
     tvmaze_map = {}
+    tvdb_air_time = None
     if metadata.get("tvdb_id"):
         logger.info(
             "%s - TVDB ID found, fetching TVMaze episode data",
             item,
         )
         tvmaze_map = get_tvmaze_episode_map(metadata["tvdb_id"])
+        season_number = metadata["season_number"]
+        if any(
+            f"{season_number}_{episode['episode_number']}" not in tvmaze_map
+            for episode in metadata.get("episodes") or []
+        ):
+            tvdb_air_time = tvdb.series_air_time(metadata["tvdb_id"])
     else:
         logger.warning(
             "%s - No TVDB ID found, skipping TVMaze episode data",
@@ -279,6 +286,7 @@ def process_season_episodes(item, metadata, events_bulk):
             season_number,
             episode_number,
             tvmaze_map,
+            tvdb_air_time,
         )
 
         events_bulk.append(
@@ -290,8 +298,18 @@ def process_season_episodes(item, metadata, events_bulk):
         )
 
 
-def get_episode_datetime(episode, season_number, episode_number, tvmaze_map):
-    """Determine the most accurate air datetime for an episode."""
+def get_episode_datetime(
+    episode,
+    season_number,
+    episode_number,
+    tvmaze_map,
+    tvdb_air_time=None,
+):
+    """Determine the most accurate air datetime for an episode.
+
+    Order: TVMaze airstamp with a known air time, then the TMDB air date at
+    the TVDB series air time, then the TMDB air date alone.
+    """
     tvmaze_key = f"{season_number}_{episode_number}"
     tvmaze_airstamp = tvmaze_map.get(tvmaze_key)
 
@@ -300,7 +318,7 @@ def get_episode_datetime(episode, season_number, episode_number, tvmaze_map):
 
     if episode["air_date"]:
         try:
-            return date_parser(episode["air_date"])
+            air_date = date_parser(episode["air_date"])
         except ValueError:
             logger.warning(
                 "Invalid air date for S%sE%s from TMDB: %s",
@@ -308,13 +326,23 @@ def get_episode_datetime(episode, season_number, episode_number, tvmaze_map):
                 episode_number,
                 episode["air_date"],
             )
+        else:
+            # Only a full YYYY-MM-DD date can carry a time of day.
+            if tvdb_air_time and len(episode["air_date"].split("-")) == 3:  # noqa: PLR2004
+                return datetime.combine(
+                    air_date.date(),
+                    tvdb_air_time["time"],
+                    tzinfo=ZoneInfo(tvdb_air_time["timezone"]),
+                )
+            return air_date
 
     return datetime.min.replace(tzinfo=ZoneInfo("UTC"))
 
 
 def get_tvmaze_episode_map(tvdb_id):
     """Fetch and process episode data from TVMaze using TVDB ID with caching."""
-    cache_key = f"tvmaze_map_{tvdb_id}"
+    # v2: entries without a known air time are left out (see below).
+    cache_key = f"tvmaze_map_v2_{tvdb_id}"
     cached_map = cache.get(cache_key)
 
     if cached_map:
@@ -330,7 +358,14 @@ def get_tvmaze_episode_map(tvdb_id):
         for episode in episodes:
             season_num = episode.get("season")
             episode_num = episode.get("number")
-            if season_num is not None and episode_num is not None:
+            # Without an airtime, TVMaze fills airstamp with a 12:00 UTC
+            # placeholder, which can be a day off for evening streaming
+            # releases. Leave those out so a better time source is used.
+            if (
+                season_num is not None
+                and episode_num is not None
+                and episode.get("airtime")
+            ):
                 key = f"{season_num}_{episode_num}"
                 tvmaze_map[key] = episode.get("airstamp")
 

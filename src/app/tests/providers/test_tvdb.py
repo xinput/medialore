@@ -1,4 +1,4 @@
-from datetime import date
+from datetime import date, time
 from unittest.mock import MagicMock, patch
 
 import requests
@@ -132,6 +132,69 @@ class TVDBProviderTests(TestCase):
             "tvdb_series_tmdb_id_459821",
             "283657",
         )
+
+    @patch("app.providers.tvdb.cache")
+    @patch("app.providers.tvdb.get_access_token")
+    @patch("app.providers.tvdb.services.api_request")
+    def test_series_air_time_uses_country_timezone(
+        self,
+        mock_api_request,
+        mock_get_access_token,
+        mock_cache,
+    ):
+        """Test the series airsTime is paired with its country's timezone."""
+        mock_cache.get.return_value = None
+        mock_get_access_token.return_value = "test-token"
+        mock_api_request.return_value = {
+            "data": {"airsTime": "21:00", "originalCountry": "usa"},
+        }
+
+        result = tvdb.series_air_time(426606)
+
+        expected = {"time": time(21, 0), "timezone": "America/New_York"}
+        self.assertEqual(result, expected)
+        mock_api_request.assert_called_once_with(
+            tvdb.PROVIDER,
+            "GET",
+            f"{tvdb.BASE_URL}/series/426606/extended",
+            headers={"Authorization": "Bearer test-token"},
+        )
+        mock_cache.set.assert_called_once_with(
+            "tvdb_series_air_time_426606",
+            expected,
+        )
+
+    @patch("app.providers.tvdb.cache")
+    @patch("app.providers.tvdb.get_access_token")
+    @patch("app.providers.tvdb.services.api_request")
+    def test_series_air_time_returns_none_for_unknown_country(
+        self,
+        mock_api_request,
+        mock_get_access_token,
+        mock_cache,
+    ):
+        """Test a series from an unmapped country gets no air time."""
+        mock_cache.get.return_value = None
+        mock_get_access_token.return_value = "test-token"
+        mock_api_request.return_value = {
+            "data": {"airsTime": "21:00", "originalCountry": "xyz"},
+        }
+
+        self.assertIsNone(tvdb.series_air_time(1))
+        mock_cache.set.assert_called_once_with("tvdb_series_air_time_1", {})
+
+    @patch("app.providers.tvdb.cache")
+    @patch("app.providers.tvdb.services.api_request")
+    def test_series_air_time_cached_miss_returns_none(
+        self,
+        mock_api_request,
+        mock_cache,
+    ):
+        """Test a cached miss returns None without a request."""
+        mock_cache.get.return_value = {}
+
+        self.assertIsNone(tvdb.series_air_time(1))
+        mock_api_request.assert_not_called()
 
     @patch("app.providers.tvdb.cache")
     @patch("app.providers.tvdb.get_access_token")
