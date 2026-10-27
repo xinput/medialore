@@ -26,8 +26,10 @@ class CalendarTVTests(CalendarFixturesMixin, TestCase):
     @patch("events.calendar.tv.tmdb.tv")
     @patch("events.calendar.tv.tmdb.tv_with_seasons")
     @patch("events.calendar.tv.get_tvmaze_episode_map")
+    @patch("events.calendar.tv.tvdb.series_air_time", return_value=None)
     def test_process_tv_season(
         self,
+        _mock_series_air_time,
         mock_get_tvmaze_episode_map,
         mock_tv_with_seasons,
         mock_tv,
@@ -93,8 +95,10 @@ class CalendarTVTests(CalendarFixturesMixin, TestCase):
     @patch("events.calendar.tv.get_tvmaze_episode_map")
     @patch("events.calendar.tv.tmdb.tv_with_seasons")
     @patch("events.calendar.tv.tmdb.tv")
+    @patch("events.calendar.tv.tvdb.series_air_time", return_value=None)
     def test_process_tv_reopens_completed_show_with_new_season_as_planning(
         self,
+        _mock_series_air_time,
         mock_tv,
         mock_tv_with_seasons,
         mock_get_tvmaze_episode_map,
@@ -152,8 +156,10 @@ class CalendarTVTests(CalendarFixturesMixin, TestCase):
     @patch("events.calendar.tv.get_tvmaze_episode_map")
     @patch("events.calendar.tv.tmdb.tv_with_seasons")
     @patch("events.calendar.tv.tmdb.tv")
+    @patch("events.calendar.tv.tvdb.series_air_time", return_value=None)
     def test_process_tv_does_not_reopen_completed_show_for_past_only_season(
         self,
+        _mock_series_air_time,
         mock_tv,
         mock_tv_with_seasons,
         mock_get_tvmaze_episode_map,
@@ -242,7 +248,7 @@ class CalendarTVTests(CalendarFixturesMixin, TestCase):
         self.assertEqual(result["1_1"], "2008-01-20T22:00:00+00:00")
         self.assertEqual(result["1_2"], "2008-01-27T22:00:00+00:00")
 
-        cached_result = cache.get("tvmaze_map_81189")
+        cached_result = cache.get("tvmaze_map_v2_81189")
         self.assertEqual(cached_result, result)
 
         mock_api_request.reset_mock()
@@ -270,6 +276,136 @@ class CalendarTVTests(CalendarFixturesMixin, TestCase):
         )
 
         self.assertEqual(result, date_parser("2025-01-31"))
+
+    @patch("events.calendar.tv.services.api_request")
+    def test_get_tvmaze_episode_map_skips_episodes_without_airtime(
+        self,
+        mock_api_request,
+    ):
+        """TVMaze placeholder airstamps (no airtime) should not be used."""
+        cache.clear()
+        mock_api_request.side_effect = [
+            {"id": 64950},
+            {
+                "_embedded": {
+                    "episodes": [
+                        {
+                            "season": 1,
+                            "number": 5,
+                            "airstamp": "2026-10-27T12:00:00+00:00",
+                            "airtime": "",
+                        },
+                        {
+                            "season": 1,
+                            "number": 6,
+                            "airstamp": "2026-10-27T01:00:00+00:00",
+                            "airtime": "21:00",
+                        },
+                    ],
+                },
+            },
+        ]
+
+        result = get_tvmaze_episode_map("426606")
+
+        self.assertEqual(result, {"1_6": "2026-10-27T01:00:00+00:00"})
+
+    def test_get_episode_datetime_uses_tvdb_air_time(self):
+        """TVDB series air time should place a date-only TMDB episode."""
+        result = get_episode_datetime(
+            {"air_date": "2026-10-27"},
+            season_number=1,
+            episode_number=5,
+            tvmaze_map={},
+            tvdb_air_time={
+                "time": dt.time(21, 0),
+                "timezone": "America/New_York",
+            },
+        )
+
+        self.assertEqual(
+            result,
+            dt.datetime(2026, 10, 28, 1, 0, tzinfo=ZoneInfo("UTC")),
+        )
+
+    def test_get_episode_datetime_prefers_tvmaze_over_tvdb(self):
+        """A TVMaze airstamp with a known time should win over TVDB."""
+        result = get_episode_datetime(
+            {"air_date": "2026-10-27"},
+            season_number=1,
+            episode_number=5,
+            tvmaze_map={"1_5": "2026-10-27T20:00:00+00:00"},
+            tvdb_air_time={
+                "time": dt.time(21, 0),
+                "timezone": "America/New_York",
+            },
+        )
+
+        self.assertEqual(result, dt.datetime.fromisoformat("2026-10-27T20:00:00+00:00"))
+
+    def test_get_episode_datetime_ignores_tvdb_time_for_partial_date(self):
+        """A year-only air date should stay a date-only placeholder."""
+        result = get_episode_datetime(
+            {"air_date": "2026"},
+            season_number=1,
+            episode_number=1,
+            tvmaze_map={},
+            tvdb_air_time={
+                "time": dt.time(21, 0),
+                "timezone": "America/New_York",
+            },
+        )
+
+        self.assertEqual(result, date_parser("2026"))
+
+    @patch("events.calendar.tv.tvdb.series_air_time")
+    @patch("events.calendar.tv.get_tvmaze_episode_map")
+    def test_process_season_episodes_skips_tvdb_when_tvmaze_has_all(
+        self,
+        mock_get_tvmaze_episode_map,
+        mock_series_air_time,
+    ):
+        """TVDB should only be queried when TVMaze lacks an episode time."""
+        mock_get_tvmaze_episode_map.return_value = {
+            "1_1": "2008-01-20T22:00:00+00:00",
+        }
+        metadata = {
+            "tvdb_id": "81189",
+            "season_number": 1,
+            "episodes": [{"episode_number": 1, "air_date": "2008-01-20"}],
+        }
+
+        process_season_episodes(self.season_item, metadata, [])
+
+        mock_series_air_time.assert_not_called()
+
+    @patch("events.calendar.tv.tvdb.series_air_time")
+    @patch("events.calendar.tv.get_tvmaze_episode_map")
+    def test_process_season_episodes_uses_tvdb_when_tvmaze_lacks_time(
+        self,
+        mock_get_tvmaze_episode_map,
+        mock_series_air_time,
+    ):
+        """Episodes missing from TVMaze should get the TVDB air time."""
+        mock_get_tvmaze_episode_map.return_value = {}
+        mock_series_air_time.return_value = {
+            "time": dt.time(21, 0),
+            "timezone": "America/New_York",
+        }
+        metadata = {
+            "tvdb_id": "426606",
+            "season_number": 1,
+            "episodes": [{"episode_number": 5, "air_date": "2026-10-27"}],
+        }
+        events_bulk = []
+
+        process_season_episodes(self.season_item, metadata, events_bulk)
+
+        mock_series_air_time.assert_called_once_with("426606")
+        self.assertEqual(
+            events_bulk[0].datetime,
+            dt.datetime(2026, 10, 28, 1, 0, tzinfo=ZoneInfo("UTC")),
+        )
 
     def test_get_episode_datetime_returns_placeholder_for_invalid_date(self):
         """Invalid or missing episode dates should produce a placeholder datetime."""
