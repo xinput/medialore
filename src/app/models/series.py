@@ -93,6 +93,18 @@ def _child_item_title_defaults(parent_item, *, copy_title_en):
     return defaults
 
 
+def _has_planning_metadata(season_data):
+    """Return whether an unreleased season is known well enough to plan.
+
+    Providers list announced seasons before they have an air date or poster;
+    such a stub would sit in Planning with nothing to show.
+    """
+    image = season_data.get("image")
+    return bool(
+        season_data.get("first_air_date") and image and image != settings.IMG_NONE,
+    )
+
+
 class SeriesMixin:
     """Behavior shared by TV and AnimeSeries.
 
@@ -412,7 +424,11 @@ class SeriesMixin:
                 season_data.get("first_air_date"),
                 current_date,
             ):
-                if next_unwatched_season is None:
+                # Only plan a season the provider already knows about: an
+                # announced season without air date or poster is a stub.
+                if next_unwatched_season is None and _has_planning_metadata(
+                    season_data,
+                ):
                     item, _ = Item.objects.update_or_create(
                         media_id=self.item.media_id,
                         source=self.item.source,

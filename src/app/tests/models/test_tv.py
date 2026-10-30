@@ -2,6 +2,7 @@ from datetime import UTC, datetime
 from pathlib import Path
 from unittest.mock import patch
 
+from django.conf import settings
 from django.contrib.auth import get_user_model
 from django.test import TestCase
 
@@ -556,3 +557,81 @@ class TVStatusTests(TestCase):
 
         tv.refresh_from_db()
         self.assertEqual(tv.status, Status.COMPLETED.value)
+
+    @patch("app.models.providers.services.get_media_metadata")
+    def test_completing_season_skips_next_season_without_metadata(
+        self,
+        mock_get_metadata,
+    ):
+        """Test an announced next season without air date or poster is not planned."""
+        stubs = {
+            "no air date": {"image": "img2.jpg", "first_air_date": None},
+            "no poster": {
+                "image": settings.IMG_NONE,
+                "first_air_date": datetime(2999, 1, 1, tzinfo=UTC),
+            },
+        }
+        for media_id, (label, stub) in enumerate(stubs.items(), start=600):
+            with self.subTest(label):
+                mock_get_metadata.side_effect = None
+                mock_get_metadata.return_value = {"max_progress": None}
+                tv = TV.objects.create(
+                    item=Item.objects.create(
+                        media_id=str(media_id),
+                        source=Sources.TMDB.value,
+                        media_type=MediaTypes.TV.value,
+                        title="Announced Show",
+                        image="http://example.com/image.jpg",
+                    ),
+                    user=self.user,
+                )
+                season1 = Season.objects.create(
+                    item=Item.objects.create(
+                        media_id=str(media_id),
+                        source=Sources.TMDB.value,
+                        media_type=MediaTypes.SEASON.value,
+                        title="Announced Show",
+                        image="http://example.com/image.jpg",
+                        season_number=1,
+                    ),
+                    user=self.user,
+                    related_tv=tv,
+                    status=Status.IN_PROGRESS.value,
+                )
+
+                def mock_metadata_side_effect(
+                    media_type,
+                    _media_id,
+                    _source,
+                    _season_numbers=None,
+                    stub=stub,
+                ):
+                    if media_type == MediaTypes.SEASON.value:
+                        return {
+                            "episodes": [
+                                {
+                                    "episode_number": 1,
+                                    "air_date": datetime(2020, 1, 1, tzinfo=UTC),
+                                },
+                            ],
+                        }
+                    return {
+                        "related": {
+                            "seasons": [
+                                {
+                                    "season_number": 1,
+                                    "first_air_date": datetime(2020, 1, 1, tzinfo=UTC),
+                                },
+                                {"season_number": 2, **stub},
+                            ],
+                        },
+                    }
+
+                mock_get_metadata.side_effect = mock_metadata_side_effect
+
+                season1.status = Status.COMPLETED.value
+                season1.save()
+
+                self.assertFalse(tv.seasons.filter(item__season_number=2).exists())
+                tv.refresh_from_db()
+                self.assertEqual(tv.status, Status.COMPLETED.value)
