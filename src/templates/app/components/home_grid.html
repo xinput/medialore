@@ -3,8 +3,8 @@
 {% for media in media_list.items %}
   {% with recent_episode=media.last_watched_episode %}
     {% with instance_id=recent_episode.id|default:media.id %}
-      {# rail: Recently watched shows two episode stills per phone screen, Planning three posters #}
-      <article class="{% if home_status == Status.IN_PROGRESS.value %}card relative flex min-w-0 gap-3 p-3{% else %}group relative flex min-w-0 flex-col{% if rail %} shrink-0 snap-start{% if home_status == 'recently_watched' or home_status == 'upcoming_concerts' %} w-[44%] sm:w-64 lg:w-72{% else %} w-[29%] sm:w-36 lg:w-40{% endif %}{% endif %}{% endif %}"
+      {# rail: Recently watched shows two episode stills per phone screen, concerts two and a half, Planning three posters #}
+      <article class="{% if home_status == Status.IN_PROGRESS.value %}card relative flex min-w-0 gap-3 p-3{% else %}group relative flex min-w-0 flex-col{% if rail %} shrink-0 snap-start{% if home_status == 'recently_watched' %} w-[44%] sm:w-64 lg:w-72{% elif home_status == 'upcoming_concerts' %} w-[37%] sm:w-52 lg:w-56{% else %} w-[29%] sm:w-36 lg:w-40{% endif %}{% endif %}{% endif %}"
                x-data="{ trackOpen: false, listsOpen: false, historyOpen: false, menuOpen: false }">
 
         {% if home_status == Status.IN_PROGRESS.value %}
@@ -63,8 +63,14 @@
                      src="{{ recent_episode.item.image }}"
                      loading="lazy"
                      decoding="async">
-              {% elif home_status == "recently_watched" or home_status == "upcoming_concerts" %}
-                {# concert posters are landscape, so they share the Timeline's wide card #}
+              {% elif home_status == "upcoming_concerts" %}
+                {# Eventim posters are square (222 px), so the card is too #}
+                <img alt="{{ media|display_title:request.user }}"
+                     class="aspect-square w-full rounded-xl bg-surface-hover {% if media.item.image != IMG_NONE %}object-cover{% endif %}"
+                     src="{{ media.item.image|image_or_placeholder }}"
+                     loading="lazy"
+                     decoding="async">
+              {% elif home_status == "recently_watched" %}
                 <img alt="{{ media|display_title:request.user }}"
                      class="aspect-video w-full rounded-xl bg-surface-hover {% if media.item.image != IMG_NONE %}object-cover object-[50%_25%]{% endif %}"
                      src="{{ media.item.image|image_or_placeholder }}"

@@ -628,6 +628,9 @@
   .aspect-\[2\/3\] {
     aspect-ratio: 2/3;
   }
+  .aspect-square {
+    aspect-ratio: 1 / 1;
+  }
   .aspect-video {
     aspect-ratio: var(--aspect-video);
   }
@@ -849,6 +852,9 @@
   }
   .w-\[29\%\] {
     width: 29%;
+  }
+  .w-\[37\%\] {
+    width: 37%;
   }
   .w-\[44\%\] {
     width: 44%;
@@ -2749,6 +2755,11 @@
       width: calc(var(--spacing) * 36);
     }
   }
+  .sm\:w-52 {
+    @media (width >= 40rem) {
+      width: calc(var(--spacing) * 52);
+    }
+  }
   .sm\:w-64 {
     @media (width >= 40rem) {
       width: calc(var(--spacing) * 64);
@@ -3040,6 +3051,11 @@
   .lg\:w-40 {
     @media (width >= 64rem) {
       width: calc(var(--spacing) * 40);
+    }
+  }
+  .lg\:w-56 {
+    @media (width >= 64rem) {
+      width: calc(var(--spacing) * 56);
     }
   }
   .lg\:w-72 {
