@@ -16,6 +16,7 @@ from django.views.decorators.http import require_GET, require_http_methods, requ
 from django_celery_beat.models import PeriodicTask
 
 import app
+from app.concerts import export as concert_export
 from app.concerts import geo
 from app.models import Item, MediaTypes
 from app.providers import tmdb
@@ -343,7 +344,9 @@ def preferences(request):
     media_types = [
         mt
         for mt in MediaTypes.values
-        if mt not in no_preference_field_yet and app.helpers.model_exists("app", mt)
+        if mt not in no_preference_field_yet
+        and app.helpers.model_exists("app", mt)
+        and not (mt == MediaTypes.CONCERT.value and settings.CONCERTS_RETIRED)
     ]
     watch_provider_regions = tmdb.watch_provider_regions()
 
@@ -360,6 +363,7 @@ def preferences(request):
                 "title_language_choices": TitleLanguageChoices.choices,
                 "instance_title_language_name": get_instance_title_language_name(),
                 "watch_provider_choices": watch_provider_regions,
+                "concerts_retired": settings.CONCERTS_RETIRED,
                 "home_section_choices_json": json.dumps(
                     [
                         {"key": key, "label": label}
@@ -409,7 +413,8 @@ def preferences(request):
     else:
         request.user.watch_provider_region = "UNSET"
 
-    _update_concert_area(request)
+    if not settings.CONCERTS_RETIRED:
+        _update_concert_area(request)
     order = request.POST.getlist("home_section_order")
     if order:
         request.user.home_section_order = [
@@ -441,13 +446,24 @@ def integrations(request):
 def import_data(request):
     """Render the import data settings page."""
     import_tasks = request.user.get_import_tasks()
-    return render(request, "users/import_data.html", {"import_tasks": import_tasks})
+    return render(
+        request,
+        "users/import_data.html",
+        {
+            "import_tasks": import_tasks,
+            "concerts_retired": settings.CONCERTS_RETIRED,
+        },
+    )
 
 
 @require_GET
 def export_data(request):
     """Render the export data settings page."""
-    return render(request, "users/export_data.html")
+    return render(
+        request,
+        "users/export_data.html",
+        {"concert_summary": concert_export.export_summary(request.user)},
+    )
 
 
 @require_GET

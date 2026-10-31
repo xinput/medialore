@@ -1,5 +1,6 @@
 """Home page: Now Playing, In Progress, Planning and Timeline; the Timeline page."""
 
+from django.conf import settings
 from django.db.models import prefetch_related_objects
 from django.http import Http404, HttpResponse
 from django.shortcuts import render
@@ -63,9 +64,14 @@ def home_section_order(user):
     Saved keys come first; sections the user never placed (new ones, or
     sections added after the order was saved) follow in the default order.
     """
-    saved = [key for key in user.home_section_order or [] if key in HOME_SECTION_ORDER]
+    keys = [
+        key
+        for key in HOME_SECTION_ORDER
+        if not (key == UPCOMING_CONCERTS_KEY and settings.CONCERTS_RETIRED)
+    ]
+    saved = [key for key in user.home_section_order or [] if key in keys]
     saved = list(dict.fromkeys(saved))
-    return saved + [key for key in HOME_SECTION_ORDER if key not in saved]
+    return saved + [key for key in keys if key not in saved]
 
 
 def home_section_choices(user):
@@ -216,7 +222,12 @@ def home(request):
 
     playing = _current_now_playing(request.user)
 
-    concerts = concert_display.upcoming_concerts(request.user, items_limit)
+    retired = settings.CONCERTS_RETIRED
+    concerts = (
+        {"total": 0}
+        if retired
+        else concert_display.upcoming_concerts(request.user, items_limit)
+    )
     if concerts["total"]:
         home_sections.append(
             {
@@ -244,11 +255,17 @@ def home(request):
         "sort_choices": HomeSortChoices.choices,
         "items_limit": items_limit,
         "now_playing": playing,
-        "concerts_to_confirm": concert_display.concerts_to_confirm(request.user),
+        "concerts_to_confirm": (
+            [] if retired else concert_display.concerts_to_confirm(request.user)
+        ),
         # Concerts live outside the Planning section but still count as planned
-        "planned_concerts": Concert.objects.filter(
-            user=request.user, status=Status.PLANNING.value
-        ).count(),
+        "planned_concerts": (
+            0
+            if retired
+            else Concert.objects.filter(
+                user=request.user, status=Status.PLANNING.value
+            ).count()
+        ),
     }
     return render(request, "app/home.html", context)
 

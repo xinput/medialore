@@ -3,7 +3,7 @@
 import datetime as dt
 
 from django.contrib.auth import get_user_model
-from django.test import TestCase
+from django.test import TestCase, override_settings
 from django.urls import reverse
 from django.utils import timezone
 
@@ -16,6 +16,7 @@ def day(offset):
     return timezone.localdate() + dt.timedelta(days=offset)
 
 
+@override_settings(CONCERTS_RETIRED=False)
 class HomeConcerts(TestCase):
     """Upcoming concerts rail."""
 

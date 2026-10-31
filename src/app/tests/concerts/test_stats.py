@@ -3,7 +3,7 @@
 import datetime as dt
 
 from django.contrib.auth import get_user_model
-from django.test import TestCase
+from django.test import TestCase, override_settings
 from django.urls import reverse
 from django.utils import timezone
 
@@ -133,6 +133,7 @@ class ConcertStats(TestCase):
         self.assertEqual(concert_stats(self.user, None, None)["count"], 1)
 
 
+@override_settings(CONCERTS_RETIRED=False)
 class StatisticsPage(TestCase):
     """Concerts section on the statistics page."""
 

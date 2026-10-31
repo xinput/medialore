@@ -1,5 +1,6 @@
 """Per-user media list pages and search."""
 
+from django.conf import settings
 from django.contrib.auth.decorators import login_not_required
 from django.core.paginator import Paginator
 from django.http import Http404, HttpResponse
@@ -196,6 +197,8 @@ def media_search(request):
         request.user.last_search_type,
         request.user,
     )
+    if media_type == MediaTypes.CONCERT.value and settings.CONCERTS_RETIRED:
+        media_type = app_tags.normalize_anime_search_type(media_type, request.user)
     media_type = request.user.update_preference("last_search_type", media_type)
     query = request.GET.get("q", "").strip()
     page = int(request.GET.get("page", 1))

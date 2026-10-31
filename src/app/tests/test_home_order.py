@@ -4,7 +4,7 @@ import datetime as dt
 from unittest.mock import patch
 
 from django.contrib.auth import get_user_model
-from django.test import TestCase
+from django.test import TestCase, override_settings
 from django.urls import reverse
 from django.utils import timezone
 
@@ -16,6 +16,7 @@ PLANNING = Status.PLANNING.value
 IN_PROGRESS = Status.IN_PROGRESS.value
 
 
+@override_settings(CONCERTS_RETIRED=False)
 class HomeSectionOrder(TestCase):
     """Saving and applying the order."""
 

@@ -4,7 +4,6 @@ import datetime as dt
 from unittest.mock import patch
 
 import requests
-from django.conf import settings
 from django.contrib.auth import get_user_model
 from django.test import TestCase, override_settings
 from django.utils import timezone
@@ -309,8 +308,3 @@ class NightlyTask(TestCase):
         ) as sync_event:
             self.assertEqual(tasks.sync_concert_setlists(), 1)
         self.assertEqual(sync_event.call_count, 2)
-
-    def test_beat_schedule_entry(self):
-        """The task runs nightly."""
-        entry = settings.CELERY_BEAT_SCHEDULE["sync_concert_setlists"]
-        self.assertEqual(entry["task"], "Sync concert setlists")

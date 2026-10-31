@@ -135,6 +135,7 @@ class SetlistfmImport(TestCase):
         self.assertIn("setlist.fm user example-user not found", warnings)
 
 
+@override_settings(CONCERTS_RETIRED=False)
 class SetlistfmImportView(TestCase):
     """Import form, view and task."""
 
