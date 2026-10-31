@@ -18,6 +18,7 @@ from django.views.decorators.http import require_GET, require_POST
 
 import users
 from app import helpers as app_helpers
+from app.concerts import export as concert_export
 from integrations import exports, tasks
 from integrations.imports import anilist, helpers, simkl, trakt
 from integrations.webhooks import emby, jellyfin, plex, seerr
@@ -474,6 +475,27 @@ def export_csv(request):
     )
     logger.info("User %s started CSV export", request.user.username)
     return response
+
+
+@require_GET
+def export_concerts(request):
+    """Download the user's concerts as a zip for the Tunelore import."""
+    data, summary = concert_export.build_export(request.user)
+    today = timezone.localdate().isoformat()
+    logger.info(
+        "User %s exported %d concerts",
+        request.user.username,
+        summary["concerts"],
+    )
+    return HttpResponse(
+        data,
+        content_type="application/zip",
+        headers={
+            "Content-Disposition": (
+                f'attachment; filename="medialore-concerts-{today}.zip"'
+            ),
+        },
+    )
 
 
 def _process_webhook(processor, data, user, source):

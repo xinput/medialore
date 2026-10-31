@@ -16,6 +16,7 @@ from django.views.decorators.http import require_GET, require_http_methods, requ
 from django_celery_beat.models import PeriodicTask
 
 import app
+from app.concerts import export as concert_export
 from app.concerts import geo
 from app.models import Item, MediaTypes
 from app.providers import tmdb
@@ -447,7 +448,11 @@ def import_data(request):
 @require_GET
 def export_data(request):
     """Render the export data settings page."""
-    return render(request, "users/export_data.html")
+    return render(
+        request,
+        "users/export_data.html",
+        {"concert_summary": concert_export.export_summary(request.user)},
+    )
 
 
 @require_GET
