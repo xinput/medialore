@@ -409,6 +409,10 @@ IGDB_SECRET = config(
 )
 IGDB_NSFW = config("IGDB_NSFW", default=False, cast=bool)
 
+# Concert tracking moved to Tunelore: concerts are hidden and their tasks off.
+# The data stays until the import into Tunelore is verified.
+CONCERTS_RETIRED = True
+
 # setlist.fm API key for past concerts and setlists (non-commercial use)
 # Apply at https://www.setlist.fm/settings/api
 SETLISTFM_API = config("SETLISTFM_API", default=secret("SETLISTFM_API_FILE", ""))
@@ -617,18 +621,6 @@ CELERY_BEAT_SCHEDULE = {
     "send_daily_digest": {
         "task": "Send daily digest",
         "schedule": crontab(hour=DAILY_DIGEST_HOUR, minute=0),
-    },
-    "refresh_eventim_concerts": {
-        "task": "Refresh Eventim concerts",
-        "schedule": crontab(day_of_week=1, hour=5, minute=0),
-    },
-    "sync_concert_setlists": {
-        "task": "Sync concert setlists",
-        "schedule": crontab(hour=4, minute=0),
-    },
-    "find_concert_posters": {
-        "task": "Find concert posters",
-        "schedule": crontab(hour=4, minute=30),
     },
     "cleanup_user_messages": {
         "task": "Cleanup user messages",

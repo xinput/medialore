@@ -5,7 +5,7 @@ from unittest.mock import patch
 
 from django.contrib.auth import get_user_model
 from django.contrib.messages import get_messages
-from django.test import TestCase
+from django.test import TestCase, override_settings
 from django.urls import reverse
 from django.utils import timezone
 
@@ -204,6 +204,7 @@ class ConcertActions(TestCase):
         self.assertNotContains(response, "Not part of this event")
 
 
+@override_settings(CONCERTS_RETIRED=False)
 class Attendance(TestCase):
     """Did you go prompt."""
 

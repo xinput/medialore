@@ -5,7 +5,6 @@ import datetime as dt
 from unittest.mock import patch
 
 import requests
-from django.conf import settings
 from django.contrib.auth import get_user_model
 from django.test import TestCase
 from django.urls import reverse
@@ -181,8 +180,3 @@ class WeeklyTask(TestCase):
         ) as refresh_event:
             self.assertEqual(tasks.refresh_eventim_concerts(), 1)
         self.assertEqual(refresh_event.call_count, 2)
-
-    def test_beat_entry(self):
-        """The task runs weekly."""
-        entry = settings.CELERY_BEAT_SCHEDULE["refresh_eventim_concerts"]
-        self.assertEqual(entry["task"], "Refresh Eventim concerts")

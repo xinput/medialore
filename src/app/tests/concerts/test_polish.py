@@ -5,7 +5,7 @@ from unittest.mock import patch
 
 from django.contrib.auth import get_user_model
 from django.core.cache import cache
-from django.test import TestCase
+from django.test import TestCase, override_settings
 from django.urls import reverse
 from django.utils import timezone
 
@@ -66,6 +66,7 @@ class EventimProductCache(TestCase):
         self.assertIsNotNone(eventim.product("22147185"))
 
 
+@override_settings(CONCERTS_RETIRED=False)
 class ConcertPagesPolish(TestCase):
     """Fixes 2-5: date format, progress, home header, rail subtitles."""
 
@@ -184,6 +185,7 @@ class FestivalLineup(TestCase):
         self.assertEqual([a["name"] for a in artists], ["Rock am Ring"])
 
 
+@override_settings(CONCERTS_RETIRED=False)
 class AttendanceCardFormat(TestCase):
     """The "Did you go?" card uses the user's date format too."""
 

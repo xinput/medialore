@@ -234,6 +234,7 @@
           </form>
         </div>
 
+        {% if not concerts_retired %}
         {# setlist.fm #}
         <div class="bg-surface-input p-4 rounded-lg">
           <div class="flex items-center mb-3">{% source_display "setlistfm" %}</div>
@@ -255,6 +256,7 @@
             </button>
           </form>
         </div>
+        {% endif %}
 
         {# Yamtrack #}
         <div class="bg-surface-input p-4 rounded-lg">

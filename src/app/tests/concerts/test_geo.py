@@ -4,7 +4,7 @@ from unittest.mock import MagicMock, patch
 
 from django.contrib.auth import get_user_model
 from django.core.cache import cache
-from django.test import TestCase
+from django.test import TestCase, override_settings
 from django.urls import reverse
 
 from app.concerts import geo
@@ -56,6 +56,7 @@ class Geo(TestCase):
             self.assertIsNone(geo.geocode("Nowhere"))
 
 
+@override_settings(CONCERTS_RETIRED=False)
 class AreaPreferenceAndSearch(TestCase):
     """Home city in preferences and the default filter on search."""
 

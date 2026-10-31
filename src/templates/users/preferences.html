@@ -341,6 +341,7 @@
         </div>
       </div>
 
+      {% if not concerts_retired %}
       {# Concert search area #}
       <div class="mb-5" id="concert-area">
         <div class="flex flex-col @lg:flex-row @lg:items-center @lg:justify-between gap-3 p-3 bg-surface-input rounded-md">
@@ -376,6 +377,7 @@
       </div>
 
       <div class="border-t border-border my-5"></div>
+      {% endif %}
 
       {# Media Types Settings #}
       <div class="mb-5">
