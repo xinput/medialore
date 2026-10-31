@@ -2,6 +2,7 @@
 
 import logging
 
+from django.conf import settings
 from django.contrib import messages
 from django.db import IntegrityError
 from django.http import HttpResponseBadRequest
@@ -208,7 +209,9 @@ def create_entry(request):
         media_types = [
             mt
             for mt in MediaTypes.values
-            if mt not in no_manual_creation_yet and helpers.model_exists("app", mt)
+            if mt not in no_manual_creation_yet
+            and helpers.model_exists("app", mt)
+            and not (mt == MediaTypes.CONCERT.value and settings.CONCERTS_RETIRED)
         ]
         return render(request, "app/create_entry.html", {"media_types": media_types})
 

@@ -5,7 +5,7 @@ from unittest.mock import patch
 
 from django.contrib.auth import get_user_model
 from django.core.cache import cache
-from django.test import TestCase
+from django.test import TestCase, override_settings
 from django.urls import reverse
 
 from app.concerts import search as concert_search
@@ -103,6 +103,7 @@ class ConcertSearchTests(TestCase):
         )
 
 
+@override_settings(CONCERTS_RETIRED=False)
 class ConcertSearchView(TestCase):
     """Search page with media_type=concert."""
 

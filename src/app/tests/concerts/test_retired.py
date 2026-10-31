@@ -90,6 +90,27 @@ class RetiredConcerts(TestCase):
         }
         self.assertFalse(concert_tasks & set(settings.CELERY_BEAT_SCHEDULE))
 
+    def test_search_does_not_preset_concerts(self):
+        """A last search for concerts falls back to a searchable type."""
+        self.user.last_search_type = "concert"
+        self.user.save()
+        response = self.client.get(reverse("search"))
+        self.assertNotEqual(response.context["media_type"], "concert")
+        self.assertNotContains(response, "value: 'concert'")
+
+    def test_search_with_concert_type_does_not_search_concerts(self):
+        """An explicit concert search runs as another type, not on Eventim."""
+        with patch("app.views.media_lists._concert_search") as concert_search:
+            self.client.get(reverse("search"), {"media_type": "concert", "q": ""})
+            response = self.client.get(reverse("search"), {"media_type": "concert"})
+        concert_search.assert_not_called()
+        self.assertNotEqual(response.context["media_type"], "concert")
+
+    def test_manual_add_has_no_concert(self):
+        """Manual add does not offer concerts."""
+        response = self.client.get(reverse("create_entry"))
+        self.assertNotIn("concert", response.context["media_types"])
+
     def test_detail_page_still_reachable(self):
         """Concert detail pages still open by direct link."""
         item = self.past.item
