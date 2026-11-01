@@ -409,28 +409,6 @@ IGDB_SECRET = config(
 )
 IGDB_NSFW = config("IGDB_NSFW", default=False, cast=bool)
 
-# Concert tracking moved to Tunelore: concerts are hidden and their tasks off.
-# The data stays until the import into Tunelore is verified.
-CONCERTS_RETIRED = True
-
-# setlist.fm API key for past concerts and setlists (non-commercial use)
-# Apply at https://www.setlist.fm/settings/api
-SETLISTFM_API = config("SETLISTFM_API", default=secret("SETLISTFM_API_FILE", ""))
-
-# Stored concert posters, inside the persistent db volume
-CONCERT_POSTER_DIR = config(
-    "CONCERT_POSTER_DIR",
-    default=str(BASE_DIR / "db" / "media" / "concerts"),
-)
-
-# degoog instance used to find posters of imported concerts by image search
-# (https://github.com/degoog-org/degoog). Empty disables the search; the
-# artist picture from Deezer is used instead.
-DEGOOG_URL = config("DEGOOG_URL", default="").rstrip("/")
-
-# Eventim market used for upcoming concerts (public search API, no key)
-EVENTIM_WEB_ID = config("EVENTIM_WEB_ID", default="web__eventim-de")
-
 # BoardGameGeek API Token - Register at https://boardgamegeek.com/using_the_xml_api
 BGG_API_TOKEN = config(
     "BGG_API_TOKEN",

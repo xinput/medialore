@@ -8,6 +8,7 @@ class Migration(migrations.Migration):
 
     dependencies = [
         ('users', '0032_alter_user_token_and_generate_missing_user_tokens'),
+        ('django_celery_beat', '0001_initial'),
     ]
 
     operations = [

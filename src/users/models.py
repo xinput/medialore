@@ -1,6 +1,5 @@
 import secrets
 
-from django.conf import settings
 from django.contrib.auth.models import AbstractUser
 from django.db import models
 from django_celery_beat.models import PeriodicTask
@@ -328,24 +327,6 @@ class User(AbstractUser):
         choices=MediaStatusChoices,
     )
 
-    # Media type preferences: Concerts
-    concert_enabled = models.BooleanField(default=True)
-    concert_layout = models.CharField(
-        max_length=20,
-        default=LayoutChoices.GRID,
-        choices=LayoutChoices,
-    )
-    concert_sort = models.CharField(
-        max_length=20,
-        default=MediaSortChoices.SCORE,
-        choices=MediaSortChoices,
-    )
-    concert_status = models.CharField(
-        max_length=20,
-        default=MediaStatusChoices.ALL,
-        choices=MediaStatusChoices,
-    )
-
     # UI preferences
     clickable_media_cards = models.BooleanField(
         default=False,
@@ -422,12 +403,6 @@ class User(AbstractUser):
         default="UNSET",
         help_text="Region to show watch providers for",
     )
-
-    # Concert search is limited to this area unless the user turns it off
-    concert_home = models.CharField(max_length=200, blank=True, default="")
-    concert_home_lat = models.FloatField(null=True, blank=True)
-    concert_home_lon = models.FloatField(null=True, blank=True)
-    concert_radius_km = models.PositiveIntegerField(default=150)
 
     # Home section keys in the user's order; unknown or missing keys fall
     # back to the default order (see app.views.dashboard.HOME_SECTION_ORDER)
@@ -706,11 +681,6 @@ class User(AbstractUser):
         for media_type in MediaTypes.values:
             if media_type in EPISODE_MEDIA_TYPES:
                 continue
-            if (
-                media_type == MediaTypes.CONCERT.value
-                and settings.CONCERTS_RETIRED
-            ):
-                continue
 
             enabled_field = f"{media_type}_enabled"
             if getattr(self, enabled_field, False):
@@ -751,7 +721,6 @@ class User(AbstractUser):
             "steam": "Import from Steam",
             "imdb": "Import from IMDB",
             "goodreads": "Import from GoodReads",
-            "setlistfm": "Import from setlist.fm",
         }
 
         # Reverse mapping to get source from task name

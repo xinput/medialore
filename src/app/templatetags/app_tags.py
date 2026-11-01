@@ -258,16 +258,9 @@ def get_search_media_types(user):
 
 @register.simple_tag
 def normalize_anime_search_type(media_type, user):
-    """Map the legacy MAL anime type to the TVDB one for search, when available.
-
-    Concerts moved to Tunelore: a concert search falls back to the first
-    searchable type.
-    """
+    """Map the legacy MAL anime type to the TVDB one for search, when available."""
     if media_type == MediaTypes.ANIME.value and user.animeseries_enabled:
         return MediaTypes.ANIME_SERIES.value
-    if media_type == MediaTypes.CONCERT.value and settings.CONCERTS_RETIRED:
-        search_types = get_search_media_types(user)
-        return search_types[0]["value"] if search_types else MediaTypes.TV.value
     return media_type
 
 

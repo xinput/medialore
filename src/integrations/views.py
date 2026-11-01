@@ -18,7 +18,6 @@ from django.views.decorators.http import require_GET, require_POST
 
 import users
 from app import helpers as app_helpers
-from app.concerts import export as concert_export
 from integrations import exports, tasks
 from integrations.imports import anilist, helpers, simkl, trakt
 from integrations.webhooks import emby, jellyfin, plex, seerr
@@ -477,27 +476,6 @@ def export_csv(request):
     return response
 
 
-@require_GET
-def export_concerts(request):
-    """Download the user's concerts as a zip for the Tunelore import."""
-    data, summary = concert_export.build_export(request.user)
-    today = timezone.localdate().isoformat()
-    logger.info(
-        "User %s exported %d concerts",
-        request.user.username,
-        summary["concerts"],
-    )
-    return HttpResponse(
-        data,
-        content_type="application/zip",
-        headers={
-            "Content-Disposition": (
-                f'attachment; filename="medialore-concerts-{today}.zip"'
-            ),
-        },
-    )
-
-
 def _process_webhook(processor, data, user, source):
     """Run a webhook processor; answer 400 for a body it cannot use.
 
@@ -630,39 +608,3 @@ def seerr_webhook(request, token):
         return HttpResponse("Missing payload", status=400)
 
     return _process_webhook(seerr.SeerrWebhookProcessor(), data, user, "Seerr")
-
-
-@require_POST
-def import_setlistfm(request):
-    """View for importing attended concerts from setlist.fm by username."""
-    username = request.POST.get("user", "").strip()
-    if not username:
-        messages.error(request, "setlist.fm username is required.")
-        return redirect("import_data")
-    if not settings.SETLISTFM_API:
-        messages.error(
-            request,
-            "setlist.fm import needs an API key: set SETLISTFM_API on the server.",
-        )
-        return redirect("import_data")
-
-    mode = request.POST["mode"]
-    frequency = request.POST["frequency"]
-
-    if frequency == "once":
-        tasks.import_setlistfm.delay(
-            username=username, user_id=request.user.id, mode=mode
-        )
-        messages.info(
-            request, "The task to import concerts from setlist.fm has been queued."
-        )
-    else:
-        helpers.create_import_schedule(
-            username,
-            request,
-            mode,
-            frequency,
-            request.POST["time"],
-            source="setlist.fm",
-        )
-    return redirect("import_data")

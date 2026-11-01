@@ -13,7 +13,7 @@
         <div class="eyebrow">{% now "l, j F" %}</div>
         <h1 class="page-title">Welcome back, {{ user.username }}</h1>
         <p class="mt-1 text-sm text-muted tabular">
-          {{ in_progress_count }} in progress · {{ planning_count|add:planned_concerts }} planned
+          {{ in_progress_count }} in progress · {{ planning_count }} planned
         </p>
       </div>
       <div class="no-scrollbar -mx-4 overflow-x-auto px-4 sm:mx-0 sm:px-0 lg:shrink-0">
@@ -30,10 +30,6 @@
     {% include "app/components/install_prompt.html" %}
 
     {% include "app/components/now_playing.html" with now_playing=now_playing %}
-
-    {% if concerts_to_confirm %}
-      {% include "app/components/concert_attendance.html" with concerts=concerts_to_confirm %}
-    {% endif %}
 
     {% for section in home_sections %}
       {% include "app/components/home_section.html" with section=section rail=True %}

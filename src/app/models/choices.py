@@ -15,8 +15,6 @@ class Sources(models.TextChoices):
     COMICVINE = "comicvine", "Comic Vine"
     BGG = "bgg", "BoardGameGeek"
     TVDB = "tvdb", "TheTVDB"
-    EVENTIM = "eventim", "Eventim"
-    SETLISTFM = "setlistfm", "setlist.fm"
     MANUAL = "manual", "Manual"
 
 
@@ -36,7 +34,6 @@ class MediaTypes(models.TextChoices):
     BOOK = "book", "Book"
     COMIC = "comic", "Comic"
     BOARDGAME = "boardgame", "Boardgame"
-    CONCERT = "concert", "Concert"
 
 
 # Media types grouped by their level in the series -> season -> episode

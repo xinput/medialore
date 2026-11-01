@@ -6,7 +6,6 @@ from events.models import Event
 from .anime import process_anime_bulk
 from .anime_series import process_anime_series
 from .comic import process_comic
-from .concert import process_concert
 from .other import process_other
 from .selectors import get_items_to_process
 from .tv import process_tv
@@ -42,8 +41,6 @@ def process_items(items_to_process):
             process_tv(item, events_bulk)
         elif item.media_type == MediaTypes.COMIC.value:
             process_comic(item, events_bulk)
-        elif item.media_type == MediaTypes.CONCERT.value:
-            process_concert(item, events_bulk)
         elif item.media_type == MediaTypes.ANIME_SERIES.value:
             process_anime_series(item, events_bulk)
         else:

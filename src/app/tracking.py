@@ -4,7 +4,6 @@ import logging
 
 from django.apps import apps
 
-from app.concerts import snapshot as concert_snapshot
 from app.metadata_sync import upsert_item
 from app.models import (
     ANIME_HIERARCHY_MEDIA_TYPES,
@@ -58,8 +57,6 @@ def new_media_instance(user, *, media_type, media_id, source, season_number=None
         media_type=media_type,
         season_number=season_number,
     )
-    if media_type == MediaTypes.CONCERT.value:
-        concert_snapshot.save_snapshot(item, metadata)
     model = apps.get_model(app_label="app", model_name=media_type)
     return model(item=item, user=user)
 

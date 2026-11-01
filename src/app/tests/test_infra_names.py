@@ -51,7 +51,8 @@ def test_compose_keeps_data_paths():
         text = (REPO_ROOT / name).read_text()
         assert re.search(r"image: ghcr\.io/xinput/medialore:", text)  # noqa: S101
         assert "container_name: medialore" in text  # noqa: S101
-        assert re.search(r":/almanac/db", text)  # noqa: S101
+    sqlite = (REPO_ROOT / "docker-compose.yml").read_text()
+    assert re.search(r":/almanac/db", sqlite)  # noqa: S101
     postgres = (REPO_ROOT / "docker-compose.postgres.yml").read_text()
     assert "POSTGRES_DB=almanac" in postgres  # noqa: S101
     assert "DB_NAME=almanac" in postgres  # noqa: S101

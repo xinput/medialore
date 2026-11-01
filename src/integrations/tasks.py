@@ -4,7 +4,6 @@ from celery import shared_task
 from django.contrib.auth import get_user_model
 
 import events
-from app import tasks as app_tasks
 from app.mixins import disable_fetch_releases
 from app.models import MediaTypes
 from app.templatetags import app_tags
@@ -16,7 +15,6 @@ from integrations.imports import (
     imdb,
     kitsu,
     mal,
-    setlistfm,
     simkl,
     steam,
     trakt,
@@ -155,12 +153,3 @@ def import_imdb(file, user_id, mode):
 def import_goodreads(file, user_id, mode):
     """Celery task for importing media data from GoodReads."""
     return import_media(goodreads.importer, file, user_id, mode)
-
-
-@shared_task(name="Import from setlist.fm")
-def import_setlistfm(username, user_id, mode):
-    """Celery task for importing attended concerts from setlist.fm."""
-    result = import_media(setlistfm.importer, username, user_id, mode)
-    # setlist.fm has no images: look for posters of the new concerts now
-    app_tasks.find_concert_posters.delay()
-    return result

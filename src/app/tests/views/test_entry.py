@@ -1,6 +1,6 @@
 from django.contrib.auth import get_user_model
 from django.db import transaction
-from django.test import TestCase, override_settings
+from django.test import TestCase
 from django.urls import reverse
 from django.utils import timezone
 
@@ -25,7 +25,6 @@ class CreateEntryViewTests(TestCase):
         self.user = get_user_model().objects.create_user(**self.credentials)
         self.client.login(**self.credentials)
 
-    @override_settings(CONCERTS_RETIRED=False)
     def test_create_entry_get(self):
         """Test the GET method of create_entry view."""
         response = self.client.get(reverse("create_entry"))

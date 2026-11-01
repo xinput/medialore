@@ -2,7 +2,7 @@
 
 # Medialore
 
-Medialore is a self-hosted tracker for everything you watch, read, play and attend: movies, TV shows, anime, manga, games, books, comics, board games and concerts.
+Medialore is a self-hosted tracker for everything you watch, read and play: movies, TV shows, anime, manga, games, books, comics, and board games.
 
 *Your media. Your history. All in one place.*
 
@@ -14,19 +14,18 @@ Medialore is a personal project and the sibling of Tunelore: the same design lan
 
 ## ✨ Features
 
-- 🎬 Track movies, TV shows, anime, manga, games, books, comics, board games and concerts.
+- 🎬 Track movies, TV shows, anime, manga, games, books, comics, and board games.
 - 📺 Track every season and episode of a show; anime series use TVDB seasons and episodes, like TV.
-- 🎤 Track concerts and festivals: find upcoming shows on Eventim, past shows and setlists on setlist.fm, with posters, a "did you go?" prompt after the show and concert statistics.
 - ⭐ Save score, status, progress, rewatches and rereads, start and end dates, and notes. Every change goes into a history.
-- 🏠 A home page with Continue (next episode and a one-tap +1), Recently watched, Planning and Upcoming concerts. You choose the order of the sections.
+- 🏠 A home page with Continue (next episode and a one-tap +1), Recently watched, and Planning. You choose the order of the sections.
 - ▶️ A live Now Playing card while you watch in Plex or Jellyfin.
 - ✏️ Custom entries for media no provider knows.
 - 📂 Personal and shared lists.
 - 📅 A release calendar (grid or list), also as an iCalendar (.ics) feed.
 - 🔔 Release reminders as Web Push notifications or through Apprise (Discord, Telegram, ntfy, Slack, email and more).
-- 📊 Statistics: activity, scores, time spent, media types and concerts.
+- 📊 Statistics: activity, scores, time spent, and media types.
 - 🦀 Automatic tracking from [Jellyfin](https://jellyfin.org/), [Plex](https://plex.tv/) and [Emby](https://emby.media/) webhooks, and requests from Seerr (Overseerr/Jellyseerr) as Planning.
-- 📥 Imports from [Trakt](https://trakt.tv/), [Simkl](https://simkl.com/), [MyAnimeList](https://myanimelist.net/), [AniList](https://anilist.co/), [Kitsu](https://kitsu.app/), setlist.fm and Marquee, with periodic automatic imports. CSV export and import.
+- 📥 Imports from [Trakt](https://trakt.tv/), [Simkl](https://simkl.com/), [MyAnimeList](https://myanimelist.net/), [AniList](https://anilist.co/), [Kitsu](https://kitsu.app/), and Marquee, with periodic automatic imports. CSV export and import.
 - 📱 An installable PWA: bottom tab bar on phones, offline page, update prompt, iOS launch screens. Light, dark and system themes.
 - 👥 Several users with their own tracking. Login with a password, OIDC or 100+ social providers via django-allauth.
 - 🐳 Docker deployment with SQLite or PostgreSQL.
@@ -39,7 +38,7 @@ Copy `docker-compose.yml` from this repo, set the environment values, then start
 docker compose up -d
 ```
 
-The default Compose file uses SQLite, which is enough for most personal installs. For SQLite, PostgreSQL, reverse proxy and concert setup, see [`docs/setup.md`](docs/setup.md) and [`docs/env-variables.md`](docs/env-variables.md).
+The default Compose file uses SQLite, which is enough for most personal installs. For SQLite, PostgreSQL, reverse proxy and other setup, see [`docs/setup.md`](docs/setup.md) and [`docs/env-variables.md`](docs/env-variables.md).
 
 **Upgrading from Almanac 1.x:** the image is now `ghcr.io/xinput/medialore`. Data paths and database names did not change. With the bundled compose file, run `docker compose up -d --remove-orphans` once (details in [`docs/setup.md`](docs/setup.md#upgrading-from-almanac-1x)). On iOS, remove the home-screen app and add it again to get the new icon.
 
@@ -70,19 +69,10 @@ Medialore was forked from Yamtrack `dev` at commit [`32f47fe`](https://github.co
 
 - **Continue** shows in-progress seasons with the next episode's title and a +1 button that logs the next episode, chapter or page without opening the item.
 - **Recently watched** is one rail across all media types, sorted by the real watch date. Each episode is its own card with its still and title; rewatches get a "Rewatching" badge. "See all" opens `/recently-watched`.
-- **Planning** is one rail across media types (games excluded). **Upcoming concerts** lists the shows you plan to attend.
+- **Planning** is one rail across media types (games excluded).
 - Users can reorder the home sections in Preferences.
 - **Now Playing**: Plex and Jellyfin webhooks drive a live "playing / paused" card per user.
 - Home renders from cached metadata only, so it opens fast after the cache expired; missing episode names load after the page.
-
-### 🎤 Concerts (new media type)
-
-- One item per show or festival, with all artists, setlists, venue and poster.
-- One search box queries Eventim (upcoming) and setlist.fm (past) together, limited to your home area by default.
-- Setlists are synced after the show and nightly; festival stages are detected and can be hidden.
-- After the date, Medialore asks whether you went. Concerts appear in the calendar, the daily digest, Home and Statistics.
-- Posters come from Eventim or a web image search (optional [degoog](https://github.com/degoog-org/degoog)), or you upload your own. They are stored on a volume (`CONCERT_POSTER_DIR`).
-- Import attended concerts from your setlist.fm history. A weekly task refreshes Eventim data.
 
 ### 🎌 Anime: TVDB-backed series
 
@@ -105,7 +95,7 @@ Yamtrack tracks anime as flat MyAnimeList entries (one entry per MAL season or c
 - **Seerr webhook** (new): approved requests become Planning items, at `/webhook/seerr/<token>` with the same per-user token as the media-server webhooks.
 - **Plex, Jellyfin, Emby**: TVDB anime episodes, anime movie detection, Now Playing (Plex and Jellyfin), and no repeated completion toast when you rewatch a finished show.
 - **Trakt import**: largely rewritten. It reconciles watch history without duplicates, reuses existing TV and season rows, imports anime into TVDB anime series and detects anime movies.
-- **setlist.fm import** (new) for attended concerts, and **Marquee import** (new, `manage.py marquee_to_csv`).
+- **Marquee import** (new, `manage.py marquee_to_csv`).
 - **Imports in general**: history and `progressed_at` use the real watch date, not the import time; CSV movies no longer land at progress 0.
 - **IGDB**: new and niche games are no longer buried by popularity sorting; empty results are not cached for 24 hours.
 
@@ -126,7 +116,7 @@ Yamtrack tracks anime as flat MyAnimeList entries (one entry per MAL season or c
 
 - Shows and seasons count once ("Shows", "Anime Shows"), and scores are deduplicated across rewatches.
 - Date filters work for media whose dates come from episodes.
-- An activity heatmap with streaks, charts by media type, status and score, top rated, and a concerts section.
+- An activity heatmap with streaks, charts by media type, status and score, and top rated.
 - Charts follow the light and dark themes.
 
 ### 🛠️ Maintenance commands
@@ -144,7 +134,6 @@ Most are one-off repairs for data from earlier bugs or from the flat anime model
 | `repair_movie_progress` | Set `progress=1` on completed movies stuck at 0. |
 | `reconcile_stuck_season_completion` | Complete in-progress seasons whose episodes are all watched. |
 | `sync_repeat_scores` | Reconcile different scores across rewatch rows of the same media. |
-| `repair_concert_posters` | Re-download concert posters missing from the poster directory. |
 | `generate_vapid_keys` | Print a VAPID key pair for Web Push. |
 | `ensure_vapid_keys` | Create and store a VAPID key pair unless one is configured (runs on container start). |
 | `marquee_to_csv` | Convert a Marquee export to CSV. |

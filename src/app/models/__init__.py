@@ -13,9 +13,6 @@ from app.models.choices import (  # noqa: F401
     Status,
     UserMessageLevel,
 )
-from app.models.concerts import (  # noqa: F401
-    ConcertEvent,
-)
 from app.models.items import (  # noqa: F401
     Item,
 )
@@ -24,7 +21,6 @@ from app.models.media import (  # noqa: F401
     BoardGame,
     Book,
     Comic,
-    Concert,
     Game,
     Manga,
     Media,

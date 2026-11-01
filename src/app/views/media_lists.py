@@ -1,6 +1,5 @@
 """Per-user media list pages and search."""
 
-from django.conf import settings
 from django.contrib.auth.decorators import login_not_required
 from django.core.paginator import Paginator
 from django.http import Http404, HttpResponse
@@ -9,8 +8,6 @@ from django.urls import reverse
 from django.views.decorators.http import require_GET
 
 from app import config, helpers
-from app.concerts import geo
-from app.concerts import search as concert_search
 from app.models import (
     BasicMedia,
     MediaTypes,
@@ -197,8 +194,6 @@ def media_search(request):
         request.user.last_search_type,
         request.user,
     )
-    if media_type == MediaTypes.CONCERT.value and settings.CONCERTS_RETIRED:
-        media_type = app_tags.normalize_anime_search_type(media_type, request.user)
     media_type = request.user.update_preference("last_search_type", media_type)
     query = request.GET.get("q", "").strip()
     page = int(request.GET.get("page", 1))
@@ -217,9 +212,6 @@ def media_search(request):
                 "search_types": search_types,
             },
         )
-
-    if media_type == MediaTypes.CONCERT.value:
-        return _concert_search(request, query, layout, search_types)
 
     # only receives source when searching with secondary source
     source = request.GET.get(
@@ -244,51 +236,4 @@ def media_search(request):
         "search_types": search_types,
     }
 
-    return render(request, "app/search.html", context)
-
-
-def _page_param(request, name):
-    try:
-        return max(int(request.GET.get(name, 1)), 1)
-    except ValueError:
-        return 1
-
-
-def _concert_search(request, query, layout, search_types):
-    """Render concert search: upcoming from Eventim, past from setlist.fm."""
-    try:
-        year = int(request.GET["year"]) if request.GET.get("year") else None
-    except ValueError:
-        year = None
-    city = request.GET.get("city", "").strip() or None
-    home_area = geo.user_area(request.user)
-    nearby = home_area is not None and request.GET.get("nearby") != "0"
-    sections = concert_search.concert_search(
-        query,
-        _page_param(request, "page_upcoming"),
-        _page_param(request, "page_past"),
-        year=year,
-        city=city,
-        area=home_area if nearby else None,
-    )
-    for section in sections.values():
-        if section["results"]:
-            section["results"] = concert_search.mark_tracked_across_sources(
-                request.user,
-                helpers.enrich_items_with_user_data(
-                    request, section["results"], "search"
-                ),
-            )
-    context = {
-        "data": {},
-        "sections": sections,
-        "query": query,
-        "media_type": MediaTypes.CONCERT.value,
-        "layout": layout,
-        "search_types": search_types,
-        "year": year or "",
-        "city": city or "",
-        "home_area": home_area,
-        "nearby": nearby,
-    }
     return render(request, "app/search.html", context)

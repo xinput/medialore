@@ -1,14 +1,12 @@
 """Tests for the user's order of the home sections."""
 
-import datetime as dt
 from unittest.mock import patch
 
 from django.contrib.auth import get_user_model
-from django.test import TestCase, override_settings
+from django.test import TestCase
 from django.urls import reverse
-from django.utils import timezone
 
-from app.models import Concert, ConcertEvent, Item, MediaTypes, Sources, Status
+from app.models import Status
 from app.views import dashboard
 from users import views as user_views
 
@@ -16,7 +14,6 @@ PLANNING = Status.PLANNING.value
 IN_PROGRESS = Status.IN_PROGRESS.value
 
 
-@override_settings(CONCERTS_RETIRED=False)
 class HomeSectionOrder(TestCase):
     """Saving and applying the order."""
 
@@ -42,7 +39,6 @@ class HomeSectionOrder(TestCase):
             [
                 PLANNING,
                 IN_PROGRESS,
-                dashboard.UPCOMING_CONCERTS_KEY,
                 dashboard.RECENTLY_WATCHED_KEY,
             ],
         )
@@ -53,7 +49,6 @@ class HomeSectionOrder(TestCase):
             IN_PROGRESS,
             PLANNING,
             dashboard.RECENTLY_WATCHED_KEY,
-            dashboard.UPCOMING_CONCERTS_KEY,
         ]
         with patch.object(user_views.tmdb, "watch_provider_regions", return_value=[]):
             self.client.post(
@@ -63,29 +58,14 @@ class HomeSectionOrder(TestCase):
         self.assertEqual(self.user.home_section_order, order)
 
     def test_home_renders_sections_in_order(self):
-        """Concerts at the bottom, Planning above Recently watched."""
-        item = Item.objects.create(
-            media_id="1",
-            source=Sources.EVENTIM.value,
-            media_type=MediaTypes.CONCERT.value,
-            title="Show",
-            image="",
-        )
-        ConcertEvent.objects.create(
-            item=item,
-            date=timezone.localdate() + dt.timedelta(days=5),
-            venue_name="Hall",
-            city="Essen",
-        )
-        Concert.objects.create(item=item, user=self.user, status=PLANNING)
+        """Home lists its sections in the saved order."""
         self.user.home_section_order = [
             IN_PROGRESS,
             PLANNING,
             dashboard.RECENTLY_WATCHED_KEY,
-            dashboard.UPCOMING_CONCERTS_KEY,
         ]
         self.user.save()
         resp = self.client.get(reverse("home"))
         keys = [section["key"] for section in resp.context["home_sections"]]
         self.assertEqual(keys, self.user.home_section_order)
-        self.assertContains(resp, "0 in progress · 1 planned")
+        self.assertContains(resp, "0 in progress · 0 planned")

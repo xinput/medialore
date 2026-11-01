@@ -3,12 +3,8 @@ import logging
 from celery import states
 from celery.signals import before_task_publish
 from django.db.backends.signals import connection_created
-from django.db.models.signals import post_delete
 from django.dispatch import receiver
 from django_celery_results.models import TaskResult
-
-from app.concerts.posters import delete_poster
-from app.models import ConcertEvent
 
 logger = logging.getLogger(__name__)
 
@@ -42,9 +38,3 @@ def create_task_result_on_publish(sender=None, headers=None, body=None, **kwargs
         task_args=headers.get("argsrepr", ""),
         task_kwargs=headers.get("kwargsrepr", ""),
     )
-
-
-@receiver(post_delete, sender=ConcertEvent)
-def delete_concert_poster(sender, instance, **kwargs):  # noqa: ARG001
-    """Remove the poster file when its concert event is deleted."""
-    delete_poster(instance.poster)
