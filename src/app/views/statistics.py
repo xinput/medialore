@@ -1,6 +1,5 @@
 """Statistics page."""
 
-from django.conf import settings
 from django.shortcuts import render
 from django.utils import timezone
 from django.utils.dateparse import parse_date
@@ -8,7 +7,6 @@ from django.utils.timezone import datetime
 from django.views.decorators.http import require_GET
 
 from app import statistics as stats
-from app.concerts.stats import concert_stats
 from users.models import (
     DateFormatChoices,
 )
@@ -69,11 +67,6 @@ def statistics(request):
         "activity_data": activity_data,
         "media_type_distribution": media_type_distribution,
         "score_distribution": score_distribution,
-        "concert_stats": (
-            None
-            if settings.CONCERTS_RETIRED
-            else concert_stats(request.user, start_date, end_date)
-        ),
         "top_rated": top_rated,
         "status_distribution": status_distribution,
         "status_pie_chart_data": status_pie_chart_data,

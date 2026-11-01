@@ -1,6 +1,6 @@
 from django.contrib.auth import get_user_model
 from django.db import transaction
-from django.test import TestCase, override_settings
+from django.test import TestCase
 from django.urls import reverse
 from django.utils import timezone
 
@@ -25,7 +25,6 @@ class CreateEntryViewTests(TestCase):
         self.user = get_user_model().objects.create_user(**self.credentials)
         self.client.login(**self.credentials)
 
-    @override_settings(CONCERTS_RETIRED=False)
     def test_create_entry_get(self):
         """Test the GET method of create_entry view."""
         response = self.client.get(reverse("create_entry"))
@@ -43,7 +42,9 @@ class CreateEntryViewTests(TestCase):
             MediaTypes.ANIME_EPISODE.value,
         }
         expected_media_types = [
-            mt for mt in MediaTypes.values if mt not in no_manual_creation_yet
+            mt
+            for mt in MediaTypes.values
+            if mt not in no_manual_creation_yet and mt != MediaTypes.CONCERT.value
         ]
         self.assertEqual(response.context["media_types"], expected_media_types)
         for media_type in no_manual_creation_yet:

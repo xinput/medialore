@@ -2,7 +2,6 @@
 
 import logging
 
-from django.conf import settings
 from django.contrib import messages
 from django.db import IntegrityError
 from django.http import HttpResponseBadRequest
@@ -88,9 +87,6 @@ def track_modal(
         title = metadata["title"]
         if media_type in SEASON_MEDIA_TYPES:
             title += f" S{season_number}"
-        if media_type == MediaTypes.CONCERT.value:
-            # Status choices and dates come from the event (see ConcertForm)
-            form_kwargs["concert"] = metadata.get("concert")
 
         # Movie/Anime/Game are the only types with a single user-facing
         # end_date field (TV/Season and their anime equivalents compute
@@ -211,7 +207,7 @@ def create_entry(request):
             for mt in MediaTypes.values
             if mt not in no_manual_creation_yet
             and helpers.model_exists("app", mt)
-            and not (mt == MediaTypes.CONCERT.value and settings.CONCERTS_RETIRED)
+            and mt != MediaTypes.CONCERT.value
         ]
         return render(request, "app/create_entry.html", {"media_types": media_types})
 

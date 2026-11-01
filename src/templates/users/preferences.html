@@ -341,44 +341,6 @@
         </div>
       </div>
 
-      {% if not concerts_retired %}
-      {# Concert search area #}
-      <div class="mb-5" id="concert-area">
-        <div class="flex flex-col @lg:flex-row @lg:items-center @lg:justify-between gap-3 p-3 bg-surface-input rounded-md">
-          <div class="flex-1 min-w-0">
-            <div class="flex items-center text-secondary mb-1">
-              {% include "app/icons/globe.svg" with classes="w-5 h-5 mr-2" %}
-              <span class="text-sm font-medium">Concert search area</span>
-            </div>
-            <p class="text-xs text-muted ml-7">
-              Concert search shows only shows within this distance of your home city. You can turn it off on each search. Leave the city empty to search everywhere.
-            </p>
-          </div>
-          <div class="flex gap-2">
-            <input type="text"
-                   name="concert_home"
-                   value="{{ user.concert_home }}"
-                   placeholder="City, e.g. Essen"
-                   aria-label="Home city"
-                   class="w-full @lg:w-48 p-2 bg-surface-input rounded-md text-primary text-sm border border-border focus:outline-none focus:ring-2 focus:ring-accent">
-            <label class="flex items-center gap-1 text-sm text-muted">
-              <input type="number"
-                     name="concert_radius_km"
-                     value="{{ user.concert_radius_km }}"
-                     min="10"
-                     max="2000"
-                     step="10"
-                     aria-label="Radius in km"
-                     class="w-20 p-2 bg-surface-input rounded-md text-primary text-sm border border-border focus:outline-none focus:ring-2 focus:ring-accent">
-              km
-            </label>
-          </div>
-        </div>
-      </div>
-
-      <div class="border-t border-border my-5"></div>
-      {% endif %}
-
       {# Media Types Settings #}
       <div class="mb-5">
         <div class="flex items-center mb-4">

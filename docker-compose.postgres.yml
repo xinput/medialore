@@ -15,9 +15,6 @@ services:
       - DB_USER=almanac
       - DB_PASSWORD=almanac
       - DB_PORT=5432
-    volumes:
-      # Concert posters (and other stored media); lost on update without it
-      - ./media:/almanac/db/media
     ports:
       - "8000:8000"
 

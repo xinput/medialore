@@ -12,10 +12,6 @@ def get_attr(obj, attr):
 
 
 SOURCES_CONFIG = {
-    "setlistfm": {
-        "name": "setlist.fm",
-        "logo": static("img/setlistfm-logo.svg"),
-    },
     "kitsu": {
         "name": "Kitsu",
         "logo": static("img/kitsu-logo.png"),

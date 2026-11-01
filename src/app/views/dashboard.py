@@ -1,6 +1,5 @@
 """Home page: Now Playing, In Progress, Planning and Timeline; the Timeline page."""
 
-from django.conf import settings
 from django.db.models import prefetch_related_objects
 from django.http import Http404, HttpResponse
 from django.shortcuts import render
@@ -11,11 +10,9 @@ from django.views.decorators.http import require_GET, require_POST
 
 from app import helpers
 from app import timeline as timeline_helpers
-from app.concerts import display as concert_display
 from app.models import (
     SEASON_MEDIA_TYPES,
     BasicMedia,
-    Concert,
     MediaTypes,
     Status,
     UserMessage,
@@ -42,17 +39,15 @@ IN_PROGRESS_MEDIA_TYPES = SEASON_MEDIA_TYPES
 # Games get their own dedicated section/browse page, not a mixed-in slice of
 # the dashboard's cross-media-type lists.
 DASHBOARD_EXCLUDED_MEDIA_TYPES = frozenset({MediaTypes.GAME.value})
-# Concerts get their own "Upcoming concerts" rail instead of the status sections.
+# Leftover rows of the retired concert type must not show up in the status sections.
 HOME_STATUS_EXCLUDED_MEDIA_TYPES = DASHBOARD_EXCLUDED_MEDIA_TYPES | {
     MediaTypes.CONCERT.value
 }
-UPCOMING_CONCERTS_KEY = "upcoming_concerts"
 
 
 # Default order of the home sections; users can change it in Preferences
 HOME_SECTION_ORDER = (
     Status.IN_PROGRESS.value,
-    UPCOMING_CONCERTS_KEY,
     RECENTLY_WATCHED_KEY,
     Status.PLANNING.value,
 )
@@ -64,11 +59,7 @@ def home_section_order(user):
     Saved keys come first; sections the user never placed (new ones, or
     sections added after the order was saved) follow in the default order.
     """
-    keys = [
-        key
-        for key in HOME_SECTION_ORDER
-        if not (key == UPCOMING_CONCERTS_KEY and settings.CONCERTS_RETIRED)
-    ]
+    keys = list(HOME_SECTION_ORDER)
     saved = [key for key in user.home_section_order or [] if key in keys]
     saved = list(dict.fromkeys(saved))
     return saved + [key for key in keys if key not in saved]
@@ -98,14 +89,6 @@ SECTION_DISPLAY = {
         "empty_title": "Your planning shelf is still empty",
         "empty_body": "Add a few titles to planning to see them here.",
         "browse_media_type": MediaTypes.MOVIE.value,
-    },
-    UPCOMING_CONCERTS_KEY: {
-        "label": "Upcoming concerts",
-        "icon": "app/icons/calendar.svg",
-        "count_icon": "app/icons/calendar.svg",
-        "empty_title": "",
-        "empty_body": "",
-        "browse_media_type": MediaTypes.CONCERT.value,
     },
     RECENTLY_WATCHED_KEY: {
         "label": "Timeline",
@@ -222,27 +205,6 @@ def home(request):
 
     playing = _current_now_playing(request.user)
 
-    retired = settings.CONCERTS_RETIRED
-    concerts = (
-        {"total": 0}
-        if retired
-        else concert_display.upcoming_concerts(request.user, items_limit)
-    )
-    if concerts["total"]:
-        home_sections.append(
-            {
-                "key": UPCOMING_CONCERTS_KEY,
-                "id": slugify(UPCOMING_CONCERTS_KEY),
-                "display": SECTION_DISPLAY[UPCOMING_CONCERTS_KEY],
-                "media_list": concerts,
-                "count": concerts["total"],
-                "link_to_full_page": True,
-                "full_page_url": reverse(
-                    "medialist", args=[request.user.username, MediaTypes.CONCERT.value]
-                ),
-            },
-        )
-
     order = home_section_order(request.user)
     home_sections.sort(key=lambda section: order.index(section["key"]))
 
@@ -255,17 +217,6 @@ def home(request):
         "sort_choices": HomeSortChoices.choices,
         "items_limit": items_limit,
         "now_playing": playing,
-        "concerts_to_confirm": (
-            [] if retired else concert_display.concerts_to_confirm(request.user)
-        ),
-        # Concerts live outside the Planning section but still count as planned
-        "planned_concerts": (
-            0
-            if retired
-            else Concert.objects.filter(
-                user=request.user, status=Status.PLANNING.value
-            ).count()
-        ),
     }
     return render(request, "app/home.html", context)
 

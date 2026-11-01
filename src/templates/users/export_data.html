@@ -19,25 +19,4 @@
       </button>
     </form>
   </div>
-  <div class="bg-surface-raised rounded-lg p-6 mt-6">
-    <div class="flex items-center mb-4">
-      {% include "app/icons/export.svg" with classes="w-6 h-6 text-accent mr-3" %}
-      <h2 class="text-xl font-semibold">Export concerts for Tunelore</h2>
-    </div>
-    <p class="text-muted mb-5 text-sm">
-      Concert tracking moves to Tunelore. Download your concerts with setlists and posters, then upload the file in Tunelore under Settings → Concerts.
-    </p>
-    <ul class="text-sm text-muted mb-4 space-y-1">
-      <li>Concerts: {{ concert_summary.concerts }}</li>
-      {% for status, count in concert_summary.entries.items %}<li>{{ status }}: {{ count }}</li>{% endfor %}
-      <li>Posters: {{ concert_summary.posters }}</li>
-      {% if concert_summary.posters_missing %}<li>Posters missing on disk: {{ concert_summary.posters_missing }}</li>{% endif %}
-      {% if concert_summary.skipped %}<li>Skipped (no event data): {{ concert_summary.skipped }}</li>{% endif %}
-    </ul>
-    <form method="get" action="{% url 'export_concerts' %}">
-      <button type="submit" class="btn-primary">
-        Export concerts
-      </button>
-    </form>
-  </div>
 {% endblock settings_content %}

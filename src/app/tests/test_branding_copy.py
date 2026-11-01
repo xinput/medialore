@@ -8,7 +8,6 @@ from django.contrib.auth import get_user_model
 from django.test import TestCase
 from django.urls import reverse
 
-from app.concerts import geo
 from app.providers import openlibrary
 from events import vapid
 
@@ -48,7 +47,6 @@ def test_no_almanac_in_templates():
 def test_no_almanac_in_user_strings():
     """Test outgoing identifiers name Medialore."""
     assert openlibrary.headers["User-Agent"].startswith("Medialore/")  # noqa: S101
-    assert geo.USER_AGENT.startswith("Medialore")  # noqa: S101
     assert "mailto:medialore@localhost" in (SRC / "events" / "vapid.py").read_text()  # noqa: S101
     assert vapid  # noqa: S101
 

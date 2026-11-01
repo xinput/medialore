@@ -127,10 +127,6 @@
         </div>
       {% endif %}
 
-      {% if concert %}
-        {% include "app/components/concert_details.html" %}
-      {% endif %}
-
       {# Description #}
       <div class="mb-6">
         <div x-data="{ isExpanded: false, isClamped: false, checkClamp() { const element = this.$refs.synopsisText; this.isClamped = element.scrollHeight > element.clientHeight; } }"
@@ -290,7 +286,7 @@
                 </div>
               {% endif %}
 
-              {% if media_type != MediaTypes.MOVIE.value and media_type != MediaTypes.CONCERT.value %}
+              {% if media_type != MediaTypes.MOVIE.value %}
                 <div class="flex @max-[210px]:flex-col justify-between text-sm">
                   <span class="text-muted">Progress:</span>
                   <span class="text-secondary">
@@ -351,7 +347,7 @@
                     <div class="space-y-2">
                       <div class="text-xs text-muted">Status: {{ user_media.status|media_status_readable }}</div>
 
-                      {% if media.media_type != MediaTypes.MOVIE.value and media.media_type != MediaTypes.CONCERT.value %}
+                      {% if media.media_type != MediaTypes.MOVIE.value %}
                         <div class="text-xs text-muted">
                           Progress: {{ user_media.formatted_progress }}
                           {% if media.media_type != MediaTypes.GAME.value %}
@@ -467,7 +463,7 @@
 
       {# Media Details #}
       <h2 class="section-title mb-3">Details</h2>
-      {% if not concert and watch_provider_region == "UNSET" or watch_providers is not None %}
+      {% if watch_provider_region == "UNSET" or watch_providers is not None %}
         <div class="card p-4 my-4">
           <h3 class="mb-2 text-[11px] font-semibold uppercase tracking-[0.14em] text-faint">Streaming</h3>
           {% if watch_provider_region == "UNSET" %}

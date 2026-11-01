@@ -17,10 +17,6 @@ This page outlines the environment variables used in the Medialore project.
 | `IGDB_NSFW`     | Default to `False`. Set to `True` to include adult content in game searches.                                                                                                                                                                          |
 | `HARDCOVER_API` | Hardcover API key for books. A default key is provided, but it's recommended to get your own as it has a low rate limit. Custom values must include the `Bearer ` prefix.                                                                              |
 | `COMICVINE_API` | ComicVine API key for comics. A default key is provided, but it's recommended to get your own as it has a low rate limit.                                                                                                                             |
-| `SETLISTFM_API` | setlist.fm API key for past concerts and setlists. Optional; without it concert search shows only upcoming Eventim shows. Apply at https://www.setlist.fm/settings/api.                                                                               |
-| `CONCERT_POSTER_DIR` | Where concert posters are stored. Default `/almanac/db/media/concerts`. Must be on a volume: the SQLite setup mounts `./db:/almanac/db`; with PostgreSQL mount e.g. `./media:/almanac/db/media`, or posters are lost on every update. |
-| `DEGOOG_URL`    | Base URL of a [degoog](https://github.com/degoog-org/degoog) instance (e.g. `https://search.example.com`). Used to find posters of concerts that have none (setlist.fm imports) by image search. Optional; without it the headliner's Deezer picture is used. |
-| `EVENTIM_WEB_ID`| Eventim market for upcoming concerts. Default `web__eventim-de`.                                                                                                                                                                                      |
 
 ## Media Import
 
@@ -101,7 +97,6 @@ Medialore supports reading sensitive configuration values from Docker secrets fi
 | `IGDB_SECRET`             | `IGDB_SECRET_FILE`             |
 | `HARDCOVER_API`           | `HARDCOVER_API_FILE`           |
 | `COMICVINE_API`           | `COMICVINE_API_FILE`           |
-| `SETLISTFM_API`           | `SETLISTFM_API_FILE`           |
 | `TRAKT_API`               | `TRAKT_API_FILE`               |
 | `SIMKL_ID`                | `SIMKL_ID_FILE`                |
 | `SIMKL_SECRET`            | `SIMKL_SECRET_FILE`            |
