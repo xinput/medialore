@@ -109,6 +109,32 @@ def test_home_order_drops_upcoming_concerts(old_state):
     assert user_model.objects.get(username="b").home_section_order == ["tv"]
 
 
+@pytest.mark.django_db(transaction=True)
+def test_setlistfm_schedules_are_deleted(old_state):
+    """Leftover concert schedules go; other schedules stay."""
+    del old_state
+    state = MigrationExecutor(connection).loader.project_state(BEFORE).apps
+    periodic_task = state.get_model("django_celery_beat", "PeriodicTask")
+    interval = state.get_model("django_celery_beat", "IntervalSchedule")
+    schedule = interval.objects.create(every=1, period="days")
+    periodic_task.objects.create(
+        name="setlist.fm import",
+        task="Import from setlist.fm",
+        interval=schedule,
+        enabled=False,
+    )
+    periodic_task.objects.create(
+        name="trakt import",
+        task="Import from Trakt",
+        interval=schedule,
+    )
+
+    new_apps = _latest_apps()
+    periodic_task = new_apps.get_model("django_celery_beat", "PeriodicTask")
+    assert not periodic_task.objects.filter(task="Import from setlist.fm").exists()
+    assert periodic_task.objects.filter(task="Import from Trakt").count() == 1
+
+
 @pytest.mark.django_db
 def test_preferences_save_after_migration(client, django_user_model):
     """Saving preferences works with the concert fields gone."""

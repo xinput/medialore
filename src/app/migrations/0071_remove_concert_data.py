@@ -3,6 +3,13 @@
 from django.db import migrations
 
 CONCERT_SECTIONS = {"upcoming_concerts", "concerts"}
+# Celery tasks removed with concert tracking; schedules may be stored in the DB
+CONCERT_TASKS = [
+    "Import from setlist.fm",
+    "Sync concert setlists",
+    "Refresh Eventim concerts",
+    "Find concert posters",
+]
 
 
 def remove_concert_data(apps, schema_editor):  # noqa: ARG001
@@ -17,6 +24,10 @@ def remove_concert_data(apps, schema_editor):  # noqa: ARG001
     concert_event.objects.filter(item__in=concert_items).delete()
     concert.objects.filter(item__in=concert_items).delete()
     concert_items.delete()
+
+    apps.get_model("django_celery_beat", "PeriodicTask").objects.filter(
+        task__in=CONCERT_TASKS,
+    ).delete()
 
     for row in user.objects.exclude(home_section_order=[]):
         order = row.home_section_order or []
@@ -35,6 +46,7 @@ class Migration(migrations.Migration):
     dependencies = [
         ("app", "0070_setlistfm_headliners"),
         ("users", "0064_disable_setlistfm_imports"),
+        ("django_celery_beat", "0019_alter_periodictasks_options"),
     ]
 
     operations = [
