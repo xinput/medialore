@@ -91,6 +91,22 @@ def test_concert_rows_are_deleted(old_state):
 
 
 @pytest.mark.django_db(transaction=True)
+def test_items_with_concert_source_are_deleted(old_state):
+    """An item of another type but a concert source would break the new constraint."""
+    item_model = old_state.get_model("app", "Item")
+    item_model.objects.create(
+        media_id="3",
+        source="setlistfm",
+        media_type="movie",
+        title="Odd",
+        image="x",
+    )
+
+    new_apps = _latest_apps()
+    assert new_apps.get_model("app", "Item").objects.count() == 0
+
+
+@pytest.mark.django_db(transaction=True)
 def test_home_order_drops_upcoming_concerts(old_state):
     """Stored home orders lose the concert section; a concert search type resets."""
     user_model = old_state.get_model("users", "User")

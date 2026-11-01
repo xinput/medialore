@@ -2,7 +2,7 @@
 
 # Medialore
 
-Medialore is a self-hosted tracker for everything you watch, read, play and attend: movies, TV shows, anime, manga, games, books, comics, and board games.
+Medialore is a self-hosted tracker for everything you watch, read and play: movies, TV shows, anime, manga, games, books, comics, and board games.
 
 *Your media. Your history. All in one place.*
 

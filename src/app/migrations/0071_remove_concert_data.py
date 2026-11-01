@@ -1,6 +1,7 @@
 """Delete concert data: tracking moved to Tunelore."""
 
 from django.db import migrations
+from django.db.models import Q
 
 CONCERT_SECTIONS = {"upcoming_concerts", "concerts"}
 # Celery tasks removed with concert tracking; schedules may be stored in the DB
@@ -19,7 +20,10 @@ def remove_concert_data(apps, schema_editor):  # noqa: ARG001
     concert_event = apps.get_model("app", "ConcertEvent")
     user = apps.get_model("users", "User")
 
-    concert_items = item.objects.filter(media_type="concert")
+    # Also rows of another type with a concert source: 0072 drops those sources
+    concert_items = item.objects.filter(
+        Q(media_type="concert") | Q(source__in=["eventim", "setlistfm"]),
+    )
     # Explicit deletes, so no row is left behind if a cascade is missed
     concert_event.objects.filter(item__in=concert_items).delete()
     concert.objects.filter(item__in=concert_items).delete()
