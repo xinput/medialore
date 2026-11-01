@@ -42,9 +42,7 @@ class CreateEntryViewTests(TestCase):
             MediaTypes.ANIME_EPISODE.value,
         }
         expected_media_types = [
-            mt
-            for mt in MediaTypes.values
-            if mt not in no_manual_creation_yet and mt != MediaTypes.CONCERT.value
+            mt for mt in MediaTypes.values if mt not in no_manual_creation_yet
         ]
         self.assertEqual(response.context["media_types"], expected_media_types)
         for media_type in no_manual_creation_yet:

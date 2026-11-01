@@ -316,7 +316,6 @@ def preferences(request):
         for mt in MediaTypes.values
         if mt not in no_preference_field_yet
         and app.helpers.model_exists("app", mt)
-        and mt != MediaTypes.CONCERT.value
     ]
     watch_provider_regions = tmdb.watch_provider_regions()
 

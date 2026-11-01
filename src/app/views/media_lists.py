@@ -194,8 +194,6 @@ def media_search(request):
         request.user.last_search_type,
         request.user,
     )
-    if media_type == MediaTypes.CONCERT.value:
-        media_type = app_tags.normalize_anime_search_type(media_type, request.user)
     media_type = request.user.update_preference("last_search_type", media_type)
     query = request.GET.get("q", "").strip()
     page = int(request.GET.get("page", 1))

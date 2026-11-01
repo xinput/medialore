@@ -39,10 +39,6 @@ IN_PROGRESS_MEDIA_TYPES = SEASON_MEDIA_TYPES
 # Games get their own dedicated section/browse page, not a mixed-in slice of
 # the dashboard's cross-media-type lists.
 DASHBOARD_EXCLUDED_MEDIA_TYPES = frozenset({MediaTypes.GAME.value})
-# Leftover rows of the retired concert type must not show up in the status sections.
-HOME_STATUS_EXCLUDED_MEDIA_TYPES = DASHBOARD_EXCLUDED_MEDIA_TYPES | {
-    MediaTypes.CONCERT.value
-}
 
 
 # Default order of the home sections; users can change it in Preferences
@@ -151,7 +147,7 @@ def home(request):
                 if status_to_load == Status.IN_PROGRESS.value
                 else None
             ),
-            excluded_media_types=HOME_STATUS_EXCLUDED_MEDIA_TYPES,
+            excluded_media_types=DASHBOARD_EXCLUDED_MEDIA_TYPES,
         )
         context = {
             "media_list": media_list,
@@ -172,7 +168,7 @@ def home(request):
             allowed_media_types=(
                 IN_PROGRESS_MEDIA_TYPES if key == Status.IN_PROGRESS.value else None
             ),
-            excluded_media_types=HOME_STATUS_EXCLUDED_MEDIA_TYPES,
+            excluded_media_types=DASHBOARD_EXCLUDED_MEDIA_TYPES,
         )
         home_sections.append(
             {

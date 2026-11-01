@@ -207,7 +207,6 @@ def create_entry(request):
             for mt in MediaTypes.values
             if mt not in no_manual_creation_yet
             and helpers.model_exists("app", mt)
-            and mt != MediaTypes.CONCERT.value
         ]
         return render(request, "app/create_entry.html", {"media_types": media_types})
 

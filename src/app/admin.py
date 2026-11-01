@@ -68,7 +68,6 @@ class MediaAdmin(admin.ModelAdmin):
 # Auto-register remaining models
 app_models = apps.get_app_config("app").get_models()
 SpecialModels = [
-    "ConcertEvent",  # model goes away with its migration
     "Item",
     "Episode",
     "AnimeEpisode",
