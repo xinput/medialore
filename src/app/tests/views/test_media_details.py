@@ -1,3 +1,4 @@
+import re
 from unittest.mock import patch
 
 from django.conf import settings
@@ -571,3 +572,60 @@ class MediaDetailsViewTests(TestCase):
         self.assertEqual(response.status_code, 200)
         self.assertIn("seasons", response.context["media"]["related"])
         self.assertEqual(len(response.context["media"]["related"]["seasons"]), 1)
+
+
+class TrackButtonTargetTests(TestCase):
+    """The details page's tracker button must target an id used only once."""
+
+    def setUp(self):
+        """Create a user and log in."""
+        self.credentials = {"username": "test", "password": "12345"}
+        self.user = get_user_model().objects.create_user(**self.credentials)
+        self.client.login(**self.credentials)
+
+    @patch("app.providers.services.get_media_metadata")
+    def test_target_unique_when_collection_contains_the_movie(self, mock_get_metadata):
+        """A movie in its own collection renders a card with a track modal too.
+
+        The hero modal is teleported to the end of <body>, so if both used the
+        same id, htmx would swap the form into the card's hidden modal and the
+        hero overlay would stay empty.
+        """
+        mock_get_metadata.return_value = {
+            "media_id": "1915",
+            "title": "Manta, Manta",
+            "media_type": MediaTypes.MOVIE.value,
+            "source": Sources.TMDB.value,
+            "image": "http://example.com/image.jpg",
+            "related": {
+                "collection": [
+                    {
+                        "media_id": "1915",
+                        "title": "Manta, Manta",
+                        "media_type": MediaTypes.MOVIE.value,
+                        "source": Sources.TMDB.value,
+                        "image": "http://example.com/image.jpg",
+                    },
+                ],
+            },
+        }
+
+        response = self.client.get(
+            reverse(
+                "media_details",
+                kwargs={
+                    "source": Sources.TMDB.value,
+                    "media_type": MediaTypes.MOVIE.value,
+                    "media_id": "1915",
+                    "title": "manta-manta",
+                },
+            ),
+        )
+
+        html = response.content.decode()
+        match = re.search(
+            r'hx-target="#([^"]+)"[^>]*\s+@click="trackOpen = true"',
+            html,
+        )
+        self.assertIsNotNone(match)
+        self.assertEqual(html.count(f'id="{match.group(1)}"'), 1)
