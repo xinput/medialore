@@ -30,7 +30,7 @@
         <button type="button" class="mt-4 h-11 w-full {% if user_medias %}btn-primary{% else %}btn-secondary bg-surface-raised{% endif %}"
                 hx-get="{% media_view_url 'track_modal' media %}"
                 hx-vals='{"return_url": "{{ request.get_full_path|urlencode }}", "instance_id": "{{ current_instance.id }}"}'
-                hx-target="#{% component_id 'track' media current_instance.id %}"
+                hx-target="#{% component_id 'track-details' media current_instance.id %}"
                 hx-trigger="click"
                 @click="trackOpen = true">
           <div>
@@ -53,7 +53,9 @@
                  @click.outside="trackOpen = false"
                  @click.stop>
               {# stop click propagation to avoid resetting the modal because this one doesn't have click once #}
-              <div id="{% component_id 'track' media current_instance.id %}"></div>
+              {% comment %}Own id prefix: a related card for this same item (e.g. its collection) renders a track modal with the
+                 plain 'track' id, and that card comes first in the DOM, as this modal is teleported to the end of body.{% endcomment %}
+              <div id="{% component_id 'track-details' media current_instance.id %}"></div>
             </div>
           </div>
         </template>
