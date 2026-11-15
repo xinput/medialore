@@ -18,7 +18,7 @@ from app.models import (
     Season,
 )
 from app.templatetags import app_tags
-from events.models import INACTIVE_TRACKING_STATUSES, Event
+from events.models import INACTIVE_TRACKING_STATUSES, Event, NotificationDelivery
 from events.vapid import get_vapid_keys, get_vapid_subject
 from users.notification_urls import allowed_notification_urls
 
@@ -33,6 +33,11 @@ SEASON_TRACKING_MODELS = {
 }
 
 # Notification section headers for types whose raw value reads badly.
+# How far back send_releases looks for releases not yet delivered. It has
+# to outlast a run delayed behind a long task on the single Celery worker
+# (reload_calendar can take hours), or a release would be skipped forever.
+RELEASE_LOOKBACK = timezone.timedelta(hours=24)
+
 NOTIFICATION_HEADERS = {
     MediaTypes.SEASON.value: "TV Shows",
     MediaTypes.ANIME_SEASON.value: "Anime",
@@ -42,7 +47,7 @@ NOTIFICATION_HEADERS = {
 def send_releases():
     """Send notifications for recently released media."""
     now = timezone.now()
-    thirty_minutes_ago = now - timezone.timedelta(minutes=30)
+    lookback_start = now - RELEASE_LOOKBACK
 
     # Get users who should receive notifications
     users = (
@@ -58,14 +63,11 @@ def send_releases():
         return "No users with release notifications enabled"
 
     # Find events that were released recently and haven't been notified yet
-    base_queryset = (
-        Event.objects.filter(
-            datetime__gte=thirty_minutes_ago,
-            datetime__lte=now,
-            notification_sent=False,
-        )
-        .select_related("item")
-    )
+    base_queryset = Event.objects.filter(
+        datetime__gte=lookback_start,
+        datetime__lte=now,
+        notification_sent=False,
+    ).select_related("item")
 
     events = Event.objects.sort_with_sentinel_last(base_queryset)
 
@@ -76,6 +78,7 @@ def send_releases():
         events=events,
         users=users,
         title="🔔 Medialore: New Releases Available! 🔔",
+        record_deliveries=True,
     )
 
     # Mark events as notified
@@ -141,13 +144,16 @@ def send_daily_digest():
     return f"Daily digest sent for {result['event_count']} releases"
 
 
-def send_notifications(events, users, title):
+def send_notifications(events, users, title, *, record_deliveries=False):
     """Process events and send notifications to appropriate users.
 
     Args:
         events: QuerySet of Event objects
         users: QuerySet of User objects
         title: Notification title
+        record_deliveries: Skip events a user already received, record each
+            successful delivery, and return in event_ids only the events
+            every target user has received.
 
     Returns:
         Dictionary with results information
@@ -173,12 +179,49 @@ def send_notifications(events, users, title):
         target_events=events_by_item_and_content,
     )
 
-    deliver_notifications(user_releases, users, title)
+    if record_deliveries:
+        user_releases = drop_delivered_releases(user_releases)
+
+    delivered_user_ids = deliver_notifications(
+        user_releases,
+        users,
+        title,
+        record_deliveries=record_deliveries,
+    )
+
+    if record_deliveries:
+        # An event stays pending while any target user still lacks it.
+        pending_event_ids = {
+            event.id
+            for user_id, releases in user_releases.items()
+            if user_id not in delivered_user_ids
+            for event in releases
+        }
+        event_ids = [
+            event_id for event_id in event_ids if event_id not in pending_event_ids
+        ]
 
     return {
         "event_count": event_count,
         "event_ids": event_ids,
     }
+
+
+def drop_delivered_releases(user_releases):
+    """Remove the events each user has already received."""
+    event_ids = {event.id for releases in user_releases.values() for event in releases}
+    delivered = set(
+        NotificationDelivery.objects.filter(
+            event_id__in=event_ids,
+            user_id__in=user_releases.keys(),
+        ).values_list("user_id", "event_id"),
+    )
+    remaining = {}
+    for user_id, releases in user_releases.items():
+        pending = [event for event in releases if (user_id, event.id) not in delivered]
+        if pending:
+            remaining[user_id] = pending
+    return remaining
 
 
 def get_user_releases(users, target_events):
@@ -413,16 +456,23 @@ def is_user_tracking_item(user, item, user_tracking_data):
     return media_obj.status not in INACTIVE_TRACKING_STATUSES
 
 
-def deliver_notifications(user_releases, users, title):
+def deliver_notifications(user_releases, users, title, *, record_deliveries=False):
     """Deliver notifications to users using calendar logic.
 
     Args:
         user_releases: Dictionary mapping user IDs to lists of events
         users: QuerySet of User objects
         title: Notification title
+        record_deliveries: Save a NotificationDelivery per event as soon as
+            a user is served, so a run that dies later does not resend.
+
+    Returns:
+        Set of IDs of the users the notification reached. A user counts as
+        reached when any channel succeeded, or when no channel was tried.
     """
     # Create user lookup
     users_by_id = {user.id: user for user in users}
+    delivered_user_ids = set()
 
     for user_id, releases in user_releases.items():
         if not releases:
@@ -439,25 +489,31 @@ def deliver_notifications(user_releases, users, title):
         urls = [
             url.strip() for url in user.notification_urls.splitlines() if url.strip()
         ]
+        # None: not attempted; True/False: the channel's outcome.
+        channel_results = []
         if urls:
-            send_user_notification(user, urls, title, notification_body)
+            channel_results.append(
+                send_user_notification(user, urls, title, notification_body),
+            )
 
-        # Web Push delivery (new channel, additive) — one notification per
-        # release, since a batched digest is too noisy as an iOS push banner.
         if user.push_notifications_enabled:
-            for event in releases:
-                sent = send_push_to_user(
-                    user,
-                    title=format_release_title(event),
-                    body="",
-                    url="/",
-                )
-                if sent:
-                    logger.info(
-                        "Sent push notification to %s device(s) for %s",
-                        sent,
-                        user.username,
-                    )
+            channel_results.append(push_releases_to_user(user, releases))
+
+        attempted = [result for result in channel_results if result is not None]
+        if attempted and not any(attempted):
+            continue
+
+        delivered_user_ids.add(user_id)
+        if record_deliveries:
+            NotificationDelivery.objects.bulk_create(
+                [
+                    NotificationDelivery(event_id=event.id, user_id=user_id)
+                    for event in releases
+                ],
+                ignore_conflicts=True,
+            )
+
+    return delivered_user_ids
 
 
 def format_release_title(event):
@@ -518,6 +574,40 @@ def format_notification(releases):
     return "\n".join(notification_body)
 
 
+def push_releases_to_user(user, releases):
+    """Send one Web Push per release.
+
+    A batched digest is too noisy as an iOS push banner, so each release
+    gets its own push.
+
+    Returns:
+        True if every release was pushed, False if a push failed, None if
+        the user has no registered device.
+    """
+    push_ok = True
+    for event in releases:
+        sent = send_push_to_user(
+            user,
+            title=format_release_title(event),
+            body="",
+            url="/",
+        )
+        if sent:
+            logger.info(
+                "Sent push notification to %s device(s) for %s",
+                sent,
+                user.username,
+            )
+        else:
+            push_ok = False
+
+    if push_ok:
+        return True
+    if user.push_subscriptions.exists():
+        return False
+    return None
+
+
 def send_user_notification(user, urls, title, body):
     """Send a notification to a specific user.
 
@@ -526,10 +616,14 @@ def send_user_notification(user, urls, title, body):
         urls: List of notification URLs
         title: Notification title
         body: Notification body
+
+    Returns:
+        True if Apprise delivered it, False if it failed, None if the user
+        has no allowed URLs.
     """
     urls = allowed_notification_urls(user, urls)
     if not urls:
-        return
+        return None
 
     apobj = apprise.Apprise()
     for url in urls:
@@ -550,6 +644,9 @@ def send_user_notification(user, urls, title, body):
             )
     except Exception:
         logger.exception("Error sending notification to %s", user.username)
+        return False
+    else:
+        return bool(result)
 
 
 def send_push_to_user(user, title, body, url):
