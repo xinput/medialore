@@ -1,3 +1,5 @@
+import base64
+import io
 import logging
 
 from celery import shared_task
@@ -50,6 +52,16 @@ def format_import_message(imported_counts, warning_messages=None):
     if warning_messages:
         return f"{info_message} {ERROR_TITLE} {warning_messages}"
     return info_message
+
+
+def encode_upload(uploaded_file):
+    """Return an uploaded file's bytes as base64 text for a JSON task message."""
+    return base64.b64encode(uploaded_file.read()).decode("ascii")
+
+
+def decode_upload(file_b64):
+    """Rebuild the file-like object the CSV importers read from."""
+    return io.BytesIO(base64.b64decode(file_b64))
 
 
 def import_media(
@@ -126,15 +138,15 @@ def import_kitsu(username, user_id, mode):
 
 
 @shared_task(name="Import from Yamtrack")
-def import_yamtrack(file, user_id, mode):
+def import_yamtrack(file_b64, user_id, mode):
     """Celery task for importing media data from Yamtrack."""
-    return import_media(yamtrack.importer, file, user_id, mode)
+    return import_media(yamtrack.importer, decode_upload(file_b64), user_id, mode)
 
 
 @shared_task(name="Import from HowLongToBeat")
-def import_hltb(file, user_id, mode):
+def import_hltb(file_b64, user_id, mode):
     """Celery task for importing media data from HowLongToBeat."""
-    return import_media(hltb.importer, file, user_id, mode)
+    return import_media(hltb.importer, decode_upload(file_b64), user_id, mode)
 
 
 @shared_task(name="Import from Steam")
@@ -144,12 +156,12 @@ def import_steam(username, user_id, mode):
 
 
 @shared_task(name="Import from IMDB")
-def import_imdb(file, user_id, mode):
+def import_imdb(file_b64, user_id, mode):
     """Celery task for importing media data from IMDB."""
-    return import_media(imdb.importer, file, user_id, mode)
+    return import_media(imdb.importer, decode_upload(file_b64), user_id, mode)
 
 
 @shared_task(name="Import from GoodReads")
-def import_goodreads(file, user_id, mode):
+def import_goodreads(file_b64, user_id, mode):
     """Celery task for importing media data from GoodReads."""
-    return import_media(goodreads.importer, file, user_id, mode)
+    return import_media(goodreads.importer, decode_upload(file_b64), user_id, mode)

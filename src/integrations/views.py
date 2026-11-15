@@ -360,7 +360,7 @@ def import_yamtrack(request):
 
     mode = request.POST["mode"]
     tasks.import_yamtrack.delay(
-        file=request.FILES["yamtrack_csv"],
+        file_b64=tasks.encode_upload(request.FILES["yamtrack_csv"]),
         user_id=request.user.id,
         mode=mode,
     )
@@ -382,7 +382,7 @@ def import_hltb(request):
 
     mode = request.POST["mode"]
     tasks.import_hltb.delay(
-        file=request.FILES["hltb_csv"],
+        file_b64=tasks.encode_upload(request.FILES["hltb_csv"]),
         user_id=request.user.id,
         mode=mode,
     )
@@ -430,7 +430,7 @@ def import_imdb(request):
 
     mode = request.POST["mode"]
     tasks.import_imdb.delay(
-        file=request.FILES["imdb_csv"],
+        file_b64=tasks.encode_upload(request.FILES["imdb_csv"]),
         user_id=request.user.id,
         mode=mode,
     )
@@ -452,7 +452,7 @@ def import_goodreads(request):
 
     mode = request.POST["mode"]
     tasks.import_goodreads.delay(
-        file=request.FILES["goodreads_csv"],
+        file_b64=tasks.encode_upload(request.FILES["goodreads_csv"]),
         user_id=request.user.id,
         mode=mode,
     )

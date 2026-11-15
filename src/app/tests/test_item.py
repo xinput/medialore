@@ -92,7 +92,7 @@ class ItemFetchReleasesTests(TestCase):
 
         season_item.fetch_releases(delay=False)
 
-        mock_reload_calendar.assert_called_once_with(items_to_process=[tv_item])
+        mock_reload_calendar.assert_called_once_with(item_ids=[tv_item.id])
 
     @patch("app.models.providers.services.get_media_metadata")
     @patch("app.models.events.tasks.reload_calendar")
@@ -121,7 +121,7 @@ class ItemFetchReleasesTests(TestCase):
         season_item.fetch_releases(delay=False)
 
         mock_get_media_metadata.assert_not_called()
-        mock_reload_calendar.assert_called_once_with(items_to_process=[series_item])
+        mock_reload_calendar.assert_called_once_with(item_ids=[series_item.id])
 
     @patch("app.models.providers.services.get_media_metadata")
     @patch("app.models.events.tasks.reload_calendar")
@@ -153,5 +153,5 @@ class ItemFetchReleasesTests(TestCase):
         )
         self.assertEqual(created_series.title, "My Hero Academia")
         mock_reload_calendar.assert_called_once_with(
-            items_to_process=[created_series],
+            item_ids=[created_series.id],
         )

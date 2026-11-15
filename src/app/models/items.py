@@ -216,7 +216,8 @@ class Item(CalendarTriggerMixin, models.Model):
         else:
             items_to_process = [self]
 
+        item_ids = [item.id for item in items_to_process]
         if delay:
-            events.tasks.reload_calendar.delay(items_to_process=items_to_process)
+            events.tasks.reload_calendar.delay(item_ids=item_ids)
         else:
-            events.tasks.reload_calendar(items_to_process=items_to_process)
+            events.tasks.reload_calendar(item_ids=item_ids)
