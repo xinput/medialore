@@ -529,3 +529,106 @@ class HelpersTest(TestCase):
         helpers.backdate_media_instance(episode, MediaTypes.EPISODE.value, history_date)
 
         self.assertEqual(episode._history_date, history_date)
+
+
+class SaveImportOverwriteTests(TestCase):
+    """Overwrite mode must never delete a row it does not replace."""
+
+    def setUp(self):
+        """Create two existing movies queued for overwrite."""
+        metadata = patch(
+            "app.providers.services.get_media_metadata",
+            return_value={"max_progress": 1, "details": {}},
+        )
+        metadata.start()
+        self.addCleanup(metadata.stop)
+        self.credentials = {"username": "test", "password": "12345"}
+        self.user = get_user_model().objects.create_user(**self.credentials)
+        self.items = {}
+        self.existing = {}
+        for media_id in ("1", "2"):
+            item = Item.objects.create(
+                media_id=media_id,
+                source=Sources.TMDB.value,
+                media_type=MediaTypes.MOVIE.value,
+                title=f"Movie {media_id}",
+                image="http://example.com/image.jpg",
+            )
+            self.items[media_id] = item
+            self.existing[media_id] = Movie.objects.create(
+                item=item,
+                user=self.user,
+                status=Status.COMPLETED.value,
+                score=5,
+            )
+        # Both movies were seen in the import, so both were queued for delete.
+        self.to_delete = {
+            MediaTypes.MOVIE.value: {Sources.TMDB.value: {"1", "2"}},
+        }
+
+    def _replacement(self, media_id):
+        return Movie(
+            item=self.items[media_id],
+            user=self.user,
+            status=Status.COMPLETED.value,
+            score=9,
+        )
+
+    def test_row_without_replacement_is_kept(self):
+        """Movie 2 failed to import (e.g. a provider 404): keep the old row."""
+        bulk_media = {MediaTypes.MOVIE.value: [self._replacement("1")]}
+
+        helpers.save_import(self.user, self.to_delete, bulk_media)
+
+        self.assertTrue(Movie.objects.filter(pk=self.existing["2"].pk).exists())
+        self.assertFalse(Movie.objects.filter(pk=self.existing["1"].pk).exists())
+        replaced = Movie.objects.get(user=self.user, item=self.items["1"])
+        self.assertEqual(replaced.score, 9)
+
+    def test_failed_create_rolls_back_the_delete(self):
+        """A failure while creating restores the deleted rows."""
+        bulk_media = {
+            MediaTypes.MOVIE.value: [self._replacement("1"), self._replacement("2")],
+        }
+
+        with (
+            patch.object(
+                helpers,
+                "bulk_create_media",
+                side_effect=RuntimeError("db went away"),
+            ),
+            self.assertRaises(RuntimeError),
+        ):
+            helpers.save_import(self.user, self.to_delete, bulk_media)
+
+        self.assertEqual(
+            Movie.objects.filter(user=self.user).count(),
+            2,
+        )
+
+    def test_child_rows_count_as_a_replacement_for_their_parent(self):
+        """A rebuilt season of show 10 means the old TV row 10 may go."""
+        tv_item = Item.objects.create(
+            media_id="10",
+            source=Sources.TMDB.value,
+            media_type=MediaTypes.TV.value,
+            title="Show",
+            image="http://example.com/image.jpg",
+        )
+        season_item = Item.objects.create(
+            media_id="10",
+            source=Sources.TMDB.value,
+            media_type=MediaTypes.SEASON.value,
+            title="Show",
+            image="http://example.com/image.jpg",
+            season_number=1,
+        )
+        to_delete = {MediaTypes.TV.value: {Sources.TMDB.value: {"10"}}}
+        bulk_media = {
+            MediaTypes.SEASON.value: [Season(item=season_item, user=self.user)],
+        }
+
+        kept = helpers.replaced_only(to_delete, bulk_media)
+
+        self.assertEqual(kept[MediaTypes.TV.value][Sources.TMDB.value], {"10"})
+        self.assertIsNotNone(tv_item.pk)

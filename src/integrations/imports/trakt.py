@@ -295,12 +295,12 @@ class TraktImporter:
         self.process_ratings()
         self.process_comments()
 
-        helpers.cleanup_existing_media(self.to_delete, self.user)
-        helpers.bulk_create_media(self.bulk_media, self.user)
-        helpers.bulk_update_media(
-            self.bulk_update_media,
-            self.update_fields_by_type,
+        helpers.save_import(
             self.user,
+            self.to_delete,
+            self.bulk_media,
+            bulk_updates=self.bulk_update_media,
+            update_fields=self.update_fields_by_type,
         )
 
         imported_counts = {

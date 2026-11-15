@@ -68,12 +68,12 @@ class SteamImporter:
         for game_data in owned_games:
             self._process_game(game_data)
 
-        helpers.cleanup_existing_media(self.to_delete, self.user)
-        helpers.bulk_create_media(self.bulk_media, self.user)
-        helpers.bulk_update_media(
-            self.bulk_media_updates,
-            {MediaTypes.GAME.value: ["progress", "status"]},
+        helpers.save_import(
             self.user,
+            self.to_delete,
+            self.bulk_media,
+            bulk_updates=self.bulk_media_updates,
+            update_fields={MediaTypes.GAME.value: ["progress", "status"]},
         )
 
         created_games = len(self.bulk_media[MediaTypes.GAME.value])
