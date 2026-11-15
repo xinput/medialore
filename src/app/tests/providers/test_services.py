@@ -637,3 +637,147 @@ class ServicesTests(TestCase):
         self.assertEqual(result, [{"title": "Test Comic"}])
 
         mock_search.assert_called_once_with("test", 1)
+
+
+def _rate_limited_response(retry_after):
+    response = MagicMock()
+    response.status_code = 429
+    response.headers = {"Retry-After": retry_after}
+    response.raise_for_status.side_effect = requests.exceptions.HTTPError(
+        "429 Too Many Requests",
+        response=response,
+    )
+    return response
+
+
+class ApiRequestFailureTests(TestCase):
+    """api_request turns transport failures into ProviderAPIError."""
+
+    @patch("app.providers.services.session.get")
+    def test_timeout_raises_provider_api_error(self, mock_get):
+        """A timeout becomes a ProviderAPIError without a status code."""
+        mock_get.side_effect = requests.exceptions.Timeout("read timed out")
+
+        with self.assertRaises(services.ProviderAPIError) as cm:
+            services.api_request(Sources.TMDB.value, "GET", "https://example.com")
+
+        self.assertIsNone(cm.exception.status_code)
+        self.assertIn("network error", str(cm.exception))
+
+    @patch("app.providers.services.session.get")
+    def test_connection_error_raises_provider_api_error(self, mock_get):
+        """A connection error becomes a ProviderAPIError."""
+        mock_get.side_effect = requests.exceptions.ConnectionError("refused")
+
+        with self.assertRaises(services.ProviderAPIError):
+            services.api_request(Sources.TMDB.value, "GET", "https://example.com")
+
+    @patch("app.providers.services.session.get")
+    def test_invalid_json_raises_provider_api_error(self, mock_get):
+        """An unparseable JSON body becomes a ProviderAPIError."""
+        response = MagicMock()
+        response.json.side_effect = requests.exceptions.JSONDecodeError(
+            "Expecting value",
+            "<html>",
+            0,
+        )
+        mock_get.return_value = response
+
+        with self.assertRaises(services.ProviderAPIError):
+            services.api_request(Sources.TMDB.value, "GET", "https://example.com")
+
+    @patch("app.providers.services.session.get")
+    def test_invalid_xml_raises_provider_api_error(self, mock_get):
+        """An unparseable XML body becomes a ProviderAPIError."""
+        response = MagicMock()
+        response.text = "<not xml"
+        mock_get.return_value = response
+
+        with self.assertRaises(services.ProviderAPIError):
+            services.api_request(
+                Sources.BGG.value,
+                "GET",
+                "https://example.com",
+                response_format="xml",
+            )
+
+    @patch("app.providers.services.session.get")
+    def test_http_error_still_passes_through(self, mock_get):
+        """Providers map HTTP errors themselves in their handle_error."""
+        response = MagicMock()
+        response.status_code = 401
+        response.raise_for_status.side_effect = requests.exceptions.HTTPError(
+            "401",
+            response=response,
+        )
+        mock_get.return_value = response
+
+        with self.assertRaises(requests.exceptions.HTTPError):
+            services.api_request(Sources.TMDB.value, "GET", "https://example.com")
+
+    def test_network_error_log_redacts_query_string(self):
+        """API keys in the request URL never reach the log."""
+        error = requests.exceptions.ConnectionError(
+            "Max retries exceeded with url: /3/movie/1?api_key=SECRET123&x=1",
+        )
+
+        with self.assertLogs("app.providers.services", level="ERROR") as logs:
+            services.ProviderAPIError(Sources.TMDB.value, error)
+
+        self.assertNotIn("SECRET123", "\n".join(logs.output))
+
+
+class ApiRequestRateLimitTests(TestCase):
+    """429 handling retries a bounded number of times with a bounded wait."""
+
+    @patch("app.providers.services.time.sleep")
+    @patch("app.providers.services.session.get")
+    def test_retries_then_succeeds(self, mock_get, _mock_sleep):
+        """A 429 followed by a 200 returns the 200's body."""
+        ok = MagicMock()
+        ok.json.return_value = {"data": "ok"}
+        mock_get.side_effect = [_rate_limited_response("1"), ok]
+
+        result = services.api_request(Sources.TMDB.value, "GET", "https://x.test")
+
+        self.assertEqual(result, {"data": "ok"})
+        self.assertEqual(mock_get.call_count, 2)
+
+    @patch("app.providers.services.time.sleep")
+    @patch("app.providers.services.session.get")
+    def test_gives_up_after_max_attempts(self, mock_get, _mock_sleep):
+        """A provider that keeps answering 429 is not retried forever."""
+        mock_get.return_value = _rate_limited_response("1")
+
+        with self.assertRaises(requests.exceptions.HTTPError):
+            services.api_request(Sources.TMDB.value, "GET", "https://x.test")
+
+        self.assertEqual(mock_get.call_count, services.RATE_LIMIT_MAX_ATTEMPTS)
+
+    @patch("app.providers.services.time.sleep")
+    @patch("app.providers.services.session.get")
+    def test_long_retry_after_is_capped(self, mock_get, mock_sleep):
+        """An hour-long Retry-After does not block a worker for an hour."""
+        ok = MagicMock()
+        ok.json.return_value = {}
+        mock_get.side_effect = [_rate_limited_response("3600"), ok]
+
+        services.api_request(Sources.COMICVINE.value, "GET", "https://x.test")
+
+        waited = mock_sleep.call_args.args[0]
+        self.assertLessEqual(waited, services.RATE_LIMIT_MAX_WAIT_SECONDS)
+
+    @patch("app.providers.services.time.sleep")
+    @patch("app.providers.services.session.get")
+    def test_http_date_retry_after_does_not_crash(self, mock_get, _mock_sleep):
+        """Retry-After may be an HTTP-date instead of seconds."""
+        ok = MagicMock()
+        ok.json.return_value = {"data": "ok"}
+        mock_get.side_effect = [
+            _rate_limited_response("Wed, 21 Oct 2015 07:28:00 GMT"),
+            ok,
+        ]
+
+        result = services.api_request(Sources.TMDB.value, "GET", "https://x.test")
+
+        self.assertEqual(result, {"data": "ok"})

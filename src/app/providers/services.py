@@ -1,5 +1,6 @@
 import contextvars
 import logging
+import re
 import time
 from contextlib import contextmanager
 
@@ -88,6 +89,14 @@ session.mount(
 )
 
 
+RATE_LIMIT_MAX_ATTEMPTS = 5
+RATE_LIMIT_DEFAULT_WAIT_SECONDS = 5
+RATE_LIMIT_MAX_WAIT_SECONDS = 30
+
+# Query strings can carry API keys (TMDB sends api_key as a parameter).
+_QUERY_STRING_RE = re.compile(r"\?[^\s'\")]*")
+
+
 class ProviderAPIError(Exception):
     """Exception raised when a provider API fails to respond."""
 
@@ -101,7 +110,9 @@ class ProviderAPIError(Exception):
         except ValueError:
             provider_label = provider.title()
 
-        error_text = getattr(response, "text", str(error))
+        error_text = getattr(response, "text", None)
+        if error_text is None:
+            error_text = _QUERY_STRING_RE.sub("?<redacted>", str(error))
         logger.error("%s error: %s", provider_label, error_text)
 
         message = f"There was an error contacting the {provider_label} API"
@@ -196,49 +207,71 @@ def api_request(
     if _cache_only.get():
         raise MetadataNotCachedError(provider, url)
 
-    try:
-        request_kwargs = {
-            "url": url,
-            "headers": headers,
-            "timeout": settings.REQUEST_TIMEOUT,
-        }
+    request_kwargs = {
+        "url": url,
+        "headers": headers,
+        "timeout": settings.REQUEST_TIMEOUT,
+    }
+    if method == "GET":
+        request_kwargs["params"] = params
+        request_func = session.get
+    elif method == "POST":
+        request_kwargs["data"] = data
+        request_kwargs["json"] = params
+        request_func = session.post
+    else:
+        msg = f"Unsupported HTTP method: {method}"
+        raise ValueError(msg)
 
-        if method == "GET":
-            request_kwargs["params"] = params
-            request_func = session.get
-        elif method == "POST":
-            request_kwargs["data"] = data
-            request_kwargs["json"] = params
-            request_func = session.post
+    for attempt in range(1, RATE_LIMIT_MAX_ATTEMPTS + 1):
+        try:
+            response = request_func(**request_kwargs)
+            response.raise_for_status()
 
-        response = request_func(**request_kwargs)
-        response.raise_for_status()
+            if response_format == "xml":
+                return ElementTree.fromstring(response.text)
+            return response.json()
 
-        if response_format == "xml":
-            return ElementTree.fromstring(response.text)
-        return response.json()
-
-    except requests.exceptions.HTTPError as error:
-        error_resp = error.response
-        status_code = error_resp.status_code
-
-        # handle rate limiting
-        if status_code == requests.codes.too_many_requests:
-            seconds_to_wait = int(error_resp.headers.get("Retry-After", 5))
-            logger.warning("Rate limited, waiting %s seconds", seconds_to_wait)
-            time.sleep(seconds_to_wait + 3)
-            logger.info("Retrying request")
-            return api_request(
-                provider,
-                method,
-                url,
-                params=params,
-                data=data,
-                headers=headers,
-                response_format=response_format,
+        except requests.exceptions.HTTPError as error:
+            # Providers map HTTP status codes in their own handle_error.
+            rate_limited = (
+                error.response.status_code == requests.codes.too_many_requests
             )
+            if not rate_limited or attempt == RATE_LIMIT_MAX_ATTEMPTS:
+                raise error from None
 
-        raise error from None
+            seconds_to_wait = _retry_after_seconds(error.response)
+            logger.warning(
+                "%s rate limited, retrying in %s seconds (attempt %s of %s)",
+                provider,
+                seconds_to_wait,
+                attempt,
+                RATE_LIMIT_MAX_ATTEMPTS,
+            )
+            time.sleep(seconds_to_wait)
+
+        except (
+            requests.exceptions.RequestException,
+            ValueError,
+            ElementTree.ParseError,
+        ) as error:
+            # Timeouts, connection errors and unparseable bodies.
+            raise ProviderAPIError(provider, error) from error
+
+    # Unreachable: the last attempt either returns or raises.
+    msg = "api_request retry loop exited without a result"
+    raise RuntimeError(msg)
+
+
+def _retry_after_seconds(response):
+    """Return how long to wait before retrying a 429, capped."""
+    retry_after = response.headers.get("Retry-After")
+    try:
+        seconds = int(retry_after)
+    except (TypeError, ValueError):
+        # Missing, or an HTTP-date: fall back to the default wait.
+        seconds = RATE_LIMIT_DEFAULT_WAIT_SECONDS
+    return min(max(seconds, 0) + 3, RATE_LIMIT_MAX_WAIT_SECONDS)
 
 
 def get_media_metadata(
