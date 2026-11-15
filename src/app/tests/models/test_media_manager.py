@@ -1510,3 +1510,13 @@ class MediaManagerTests(TestCase):
         ).first()
 
         self.assertEqual(result, season2)
+
+    def test_get_media_prefetch_keeps_max_progress(self):
+        """The returned instance carries the max_progress annotation."""
+        media = MediaManager().get_media_prefetch(
+            self.user,
+            MediaTypes.MOVIE.value,
+            self.movie.id,
+        )
+
+        self.assertEqual(media.max_progress, 1)
