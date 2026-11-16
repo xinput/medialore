@@ -1,26 +1,21 @@
-"""Helpers shared by the TV and anime episode webhook handlers."""
+"""Duplicate-play detection shared by the webhook handlers."""
+
+from django.core.cache import cache
 
 # Media servers sometimes send the same "played" webhook several times
-# within a few seconds (#689); plays closer together than this are one play.
+# within a few seconds (#689), e.g. Jellyfin's MarkPlayed followed by Stop;
+# plays closer together than this are one play.
 DUPLICATE_PLAY_SECONDS = 5
 
 
-def seconds_since_duplicate_play(episode_model, episode_item, season, now):
-    """Return the seconds since the latest play if ``now`` duplicates it.
+def claim_play(user, item):
+    """Return True if this play should be recorded, False if it is a repeat.
 
-    Returns None when there is no play of this episode within
-    DUPLICATE_PLAY_SECONDS of ``now``, so a new play should be recorded.
+    The first "played" webhook for a user and item claims a short-lived
+    cache key; repeats inside DUPLICATE_PLAY_SECONDS find it taken. The
+    stored end_date is cut to the minute, so it cannot tell plays a few
+    seconds apart across a minute boundary from a real rewatch. cache.add
+    is atomic, so two webhooks arriving at once also count as one play.
     """
-    latest_episode = (
-        episode_model.objects.filter(
-            item=episode_item,
-            related_season=season,
-        )
-        .order_by("-end_date")
-        .first()
-    )
-    if latest_episode is None or not latest_episode.end_date:
-        return None
-
-    time_diff = abs((now - latest_episode.end_date).total_seconds())
-    return time_diff if time_diff < DUPLICATE_PLAY_SECONDS else None
+    key = f"webhook_play:{user.id}:{item.id}"
+    return cache.add(key, value=True, timeout=DUPLICATE_PLAY_SECONDS)

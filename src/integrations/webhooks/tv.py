@@ -7,7 +7,7 @@ from app.models import MediaTypes, Sources, Status
 from app.providers import anime_mappings
 from app.providers import tvdb as tvdb_provider
 
-from .episodes import seconds_since_duplicate_play
+from .episodes import claim_play
 
 logger = logging.getLogger(__name__)
 
@@ -293,17 +293,9 @@ class TVWebhookMixin:
 
         if self._is_played(payload):
             now = timezone.now().replace(second=0, microsecond=0)
-            time_diff = seconds_since_duplicate_play(
-                app.models.Episode,
-                episode_item,
-                season_instance,
-                now,
-            )
-            if time_diff is not None:
+            if not claim_play(user, episode_item):
                 logger.info(
-                    "Skipping duplicate episode record "
-                    "(time difference: %d seconds): %s S%02dE%02d",
-                    time_diff,
+                    "Skipping duplicate episode record: %s S%02dE%02d",
                     tv_metadata["title"],
                     season_number,
                     episode_number,
