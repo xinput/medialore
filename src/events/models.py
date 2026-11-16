@@ -316,6 +316,36 @@ class Event(models.Model):
         )
 
 
+class NotificationDelivery(models.Model):
+    """A release notification that reached a user.
+
+    Recorded per user so a run that fails for one user, or dies part-way,
+    retries only the users who have not received the release yet.
+    """
+
+    event = models.ForeignKey(
+        Event,
+        on_delete=models.CASCADE,
+        related_name="deliveries",
+    )
+    user = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE)
+    sent_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        """Meta class for NotificationDelivery model."""
+
+        constraints = [
+            models.UniqueConstraint(
+                fields=["event", "user"],
+                name="unique_notification_delivery",
+            ),
+        ]
+
+    def __str__(self):
+        """Return the event and the user it was delivered to."""
+        return f"{self.event} -> {self.user}"
+
+
 class NowPlaying(models.Model):
     """Ephemeral live playback state for a user, driven by Plex webhooks."""
 

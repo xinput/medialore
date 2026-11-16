@@ -793,9 +793,12 @@ class MediaManager(models.Manager):
         queryset = model.objects.filter(**params)
 
         queryset = self._apply_prefetch_related(queryset, media_type)
-        self.annotate_max_progress(queryset, media_type)
+        # Fetch first: annotating the queryset and then calling .get() would
+        # clone it and return a fresh instance without max_progress.
+        media = queryset.get()
+        self.annotate_max_progress([media], media_type)
 
-        return queryset.get()
+        return media
 
     def _get_media_params(
         self,

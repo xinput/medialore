@@ -9,6 +9,7 @@ from cryptography.fernet import Fernet
 from django.apps import apps
 from django.conf import settings
 from django.contrib import messages
+from django.db import transaction
 from django.utils import timezone
 from django_celery_beat.models import CrontabSchedule, PeriodicTask
 from simple_history.utils import bulk_create_with_history, bulk_update_with_history
@@ -124,6 +125,48 @@ def should_process_media(
         to_delete[media_type][source].add(media_id)
 
     return True
+
+
+def replaced_only(to_delete, bulk_media):
+    """Return to_delete limited to rows this import recreates.
+
+    Overwrite mode queues an existing row for deletion as soon as it is
+    seen, before the replacement is known to build (a provider 404 or an
+    invalid row skips it). Deleting those would lose the user's data with
+    nothing in its place. Seasons and episodes share their show's media_id,
+    so a rebuilt child also counts as a replacement for its parent.
+    """
+    recreated = {
+        (media.item.source, str(media.item.media_id))
+        for media_list in bulk_media.values()
+        for media in media_list
+    }
+    return {
+        media_type: {
+            source: {
+                media_id
+                for media_id in media_ids
+                if (source, str(media_id)) in recreated
+            }
+            for source, media_ids in sources.items()
+        }
+        for media_type, sources in to_delete.items()
+    }
+
+
+def save_import(
+    user,
+    to_delete,
+    bulk_media,
+    bulk_updates=None,
+    update_fields=None,
+):
+    """Apply an import's deletes, creates and updates as one transaction."""
+    with transaction.atomic():
+        cleanup_existing_media(replaced_only(to_delete, bulk_media), user)
+        bulk_create_media(bulk_media, user)
+        if bulk_updates:
+            bulk_update_media(bulk_updates, update_fields, user)
 
 
 def cleanup_existing_media(to_delete, user):

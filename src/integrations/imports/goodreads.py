@@ -81,8 +81,7 @@ class GoodReadsImporter:
 
         logger.debug("processed %s", self.bulk_media)
 
-        helpers.cleanup_existing_media(self.to_delete, self.user)
-        helpers.bulk_create_media(self.bulk_media, self.user)
+        helpers.save_import(self.user, self.to_delete, self.bulk_media)
 
         logger.debug("processed %s", self.bulk_media)
 
