@@ -6,6 +6,8 @@ import app
 from app.models import MediaTypes, Sources, Status
 from app.providers import anime_mappings
 
+from .episodes import claim_play
+
 logger = logging.getLogger(__name__)
 
 
@@ -86,6 +88,9 @@ class MovieWebhookMixin:
             user,
         )
         movie_played = self._is_played(payload)
+        if movie_played and not claim_play(user, movie_item):
+            logger.info("Skipping duplicate movie play: %s", movie_item)
+            return
 
         progress = 1 if movie_played else 0
         now = timezone.now().replace(second=0, microsecond=0)

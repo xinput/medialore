@@ -2,6 +2,7 @@ import json
 from unittest.mock import patch
 
 from django.contrib.auth import get_user_model
+from django.core.cache import cache
 from django.test import Client, TestCase
 from django.urls import reverse
 
@@ -340,6 +341,9 @@ class PlexWebhookTests(TestCase):
             format="multipart",
         )
 
+        # A real rewatch: the duplicate-play window has passed.
+        cache.delete_pattern("webhook_play:*")
+
         # Second watch
         response = self.client.post(
             self.url,
@@ -396,6 +400,7 @@ class PlexWebhookTests(TestCase):
                     self.assertEqual(response.status_code, 200)
                     self.assertEqual(Movie.objects.count(), 1)
                     Movie.objects.all().delete()  # Clean up for next test
+                    cache.delete_pattern("webhook_play:*")
                 else:
                     self.assertEqual(response.status_code, 200)
                     self.assertEqual(Movie.objects.count(), 0)

@@ -1,6 +1,7 @@
 import json
 
 from django.contrib.auth import get_user_model
+from django.core.cache import cache
 from django.test import Client, TestCase
 from django.urls import reverse
 
@@ -344,6 +345,9 @@ class EmbyWebhookTests(TestCase):
             data=data,
             format="multipart",
         )
+
+        # A real rewatch: the duplicate-play window has passed.
+        cache.delete_pattern("webhook_play:*")
 
         # Second watch
         response = self.client.post(

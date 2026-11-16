@@ -1119,6 +1119,9 @@ class JellyfinWebhookTests(TestCase):
             content_type="application/json",
         )
 
+        # A real rewatch: the duplicate-play window has passed.
+        cache.delete_pattern("webhook_play:*")
+
         # Second watch
         response = self.client.post(
             self.url,
