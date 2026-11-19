@@ -2,6 +2,9 @@ import json
 import logging
 from enum import StrEnum
 
+from django.core.cache import cache
+from django.utils import timezone
+
 from app.models import MediaTypes
 
 from . import now_playing
@@ -32,6 +35,18 @@ NOW_PLAYING_EVENTS = {
     JellyfinEvent.SCROBBLE,
 }
 
+# Jellyfin resets the resume position to 0 both when an item is played to the
+# end and when playback stops inside its first MinResumePct (5% by default),
+# and in the second case keeps UserData.Played from the last watch. So a Stop
+# of an item watched before looks finished even when it was aborted seconds
+# after starting (e.g. a lagging stream restarted several times). A real
+# finish takes wall-clock time close to the runtime left at Play, so a Stop
+# sooner than this share of it is an aborted start, not a play.
+MIN_WATCHED_SHARE = 0.5
+# How long a Play is remembered; a pause can last until the next day.
+PLAY_START_TTL_SECONDS = 2 * 24 * 60 * 60
+TICKS_PER_SECOND = 10_000_000
+
 
 class JellyfinWebhookProcessor(BaseWebhookProcessor):
     """Processor for Jellyfin webhook events."""
@@ -58,7 +73,63 @@ class JellyfinWebhookProcessor(BaseWebhookProcessor):
             logger.warning("Ignoring Jellyfin webhook call because no ID was found.")
             return
 
+        if event_type == JellyfinEvent.PLAY:
+            self._remember_play_start(payload, user)
+        elif event_type == JellyfinEvent.STOP and self._is_aborted_start(
+            payload,
+            user,
+        ):
+            logger.info(
+                "Ignoring Jellyfin Stop shortly after Play (aborted start): %s",
+                self._get_media_title(payload),
+            )
+            return
+
         self._process_media(payload, user, ids)
+
+    def _play_start_key(self, payload, user):
+        item = payload["Item"]
+        item_id = item.get("Id") or json.dumps(
+            item.get("ProviderIds") or {},
+            sort_keys=True,
+        )
+        return f"jellyfin_play_start:{user.id}:{item_id}"
+
+    def _remember_play_start(self, payload, user):
+        """Store when playback started and how much runtime was left."""
+        runtime = payload["Item"].get("RunTimeTicks")
+        if not runtime:
+            return
+
+        play_state = (payload.get("Session") or {}).get("PlayState") or {}
+        position = play_state.get("PositionTicks")
+        if position is None:
+            user_data = payload["Item"].get("UserData") or {}
+            position = user_data.get("PlaybackPositionTicks") or 0
+
+        remaining_seconds = max(runtime - position, 0) / TICKS_PER_SECOND
+        cache.set(
+            self._play_start_key(payload, user),
+            {
+                "started_at": timezone.now().timestamp(),
+                "remaining_seconds": remaining_seconds,
+            },
+            timeout=PLAY_START_TTL_SECONDS,
+        )
+
+    def _is_aborted_start(self, payload, user):
+        """Return True if a finished-looking Stop came too soon after Play.
+
+        Without a remembered Play there is nothing to compare against, so the
+        Stop is trusted as before.
+        """
+        start = cache.get(self._play_start_key(payload, user))
+        if not start or not self._is_played(payload):
+            return False
+
+        cache.delete(self._play_start_key(payload, user))
+        elapsed = timezone.now().timestamp() - start["started_at"]
+        return elapsed < start["remaining_seconds"] * MIN_WATCHED_SHARE
 
     def _update_now_playing(self, payload, user, event_type):
         """Create, update, or delete the user's live now-playing row."""
