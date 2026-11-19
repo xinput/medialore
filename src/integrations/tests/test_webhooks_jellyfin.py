@@ -1467,3 +1467,115 @@ class DeviceLabelTests(TestCase):
     def test_long_label_is_cut_to_field_length(self):
         """A label never exceeds the model field."""
         self.assertEqual(len(now_playing_helpers.device_label("x" * 300)), 100)
+
+
+class JellyfinAbortedStartTests(TestCase):
+    """A Stop soon after Play is an aborted start, not a finished watch.
+
+    Jellyfin resets the resume position to 0 both when an item is played to
+    the end and when playback stops in its first 5% (MinResumePct), and keeps
+    UserData.Played from the last watch. Without the Play time, both Stops
+    look like a finished watch.
+    """
+
+    RUNTIME_TICKS = 45 * 60 * 10_000_000  # 45 minutes
+
+    def setUp(self):
+        """Set up test data."""
+        cache.delete_pattern("webhook_play:*")
+        cache.delete_pattern("jellyfin_play_start:*")
+        self.client = Client()
+        credentials = {"username": "testuser", "token": "test-token"}
+        self.user = get_user_model().objects.create_superuser(**credentials)
+        self.url = reverse("jellyfin_webhook", kwargs={"token": "test-token"})
+        self.start = timezone.now()
+
+    def _send(self, event, *, minutes, item_type="Episode", position=0):
+        item = {
+            "Id": "a1b2c3",
+            "Name": "Pilot",
+            "Type": item_type,
+            "ProviderIds": {"Tvdb": "303821", "Tmdb": "602"},
+            "SeriesName": "Friends",
+            "ParentIndexNumber": 1,
+            "IndexNumber": 1,
+            "RunTimeTicks": self.RUNTIME_TICKS,
+            "UserData": {"Played": True, "PlaybackPositionTicks": 0},
+        }
+        payload = {
+            "Event": event,
+            "Item": item,
+            "Session": {"PlayState": {"PositionTicks": position}},
+        }
+        now = self.start + timezone.timedelta(minutes=minutes)
+        with (
+            patch("integrations.webhooks.jellyfin.timezone.now", return_value=now),
+            patch(
+                "integrations.webhooks.now_playing.now_playing_image",
+                return_value="",
+            ),
+        ):
+            response = self.client.post(
+                self.url,
+                data=json.dumps(payload),
+                content_type="application/json",
+            )
+        self.assertEqual(response.status_code, 200)
+
+    def _stop_was_processed(self, mock_process, minutes_after_play, **play_kwargs):
+        self._send("Play", minutes=0, **play_kwargs)
+        mock_process.reset_mock()
+        self._send("Stop", minutes=minutes_after_play)
+        return mock_process.called
+
+    @patch("integrations.webhooks.base.BaseWebhookProcessor._process_media")
+    def test_restarts_of_watched_episode_are_not_plays(self, mock_process):
+        """Three quick Play/Stop cycles of a watched episode record nothing."""
+        for cycle in range(3):
+            self._send("Play", minutes=cycle * 2)
+            self._send("Stop", minutes=cycle * 2 + 1)
+
+        stops = [
+            call
+            for call in mock_process.call_args_list
+            if call.args[0]["Event"] == "Stop"
+        ]
+        self.assertEqual(stops, [])
+
+    @patch("integrations.webhooks.base.BaseWebhookProcessor._process_media")
+    def test_stop_after_full_watch_is_a_play(self, mock_process):
+        """A Stop a whole runtime after Play is a finished watch."""
+        self.assertTrue(self._stop_was_processed(mock_process, 44))
+
+    @patch("integrations.webhooks.base.BaseWebhookProcessor._process_media")
+    def test_stop_after_resumed_watch_is_a_play(self, mock_process):
+        """Finishing the last 10 minutes of a resumed episode is a play."""
+        resume_at = 35 * 60 * 10_000_000
+        self.assertTrue(
+            self._stop_was_processed(mock_process, 9, position=resume_at),
+        )
+
+    @patch("integrations.webhooks.base.BaseWebhookProcessor._process_media")
+    def test_stop_without_known_play_is_a_play(self, mock_process):
+        """With no Play on record, a finished-looking Stop still counts."""
+        self._send("Stop", minutes=1)
+        self.assertTrue(mock_process.called)
+
+    @patch("app.providers.tmdb.movie")
+    def test_aborted_movie_start_is_not_completed(self, mock_movie):
+        """A rewatched movie stopped after a minute is not marked completed."""
+        mock_movie.return_value = {
+            "title": "Independence Day",
+            "title_en": "Independence Day",
+            "image": "",
+            "max_progress": 1,
+        }
+        self._send("Play", minutes=0, item_type="Movie")
+        self._send("Stop", minutes=1, item_type="Movie")
+
+        self.assertFalse(
+            Movie.objects.filter(
+                item__media_id="602",
+                status=Status.COMPLETED.value,
+            ).exists(),
+        )
