@@ -791,6 +791,48 @@ class TVDBProviderTests(TestCase):
         self.assertEqual(result["media_type"], tvdb.MediaTypes.ANIME_SERIES.value)
         self.assertEqual(result["related"]["seasons"], [])
 
+    @patch("app.providers.tvdb.get_series_episodes")
+    @patch("app.providers.tvdb.get_translation")
+    @patch("app.providers.tvdb.cache")
+    @patch("app.providers.tvdb.get_access_token")
+    @patch("app.providers.tvdb.services.api_request")
+    def test_series_season_without_image_uses_series_poster(
+        self,
+        mock_api_request,
+        mock_get_access_token,
+        mock_cache,
+        mock_get_translation,
+        mock_get_series_episodes,
+    ):
+        """Test a season with no TVDB artwork falls back to the series poster.
+
+        Fool Night (TVDB 479566) has a series poster, but its season 1 has
+        ``"image": null``, so the season showed the placeholder.
+        """
+        mock_cache.get.return_value = None
+        mock_get_access_token.return_value = "test-token"
+        mock_get_translation.return_value = {"name": "Fool Night", "overview": None}
+        mock_get_series_episodes.return_value = []
+        mock_api_request.return_value = {
+            "data": {
+                "id": 479566,
+                "name": "フールナイト",
+                "image": "series-poster.jpg",
+                "seasons": [
+                    {"number": 0, "type": {"type": "official"}, "image": None},
+                    {"number": 1, "type": {"type": "official"}, "image": None},
+                    {"number": 2, "type": {"type": "official"}, "image": "s2.jpg"},
+                ],
+            },
+        }
+
+        result = tvdb.series(479566)
+
+        self.assertEqual(
+            [season["image"] for season in result["related"]["seasons"]],
+            ["series-poster.jpg", "series-poster.jpg", "s2.jpg"],
+        )
+
     @patch("app.providers.tvdb.series")
     @patch("app.providers.tvdb.get_translation")
     @patch("app.providers.tvdb.get_series_episodes")
