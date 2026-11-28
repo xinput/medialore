@@ -580,6 +580,7 @@ def process_series(response, media_id):
     translation = get_translation("series", media_id, settings.TMDB_LANG)
     title = translation["name"] or response["name"]
     episodes = get_series_episodes(media_id)
+    series_image = response.get("image") or settings.IMG_NONE
 
     related_seasons = sorted(
         (
@@ -590,7 +591,9 @@ def process_series(response, media_id):
                 "title": title,
                 "season_title": get_season_title(season["number"]),
                 "season_number": season["number"],
-                "image": season.get("image") or settings.IMG_NONE,
+                # TVDB often has no per-season artwork for anime; fall back
+                # to the series poster like Jellyfin does.
+                "image": season.get("image") or series_image,
                 "first_air_date": get_season_first_air_date(
                     episodes,
                     season["number"],
@@ -625,7 +628,7 @@ def process_series(response, media_id):
         "media_type": MediaTypes.ANIME_SERIES.value,
         "title": title,
         "max_progress": max_progress,
-        "image": response.get("image") or settings.IMG_NONE,
+        "image": series_image,
         "synopsis": synopsis,
         "genres": get_genres(response.get("genres")),
         "details": {
