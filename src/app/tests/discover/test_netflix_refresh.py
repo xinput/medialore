@@ -10,7 +10,8 @@ from django.test import TestCase
 
 from app import tasks
 from app.discover import netflix
-from app.models import NetflixTop10Entry
+from app.models import NetflixTop10Entry, Sources
+from app.providers.services import ProviderAPIError
 from users.models import User
 
 HEADER = (
@@ -166,6 +167,33 @@ class RefreshTests(TestCase):
         entry = NetflixTop10Entry.objects.get()
         self.assertEqual((entry.tmdb_id, entry.media_type), ("1", "tv"))
         self.assertEqual(entry.season_title, "Show: Season 1")
+
+    def test_tmdb_error_during_matching_writes_nothing(self):
+        """A TMDB failure while matching keeps stored rows and writes nothing."""
+        old = _stored(date(2026, 11, 16), title="Old")
+        self.match.side_effect = ProviderAPIError(Sources.TMDB.value, Exception("503"))
+        lines = _tsv(
+            _line("DE", "2026-11-23", "TV", 1, "Show"),
+            _line("DE", "2026-11-23", "TV", 2, "Other"),
+        )
+        with (
+            self._get(_response(lines)),
+            self.assertLogs(netflix.logger, "ERROR") as logs,
+        ):
+            self.assertEqual(netflix.refresh({"DE"}), 0)
+        self.assertIn("matching failed", "\n".join(logs.output))
+        self.assertEqual(list(NetflixTop10Entry.objects.all()), [old])
+        old.refresh_from_db()
+        self.assertEqual(old.show_title, "Old")
+
+    def test_task_survives_tmdb_error_during_matching(self):
+        """The Celery task returns 0 instead of raising."""
+        _make_user("a", "DE")
+        self.match.side_effect = ProviderAPIError(Sources.TMDB.value, Exception("503"))
+        lines = _tsv(_line("DE", "2026-11-23", "TV", 1, "Show"))
+        with self._get(_response(lines)), self.assertLogs(netflix.logger, "ERROR"):
+            self.assertEqual(tasks.refresh_netflix_top10(), 0)
+        self.assertFalse(NetflixTop10Entry.objects.exists())
 
     def test_task_returns_refresh_count(self):
         """Task returns refresh count."""

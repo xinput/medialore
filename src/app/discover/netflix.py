@@ -14,6 +14,7 @@ from django.db import transaction
 
 from app.models import NetflixTop10Entry
 from app.providers import tmdb
+from app.providers.services import ProviderAPIError
 from users.models import User
 
 logger = logging.getLogger(__name__)
@@ -188,7 +189,13 @@ def refresh(countries: set[str] | None = None) -> int:
     stored = set(
         NetflixTop10Entry.objects.filter(week=week).values_list("country", flat=True),
     )
-    matched = [(row, match_title(row)) for row in rows if row.country not in stored]
+    try:
+        matched = [(row, match_title(row)) for row in rows if row.country not in stored]
+    except ProviderAPIError:
+        # A transient TMDB failure must not store the week as unmatched: the
+        # next run retries the whole week.
+        logger.exception("Netflix top 10 matching failed for week %s", week)
+        return 0
 
     with transaction.atomic():
         for row, match in matched:
