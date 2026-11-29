@@ -271,7 +271,11 @@ class MergeMalDataRealLookupTests(TestCase):
         }
         season = {"season_number": 1, "title": "Bleach"}
 
-        result = anime_metadata._merge_mal_data(season, 74796, mapping_data)
+        with patch(
+            "app.providers.anime_mappings.fetch_mapping_data",
+            return_value=mapping_data,
+        ):
+            result = anime_metadata._merge_mal_data(season, 74796)
 
         self.assertEqual(result["score"], 8.0)
         mock_mal_anime.assert_called_once_with(269)
@@ -281,7 +285,11 @@ class MergeMalDataRealLookupTests(TestCase):
         """Test a real mapping miss leaves the season untouched without crashing."""
         season = {"season_number": 1, "title": "Some Anime"}
 
-        result = anime_metadata._merge_mal_data(season, 99999, {})
+        with patch(
+            "app.providers.anime_mappings.fetch_mapping_data",
+            return_value={},
+        ):
+            result = anime_metadata._merge_mal_data(season, 99999)
 
         self.assertNotIn("score", result)
         mock_mal_anime.assert_not_called()

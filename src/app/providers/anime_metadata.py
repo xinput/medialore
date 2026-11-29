@@ -9,14 +9,9 @@ logger = logging.getLogger(__name__)
 MAX_WORKERS = 8
 
 
-def _merge_mal_data(season, tvdb_id, mapping_data):
+def _merge_mal_data(season, tvdb_id):
     """Add MAL score/source/broadcast onto a season dict, if a mapping resolves."""
-    mal_id, _ = anime_mappings.get_mal_id_from_tvdb(
-        mapping_data,
-        tvdb_id,
-        season["season_number"],
-        None,
-    )
+    mal_id = anime_mappings.cached_mal_id_from_tvdb(tvdb_id, season["season_number"])
     if mal_id is None:
         return season
 
@@ -39,7 +34,7 @@ def _merge_mal_data(season, tvdb_id, mapping_data):
     return season
 
 
-def _series_recommendations(seasons, tvdb_id, mapping_data):
+def _series_recommendations(seasons, tvdb_id):
     """Return MAL recommendations sourced from the earliest MAL-mapped season."""
     mapped_seasons = sorted(
         (
@@ -50,11 +45,9 @@ def _series_recommendations(seasons, tvdb_id, mapping_data):
         key=lambda season: season["season_number"],
     )
     for season in mapped_seasons:
-        mal_id, _ = anime_mappings.get_mal_id_from_tvdb(
-            mapping_data,
+        mal_id = anime_mappings.cached_mal_id_from_tvdb(
             tvdb_id,
             season["season_number"],
-            None,
         )
         if mal_id is None:
             continue
@@ -76,12 +69,11 @@ def series(media_id):
     if not seasons:
         return data
 
-    mapping_data = anime_mappings.fetch_mapping_data()
-    merge = partial(_merge_mal_data, tvdb_id=media_id, mapping_data=mapping_data)
+    merge = partial(_merge_mal_data, tvdb_id=media_id)
     with ThreadPoolExecutor(max_workers=min(len(seasons), MAX_WORKERS)) as executor:
         data["related"]["seasons"] = list(executor.map(merge, seasons))
 
-    recommendations = _series_recommendations(seasons, media_id, mapping_data)
+    recommendations = _series_recommendations(seasons, media_id)
     if recommendations:
         data["related"]["recommendations"] = recommendations
     return data
@@ -101,8 +93,7 @@ def series_with_seasons(media_id, season_numbers):
     if not seasons_to_merge:
         return data
 
-    mapping_data = anime_mappings.fetch_mapping_data()
-    merge = partial(_merge_mal_data, tvdb_id=media_id, mapping_data=mapping_data)
+    merge = partial(_merge_mal_data, tvdb_id=media_id)
     workers = min(len(seasons_to_merge), MAX_WORKERS)
     with ThreadPoolExecutor(max_workers=workers) as executor:
         list(executor.map(merge, seasons_to_merge))

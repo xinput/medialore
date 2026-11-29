@@ -2,6 +2,7 @@ import json
 from unittest.mock import patch
 
 from django.contrib.auth import get_user_model
+from django.core.cache import cache
 from django.test import Client, TestCase
 from django.urls import reverse
 
@@ -381,3 +382,41 @@ class IsTvdbAnimeSeasonTests(TestCase):
         result = anime_mappings.is_tvdb_anime_season({}, 1, 1)
 
         self.assertFalse(result)
+
+
+class CachedMalIdFromTvdbTests(TestCase):
+    """Test cached_mal_id_from_tvdb."""
+
+    def setUp(self):
+        """Start every test without cached lookups."""
+        cache.clear()
+
+    @patch("app.providers.anime_mappings.fetch_mapping_data")
+    def test_repeat_lookup_does_not_load_the_mapping(self, mock_fetch):
+        """Test only the first lookup of a season loads the full mapping.
+
+        The mapping is several MB; loading it from the cache on every Home
+        card made anime-heavy pages take seconds.
+        """
+        mock_fetch.return_value = {
+            "tvdb_show:74796:s17": {"mal:53998": {"14-26": "1-13"}},
+        }
+
+        first = anime_mappings.cached_mal_id_from_tvdb(74796, 17)
+        second = anime_mappings.cached_mal_id_from_tvdb(74796, 17)
+
+        self.assertEqual(first, 53998)
+        self.assertEqual(second, 53998)
+        mock_fetch.assert_called_once()
+
+    @patch("app.providers.anime_mappings.fetch_mapping_data")
+    def test_miss_is_cached_too(self, mock_fetch):
+        """Test a season with no MAL mapping is not looked up again."""
+        mock_fetch.return_value = {}
+
+        first = anime_mappings.cached_mal_id_from_tvdb(1, 1)
+        second = anime_mappings.cached_mal_id_from_tvdb(1, 1)
+
+        self.assertIsNone(first)
+        self.assertIsNone(second)
+        mock_fetch.assert_called_once()

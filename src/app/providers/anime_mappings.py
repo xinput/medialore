@@ -58,6 +58,28 @@ def get_mal_id_from_tvdb(
     )
 
 
+def cached_mal_id_from_tvdb(tvdb_id, season_number):
+    """Return the MAL ID of a TVDB season, or None, caching each lookup.
+
+    The full mapping is several MB, so loading it for every anime card made
+    anime-heavy pages slow. Each season's answer is cached on its own (a
+    miss too), so the mapping only loads the first time a season is seen.
+    """
+    cache_key = f"{CACHE_KEY}_tvdb_mal_{tvdb_id}_s{season_number}"
+    cached = cache.get(cache_key)
+    if cached is not None:
+        return cached["mal_id"]
+
+    mal_id, _ = get_mal_id_from_tvdb(
+        fetch_mapping_data(),
+        tvdb_id,
+        season_number,
+        None,
+    )
+    cache.set(cache_key, {"mal_id": mal_id})
+    return mal_id
+
+
 def is_tvdb_anime_season(mapping_data, tvdb_id, season_number):
     """Return whether AniBridge tracks this TVDB series+season as anime at all.
 
