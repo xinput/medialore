@@ -1,5 +1,6 @@
 """Tests for the Discover page and its lazy row endpoint."""
 
+import re
 from unittest.mock import patch
 
 from django.contrib.auth import get_user_model
@@ -160,6 +161,28 @@ class DiscoverRowTests(DiscoverTestCase):
         # Title-only card: no details link and no planning button.
         self.assertNotContains(response, "/unmatched-show")
         self.assertContains(response, "data-discover-plan", count=2)
+
+    @patch("app.views.discover.build_row")
+    def test_row_type_badges(self, build_row):
+        """Cards show a Film, TV or Anime badge."""
+        build_row.return_value = [
+            tmdb_card(title="Movie One"),
+            tmdb_card(media_id="1399", media_type=MediaTypes.TV.value),
+            tmdb_card(
+                media_id="1429",
+                media_type=MediaTypes.TV.value,
+                is_anime=True,
+                track_key=(Sources.MAL.value, MediaTypes.ANIME.value, "16498"),
+            ),
+        ]
+
+        response = self.client.get(reverse("discover_row", args=["picked"]))
+
+        badges = re.findall(
+            r"data-discover-type-badge[^>]*>\s*(\w+)\s*<",
+            response.content.decode(),
+        )
+        self.assertEqual(badges, ["Film", "TV", "Anime"])
 
     @patch("app.views.discover.build_row", return_value=[])
     def test_row_empty_state(self, _):
