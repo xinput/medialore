@@ -147,6 +147,8 @@ def _card_factory(user, tracked: dict[TrackKey, str]):
     def make(item: dict, rank: int | None = None) -> Card:
         media_id = str(item["media_id"])
         key = resolve_key(item["media_type"], media_id)
+        # A title counts as tracked under its anime key or its TMDB key.
+        tmdb_key = (Sources.TMDB.value, item["media_type"], media_id)
         return Card(
             media_type=item["media_type"],
             media_id=media_id,
@@ -156,7 +158,7 @@ def _card_factory(user, tracked: dict[TrackKey, str]):
             rank=rank,
             reason=list(item.get("reason", [])),
             track_key=key,
-            tracked_status=tracked.get(key),
+            tracked_status=tracked.get(key) or tracked.get(tmdb_key),
             is_anime=key[0] != Sources.TMDB.value,
         )
 

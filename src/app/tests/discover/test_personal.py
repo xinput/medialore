@@ -184,6 +184,23 @@ class RecommendationTests(PersonalTestBase):
         self.assertEqual([(r["media_type"], r["media_id"]) for r in row], [("tv", 300)])
         self.assertEqual(row[0]["reason"], ["M1"])
 
+    def test_byw_excludes_mapped_title_tracked_under_tmdb_key(self):
+        """A mapped anime tracked under its TMDB key is still dropped."""
+        self.user.anime_enabled = True
+        self._media(TV, self._item(300, MediaTypes.TV.value))
+        recs = [_rec("tv", 300), _rec("tv", 400)]
+        mapping = {
+            "tmdb_show:300:s1": {"tvdb_show:777:s1": {}},
+            "tmdb_show:400:s1": {"tvdb_show:888:s1": {}},
+        }
+        seed = Seed(media_type="movie", media_id="1", title="M1")
+        with (
+            patch.object(anime_mappings, "fetch_mapping_data", return_value=mapping),
+            patch.object(tmdb, "movie", return_value=_payload(recs)),
+        ):
+            row = personal.because_you_watched(self.user, seed)
+        self.assertEqual([r["media_id"] for r in row], [400])
+
     def test_byw_keeps_first_20(self):
         """At most 20 recommendations are returned."""
         recs = [_rec("tv", i) for i in range(30)]

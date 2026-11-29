@@ -11,6 +11,7 @@ from app.discover import personal, rows
 from app.discover.personal import Seed
 from app.discover.rows import RowNotFound, RowSpec
 from app.models import (
+    TV,
     AnimeSeries,
     Item,
     MediaTypes,
@@ -210,6 +211,21 @@ class NetflixRowTests(RowsTestBase):
         self.assertEqual(len(cards), 1)
         self.assertEqual(cards[0].tracked_status, Status.IN_PROGRESS)
 
+    def test_netflix_mapped_title_tracked_under_tmdb_key(self):
+        """A Netflix title mapped to anime but tracked via TMDB is badged."""
+        self.user.anime_enabled = True
+        self.track_movie(700, status=Status.PLANNING)
+        self._entry(1, "A Film", tmdb_id="700", category="film")
+        mapping = {"tmdb_movie:700": {"mal_anime:55:e1": {}}}
+        with (
+            patch.object(anime_mappings, "fetch_mapping_data", return_value=mapping),
+            patch.object(anime_mappings, "_get_mal_mapping", return_value=(55, None)),
+            patch.object(tmdb, "movie", return_value=_details("movie", 700)),
+        ):
+            (card,) = rows.build_row(self.user, "netflix-film")
+        self.assertTrue(card.is_anime)
+        self.assertEqual(card.tracked_status, Status.PLANNING)
+
     def test_netflix_row_empty_enqueues_once_per_hour(self):
         """No stored rows: empty row and one refresh enqueued per hour."""
         with patch.object(tasks.refresh_netflix_top10, "delay") as delay:
@@ -261,6 +277,27 @@ class PopularRowTests(RowsTestBase):
         self.assertTrue(card.is_anime)
         self.assertEqual(card.track_key, ("tvdb", "animeseries", "901"))
         self.assertEqual(card.tracked_status, Status.PLANNING)
+
+    def test_popular_mapped_title_tracked_under_tmdb_key(self):
+        """A mapped anime tracked under its TMDB key still shows its status."""
+        self.user.anime_enabled = True
+        item = Item.objects.create(
+            media_id="1",
+            source=Sources.TMDB.value,
+            media_type=MediaTypes.TV.value,
+            title="T1",
+        )
+        TV.objects.bulk_create(
+            [TV(item=item, user=self.user, status=Status.IN_PROGRESS)]
+        )
+        mapping = {"tmdb_show:1:s1": {"tvdb_show:901:s1": {}}}
+        with (
+            patch.object(anime_mappings, "fetch_mapping_data", return_value=mapping),
+            patch.object(tmdb, "discover_popular", return_value=_popular(("tv", 1))),
+        ):
+            (card,) = rows.build_row(self.user, "popular-8")
+        self.assertEqual(card.track_key, ("tvdb", "animeseries", "901"))
+        self.assertEqual(card.tracked_status, Status.IN_PROGRESS)
 
     def test_popular_provider_error_propagates(self):
         """A whole-row provider failure raises so the view can offer a retry."""

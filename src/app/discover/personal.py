@@ -171,7 +171,10 @@ def _untracked(user):
     resolve_key = resolver(user)
 
     def is_untracked(rec: dict) -> bool:
-        return resolve_key(rec["media_type"], str(rec["media_id"])) not in tracked
+        media_type, media_id = rec["media_type"], str(rec["media_id"])
+        tmdb_key = (Sources.TMDB.value, media_type, media_id)
+        key = resolve_key(media_type, media_id)
+        return key not in tracked and tmdb_key not in tracked
 
     return is_untracked
 
