@@ -65,5 +65,10 @@
 {% endblock content %}
 
 {% block js %}
+  {# Copied into a row whose request fails (5xx, 404 or network error) #}
+  <template id="discover-row-retry">
+    {% include "app/components/discover_row_retry.html" with retry_url="" only %}
+  </template>
   <script src="{% static 'js/rails.js' %}{% get_static_file_mtime 'js/rails.js' %}"></script>
+  <script src="{% static 'js/discover.js' %}{% get_static_file_mtime 'js/discover.js' %}"></script>
 {% endblock js %}

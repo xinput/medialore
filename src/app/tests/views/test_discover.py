@@ -238,6 +238,30 @@ class DiscoverRowTests(DiscoverTestCase):
         self.assertContains(response, "Couldn't load this row")
         self.assertContains(response, f'hx-get="{url}"')
 
+    @patch("app.discover.rows.personal.seeds", return_value=[])
+    def test_stale_byw_row_renders_empty_state(self, _):
+        """A byw row whose seed vanished renders the empty state, not a 404."""
+        response = self.client.get(reverse("discover_row", args=["byw-movie-603"]))
+
+        self.assertEqual(response.status_code, 200)
+        self.assertContains(response, "Nothing to show here yet")
+
+    def test_malformed_byw_key_404(self):
+        """A malformed byw key is still a 404."""
+        for key in ("byw-book-1", "byw-movie"):
+            with self.subTest(key=key):
+                response = self.client.get(reverse("discover_row", args=[key]))
+                self.assertEqual(response.status_code, 404)
+
+    @patch("app.views.discover.row_specs", return_value=LAYOUT)
+    def test_page_has_row_error_handler(self, _):
+        """The page loads the row error handler and its retry markup."""
+        response = self.client.get(reverse("discover"))
+
+        self.assertContains(response, "js/discover.js")
+        self.assertContains(response, 'id="discover-row-retry"')
+        self.assertContains(response, "Couldn't load this row.")
+
     @patch("app.views.discover.build_row", side_effect=RowNotFound("nope"))
     def test_row_unknown_key_404(self, _):
         """An unknown row key is a 404."""

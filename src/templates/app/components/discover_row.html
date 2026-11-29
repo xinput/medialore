@@ -1,11 +1,6 @@
 {% if failed %}
-  <div class="card flex flex-wrap items-center justify-between gap-3 px-4 py-3">
-    <div class="text-sm text-muted">Couldn't load this row.</div>
-    <button type="button"
-            class="btn-secondary"
-            hx-get="{% url 'discover_row' key %}"
-            hx-target="closest [data-discover-row]">Retry</button>
-  </div>
+  {% url 'discover_row' key as retry_url %}
+  {% include "app/components/discover_row_retry.html" with retry_url=retry_url only %}
 {% elif cards %}
   <div id="discover-rail-{{ key }}"
        data-rail

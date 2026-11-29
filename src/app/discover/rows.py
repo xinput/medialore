@@ -220,12 +220,11 @@ def _popular_cards(user, region: str, provider_id: int) -> list[Card]:
     return [make(item) for item in items]
 
 
-def _find_seed(user, media_type: str, media_id: str) -> personal.Seed:
+def _find_seed(user, media_type: str, media_id: str) -> personal.Seed | None:
     for seed in personal.seeds(user):
         if seed.media_type == media_type and seed.media_id == media_id:
             return seed
-    msg = f"byw-{media_type}-{media_id}"
-    raise RowNotFound(msg)
+    return None
 
 
 def _personal_cards(user, key: str) -> list[Card]:
@@ -236,9 +235,12 @@ def _personal_cards(user, key: str) -> list[Card]:
         media_type, _, media_id = rest.partition("-")
         if media_type not in PERSONAL_MEDIA_TYPES or not media_id:
             raise RowNotFound(key)
-        items = personal.because_you_watched(
-            user, _find_seed(user, media_type, media_id)
-        )
+        seed = _find_seed(user, media_type, media_id)
+        if seed is None:
+            # The seed stopped qualifying after the page was rendered (score
+            # lowered, entry deleted): show an empty row, not an error.
+            return []
+        items = personal.because_you_watched(user, seed)
     # Personal rows already exclude tracked titles, so no status lookup.
     make = _card_factory(user, {})
     return [make(item) for item in items]

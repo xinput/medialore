@@ -415,6 +415,15 @@ class PersonalRowTests(RowsTestBase):
 class RowKeyTests(RowsTestBase):
     """Tests for key validation."""
 
+    def test_stale_byw_key_gives_empty_row(self):
+        """A well-formed byw key whose seed is gone gives an empty row."""
+        with (
+            patch.object(personal, "seeds", return_value=[Seed("movie", "1", "A")]),
+            patch.object(personal, "because_you_watched") as byw,
+        ):
+            self.assertEqual(rows.build_row(self.user, "byw-movie-2"), [])
+        byw.assert_not_called()
+
     def test_unknown_key_raises(self):
         """Unknown, malformed or not-applicable keys raise RowNotFound."""
         with (
@@ -426,7 +435,6 @@ class RowKeyTests(RowsTestBase):
                 "popular-abc",
                 "popular-",
                 "popular-999",
-                "byw-movie-2",
                 "byw-book-1",
                 "netflix-anime",
                 "byw-movie",
