@@ -304,9 +304,14 @@ def get_instance_title_language_name():
         return settings.TMDB_LANG
 
 
+def region_disabled(region):
+    """Return whether a watch region is unset or disabled ("")."""
+    return not region or region == "UNSET"
+
+
 def get_region_providers(region):
     """Return a region's providers, or None when unset or the lookup fails."""
-    if region == "UNSET":
+    if region_disabled(region):
         return None
     try:
         return tmdb.region_providers(region)
@@ -331,7 +336,7 @@ def clean_streaming_services(raw_ids, providers):
 
 def update_streaming_services(user, post):
     """Apply the posted streaming services; leave them if they were not shown."""
-    if user.watch_provider_region == "UNSET":
+    if region_disabled(user.watch_provider_region):
         user.streaming_services = []
     elif "streaming_services_present" in post:
         providers = get_region_providers(user.watch_provider_region)
@@ -374,6 +379,7 @@ def preferences(request):
                 "instance_title_language_name": get_instance_title_language_name(),
                 "watch_provider_choices": watch_provider_regions,
                 "streaming_providers": streaming_providers,
+                "region_disabled": region_disabled(region),
                 "home_section_choices_json": json.dumps(
                     [
                         {"key": key, "label": label}

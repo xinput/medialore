@@ -6,7 +6,12 @@ from django.urls import reverse
 
 from app.providers.services import ProviderAPIError
 
-REGIONS = [("UNSET", "Disabled"), ("US", "United States"), ("NL", "Netherlands")]
+REGIONS = [
+    ("UNSET", "Disabled"),
+    ("", "Disabled"),
+    ("US", "United States"),
+    ("NL", "Netherlands"),
+]
 NETFLIX = {
     "provider_id": 8,
     "provider_name": "Netflix",
@@ -61,6 +66,26 @@ class StreamingServicesTests(TestCase):
         response = self.client.get(reverse("preferences"))
         self.assertContains(response, "Set your region first")
         self.assertNotContains(response, 'name="streaming_services"')
+
+    def test_get_disabled_region_treated_as_unset(self, _regions, providers):
+        """Region "" (Disabled) shows the hint and never asks TMDB."""
+        self.user.watch_provider_region = ""
+        self.user.save()
+        response = self.client.get(reverse("preferences"))
+        providers.assert_not_called()
+        self.assertContains(response, "Set your region first")
+        self.assertNotContains(response, "unavailable right now")
+        self.assertNotContains(response, 'name="streaming_services"')
+
+    def test_disabled_region_clears_services(self, _regions, providers):
+        """Saving region "" stores an empty list without asking TMDB."""
+        self.post("US", ["8"])
+        providers.reset_mock()
+        self.post("", ["8"])
+        self.user.refresh_from_db()
+        self.assertEqual(self.user.watch_provider_region, "")
+        self.assertEqual(self.user.streaming_services, [])
+        providers.assert_not_called()
 
     def test_get_shows_selector_when_region_set(self, _regions, _providers):
         """A set region lists its providers."""

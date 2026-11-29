@@ -332,7 +332,7 @@
                 </label>
               {% endfor %}
             </div>
-          {% elif user.watch_provider_region == "UNSET" %}
+          {% elif region_disabled %}
             <p class="text-xs text-muted ml-7">Set your region first to choose your streaming services.</p>
           {% else %}
             <p class="text-xs text-muted ml-7">Streaming services are unavailable right now.</p>
