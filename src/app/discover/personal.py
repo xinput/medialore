@@ -45,17 +45,30 @@ def _media_models():
 
 
 def tracked_keys(user) -> dict[TrackKey, str]:
-    """Return every key the user tracks, across all sources, mapped to status."""
+    """Return every key the user tracks, across all sources, mapped to status.
+
+    When a user has several entries for one title, the most recent entry (by
+    created_at) gives the status.
+    """
     querysets = [
         model.objects.filter(user=user)
         .order_by()
-        .values_list("item__source", "item__media_type", "item__media_id", "status")
+        .values_list(
+            "item__source",
+            "item__media_type",
+            "item__media_id",
+            "status",
+            "created_at",
+        )
         for model in _media_models()
     ]
-    rows = querysets[0].union(*querysets[1:])
+    rows = querysets[0].union(*querysets[1:], all=True)
+    # Oldest first, so the newest entry's status is written last and wins.
     return {
         (source, media_type, media_id): status
-        for source, media_type, media_id, status in rows
+        for source, media_type, media_id, status, _ in sorted(
+            rows, key=lambda row: row[4]
+        )
     }
 
 

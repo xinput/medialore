@@ -284,3 +284,19 @@ class TrackedKeysTests(PersonalTestBase):
         self.assertEqual(keys[("tvdb", "animeseries", "901")], Status.PLANNING)
         other = User.objects.create_user(username="o", password="p")  # noqa: S106
         self.assertEqual(personal.tracked_keys(other), {})
+
+    def test_tracked_keys_most_recent_entry_wins(self):
+        """With several entries for one title, the newest entry's status wins."""
+        item = self._item(7, MediaTypes.MOVIE.value)
+        other = self._item(8, MediaTypes.MOVIE.value)
+        # Insert newest first for one title and oldest first for the other,
+        # so neither primary-key nor insertion order can decide the result.
+        # The newest statuses sort first alphabetically, so a result ordered
+        # by column values would pick the older entry.
+        self._media(Movie, item, status=Status.COMPLETED, days=1)
+        self._media(Movie, item, status=Status.PLANNING, days=30)
+        self._media(Movie, other, status=Status.PLANNING, days=30)
+        self._media(Movie, other, status=Status.DROPPED, days=1)
+        keys = personal.tracked_keys(self.user)
+        self.assertEqual(keys[("tmdb", "movie", "7")], Status.COMPLETED)
+        self.assertEqual(keys[("tmdb", "movie", "8")], Status.DROPPED)
