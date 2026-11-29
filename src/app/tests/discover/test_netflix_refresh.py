@@ -198,6 +198,20 @@ class RefreshTests(TestCase):
             self.assertEqual(tasks.refresh_netflix_top10(), 0)
         self.assertFalse(NetflixTop10Entry.objects.exists())
 
+    def test_no_rows_for_countries_logs_week_and_countries(self):
+        """A file without rows for the countries in use logs why at INFO."""
+        lines = _tsv(_line("US", "2026-11-23", "TV", 1, "Show"))
+        with (
+            self._get(_response(lines)),
+            self.assertLogs(netflix.logger, "INFO") as logs,
+        ):
+            self.assertEqual(netflix.refresh({"SE", "DE"}), 0)
+        (message,) = [record.getMessage() for record in logs.records]
+        self.assertEqual(
+            message, "Netflix top 10 has no rows for DE, SE in week 2026-11-23"
+        )
+        self.assertFalse(NetflixTop10Entry.objects.exists())
+
     def test_task_returns_refresh_count(self):
         """Task returns refresh count."""
         with patch.object(tasks, "netflix_refresh", return_value=3) as refresh:

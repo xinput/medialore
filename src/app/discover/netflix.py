@@ -64,6 +64,16 @@ def parse_latest_week(lines: Iterable[str], countries: set[str]) -> list[Netflix
     The newest week is taken across all countries, so a country missing from
     that week yields no rows.
     """
+    return parse_week(lines, countries)[1]
+
+
+def parse_week(
+    lines: Iterable[str], countries: set[str]
+) -> tuple[date | None, list[NetflixRow]]:
+    """Return the file's newest week and its rows for the given countries.
+
+    The week is None when the file has no data rows.
+    """
     reader = csv.reader(lines, delimiter="\t")
     header = next(reader, None)
     if header != EXPECTED_HEADER:
@@ -72,7 +82,7 @@ def parse_latest_week(lines: Iterable[str], countries: set[str]) -> list[Netflix
 
     rows = [row for row in reader if len(row) == len(EXPECTED_HEADER)]
     if not rows:
-        return []
+        return None, []
 
     latest = max(date.fromisoformat(row[2]) for row in rows)
     latest_iso = latest.isoformat()
@@ -94,7 +104,7 @@ def parse_latest_week(lines: Iterable[str], countries: set[str]) -> list[Netflix
                 season_title="" if season == "N/A" else season,
             ),
         )
-    return result
+    return latest, result
 
 
 def normalise_title(title: str) -> str:
@@ -158,7 +168,7 @@ def countries_in_use() -> set[str]:
     return {region.upper() for region in regions if region}
 
 
-def _download(countries: set[str]) -> list[NetflixRow]:
+def _download(countries: set[str]) -> tuple[date | None, list[NetflixRow]]:
     with requests.get(
         NETFLIX_URL,
         stream=True,
@@ -167,7 +177,7 @@ def _download(countries: set[str]) -> list[NetflixRow]:
         response.raise_for_status()
         # utf-8-sig drops a BOM that would break the exact header check
         response.encoding = "utf-8-sig"
-        return parse_latest_week(response.iter_lines(decode_unicode=True), countries)
+        return parse_week(response.iter_lines(decode_unicode=True), countries)
 
 
 def refresh(countries: set[str] | None = None) -> int:
@@ -178,11 +188,16 @@ def refresh(countries: set[str] | None = None) -> int:
         return 0
 
     try:
-        rows = _download(countries)
+        latest, rows = _download(countries)
     except (requests.RequestException, NetflixFormatError, ValueError):
         logger.exception("Netflix top 10 refresh failed; keeping stored rows")
         return 0
     if not rows:
+        logger.info(
+            "Netflix top 10 has no rows for %s in week %s",
+            ", ".join(sorted(countries)),
+            latest,
+        )
         return 0
 
     week = rows[0].week
