@@ -825,6 +825,99 @@ def watch_provider_regions():
     return data
 
 
+DISCOVER_LIMIT = 20
+PROVIDERS_CACHE_TIMEOUT = 60 * 60 * 24 * 7
+
+
+def discover_popular(provider_id, region):
+    """Return popular TV and movies streaming on a provider in a region.
+
+    TV and movies are interleaved by popularity (desc), capped at 20 items.
+    """
+    cache_key = f"{Sources.TMDB.value}_discover_{provider_id}_{region}"
+    data = cache.get(cache_key)
+
+    if data is None:
+        params = {
+            **base_params,
+            "with_watch_providers": str(provider_id),
+            "watch_region": region,
+            "with_watch_monetization_types": "flatrate|free",
+            "sort_by": "popularity.desc",
+        }
+        items = []
+        for media_type in (MediaTypes.TV.value, MediaTypes.MOVIE.value):
+            try:
+                response = services.api_request(
+                    Sources.TMDB.value,
+                    "GET",
+                    f"{base_url}/discover/{media_type}",
+                    params=params,
+                )
+            except requests.exceptions.HTTPError as error:
+                handle_error(error)
+
+            items.extend(
+                {
+                    "media_id": media["id"],
+                    "source": Sources.TMDB.value,
+                    "media_type": media_type,
+                    "title": get_title(media),
+                    "image": get_image_url(media.get("poster_path")),
+                    "popularity": media.get("popularity") or 0.0,
+                }
+                for media in response.get("results", [])
+            )
+
+        items.sort(key=lambda item: item["popularity"], reverse=True)
+        data = items[:DISCOVER_LIMIT]
+        cache.set(cache_key, data)
+
+    return data
+
+
+def region_providers(region):
+    """Return watch providers available in a region (TV and movie merged)."""
+    cache_key = f"{Sources.TMDB.value}_watch_providers_{region}"
+    data = cache.get(cache_key)
+
+    if data is None:
+        params = {**base_params, "watch_region": region}
+        merged = {}
+        for media_type in (MediaTypes.TV.value, MediaTypes.MOVIE.value):
+            try:
+                response = services.api_request(
+                    Sources.TMDB.value,
+                    "GET",
+                    f"{base_url}/watch/providers/{media_type}",
+                    params=params,
+                )
+            except requests.exceptions.HTTPError as error:
+                handle_error(error)
+
+            for provider in response.get("results", []):
+                provider_id = provider["provider_id"]
+                if provider_id in merged:
+                    continue
+                priority = provider.get("display_priority")
+                if priority is None:
+                    priority = (provider.get("display_priorities") or {}).get(
+                        region,
+                        0,
+                    )
+                merged[provider_id] = {
+                    "provider_id": provider_id,
+                    "provider_name": provider["provider_name"],
+                    "image": get_image_url(provider.get("logo_path")),
+                    "display_priority": priority,
+                }
+
+        data = sorted(merged.values(), key=lambda p: p["display_priority"])
+        cache.set(cache_key, data, PROVIDERS_CACHE_TIMEOUT)
+
+    return data
+
+
 def get_changed_ids(media_type):
     """Return changed TMDB ids for the given media type over the last days."""
     url = f"{base_url}/{media_type}/changes"
