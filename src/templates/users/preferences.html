@@ -316,6 +316,7 @@
             <p class="text-xs text-muted ml-7 mb-3">
               Choose the services you subscribe to. Save after changing the region to refresh this list.
             </p>
+            <input type="hidden" name="streaming_services_present" value="1">
             <div class="ml-7 grid grid-cols-1 @lg:grid-cols-2 gap-2">
               {% for provider in streaming_providers %}
                 <label class="flex items-center gap-3 rounded-md border border-border px-3 py-2 text-sm text-primary">
@@ -331,8 +332,10 @@
                 </label>
               {% endfor %}
             </div>
-          {% else %}
+          {% elif user.watch_provider_region == "UNSET" %}
             <p class="text-xs text-muted ml-7">Set your region first to choose your streaming services.</p>
+          {% else %}
+            <p class="text-xs text-muted ml-7">Streaming services are unavailable right now.</p>
           {% endif %}
         </div>
       </div>

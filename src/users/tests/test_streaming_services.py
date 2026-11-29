@@ -4,6 +4,8 @@ from django.contrib.auth import get_user_model
 from django.test import TestCase
 from django.urls import reverse
 
+from app.providers.services import ProviderAPIError
+
 REGIONS = [("UNSET", "Disabled"), ("US", "United States"), ("NL", "Netherlands")]
 NETFLIX = {
     "provider_id": 8,
@@ -35,7 +37,11 @@ class StreamingServicesTests(TestCase):
         """Post preferences with the given region and services."""
         return self.client.post(
             reverse("preferences"),
-            {"watch_provider_region": region, "streaming_services": services},
+            {
+                "watch_provider_region": region,
+                "streaming_services": services,
+                "streaming_services_present": "1",
+            },
         )
 
     def test_post_saves_ordered_ids(self, _regions, _providers):
@@ -77,3 +83,39 @@ class StreamingServicesTests(TestCase):
         self.post("UNSET", ["8"])
         self.user.refresh_from_db()
         self.assertEqual(self.user.streaming_services, [])
+
+    def test_get_provider_error_shows_unavailable(self, _regions, providers):
+        """A TMDB error still renders the page with an unavailable hint."""
+        self.user.watch_provider_region = "US"
+        self.user.save()
+        providers.side_effect = ProviderAPIError("TMDB", Exception("boom"))
+        response = self.client.get(reverse("preferences"))
+        self.assertEqual(response.status_code, 200)
+        self.assertContains(response, "unavailable right now")
+        self.assertNotContains(response, 'name="streaming_services"')
+
+    def test_get_empty_providers_shows_unavailable(self, _regions, providers):
+        """A set region with no providers is not told to set the region."""
+        self.user.watch_provider_region = "US"
+        self.user.save()
+        providers.side_effect = None
+        providers.return_value = []
+        response = self.client.get(reverse("preferences"))
+        self.assertContains(response, "unavailable right now")
+        self.assertNotContains(response, "Set your region first")
+
+    def test_post_without_marker_keeps_saved(self, _regions, _providers):
+        """Posting without the selector leaves saved services alone."""
+        self.post("US", ["337", "8"])
+        self.client.post(reverse("preferences"), {"watch_provider_region": "US"})
+        self.user.refresh_from_db()
+        self.assertEqual(self.user.streaming_services, [337, 8])
+
+    def test_post_with_marker_provider_error_keeps_saved(self, _regions, providers):
+        """A TMDB error during POST leaves saved services alone."""
+        self.post("US", ["337", "8"])
+        providers.side_effect = ProviderAPIError("TMDB", Exception("boom"))
+        response = self.post("US", ["8"])
+        self.assertEqual(response.status_code, 302)
+        self.user.refresh_from_db()
+        self.assertEqual(self.user.streaming_services, [337, 8])

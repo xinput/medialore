@@ -18,6 +18,7 @@ from django_celery_beat.models import PeriodicTask
 import app
 from app.models import Item, MediaTypes
 from app.providers import tmdb
+from app.providers.services import ProviderAPIError
 from app.views import dashboard
 from events.models import PushSubscription
 from events.notifications import send_push_to_user
@@ -303,11 +304,20 @@ def get_instance_title_language_name():
         return settings.TMDB_LANG
 
 
-def clean_streaming_services(raw_ids, region):
-    """Return posted provider ids that exist in the region, in posted order."""
+def get_region_providers(region):
+    """Return a region's providers, or None when unset or the lookup fails."""
     if region == "UNSET":
-        return []
-    valid_ids = {provider["provider_id"] for provider in tmdb.region_providers(region)}
+        return None
+    try:
+        return tmdb.region_providers(region)
+    except ProviderAPIError:
+        logger.warning("Could not load watch providers for region %s", region)
+        return None
+
+
+def clean_streaming_services(raw_ids, providers):
+    """Return posted provider ids that exist in providers, in posted order."""
+    valid_ids = {provider["provider_id"] for provider in providers}
     selected = []
     for raw_id in raw_ids:
         try:
@@ -317,6 +327,19 @@ def clean_streaming_services(raw_ids, region):
         if provider_id in valid_ids and provider_id not in selected:
             selected.append(provider_id)
     return selected
+
+
+def update_streaming_services(user, post):
+    """Apply the posted streaming services; leave them if they were not shown."""
+    if user.watch_provider_region == "UNSET":
+        user.streaming_services = []
+    elif "streaming_services_present" in post:
+        providers = get_region_providers(user.watch_provider_region)
+        if providers:
+            user.streaming_services = clean_streaming_services(
+                post.getlist("streaming_services"),
+                providers,
+            )
 
 
 @require_http_methods(["GET", "POST"])
@@ -337,7 +360,7 @@ def preferences(request):
 
     if request.method == "GET":
         region = request.user.watch_provider_region
-        streaming_providers = tmdb.region_providers(region) if region != "UNSET" else []
+        streaming_providers = get_region_providers(region) or []
         return render(
             request,
             "users/preferences.html",
@@ -400,10 +423,7 @@ def preferences(request):
     else:
         request.user.watch_provider_region = "UNSET"
 
-    request.user.streaming_services = clean_streaming_services(
-        request.POST.getlist("streaming_services"),
-        request.user.watch_provider_region,
-    )
+    update_streaming_services(request.user, request.POST)
 
     order = request.POST.getlist("home_section_order")
     if order:
