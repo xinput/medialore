@@ -73,6 +73,7 @@ SpecialModels = [
     "AnimeEpisode",
     "BasicMedia",
     "UserMessage",
+    "NetflixTop10Entry",
 ]
 for model in app_models:
     if (

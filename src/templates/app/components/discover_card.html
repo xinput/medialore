@@ -1,0 +1,64 @@
+{% load app_tags %}
+
+<article class="group relative flex min-w-0 shrink-0 snap-start flex-col w-[29%] sm:w-36 lg:w-40">
+  <div class="relative">
+    {% if card.media_id %}
+      <a href="{{ card|media_url }}" class="block">
+        <img alt="{{ card.title }}"
+             class="aspect-2/3 w-full rounded-xl bg-surface-hover object-cover"
+             src="{{ card.image|image_or_placeholder }}"
+             loading="lazy"
+             decoding="async">
+      </a>
+    {% else %}
+      <img alt="{{ card.title }}"
+           class="aspect-2/3 w-full rounded-xl bg-surface-hover object-cover"
+           src="{{ card.image|image_or_placeholder }}"
+           loading="lazy"
+           decoding="async">
+    {% endif %}
+    <div class="pointer-events-none absolute inset-x-2 top-2 flex items-start justify-between gap-1">
+      {% if card.rank %}<span class="poster-badge static tabular">#{{ card.rank }}</span>{% endif %}
+      <span class="poster-badge static ml-auto" data-discover-type-badge>
+        {% if card.is_anime %}
+          Anime
+        {% elif card.media_type == MediaTypes.MOVIE.value %}
+          Film
+        {% else %}
+          TV
+        {% endif %}
+      </span>
+    </div>
+  </div>
+
+  <div class="mt-2 min-w-0">
+    {% if card.media_id %}
+      <a href="{{ card|media_url }}"
+         class="block truncate text-[13px] font-semibold text-primary hover:text-accent"
+         title="{{ card.title }}">{{ card.title }}</a>
+    {% else %}
+      <div class="truncate text-[13px] font-semibold text-primary"
+           title="{{ card.title }}">{{ card.title }}</div>
+    {% endif %}
+    {% if card.year or card.providers %}
+      {% include "app/components/discover_card_extra.html" with card=card only %}
+    {% elif card.media_id and lazy_extra %}
+      {# Year and providers load when the card scrolls into view #}
+      <div data-discover-card-extra
+           hx-get="{% url 'discover_card_extra' card.media_type card.media_id %}"
+           hx-trigger="revealed"
+           hx-swap="outerHTML"></div>
+    {% endif %}
+    {% if card.reason %}
+      <div class="truncate text-xs text-muted"
+           title="because you watched {{ card.reason|join:', ' }}">
+        because you watched {{ card.reason|join:", " }}
+      </div>
+    {% endif %}
+    {% if card.media_id %}
+      <div class="mt-2">
+        {% include "app/components/discover_plan_button.html" with media_type=card.media_type media_id=card.media_id status=card.tracked_status added=False failed=False csrf_token=csrf_token only %}
+      </div>
+    {% endif %}
+  </div>
+</article>

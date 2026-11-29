@@ -404,6 +404,9 @@ class User(AbstractUser):
         help_text="Region to show watch providers for",
     )
 
+    # TMDB provider ids of the user's streaming services, in preference order
+    streaming_services = models.JSONField(default=list, blank=True)
+
     # Home section keys in the user's order; unknown or missing keys fall
     # back to the default order (see app.views.dashboard.HOME_SECTION_ORDER)
     home_section_order = models.JSONField(default=list, blank=True)

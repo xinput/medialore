@@ -1,0 +1,9 @@
+{# Retry prompt for a row; discover.js fills hx-get when it clones the empty copy #}
+<div class="card flex flex-wrap items-center justify-between gap-3 px-4 py-3">
+  <div class="text-sm text-muted">Couldn't load this row.</div>
+  <button type="button"
+          class="btn-secondary"
+          data-discover-retry
+          hx-get="{{ retry_url }}"
+          hx-target="closest [data-discover-row]">Retry</button>
+</div>

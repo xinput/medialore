@@ -42,3 +42,13 @@ class ReloadCalendarTaskTests(TestCase):
         tasks.reload_calendar()
 
         mock_fetch.assert_called_once_with(user=None, items_to_process=None)
+
+    @patch("events.tasks.fetch_releases", return_value="ok")
+    def test_missing_item_ids_do_not_reload_everything(self, mock_fetch):
+        """Ids whose items are gone skip the reload instead of reloading all."""
+        with self.assertLogs("events.tasks", level="INFO") as logs:
+            result = tasks.reload_calendar(item_ids=[self.item.id + 1000])
+
+        mock_fetch.assert_not_called()
+        self.assertEqual(result, "No items to process")
+        self.assertIn("No items found", "\n".join(logs.output))

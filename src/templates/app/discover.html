@@ -1,0 +1,80 @@
+{% extends "base.html" %}
+{% load static %}
+{% load app_tags %}
+
+{% block title %}
+  Discover - Medialore
+{% endblock title %}
+
+{% block content %}
+  <div class="space-y-8 lg:space-y-10">
+    <div>
+      <div class="eyebrow">What to watch next</div>
+      <h1 class="page-title">Discover</h1>
+    </div>
+
+    {% if layout.needs_region %}
+      <div class="card flex flex-wrap items-center justify-between gap-3 px-4 py-3">
+        <div class="min-w-0">
+          <div class="text-sm font-semibold">Set your region to see top 10 and streaming rows</div>
+          <div class="text-xs text-muted">Netflix and streaming rows depend on where you watch.</div>
+        </div>
+        <a href="{% url 'preferences' %}" class="btn-secondary">Open preferences</a>
+      </div>
+    {% endif %}
+
+    {% for row in layout.rows %}
+      {% if layout.needs_services and row.key == "picked" %}
+        {# Takes the place of the Popular on <service> rows #}
+        <div class="card flex flex-wrap items-center justify-between gap-3 px-4 py-3">
+          <div class="min-w-0">
+            <div class="text-sm font-semibold">Pick your streaming services</div>
+            <div class="text-xs text-muted">See what is popular on the services you use.</div>
+          </div>
+          <a href="{% url 'preferences' %}" class="btn-secondary">Open preferences</a>
+        </div>
+      {% endif %}
+      {% url 'discover_row' row.key as row_url %}
+      <section class="space-y-3" aria-labelledby="discover-title-{{ row.key }}">
+        <div class="flex items-baseline justify-between gap-4">
+          <h2 id="discover-title-{{ row.key }}" class="section-title">{{ row.title }}</h2>
+          {# Mouse users cannot swipe: page the rail with buttons. Touch screens swipe. #}
+          <div class="pointer-coarse:hidden flex gap-1">
+            <button type="button"
+                    class="grid h-8 w-8 place-items-center rounded-lg border border-border text-muted hover:bg-surface-hover hover:text-primary disabled:cursor-default disabled:opacity-30 disabled:hover:bg-transparent cursor-pointer"
+                    data-rail-prev="discover-rail-{{ row.key }}"
+                    disabled
+                    aria-label="Scroll {{ row.title|lower }} back">
+              {% include "app/icons/chevron-left.svg" with classes="w-4 h-4" %}
+            </button>
+            <button type="button"
+                    class="grid h-8 w-8 place-items-center rounded-lg border border-border text-muted hover:bg-surface-hover hover:text-primary disabled:cursor-default disabled:opacity-30 disabled:hover:bg-transparent cursor-pointer"
+                    data-rail-next="discover-rail-{{ row.key }}"
+                    disabled
+                    aria-label="Scroll {{ row.title|lower }} forward">
+              {% include "app/icons/chevron-right.svg" with classes="w-4 h-4" %}
+            </button>
+          </div>
+        </div>
+        {# Buttons start disabled; rails.js enables them once the rail overflows #}
+        <div data-discover-row
+             data-rail-id="discover-rail-{{ row.key }}"
+             hx-get="{{ row_url }}"
+             hx-trigger="load">
+          <div class="flex h-48 items-center justify-center">
+            <div class="h-8 w-8 animate-spin rounded-full border-b-2 border-accent"></div>
+          </div>
+        </div>
+      </section>
+    {% endfor %}
+  </div>
+{% endblock content %}
+
+{% block js %}
+  {# Copied into a row whose request fails (5xx, 404 or network error) #}
+  <template id="discover-row-retry">
+    {% include "app/components/discover_row_retry.html" with retry_url="" only %}
+  </template>
+  <script src="{% static 'js/rails.js' %}{% get_static_file_mtime 'js/rails.js' %}"></script>
+  <script src="{% static 'js/discover.js' %}{% get_static_file_mtime 'js/discover.js' %}"></script>
+{% endblock js %}

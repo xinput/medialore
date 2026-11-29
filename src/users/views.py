@@ -18,6 +18,7 @@ from django_celery_beat.models import PeriodicTask
 import app
 from app.models import Item, MediaTypes
 from app.providers import tmdb
+from app.providers.services import ProviderAPIError
 from app.views import dashboard
 from events.models import PushSubscription
 from events.notifications import send_push_to_user
@@ -303,6 +304,49 @@ def get_instance_title_language_name():
         return settings.TMDB_LANG
 
 
+def region_disabled(region):
+    """Return whether a watch region is unset or disabled ("")."""
+    return not region or region == "UNSET"
+
+
+def get_region_providers(region):
+    """Return a region's providers, or None when unset or the lookup fails."""
+    if region_disabled(region):
+        return None
+    try:
+        return tmdb.region_providers(region)
+    except ProviderAPIError:
+        logger.warning("Could not load watch providers for region %s", region)
+        return None
+
+
+def clean_streaming_services(raw_ids, providers):
+    """Return posted provider ids that exist in providers, in posted order."""
+    valid_ids = {provider["provider_id"] for provider in providers}
+    selected = []
+    for raw_id in raw_ids:
+        try:
+            provider_id = int(raw_id)
+        except ValueError:
+            continue
+        if provider_id in valid_ids and provider_id not in selected:
+            selected.append(provider_id)
+    return selected
+
+
+def update_streaming_services(user, post):
+    """Apply the posted streaming services; leave them if they were not shown."""
+    if region_disabled(user.watch_provider_region):
+        user.streaming_services = []
+    elif "streaming_services_present" in post:
+        providers = get_region_providers(user.watch_provider_region)
+        if providers:
+            user.streaming_services = clean_streaming_services(
+                post.getlist("streaming_services"),
+                providers,
+            )
+
+
 @require_http_methods(["GET", "POST"])
 def preferences(request):
     """Render the preferences settings page."""
@@ -320,6 +364,8 @@ def preferences(request):
     watch_provider_regions = tmdb.watch_provider_regions()
 
     if request.method == "GET":
+        region = request.user.watch_provider_region
+        streaming_providers = get_region_providers(region) or []
         return render(
             request,
             "users/preferences.html",
@@ -332,6 +378,8 @@ def preferences(request):
                 "title_language_choices": TitleLanguageChoices.choices,
                 "instance_title_language_name": get_instance_title_language_name(),
                 "watch_provider_choices": watch_provider_regions,
+                "streaming_providers": streaming_providers,
+                "region_disabled": region_disabled(region),
                 "home_section_choices_json": json.dumps(
                     [
                         {"key": key, "label": label}
@@ -380,6 +428,8 @@ def preferences(request):
         request.user.watch_provider_region = provider_region
     else:
         request.user.watch_provider_region = "UNSET"
+
+    update_streaming_services(request.user, request.POST)
 
     order = request.POST.getlist("home_section_order")
     if order:

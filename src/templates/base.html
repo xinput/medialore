@@ -134,6 +134,7 @@
       {% url 'home' as home_url %}
       {% url 'create_entry' as create_entry_url %}
       {% url 'statistics' as statistics_url %}
+      {% url 'discover' as discover_url %}
       {% url 'lists' as lists_url %}
       {% url 'calendar' as calendar_url %}
       {% url 'search' as search_url %}
@@ -244,6 +245,11 @@
                   {% include "app/icons/calendar.svg" with classes="w-[18px] h-[18px]" %}
                   <span>Calendar</span>
                 </a>
+                <a href="{{ discover_url }}"
+                   class="nav-item {% if url_name == 'discover' %}is-active{% endif %}">
+                  {% include "app/icons/compass.svg" with classes="w-[18px] h-[18px]" %}
+                  <span>Discover</span>
+                </a>
                 <a href="{{ statistics_url }}"
                    class="nav-item {% if url_name == 'statistics' %}is-active{% endif %}">
                   {% include "app/icons/bars-pyramid.svg" with classes="w-[18px] h-[18px]" %}
@@ -348,7 +354,7 @@
                           @click="isMoreOpen = !isMoreOpen"
                           :aria-expanded="isMoreOpen.toString()"
                           aria-controls="more-sheet"
-                          class="tabbar-item cursor-pointer {% if url_name == 'statistics' or url_name == 'lists' or url_name == 'list_detail' or url_name == 'create_entry' or '/settings/' in request.path %}is-active{% endif %}"
+                          class="tabbar-item cursor-pointer {% if url_name == 'discover' or url_name == 'statistics' or url_name == 'lists' or url_name == 'list_detail' or url_name == 'create_entry' or '/settings/' in request.path %}is-active{% endif %}"
                           :class="isMoreOpen && 'is-active'">
                     {% include "app/icons/ellipsis.svg" with classes="w-[22px] h-[22px]" %}
                     More
@@ -385,6 +391,9 @@
                     </div>
                   </div>
                   <div class="h-px bg-border"></div>
+                  <a href="{{ discover_url }}" class="sheet-row">
+                    {% include "app/icons/compass.svg" with classes="w-5 h-5 text-muted" %}
+                  Discover</a>
                   <a href="{{ statistics_url }}" class="sheet-row">
                     {% include "app/icons/bars-pyramid.svg" with classes="w-5 h-5 text-muted" %}
                   Statistics</a>
