@@ -44,10 +44,19 @@
     updateButtons(rail);
   });
 
-  // Discover rows arrive over htmx: set up the rails inside the swapped content
+  function disableButtons(id) {
+    document.querySelectorAll(`[data-rail-prev="${id}"], [data-rail-next="${id}"]`)
+      .forEach((b) => { b.disabled = true; });
+  }
+
+  // Discover rows arrive over htmx: set up the rails inside the swapped content.
+  // A row that came back empty or failed has no rail, so its buttons stay off.
   document.addEventListener('htmx:afterSwap', (event) => {
     const target = event.detail.target;
-    if (target && target.querySelectorAll) target.querySelectorAll('[data-rail]').forEach(setup);
+    if (!target || !target.querySelectorAll) return;
+    const rails = target.querySelectorAll('[data-rail]');
+    rails.forEach(setup);
+    if (!rails.length && target.dataset && target.dataset.railId) disableButtons(target.dataset.railId);
   });
 
   function init() {

@@ -67,6 +67,18 @@ class DiscoverPageTests(DiscoverTestCase):
         self.assertEqual(content.count('hx-trigger="load"'), len(LAYOUT.rows))
         self.assertNotContains(response, "Set your region")
 
+    @patch("app.views.discover.row_specs", return_value=LAYOUT)
+    def test_rail_buttons_start_disabled(self, _):
+        """Prev/next start disabled; rails.js enables them for a scrolling rail."""
+        response = self.client.get(reverse("discover"))
+
+        content = response.content.decode()
+        for spec in LAYOUT.rows:
+            rail = f"discover-rail-{spec.key}"
+            for attr in ("data-rail-prev", "data-rail-next"):
+                self.assertRegex(content, rf'{attr}="{rail}"\s+disabled')
+            self.assertIn(f'data-rail-id="{rail}"', content)
+
     def test_page_region_prompt(self):
         """An unset region shows a prompt linking to preferences."""
         self.user.watch_provider_region = "UNSET"

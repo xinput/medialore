@@ -43,18 +43,24 @@
             <button type="button"
                     class="grid h-8 w-8 place-items-center rounded-lg border border-border text-muted hover:bg-surface-hover hover:text-primary disabled:cursor-default disabled:opacity-30 disabled:hover:bg-transparent cursor-pointer"
                     data-rail-prev="discover-rail-{{ row.key }}"
+                    disabled
                     aria-label="Scroll {{ row.title|lower }} back">
               {% include "app/icons/chevron-left.svg" with classes="w-4 h-4" %}
             </button>
             <button type="button"
                     class="grid h-8 w-8 place-items-center rounded-lg border border-border text-muted hover:bg-surface-hover hover:text-primary disabled:cursor-default disabled:opacity-30 disabled:hover:bg-transparent cursor-pointer"
                     data-rail-next="discover-rail-{{ row.key }}"
+                    disabled
                     aria-label="Scroll {{ row.title|lower }} forward">
               {% include "app/icons/chevron-right.svg" with classes="w-4 h-4" %}
             </button>
           </div>
         </div>
-        <div data-discover-row hx-get="{{ row_url }}" hx-trigger="load">
+        {# Buttons start disabled; rails.js enables them once the rail overflows #}
+        <div data-discover-row
+             data-rail-id="discover-rail-{{ row.key }}"
+             hx-get="{{ row_url }}"
+             hx-trigger="load">
           <div class="flex h-48 items-center justify-center">
             <div class="h-8 w-8 animate-spin rounded-full border-b-2 border-accent"></div>
           </div>

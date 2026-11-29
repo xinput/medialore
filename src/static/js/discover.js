@@ -10,6 +10,10 @@
     const button = row.querySelector('[data-discover-retry]');
     if (button) button.setAttribute('hx-get', row.getAttribute('hx-get'));
     htmx.process(row);
+    // No rail to page through: keep the row's prev/next buttons disabled
+    const id = row.dataset.railId;
+    document.querySelectorAll(`[data-rail-prev="${id}"], [data-rail-next="${id}"]`)
+      .forEach((b) => { b.disabled = true; });
   }
 
   document.addEventListener('htmx:responseError', showRetry);
