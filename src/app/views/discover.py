@@ -153,16 +153,19 @@ def discover_plan(request):
             )
             instance.status = Status.PLANNING.value
             instance.save()
-    except ProviderAPIError:
+    except (ProviderAPIError, IntegrityError) as error:
+        # An IntegrityError usually means a concurrent request created the
+        # entry first; show what it made. Anything else offers a retry.
+        status = None
+        if isinstance(error, IntegrityError):
+            status = _tracked_status(request.user, keys)
+        if status:
+            logger.info("%s was added to planning concurrently", track_key)
+            return render(request, PLAN_BUTTON_TEMPLATE, {**context, "status": status})
         logger.warning(
             "Discover could not add %s to planning", track_key, exc_info=True
         )
         return render(request, PLAN_BUTTON_TEMPLATE, {**context, "failed": True})
-    except IntegrityError:
-        # A concurrent request created the entry first; show what it made.
-        logger.info("%s was added to planning concurrently", track_key)
-        status = _tracked_status(request.user, keys)
-        return render(request, PLAN_BUTTON_TEMPLATE, {**context, "status": status})
 
     logger.info("%s added to planning from Discover", instance)
     return render(

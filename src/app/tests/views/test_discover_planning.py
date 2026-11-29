@@ -3,6 +3,7 @@
 from unittest.mock import patch
 
 from django.contrib.auth import get_user_model
+from django.db import IntegrityError
 from django.template.loader import render_to_string
 from django.test import TestCase
 from django.urls import reverse
@@ -311,6 +312,24 @@ class DiscoverPlanTests(TestCase):
         self.assertEqual(response.status_code, 200)
         self.assertEqual(TV.objects.filter(user=self.user).count(), 1)
         self.assertContains(response, "Tracked · Planning")
+
+    def test_plan_integrity_error_without_entry_shows_retry(self, _index, _meta):
+        """An IntegrityError with no entry to show renders the retry button."""
+        with (
+            patch(
+                "app.views.discover.tracking.new_media_instance",
+                side_effect=IntegrityError("boom"),
+            ),
+            self.assertLogs("app.views.discover", level="WARNING") as logs,
+        ):
+            response = self.plan(MediaTypes.MOVIE.value, "603")
+
+        self.assertEqual(response.status_code, 200)
+        self.assertContains(response, "Couldn't add")
+        self.assertNotContains(response, "Tracked")
+        (record,) = [r for r in logs.records if r.levelname == "WARNING"]
+        self.assertIsNotNone(record.exc_info)
+        self.assertFalse(Movie.objects.exists())
 
     def test_plan_normalises_leading_zeros(self, _index, _metadata):
         """A zero-padded id is stored under the canonical TMDB id."""
