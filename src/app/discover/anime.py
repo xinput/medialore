@@ -13,8 +13,14 @@ logger = logging.getLogger(__name__)
 TrackKey = tuple[str, str, str]
 
 INDEX_CACHE_KEY = f"{anime_mappings.CACHE_KEY}_discover_index"
+INDEX_FAILURE_CACHE_KEY = f"{INDEX_CACHE_KEY}_failed"
+INDEX_FAILURE_TIMEOUT = 300
 SHOW_PREFIX = "tmdb_show:"
 MOVIE_PREFIX = "tmdb_movie:"
+
+
+class AnimeIndexUnavailable(Exception):  # noqa: N818
+    """Raised when the anime mapping cannot be loaded."""
 
 
 def _build_index(mapping_data) -> dict[str, TrackKey]:
@@ -51,11 +57,24 @@ def _build_index(mapping_data) -> dict[str, TrackKey]:
 
 
 def anime_index() -> dict[str, TrackKey]:
-    """Return the cached reverse index, building it from the mapping if needed."""
+    """Return the cached reverse index, building it from the mapping if needed.
+
+    A failed fetch is remembered for INDEX_FAILURE_TIMEOUT seconds; until
+    then calls raise AnimeIndexUnavailable at once instead of refetching.
+    """
     index = cache.get(INDEX_CACHE_KEY)
-    if index is None:
+    if index is not None:
+        return index
+    if cache.get(INDEX_FAILURE_CACHE_KEY):
+        msg = "Anime mapping fetch failed recently; not retrying yet"
+        raise AnimeIndexUnavailable(msg)
+    try:
         index = _build_index(anime_mappings.fetch_mapping_data())
-        cache.set(INDEX_CACHE_KEY, index)
+    except Exception as error:
+        cache.set(INDEX_FAILURE_CACHE_KEY, 1, INDEX_FAILURE_TIMEOUT)
+        msg = "Anime mapping fetch failed"
+        raise AnimeIndexUnavailable(msg) from error
+    cache.set(INDEX_CACHE_KEY, index)
     return index
 
 

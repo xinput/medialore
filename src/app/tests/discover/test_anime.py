@@ -65,7 +65,7 @@ class AnimeIndexTests(TestCase):
             )
 
     def test_mapping_fetch_failure_falls_back(self):
-        """Fetch failure falls back, warns, and is not cached."""
+        """Fetch failure falls back and warns; no index is cached."""
         with (
             self._patch(side_effect=RuntimeError("boom")),
             self.assertLogs("app.discover.anime", level="WARNING"),
@@ -73,10 +73,39 @@ class AnimeIndexTests(TestCase):
             key = anime.resolve(self.user, "movie", "10494")
         self.assertEqual(key, ("tmdb", "movie", "10494"))
         self.assertIsNone(cache.get(anime.INDEX_CACHE_KEY))
-        with self._patch(return_value=MAPPING):
+
+    def test_fetch_failure_is_remembered_until_marker_expires(self):
+        """Repeat calls fail fast without refetching until the marker expires."""
+        self.assertEqual(anime.INDEX_FAILURE_TIMEOUT, 300)
+        with self._patch(side_effect=RuntimeError("boom")) as fetch:
+            with self.assertRaises(anime.AnimeIndexUnavailable) as first:
+                anime.anime_index()
+            self.assertIsInstance(first.exception.__cause__, RuntimeError)
+            with self.assertRaisesMessage(
+                anime.AnimeIndexUnavailable, "failed recently"
+            ):
+                anime.anime_index()
+        self.assertEqual(fetch.call_count, 1)
+        self.assertIsNone(cache.get(anime.INDEX_CACHE_KEY))
+
+        cache.delete(anime.INDEX_FAILURE_CACHE_KEY)  # the 300 s marker expired
+        with self._patch(return_value=MAPPING) as fetch:
             self.assertEqual(
                 anime.resolve(self.user, "movie", "10494"), ("mal", "anime", "437")
             )
+        fetch.assert_called_once_with()
+
+    def test_failure_marker_set_for_timeout(self):
+        """The failure marker is stored with the 300 s timeout."""
+        with (
+            self._patch(side_effect=RuntimeError("boom")),
+            patch.object(anime.cache, "set") as cache_set,
+            self.assertRaises(anime.AnimeIndexUnavailable),
+        ):
+            anime.anime_index()
+        cache_set.assert_called_once_with(
+            anime.INDEX_FAILURE_CACHE_KEY, 1, anime.INDEX_FAILURE_TIMEOUT
+        )
 
 
 class ResolverTests(TestCase):
