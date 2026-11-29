@@ -3,7 +3,7 @@
 import logging
 import uuid
 
-from django.db import models
+from django.db import models, transaction
 from django.db.models import (
     CheckConstraint,
     Q,
@@ -218,6 +218,10 @@ class Item(CalendarTriggerMixin, models.Model):
 
         item_ids = [item.id for item in items_to_process]
         if delay:
-            events.tasks.reload_calendar.delay(item_ids=item_ids)
+            # Queue after commit: a worker picking the task up earlier would
+            # not see the items yet and reload every item instead.
+            transaction.on_commit(
+                lambda ids=item_ids: events.tasks.reload_calendar.delay(item_ids=ids),
+            )
         else:
             events.tasks.reload_calendar(item_ids=item_ids)

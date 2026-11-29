@@ -18,6 +18,11 @@ def reload_calendar(user_id=None, item_ids=None):
     """
     user = get_user_model().objects.get(id=user_id) if user_id else None
     items_to_process = list(Item.objects.filter(id__in=item_ids)) if item_ids else None
+    if item_ids and not items_to_process:
+        # Falling back to every item would turn a one-title refresh into a
+        # full reload.
+        logger.info("No items found for ids %s; skipping calendar reload", item_ids)
+        return "No items to process"
 
     if user:
         logger.info("Reloading calendar for user: %s", user.username)

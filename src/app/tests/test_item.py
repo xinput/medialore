@@ -155,3 +155,36 @@ class ItemFetchReleasesTests(TestCase):
         mock_reload_calendar.assert_called_once_with(
             item_ids=[created_series.id],
         )
+
+
+class ItemFetchReleasesDelayTests(TestCase):
+    """A delayed calendar reload is queued only once the transaction commits."""
+
+    def setUp(self):
+        """Create a TV item."""
+        self.item = Item.objects.create(
+            media_id="1396",
+            source=Sources.TMDB.value,
+            media_type=MediaTypes.TV.value,
+            title="Breaking Bad",
+            image="http://example.com/image.jpg",
+        )
+
+    @patch("app.models.events.tasks.reload_calendar.delay")
+    def test_delay_waits_for_commit(self, mock_delay):
+        """Nothing is queued inside the transaction; the commit queues it."""
+        with self.captureOnCommitCallbacks(execute=False) as callbacks:
+            self.item.fetch_releases(delay=True)
+
+        mock_delay.assert_not_called()
+        self.assertEqual(len(callbacks), 1)
+        callbacks[0]()
+        mock_delay.assert_called_once_with(item_ids=[self.item.id])
+
+    @patch("app.models.events.tasks.reload_calendar.delay")
+    def test_delay_runs_on_commit(self, mock_delay):
+        """Committing runs the queued reload for the item."""
+        with self.captureOnCommitCallbacks(execute=True):
+            self.item.fetch_releases(delay=True)
+
+        mock_delay.assert_called_once_with(item_ids=[self.item.id])
