@@ -1,8 +1,13 @@
-from datetime import date, time
+import threading
+import time
+from concurrent.futures import ThreadPoolExecutor
+from datetime import date
+from datetime import time as dt_time
 from unittest.mock import MagicMock, patch
 
 import requests
 from django.conf import settings
+from django.core.cache import cache
 from django.test import TestCase, override_settings
 
 from app.providers import services, tvdb
@@ -151,7 +156,7 @@ class TVDBProviderTests(TestCase):
 
         result = tvdb.series_air_time(426606)
 
-        expected = {"time": time(21, 0), "timezone": "America/New_York"}
+        expected = {"time": dt_time(21, 0), "timezone": "America/New_York"}
         self.assertEqual(result, expected)
         mock_api_request.assert_called_once_with(
             tvdb.PROVIDER,
@@ -886,10 +891,13 @@ class TVDBProviderTests(TestCase):
                 "runtime": 24,
             },
         ]
-        mock_get_translation.side_effect = [
-            {"name": "Origin", "overview": "English overview 1."},
-            {"name": None, "overview": None},
-        ]
+        translations = {
+            1: {"name": "Origin", "overview": "English overview 1."},
+            2: {"name": None, "overview": None},
+        }
+        mock_get_translation.side_effect = lambda _resource, episode_id, _lang: (
+            translations[episode_id]
+        )
 
         with self.settings(TMDB_LANG="eng"):
             result = tvdb.series_with_seasons(305074, [1])
@@ -1093,3 +1101,180 @@ class GetSearchResultTitleTests(TestCase):
             tvdb.get_search_result_title(no_translations_result, "de"),
             "Raw Name",
         )
+
+
+class ToTvdbLangCandidatesEnglishTests(TestCase):
+    """Test TMDB_LANG="en" maps straight to TVDB's "eng"."""
+
+    def test_english_maps_to_eng(self):
+        """Test "en" yields "eng", not a 2-letter code TVDB always 404s."""
+        self.assertEqual(tvdb.to_tvdb_lang_candidates("en"), ("eng",))
+
+    @patch("app.providers.tvdb._fetch_translation")
+    def test_get_translation_english_makes_a_single_request(self, mock_fetch):
+        """Test TMDB_LANG="en" requests only "eng", not a doomed "en" first."""
+        mock_fetch.return_value = {"name": "Origin", "overview": "Overview."}
+
+        tvdb.get_translation("episodes", 1, "en")
+
+        mock_fetch.assert_called_once_with("episodes", 1, "eng")
+
+
+class GetTranslationCachingTests(TestCase):
+    """Test get_translation's caching and cross-worker de-duplication."""
+
+    @patch("app.providers.tvdb._fetch_translation")
+    def test_missing_translation_is_cached(self, mock_fetch):
+        """Test a translation missing in every language is not re-requested."""
+        mock_fetch.return_value = None
+
+        first = tvdb.get_translation("episodes", 1, "de")
+        calls_after_first = mock_fetch.call_count
+        second = tvdb.get_translation("episodes", 1, "de")
+
+        self.assertEqual(first, {"name": None, "overview": None})
+        self.assertEqual(second, first)
+        self.assertEqual(mock_fetch.call_count, calls_after_first)
+
+    @patch("app.providers.tvdb._fetch_translation")
+    def test_concurrent_requests_fetch_a_translation_once(self, mock_fetch):
+        """Test workers asking for the same uncached translation fetch it once."""
+        fetch_count = 0
+        count_lock = threading.Lock()
+
+        def slow_fetch(_resource, _resource_id, _lang):
+            nonlocal fetch_count
+            with count_lock:
+                fetch_count += 1
+            time.sleep(0.2)
+            return {"name": "Origin", "overview": "Overview."}
+
+        mock_fetch.side_effect = slow_fetch
+
+        with ThreadPoolExecutor(max_workers=3) as executor:
+            futures = [
+                executor.submit(tvdb.get_translation, "episodes", 1, "eng")
+                for _ in range(3)
+            ]
+            results = [future.result() for future in futures]
+
+        self.assertEqual(fetch_count, 1)
+        self.assertEqual(
+            results,
+            [{"name": "Origin", "overview": "Overview."}] * 3,
+        )
+
+    @patch("app.providers.tvdb.TRANSLATION_LOCK_WAIT", 0.2)
+    @patch("app.providers.tvdb._fetch_translation")
+    def test_stale_lock_falls_back_to_fetching(self, mock_fetch):
+        """Test a lock left by a dead worker only delays the fetch briefly."""
+        mock_fetch.return_value = {"name": "Origin", "overview": "Overview."}
+        cache_key = tvdb.translation_cache_key("episodes", 1, "eng")
+        cache.set(f"{cache_key}_lock", 1, 60)
+
+        result = tvdb.get_translation("episodes", 1, "eng")
+
+        self.assertEqual(result, {"name": "Origin", "overview": "Overview."})
+        mock_fetch.assert_called_once_with("episodes", 1, "eng")
+
+    @patch("app.providers.tvdb.TRANSLATION_LOCK_WAIT", 5)
+    @patch("app.providers.tvdb._fetch_translation")
+    def test_cache_only_does_not_wait_for_another_workers_lock(self, mock_fetch):
+        """Test cache-only pages fail fast instead of waiting on a fetch lock."""
+        mock_fetch.side_effect = services.MetadataNotCachedError(tvdb.PROVIDER, "url")
+        cache_key = tvdb.translation_cache_key("episodes", 1, "eng")
+        cache.set(f"{cache_key}_lock", 1, 60)
+
+        started = time.monotonic()
+        with services.cache_only(), self.assertRaises(services.MetadataNotCachedError):
+            tvdb.get_translation("episodes", 1, "eng")
+
+        self.assertLess(time.monotonic() - started, 1)
+
+
+class SeriesWithSeasonsTranslationFetchTests(TestCase):
+    """Test series_with_seasons fetches a season's translations efficiently."""
+
+    EPISODE_COUNT = 12
+
+    def setUp(self):
+        """Mock the episode list and series record of a 12-episode season."""
+        episodes = [
+            {
+                "id": 1000 + number,
+                "seasonNumber": 1,
+                "number": number,
+                "name": f"Native {number}",
+                "overview": "",
+            }
+            for number in range(1, self.EPISODE_COUNT + 1)
+        ]
+        for target, value in (
+            ("app.providers.tvdb.get_series_episodes", episodes),
+            ("app.providers.tvdb.series", None),
+        ):
+            patcher = patch(target, return_value=value)
+            patcher.start()
+            self.addCleanup(patcher.stop)
+
+    # conftest runs translations on one thread for vcrpy; nothing is recorded here.
+    @patch("app.providers.tvdb.TRANSLATION_FETCH_WORKERS", 8)
+    @patch("app.providers.tvdb._fetch_translation")
+    def test_translations_are_fetched_concurrently(self, mock_fetch):
+        """Test a cold season does not fetch one translation after another."""
+        in_flight = 0
+        max_in_flight = 0
+        count_lock = threading.Lock()
+
+        def slow_fetch(_resource, resource_id, _lang):
+            nonlocal in_flight, max_in_flight
+            with count_lock:
+                in_flight += 1
+                max_in_flight = max(max_in_flight, in_flight)
+            time.sleep(0.1)
+            with count_lock:
+                in_flight -= 1
+            return {"name": f"Title {resource_id}", "overview": None}
+
+        mock_fetch.side_effect = slow_fetch
+
+        with self.settings(TMDB_LANG="en"):
+            result = tvdb.series_with_seasons(305074, [1])
+
+        self.assertGreater(max_in_flight, 1)
+        self.assertEqual(
+            [episode["title"] for episode in result["season/1"]["episodes"]],
+            [f"Title {1000 + n}" for n in range(1, self.EPISODE_COUNT + 1)],
+        )
+
+    @patch("app.providers.tvdb._fetch_translation")
+    def test_cached_translations_are_not_refetched(self, mock_fetch):
+        """Test a warm season build makes no translation requests."""
+        mock_fetch.return_value = {"name": "Title", "overview": None}
+        with self.settings(TMDB_LANG="en"):
+            tvdb.series_with_seasons(305074, [1])
+            mock_fetch.reset_mock()
+            tvdb.series_with_seasons(305074, [1])
+
+        mock_fetch.assert_not_called()
+
+    @patch("app.providers.tvdb._fetch_translation")
+    def test_translation_threads_keep_cache_only(self, mock_fetch):
+        """Test cache_only() still applies inside the translation threads."""
+        seen_cache_only = []
+
+        def record_fetch(_resource, _resource_id, _lang):
+            seen_cache_only.append(services.is_cache_only())
+            raise services.MetadataNotCachedError(tvdb.PROVIDER, "url")
+
+        mock_fetch.side_effect = record_fetch
+
+        with (
+            self.settings(TMDB_LANG="en"),
+            services.cache_only(),
+            self.assertRaises(services.MetadataNotCachedError),
+        ):
+            tvdb.series_with_seasons(305074, [1])
+
+        self.assertTrue(seen_cache_only)
+        self.assertTrue(all(seen_cache_only))

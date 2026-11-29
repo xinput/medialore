@@ -1,3 +1,4 @@
+import contextvars
 import logging
 from concurrent.futures import ThreadPoolExecutor
 from functools import partial
@@ -7,6 +8,18 @@ from app.providers import anime_mappings, mal, services, tvdb
 logger = logging.getLogger(__name__)
 
 MAX_WORKERS = 8
+
+
+def _map_in_context(executor, fn, items):
+    """Like executor.map(), but each call runs in a copy of the caller's context.
+
+    Worker threads don't inherit contextvars, so without this a cache-only
+    page (services.cache_only()) could make live MAL requests from them.
+    """
+    futures = [
+        executor.submit(contextvars.copy_context().run, fn, item) for item in items
+    ]
+    return [future.result() for future in futures]
 
 
 def _merge_mal_data(season, tvdb_id):
@@ -71,7 +84,7 @@ def series(media_id):
 
     merge = partial(_merge_mal_data, tvdb_id=media_id)
     with ThreadPoolExecutor(max_workers=min(len(seasons), MAX_WORKERS)) as executor:
-        data["related"]["seasons"] = list(executor.map(merge, seasons))
+        data["related"]["seasons"] = _map_in_context(executor, merge, seasons)
 
     recommendations = _series_recommendations(seasons, media_id)
     if recommendations:
@@ -96,7 +109,7 @@ def series_with_seasons(media_id, season_numbers):
     merge = partial(_merge_mal_data, tvdb_id=media_id)
     workers = min(len(seasons_to_merge), MAX_WORKERS)
     with ThreadPoolExecutor(max_workers=workers) as executor:
-        list(executor.map(merge, seasons_to_merge))
+        _map_in_context(executor, merge, seasons_to_merge)
     return data
 
 

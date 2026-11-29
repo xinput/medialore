@@ -154,6 +154,11 @@ def cache_only():
         _cache_only.reset(token)
 
 
+def is_cache_only():
+    """Return whether cache_only() is active in the current context."""
+    return _cache_only.get()
+
+
 def raise_not_found_error(provider, media_id, media_type="item"):
     """
     Raise a 404 ProviderAPIError for when a media item is not found.

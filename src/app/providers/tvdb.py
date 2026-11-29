@@ -1,4 +1,7 @@
+import contextvars
 import logging
+import time
+from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime
 
 import requests
@@ -18,6 +21,17 @@ ACCESS_TOKEN_TIMEOUT = 60 * 60 * 24 * 29  # tokens are valid for 1 month
 TMDB_REMOTE_ID_TYPE = 12
 TMDB_REMOTE_ID_SOURCE_NAME = "TheMovieDB.com"
 DEFAULT_TRANSLATION_LANG = "eng"
+# A season build fetches one translation per episode; doing them one after
+# another made a cold 26-episode season take ~11 s, so they run in parallel.
+TRANSLATION_FETCH_WORKERS = 8
+# Several gunicorn workers often build the same season at once (Home loads
+# one deferred episode label per card). A short cache lock lets one of them
+# fetch a missing translation while the others wait for the cached result.
+# The wait is bounded, so a lock left by a dead worker only delays the
+# others; the lock itself expires on its own.
+TRANSLATION_LOCK_TIMEOUT = 60  # seconds
+TRANSLATION_LOCK_WAIT = 10  # seconds
+TRANSLATION_LOCK_POLL_INTERVAL = 0.05  # seconds
 # TVDB country codes (ISO 3166-1 alpha-3) mapped to the timezone of the
 # country's main broadcast region, used to place a series' local airsTime.
 COUNTRY_TIMEZONES = {
@@ -61,6 +75,7 @@ COUNTRY_TIMEZONES = {
 # not just one guess - only the common cases are mapped; anything unmapped
 # is passed through as-is (same as before this map existed).
 ISO_639_1_TO_TVDB_LANG_CANDIDATES = {
+    "en": ("eng",),
     "de": ("deu", "ger"),
     "fr": ("fra", "fre"),
     "es": ("spa",),
@@ -189,24 +204,108 @@ def get_translation(resource, resource_id, lang):
     expanded to every TVDB 3-letter candidate worth trying, since TVDB uses
     3-letter codes and ISO 639-2 has two forms for several languages.
     """
-    cache_key = f"tvdb_translation_{resource}_{resource_id}_{lang}"
+    cache_key = translation_cache_key(resource, resource_id, lang)
     cached = cache.get(cache_key)
     if cached is not None:
         return cached
 
-    candidates = [*to_tvdb_lang_candidates(lang), DEFAULT_TRANSLATION_LANG]
-    data = None
-    for candidate_lang in dict.fromkeys(candidates):
-        data = _fetch_translation(resource, resource_id, candidate_lang)
-        if data:
-            break
+    lock_key = f"{cache_key}_lock"
+    # A cache-only page never waits for another worker's fetch: the fetch
+    # below raises MetadataNotCachedError straight away instead.
+    have_lock = False
+    if not services.is_cache_only():
+        have_lock, cached = _wait_for_translation_lock(cache_key, lock_key)
+        if cached is not None:
+            return cached
 
-    result = {
-        "name": data.get("name") if data else None,
-        "overview": data.get("overview") if data else None,
+    try:
+        candidates = [*to_tvdb_lang_candidates(lang), DEFAULT_TRANSLATION_LANG]
+        data = None
+        for candidate_lang in dict.fromkeys(candidates):
+            data = _fetch_translation(resource, resource_id, candidate_lang)
+            if data:
+                break
+
+        # Misses are cached too, so a missing translation isn't re-requested.
+        result = {
+            "name": data.get("name") if data else None,
+            "overview": data.get("overview") if data else None,
+        }
+        cache.set(cache_key, result)
+        return result
+    finally:
+        if have_lock:
+            cache.delete(lock_key)
+
+
+def _wait_for_translation_lock(cache_key, lock_key):
+    """Take the fetch lock of a translation, or wait for whoever holds it.
+
+    Returns (have_lock, cached): cached is the translation when another
+    worker cached it meanwhile. After TRANSLATION_LOCK_WAIT without either,
+    gives up (have_lock False) so the caller fetches it itself.
+    """
+    deadline = time.monotonic() + TRANSLATION_LOCK_WAIT
+    while not cache.add(lock_key, 1, TRANSLATION_LOCK_TIMEOUT):
+        if time.monotonic() >= deadline:
+            logger.debug("TVDB translation lock wait timed out: %s", cache_key)
+            return False, None
+        time.sleep(TRANSLATION_LOCK_POLL_INTERVAL)
+        cached = cache.get(cache_key)
+        if cached is not None:
+            return False, cached
+    # The previous lock holder may have cached it just before releasing.
+    cached = cache.get(cache_key)
+    if cached is not None:
+        cache.delete(lock_key)
+        return False, cached
+    return True, None
+
+
+def translation_cache_key(resource, resource_id, lang):
+    """Return the cache key of get_translation() for a TVDB resource."""
+    return f"tvdb_translation_{resource}_{resource_id}_{lang}"
+
+
+def get_translations(resource, resource_ids, lang):
+    """Return {resource_id: get_translation(...)} for many resources at once.
+
+    Cached translations are read in one round trip; the missing ones are
+    fetched in parallel. Each thread runs in a copy of the caller's context,
+    so services.cache_only() still applies there.
+    """
+    cache_keys = {
+        resource_id: translation_cache_key(resource, resource_id, lang)
+        for resource_id in resource_ids
     }
-    cache.set(cache_key, result)
-    return result
+    cached = cache.get_many(list(cache_keys.values()))
+    translations = {
+        resource_id: cached[cache_key]
+        for resource_id, cache_key in cache_keys.items()
+        if cache_key in cached
+    }
+    missing = [
+        resource_id for resource_id in cache_keys if resource_id not in translations
+    ]
+    if not missing:
+        return translations
+
+    workers = min(len(missing), TRANSLATION_FETCH_WORKERS)
+    with ThreadPoolExecutor(max_workers=workers) as executor:
+        futures = {
+            resource_id: executor.submit(
+                contextvars.copy_context().run,
+                get_translation,
+                resource,
+                resource_id,
+                lang,
+            )
+            for resource_id in missing
+        }
+    translations.update(
+        {resource_id: future.result() for resource_id, future in futures.items()},
+    )
+    return translations
 
 
 def episode_by_id(episode_id):
@@ -708,6 +807,13 @@ def series_with_seasons(media_id, season_numbers):
         for season in (series_data["related"]["seasons"] if series_data else [])
     }
 
+    requested = set(season_numbers)
+    translations = get_translations(
+        "episodes",
+        [episode["id"] for episode in episodes if episode["seasonNumber"] in requested],
+        lang,
+    )
+
     data = {}
     for season_number in season_numbers:
         season_episodes = sorted(
@@ -721,7 +827,7 @@ def series_with_seasons(media_id, season_numbers):
 
         processed_episodes = []
         for episode in season_episodes:
-            translation = get_translation("episodes", episode["id"], lang)
+            translation = translations[episode["id"]]
             overview = translation["overview"] or episode.get("overview") or ""
             processed_episodes.append(
                 {

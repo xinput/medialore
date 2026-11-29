@@ -180,15 +180,16 @@ def _scrub_response(response):
 
 @pytest.fixture(autouse=True)
 def _sequential_anime_metadata(monkeypatch):
-    """Merge MAL data into anime seasons on one worker thread.
+    """Merge MAL data and fetch TVDB translations on one worker thread.
 
     vcrpy is not thread-safe: with several concurrent requests it drops some
     of them while recording, and replay then misses them. One worker keeps
     the requests sequential and in a stable order.
     """
-    from app.providers import anime_metadata  # noqa: PLC0415 needs Django set up
+    from app.providers import anime_metadata, tvdb  # noqa: PLC0415 needs Django set up
 
     monkeypatch.setattr(anime_metadata, "MAX_WORKERS", 1)
+    monkeypatch.setattr(tvdb, "TRANSLATION_FETCH_WORKERS", 1)
 
 
 @pytest.fixture(scope="module")
