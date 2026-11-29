@@ -303,6 +303,22 @@ def get_instance_title_language_name():
         return settings.TMDB_LANG
 
 
+def clean_streaming_services(raw_ids, region):
+    """Return posted provider ids that exist in the region, in posted order."""
+    if region == "UNSET":
+        return []
+    valid_ids = {provider["provider_id"] for provider in tmdb.region_providers(region)}
+    selected = []
+    for raw_id in raw_ids:
+        try:
+            provider_id = int(raw_id)
+        except ValueError:
+            continue
+        if provider_id in valid_ids and provider_id not in selected:
+            selected.append(provider_id)
+    return selected
+
+
 @require_http_methods(["GET", "POST"])
 def preferences(request):
     """Render the preferences settings page."""
@@ -320,6 +336,8 @@ def preferences(request):
     watch_provider_regions = tmdb.watch_provider_regions()
 
     if request.method == "GET":
+        region = request.user.watch_provider_region
+        streaming_providers = tmdb.region_providers(region) if region != "UNSET" else []
         return render(
             request,
             "users/preferences.html",
@@ -332,6 +350,7 @@ def preferences(request):
                 "title_language_choices": TitleLanguageChoices.choices,
                 "instance_title_language_name": get_instance_title_language_name(),
                 "watch_provider_choices": watch_provider_regions,
+                "streaming_providers": streaming_providers,
                 "home_section_choices_json": json.dumps(
                     [
                         {"key": key, "label": label}
@@ -380,6 +399,11 @@ def preferences(request):
         request.user.watch_provider_region = provider_region
     else:
         request.user.watch_provider_region = "UNSET"
+
+    request.user.streaming_services = clean_streaming_services(
+        request.POST.getlist("streaming_services"),
+        request.user.watch_provider_region,
+    )
 
     order = request.POST.getlist("home_section_order")
     if order:

@@ -305,6 +305,38 @@
         </div>
       </div>
 
+      {# Streaming services #}
+      <div class="mb-5" id="streaming-services">
+        <div class="p-3 bg-surface-input rounded-md">
+          <div class="flex items-center text-secondary mb-1">
+            {% include "app/icons/globe.svg" with classes="w-5 h-5 mr-2" %}
+            <span class="text-sm font-medium">My streaming services</span>
+          </div>
+          {% if streaming_providers %}
+            <p class="text-xs text-muted ml-7 mb-3">
+              Choose the services you subscribe to. Save after changing the region to refresh this list.
+            </p>
+            <div class="ml-7 grid grid-cols-1 @lg:grid-cols-2 gap-2">
+              {% for provider in streaming_providers %}
+                <label class="flex items-center gap-3 rounded-md border border-border px-3 py-2 text-sm text-primary">
+                  <input type="checkbox"
+                         name="streaming_services"
+                         value="{{ provider.provider_id }}"
+                         {% if provider.provider_id in user.streaming_services %}checked{% endif %}>
+                  <img src="{{ provider.image }}"
+                       alt=""
+                       class="w-6 h-6 rounded"
+                       loading="lazy">
+                  <span>{{ provider.provider_name }}</span>
+                </label>
+              {% endfor %}
+            </div>
+          {% else %}
+            <p class="text-xs text-muted ml-7">Set your region first to choose your streaming services.</p>
+          {% endif %}
+        </div>
+      </div>
+
       {# Home section order #}
       <div class="mb-5" id="home-sections">
         <div class="p-3 bg-surface-input rounded-md"
