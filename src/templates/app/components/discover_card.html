@@ -61,20 +61,7 @@
     {% endif %}
     {% if card.media_id %}
       <div class="mt-2">
-        {% if card.tracked_status %}
-          <span class="inline-flex items-center gap-1.5 text-xs text-muted">
-            <span class="h-2 w-2 shrink-0 rounded-full {{ card.tracked_status|status_background_color }}"></span>
-            Tracked · {{ card.tracked_status }}
-          </span>
-        {% else %}
-          {# Placeholder: wired to the planning endpoint in a later change #}
-          <button type="button"
-                  class="btn-secondary w-full"
-                  data-discover-plan
-                  data-media-type="{{ card.media_type }}"
-                  data-media-id="{{ card.media_id }}"
-                  data-source="{{ card.source }}">+ Planning</button>
-        {% endif %}
+        {% include "app/components/discover_plan_button.html" with media_type=card.media_type media_id=card.media_id status=card.tracked_status added=False failed=False csrf_token=csrf_token only %}
       </div>
     {% endif %}
   </div>

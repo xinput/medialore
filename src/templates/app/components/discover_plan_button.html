@@ -1,0 +1,32 @@
+{# The + Planning control of a Discover card; also the discover_plan response. #}
+{% load app_tags %}
+{% if added %}
+  <span class="inline-flex items-center gap-1.5 text-xs text-muted"
+        role="status"
+        data-plan-state>
+    <span class="h-2 w-2 shrink-0 rounded-full {{ status|status_background_color }}"></span>
+    ✓ Planning
+  </span>
+{% elif status %}
+  <span class="inline-flex items-center gap-1.5 text-xs text-muted"
+        role="status"
+        data-plan-state>
+    <span class="h-2 w-2 shrink-0 rounded-full {{ status|status_background_color }}"></span>
+    Tracked · {{ status }}
+  </span>
+{% else %}
+  <button type="button"
+          class="btn-secondary w-full"
+          data-discover-plan
+          hx-post="{% url 'discover_plan' %}"
+          hx-vals='{"media_type": "{{ media_type }}", "media_id": "{{ media_id }}"}'
+          hx-headers='{"X-CSRFToken": "{{ csrf_token }}"}'
+          hx-swap="outerHTML"
+          hx-disabled-elt="this">
+    {% if failed %}
+      Couldn't add — retry
+    {% else %}
+      + Planning
+    {% endif %}
+  </button>
+{% endif %}

@@ -12,6 +12,7 @@ urlpatterns = [
     path("timeline", views.timeline, name="timeline"),
     path("discover", views.discover, name="discover"),
     path("discover/row/<str:key>", views.discover_row, name="discover_row"),
+    path("discover/plan", views.discover_plan, name="discover_plan"),
     # Old name of the Timeline page; kept so bookmarks keep working
     path(
         "recently-watched",

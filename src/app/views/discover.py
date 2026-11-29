@@ -2,11 +2,16 @@
 
 import logging
 
-from django.http import Http404
+from django.apps import apps
+from django.db import IntegrityError, transaction
+from django.http import Http404, HttpResponseBadRequest
 from django.shortcuts import render
-from django.views.decorators.http import require_GET
+from django.views.decorators.http import require_GET, require_POST
 
+from app import tracking
+from app.discover.anime import TrackKey, resolve
 from app.discover.rows import RowNotFound, build_row, row_specs
+from app.models import MediaTypes, Sources, Status
 from app.providers.services import ProviderAPIError
 
 logger = logging.getLogger(__name__)
@@ -37,4 +42,87 @@ def discover_row(request, key):
         request,
         "app/components/discover_row.html",
         {"key": key, "cards": cards},
+    )
+
+
+PLANNABLE_MEDIA_TYPES = {MediaTypes.MOVIE.value, MediaTypes.TV.value}
+PLAN_BUTTON_TEMPLATE = "app/components/discover_plan_button.html"
+
+
+def _tracked_status(user, keys: list[TrackKey]) -> str | None:
+    """Return the status of the user's newest entry for the first tracked key."""
+    for source, media_type, media_id in keys:
+        model = apps.get_model(app_label="app", model_name=media_type)
+        status = (
+            model.objects.filter(
+                user=user,
+                item__source=source,
+                item__media_type=media_type,
+                item__media_id=media_id,
+            )
+            .order_by("-created_at")
+            .values_list("status", flat=True)
+            .first()
+        )
+        if status:
+            return status
+    return None
+
+
+@require_POST
+def discover_plan(request):
+    """Add a Discover title to Planning unless the user already tracks it.
+
+    The POST carries a TMDB media_type (movie or tv) and media_id. The title is
+    created under the key the user would track it with (MAL anime or TVDB
+    anime series for mapped anime). A title already tracked under that key or
+    its TMDB key is left untouched and its status is shown instead.
+    """
+    media_type = request.POST.get("media_type", "")
+    raw_id = request.POST.get("media_id", "")
+    if (
+        media_type not in PLANNABLE_MEDIA_TYPES
+        or not raw_id.isascii()
+        or not raw_id.isdigit()
+        or int(raw_id) == 0
+    ):
+        return HttpResponseBadRequest("Invalid media_type or media_id")
+    tmdb_id = str(int(raw_id))
+
+    context = {"media_type": media_type, "media_id": tmdb_id}
+    track_key = resolve(request.user, media_type, tmdb_id)
+    tmdb_key = (Sources.TMDB.value, media_type, tmdb_id)
+    keys = [track_key] if track_key == tmdb_key else [track_key, tmdb_key]
+
+    status = _tracked_status(request.user, keys)
+    if status:
+        return render(request, PLAN_BUTTON_TEMPLATE, {**context, "status": status})
+
+    source, track_type, track_id = track_key
+    try:
+        with transaction.atomic():
+            instance = tracking.new_media_instance(
+                request.user,
+                media_type=track_type,
+                media_id=track_id,
+                source=source,
+            )
+            instance.status = Status.PLANNING.value
+            instance.save()
+    except ProviderAPIError:
+        logger.warning(
+            "Discover could not add %s to planning", track_key, exc_info=True
+        )
+        return render(request, PLAN_BUTTON_TEMPLATE, {**context, "failed": True})
+    except IntegrityError:
+        # A concurrent request created the entry first; show what it made.
+        logger.info("%s was added to planning concurrently", track_key)
+        status = _tracked_status(request.user, keys)
+        return render(request, PLAN_BUTTON_TEMPLATE, {**context, "status": status})
+
+    logger.info("%s added to planning from Discover", instance)
+    return render(
+        request,
+        PLAN_BUTTON_TEMPLATE,
+        {**context, "status": Status.PLANNING.value, "added": True},
     )
