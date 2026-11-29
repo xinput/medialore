@@ -227,14 +227,17 @@ class PopularRowTests(RowsTestBase):
         items = _popular(("tv", 1), ("movie", 2))
         with (
             patch.object(tmdb, "discover_popular", return_value=items) as popular,
-            patch.object(tmdb, "tv", return_value=_details("tv", 1)),
-            patch.object(tmdb, "movie", return_value=_details("movie", 2)),
+            patch.object(tmdb, "tv") as tv,
+            patch.object(tmdb, "movie") as movie,
         ):
             cards = rows.build_row(self.user, "popular-8")
         popular.assert_called_once_with(8, "US")
+        tv.assert_not_called()
+        movie.assert_not_called()
         self.assertEqual([c.media_id for c in cards], ["1", "2"])
         self.assertEqual([c.tracked_status for c in cards], [None, Status.COMPLETED])
-        self.assertEqual([c.year for c in cards], [2021, 2021])
+        self.assertEqual([c.year for c in cards], [None, None])
+        self.assertEqual([c.providers for c in cards], [[], []])
         self.assertEqual([c.rank for c in cards], [None, None])
 
     def test_popular_anime_mapped_badge(self):
@@ -253,7 +256,6 @@ class PopularRowTests(RowsTestBase):
         with (
             patch.object(anime_mappings, "fetch_mapping_data", return_value=mapping),
             patch.object(tmdb, "discover_popular", return_value=_popular(("tv", 1))),
-            patch.object(tmdb, "tv", return_value=_details("tv", 1)),
         ):
             (card,) = rows.build_row(self.user, "popular-8")
         self.assertTrue(card.is_anime)
@@ -270,21 +272,47 @@ class PopularRowTests(RowsTestBase):
             rows.build_row(self.user, "popular-8")
 
 
-class HydrationTests(RowsTestBase):
-    """Tests for card hydration."""
+class CardExtraTests(RowsTestBase):
+    """Tests for card_extra(), the per-card year and providers lookup."""
 
-    def test_hydration_orders_user_services_first(self):
+    def test_card_extra_orders_user_services_first(self):
         """User services come first in their saved order, the rest after."""
-        details = _details("tv", 1, providers=_region(2, 8, 9, 350))
-        with (
-            patch.object(tmdb, "discover_popular", return_value=_popular(("tv", 1))),
-            patch.object(tmdb, "tv", return_value=details),
-        ):
-            (card,) = rows.build_row(self.user, "popular-8")
+        details = _details("tv", 1, date="2019-03-01", providers=_region(2, 8, 9, 350))
+        with patch.object(tmdb, "tv", return_value=details) as tv:
+            card = rows.card_extra(self.user, "tv", "1")
+        tv.assert_called_once_with("1")
+        self.assertEqual(card.year, 2019)
         self.assertEqual([p["provider_id"] for p in card.providers], [350, 8, 2, 9])
 
-    def test_hydration_error_isolated_to_card(self):
-        """A failing details call empties only that card's providers."""
+    def test_card_extra_movie_uses_movie_details(self):
+        """Movies read their year from release_date."""
+        with patch.object(tmdb, "movie", return_value=_details("movie", 7)) as movie:
+            card = rows.card_extra(self.user, "movie", "7")
+        movie.assert_called_once_with("7")
+        self.assertEqual(card.year, 2021)
+
+    def test_card_extra_provider_error_leaves_card_empty(self):
+        """A failing details call gives a card with no year and no providers."""
+        error = ProviderAPIError(Sources.TMDB.value, Exception("500"))
+        with patch.object(tmdb, "tv", side_effect=error):
+            card = rows.card_extra(self.user, "tv", "1")
+        self.assertIsNone(card.year)
+        self.assertEqual(card.providers, [])
+
+    def test_card_extra_without_region_raises(self):
+        """UNSET or disabled region: no lookup at all."""
+        for region in ("UNSET", ""):
+            self.user.watch_provider_region = region
+            with (
+                self.subTest(region=region),
+                patch.object(tmdb, "tv") as tv,
+                self.assertRaises(RowNotFound),
+            ):
+                rows.card_extra(self.user, "tv", "1")
+            tv.assert_not_called()
+
+    def test_netflix_hydration_error_isolated_to_card(self):
+        """A failing details call on a Netflix row empties only that card."""
         error = ProviderAPIError(Sources.TMDB.value, Exception("500"))
 
         def tv(media_id):
@@ -292,30 +320,41 @@ class HydrationTests(RowsTestBase):
                 raise error
             return _details("tv", media_id, providers=_region(8))
 
-        items = _popular(("tv", 1), ("tv", 2))
-        with (
-            patch.object(tmdb, "discover_popular", return_value=items),
-            patch.object(tmdb, "tv", side_effect=tv),
-        ):
-            cards = rows.build_row(self.user, "popular-8")
+        for rank, tmdb_id in ((1, "1"), (2, "2")):
+            NetflixTop10Entry.objects.create(
+                week=WEEK,
+                country="US",
+                category="tv",
+                rank=rank,
+                show_title=f"Show {tmdb_id}",
+                tmdb_id=tmdb_id,
+                media_type="tv",
+            )
+        with patch.object(tmdb, "tv", side_effect=tv):
+            cards = rows.build_row(self.user, "netflix-tv")
         self.assertEqual([c.media_id for c in cards], ["1", "2"])
         self.assertEqual(cards[0].providers, [])
         self.assertIsNone(cards[0].year)
         self.assertEqual([p["provider_id"] for p in cards[1].providers], [8])
 
-    def test_hydration_skipped_when_region_unset(self):
-        """No details calls happen for personal rows when region is UNSET."""
-        self.user.watch_provider_region = "UNSET"
+    def test_personal_rows_make_no_details_calls(self):
+        """Picked and byw rows render from their list payloads only."""
+        seed = Seed("tv", "2", "Alpha")
         recs = [{**_popular(("tv", 5))[0], "reason": ["Alpha"]}]
         with (
-            patch.object(personal, "seeds", return_value=[Seed("tv", "2", "Alpha")]),
+            patch.object(personal, "seeds", return_value=[seed]),
             patch.object(personal, "picked_for_you", return_value=recs),
+            patch.object(personal, "because_you_watched", return_value=recs),
             patch.object(tmdb, "tv") as tv,
+            patch.object(tmdb, "movie") as movie,
         ):
-            (card,) = rows.build_row(self.user, "picked")
+            for key in ("picked", "byw-tv-2"):
+                (card,) = rows.build_row(self.user, key)
+                self.assertEqual(card.reason, ["Alpha"])
+                self.assertEqual(card.providers, [])
+                self.assertIsNone(card.year)
         tv.assert_not_called()
-        self.assertEqual(card.reason, ["Alpha"])
-        self.assertEqual(card.providers, [])
+        movie.assert_not_called()
 
 
 class PersonalRowTests(RowsTestBase):
@@ -328,7 +367,6 @@ class PersonalRowTests(RowsTestBase):
         with (
             patch.object(personal, "seeds", return_value=[seed]),
             patch.object(personal, "because_you_watched", return_value=recs) as byw,
-            patch.object(tmdb, "tv", return_value=_details("tv", 5)),
         ):
             (card,) = rows.build_row(self.user, "byw-movie-1")
         byw.assert_called_once_with(self.user, seed)

@@ -11,7 +11,13 @@ from django.views.decorators.http import require_GET, require_POST
 from app import tracking
 from app.discover import anime
 from app.discover.anime import TrackKey
-from app.discover.rows import RowNotFound, build_row, row_specs
+from app.discover.rows import (
+    RowNotFound,
+    build_row,
+    card_extra,
+    row_specs,
+    watch_region,
+)
 from app.models import MediaTypes, Sources, Status
 from app.providers.services import ProviderAPIError
 
@@ -42,12 +48,34 @@ def discover_row(request, key):
     return render(
         request,
         "app/components/discover_row.html",
-        {"key": key, "cards": cards},
+        {
+            "key": key,
+            "cards": cards,
+            # Without a region there are no providers to show: skip the lazy
+            # per-card requests.
+            "lazy_extra": watch_region(request.user) is not None,
+        },
     )
 
 
 PLANNABLE_MEDIA_TYPES = {MediaTypes.MOVIE.value, MediaTypes.TV.value}
 PLAN_BUTTON_TEMPLATE = "app/components/discover_plan_button.html"
+CARD_EXTRA_TEMPLATE = "app/components/discover_card_extra.html"
+
+
+@require_GET
+def discover_card_extra(request, media_type, media_id):
+    """Return one card's year and provider logos, loaded when it scrolls in.
+
+    A TMDB failure renders an empty fragment so the card simply stays bare.
+    """
+    if media_type not in PLANNABLE_MEDIA_TYPES or media_id == 0:
+        return HttpResponseBadRequest("Invalid media_type or media_id")
+    try:
+        card = card_extra(request.user, media_type, str(media_id))
+    except RowNotFound as error:
+        raise Http404 from error
+    return render(request, CARD_EXTRA_TEMPLATE, {"card": card})
 
 
 def _tracked_status(user, keys: list[TrackKey]) -> str | None:

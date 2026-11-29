@@ -40,23 +40,19 @@
       <div class="truncate text-[13px] font-semibold text-primary"
            title="{{ card.title }}">{{ card.title }}</div>
     {% endif %}
-    {% if card.year %}<div class="truncate text-xs text-muted tabular">{{ card.year }}</div>{% endif %}
+    {% if card.year or card.providers %}
+      {% include "app/components/discover_card_extra.html" with card=card only %}
+    {% elif card.media_id and lazy_extra %}
+      {# Year and providers load when the card scrolls into view #}
+      <div data-discover-card-extra
+           hx-get="{% url 'discover_card_extra' card.media_type card.media_id %}"
+           hx-trigger="revealed"
+           hx-swap="outerHTML"></div>
+    {% endif %}
     {% if card.reason %}
       <div class="truncate text-xs text-muted"
            title="because you watched {{ card.reason|join:', ' }}">
         because you watched {{ card.reason|join:", " }}
-      </div>
-    {% endif %}
-    {% if card.providers %}
-      <div class="mt-1.5 flex gap-1">
-        {% for provider in card.providers|slice:":3" %}
-          <img src="{{ provider.image }}"
-               alt="{{ provider.provider_name }}"
-               title="{{ provider.provider_name }}"
-               class="h-5 w-5 rounded"
-               loading="lazy"
-               decoding="async">
-        {% endfor %}
       </div>
     {% endif %}
     {% if card.media_id %}

@@ -68,7 +68,7 @@ class DiscoverLayout:
     needs_services: bool
 
 
-def _region(user) -> str | None:
+def watch_region(user) -> str | None:
     """Return the user's watch region, or None when unset or disabled."""
     region = user.watch_provider_region
     if not region or region == UNSET_REGION:
@@ -96,7 +96,7 @@ def _services(user, region: str) -> list[tuple[int, str]]:
 def row_specs(user) -> DiscoverLayout:
     """Return the ordered rows for a user's Discover page."""
     specs: list[RowSpec] = []
-    region = _region(user)
+    region = watch_region(user)
     needs_services = False
 
     if region:
@@ -262,6 +262,12 @@ def _hydrate_card(card: Card, region: str, services: list[int]) -> None:
 
 
 def _hydrate(user, region: str, cards: list[Card]) -> None:
+    """Fetch TMDB details for every matched card, a few at a time.
+
+    Only Netflix rows do this at row time: their stored entries carry no
+    poster. Other rows load year and providers per card later, through
+    card_extra().
+    """
     targets = [card for card in cards if card.media_id is not None]
     if not targets:
         return
@@ -276,26 +282,45 @@ def build_row(user, key: str) -> list[Card]:
     Raises RowNotFound for unknown keys and for region rows the user cannot
     see. A provider failure for the whole row raises ProviderAPIError.
     """
-    region = _region(user)
+    region = watch_region(user)
 
     if key.startswith("netflix-"):
         category = key.removeprefix("netflix-")
         if category not in NETFLIX_CATEGORIES or region is None:
             raise RowNotFound(key)
         cards = _netflix_cards(user, region, category)
-    elif key.startswith("popular-"):
+        _hydrate(user, region, cards)
+        return cards
+    if key.startswith("popular-"):
         raw_id = key.removeprefix("popular-")
         if not raw_id.isdigit() or region is None:
             raise RowNotFound(key)
         provider_id = int(raw_id)
         if provider_id not in user.streaming_services:
             raise RowNotFound(key)
-        cards = _popular_cards(user, region, provider_id)
-    elif key == "picked" or key.startswith("byw-"):
-        cards = _personal_cards(user, key)
-    else:
-        raise RowNotFound(key)
+        return _popular_cards(user, region, provider_id)
+    if key == "picked" or key.startswith("byw-"):
+        return _personal_cards(user, key)
+    raise RowNotFound(key)
 
-    if region is not None:
-        _hydrate(user, region, cards)
-    return cards
+
+def card_extra(user, media_type: str, media_id: str) -> Card:
+    """Return a card holding only the year and providers of one TMDB title.
+
+    Popular and personal rows render from their list payloads; each card then
+    asks for this when it scrolls into view. A details failure leaves the
+    card empty. Raises RowNotFound when the user has no watch region.
+    """
+    region = watch_region(user)
+    if region is None:
+        msg = f"{media_type}-{media_id}"
+        raise RowNotFound(msg)
+    card = Card(
+        media_type=media_type,
+        media_id=media_id,
+        source=Sources.TMDB.value,
+        title="",
+        image="",
+    )
+    _hydrate_card(card, region, list(user.streaming_services))
+    return card

@@ -218,3 +218,113 @@ class DiscoverRowTests(DiscoverTestCase):
         response = self.client.get(reverse("discover_row", args=["nope"]))
 
         self.assertEqual(response.status_code, 404)
+
+
+class DiscoverCardExtraTests(DiscoverTestCase):
+    """Cards without year or providers load them lazily, one card at a time."""
+
+    @patch("app.views.discover.build_row")
+    def test_bare_card_gets_lazy_placeholder(self, build_row):
+        """A card without year or providers asks for them when revealed."""
+        build_row.return_value = [tmdb_card(year=None), tmdb_card(media_id="604")]
+
+        response = self.client.get(reverse("discover_row", args=["popular-8"]))
+
+        url = reverse("discover_card_extra", args=["movie", 603])
+        self.assertContains(response, f'hx-get="{url}"', count=1)
+        self.assertContains(response, 'hx-trigger="revealed"', count=1)
+        self.assertRegex(
+            response.content.decode(),
+            rf'hx-get="{url}"\s+hx-trigger="revealed"\s+hx-swap="outerHTML"',
+        )
+
+    @patch("app.views.discover.build_row")
+    def test_no_lazy_placeholder_without_region(self, build_row):
+        """Without a region there is nothing to load, so no request is made."""
+        for region in ("UNSET", ""):
+            self.user.watch_provider_region = region
+            self.user.save()
+            build_row.return_value = [tmdb_card(year=None)]
+            with self.subTest(region=region):
+                response = self.client.get(reverse("discover_row", args=["picked"]))
+                self.assertNotContains(response, 'hx-trigger="revealed"')
+
+    @patch("app.discover.rows.tmdb.movie")
+    def test_extra_renders_year_and_logos(self, movie):
+        """The fragment shows the year and the region's providers."""
+        self.user.streaming_services = [337]
+        self.user.save()
+        movie.return_value = {
+            "details": {"release_date": "1999-03-31"},
+            "providers": {
+                "US": {
+                    "flatrate": [
+                        {
+                            "provider_id": 8,
+                            "provider_name": "Netflix",
+                            "logo_path": "/n.png",
+                            "display_priority": 0,
+                        },
+                        {
+                            "provider_id": 337,
+                            "provider_name": "Disney Plus",
+                            "logo_path": "/d.png",
+                            "display_priority": 1,
+                        },
+                    ],
+                },
+            },
+        }
+
+        response = self.client.get(reverse("discover_card_extra", args=["movie", 603]))
+
+        self.assertEqual(response.status_code, 200)
+        movie.assert_called_once_with("603")
+        self.assertContains(response, "1999")
+        content = response.content.decode()
+        self.assertLess(
+            content.index('alt="Disney Plus"'),
+            content.index('alt="Netflix"'),
+        )
+
+    @patch(
+        "app.discover.rows.tmdb.tv",
+        side_effect=ProviderAPIError("tmdb", Exception("500")),
+    )
+    def test_extra_provider_error_renders_empty(self, _):
+        """A TMDB failure returns an empty 200 fragment."""
+        response = self.client.get(reverse("discover_card_extra", args=["tv", 1399]))
+
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(response.content.decode().strip(), "")
+
+    @patch("app.discover.rows.tmdb.movie")
+    def test_extra_validates_input(self, movie):
+        """Bad media types are 400, non-numeric ids 404, and no TMDB call."""
+        for path, status in (
+            ("/discover/card/anime/603", 400),
+            ("/discover/card/movie/0", 400),
+            ("/discover/card/movie/abc", 404),
+            ("/discover/card/movie/-1", 404),
+        ):
+            with self.subTest(path=path):
+                self.assertEqual(self.client.get(path).status_code, status)
+        movie.assert_not_called()
+
+    @patch("app.discover.rows.tmdb.movie")
+    def test_extra_without_region_404(self, movie):
+        """Without a region the endpoint has nothing to show."""
+        self.user.watch_provider_region = "UNSET"
+        self.user.save()
+
+        response = self.client.get(reverse("discover_card_extra", args=["movie", 603]))
+
+        self.assertEqual(response.status_code, 404)
+        movie.assert_not_called()
+
+    def test_extra_requires_login_and_get(self):
+        """Anonymous users are redirected; POST is not allowed."""
+        url = reverse("discover_card_extra", args=["movie", 603])
+        self.assertEqual(self.client.post(url).status_code, 405)
+        self.client.logout()
+        self.assertEqual(self.client.get(url).status_code, 302)

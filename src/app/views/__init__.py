@@ -16,6 +16,7 @@ from app.views.details import (  # noqa: F401
 )
 from app.views.discover import (  # noqa: F401
     discover,
+    discover_card_extra,
     discover_plan,
     discover_row,
 )
