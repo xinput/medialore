@@ -1,9 +1,14 @@
 """Parser for Netflix's official weekly top 10 TSV."""
 
 import csv
+import re
+import unicodedata
 from collections.abc import Iterable
 from dataclasses import dataclass
 from datetime import date
+
+from app.models import NetflixTop10Entry
+from app.providers import tmdb
 
 EXPECTED_HEADER = [
     "country_name",
@@ -17,6 +22,12 @@ EXPECTED_HEADER = [
 ]
 
 CATEGORY_MAP = {"Films": "film", "TV": "tv"}
+
+TMDB_MEDIA_TYPE = {"film": "movie", "tv": "tv"}
+SEASON_SUFFIX = re.compile(
+    r":\s*(Season|Part|Volume|Limited Series|Book)\b.*$",
+    re.IGNORECASE,
+)
 
 
 class NetflixFormatError(Exception):
@@ -72,3 +83,54 @@ def parse_latest_week(lines: Iterable[str], countries: set[str]) -> list[Netflix
             ),
         )
     return result
+
+
+def normalise_title(title: str) -> str:
+    """Casefold, strip diacritics and punctuation, collapse whitespace."""
+    decomposed = unicodedata.normalize("NFKD", title.casefold())
+    stripped = "".join(c for c in decomposed if not unicodedata.combining(c))
+    no_punct = "".join(
+        " " if unicodedata.category(c).startswith(("P", "S")) else c for c in stripped
+    )
+    return " ".join(no_punct.split())
+
+
+def _previous_match(row: NetflixRow, normalised: str) -> tuple[str, str] | None:
+    """Return a match stored by an earlier week for the same title."""
+    entries = NetflixTop10Entry.objects.filter(
+        category=row.category,
+        tmdb_id__isnull=False,
+    )
+    for entry in entries:
+        if normalise_title(entry.show_title) == normalised:
+            return entry.tmdb_id, entry.media_type or TMDB_MEDIA_TYPE[row.category]
+    return None
+
+
+def _search(media_type: str, query: str) -> tuple[str, str] | None:
+    results = tmdb.search(media_type, query, 1)["results"]
+    if not results:
+        return None
+    wanted = normalise_title(query)
+    chosen = next(
+        (r for r in results if normalise_title(r["title"]) == wanted),
+        results[0],
+    )
+    return str(chosen["media_id"]), media_type
+
+
+def match_title(row: NetflixRow) -> tuple[str, str] | None:
+    """Match a Netflix row to a TMDB (tmdb_id, media_type), or None."""
+    previous = _previous_match(row, normalise_title(row.show_title))
+    if previous:
+        return previous
+
+    media_type = TMDB_MEDIA_TYPE[row.category]
+    found = _search(media_type, row.show_title)
+    if found or row.category != "tv":
+        return found
+
+    stripped = SEASON_SUFFIX.sub("", row.show_title).strip()
+    if stripped and stripped != row.show_title:
+        return _search(media_type, stripped)
+    return None
