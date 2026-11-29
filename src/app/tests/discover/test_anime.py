@@ -77,3 +77,46 @@ class AnimeIndexTests(TestCase):
             self.assertEqual(
                 anime.resolve(self.user, "movie", "10494"), ("mal", "anime", "437")
             )
+
+
+class ResolverTests(TestCase):
+    """Tests for the per-call resolver."""
+
+    def setUp(self):
+        """Reset cache and create a user."""
+        cache.clear()
+        self.user = User.objects.create_user(username="u", password="p")  # noqa: S106
+
+    def test_resolver_maps_like_resolve(self):
+        """The resolver maps keys exactly like resolve."""
+        with patch.object(anime_mappings, "fetch_mapping_data", return_value=MAPPING):
+            resolve_key = anime.resolver(self.user)
+            for media_type, tmdb_id in (("tv", "100"), ("movie", "11"), ("tv", "9")):
+                self.assertEqual(
+                    resolve_key(media_type, tmdb_id),
+                    anime.resolve(self.user, media_type, tmdb_id),
+                )
+
+    def test_resolver_fetches_once_on_failure(self):
+        """A failing fetch is tried once and warned once for many lookups."""
+        with (
+            patch.object(
+                anime_mappings,
+                "fetch_mapping_data",
+                side_effect=RuntimeError("boom"),
+            ) as fetch,
+            self.assertLogs("app.discover.anime", level="WARNING") as logs,
+        ):
+            resolve_key = anime.resolver(self.user)
+            keys = [resolve_key("tv", str(i)) for i in range(20)]
+        self.assertEqual(fetch.call_count, 1)
+        self.assertEqual(len(logs.records), 1)
+        self.assertEqual(keys[3], ("tmdb", "tv", "3"))
+
+    def test_resolver_skips_fetch_when_anime_disabled(self):
+        """Disabled anime never fetches the mapping."""
+        self.user.anime_enabled = False
+        with patch.object(anime_mappings, "fetch_mapping_data") as fetch:
+            key = anime.resolver(self.user)("tv", "100")
+        self.assertEqual(key, ("tmdb", "tv", "100"))
+        fetch.assert_not_called()

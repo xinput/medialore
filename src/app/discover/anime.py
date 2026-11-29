@@ -1,6 +1,7 @@
 """Resolve TMDB titles to the key a user would track them under."""
 
 import logging
+from collections.abc import Callable
 
 from django.core.cache import cache
 
@@ -58,14 +59,33 @@ def anime_index() -> dict[str, TrackKey]:
     return index
 
 
+def resolver(user) -> Callable[[str, str], TrackKey]:
+    """Return a function mapping (media_type, tmdb_id) to a track key.
+
+    The anime index is loaded at most once, on the first lookup, and only
+    when the user has anime enabled. If loading fails, one warning is logged
+    and every lookup falls back to the TMDB key, so a mapping outage costs a
+    single fetch attempt per resolver instead of one per title.
+    """
+    index: dict[str, TrackKey] | None = None if user.anime_enabled else {}
+
+    def resolve_key(media_type: str, tmdb_id: str) -> TrackKey:
+        nonlocal index
+        if index is None:
+            try:
+                index = anime_index()
+            except Exception:
+                logger.warning(
+                    "Anime mapping unavailable, using TMDB keys",
+                    exc_info=True,
+                )
+                index = {}
+        tmdb_key = (Sources.TMDB.value, media_type, tmdb_id)
+        return index.get(f"{media_type}:{tmdb_id}", tmdb_key)
+
+    return resolve_key
+
+
 def resolve(user, media_type: str, tmdb_id: str) -> TrackKey:
     """Return the track key for a TMDB title, mapping to anime when enabled."""
-    tmdb_key = (Sources.TMDB.value, media_type, tmdb_id)
-    if not user.anime_enabled:
-        return tmdb_key
-    try:
-        index = anime_index()
-    except Exception:
-        logger.warning("Anime mapping unavailable, using TMDB keys", exc_info=True)
-        return tmdb_key
-    return index.get(f"{media_type}:{tmdb_id}", tmdb_key)
+    return resolver(user)(media_type, tmdb_id)
