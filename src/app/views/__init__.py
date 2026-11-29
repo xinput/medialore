@@ -14,6 +14,10 @@ from app.views.details import (  # noqa: F401
     sync_metadata,
     update_media_score,
 )
+from app.views.discover import (  # noqa: F401
+    discover,
+    discover_row,
+)
 from app.views.entries import (  # noqa: F401
     create_entry,
     episode_save,

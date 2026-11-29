@@ -1,0 +1,79 @@
+{% load app_tags %}
+
+<article class="group relative flex min-w-0 shrink-0 snap-start flex-col w-[29%] sm:w-36 lg:w-40">
+  <div class="relative">
+    {% if card.media_id %}
+      <a href="{{ card|media_url }}" class="block">
+        <img alt="{{ card.title }}"
+             class="aspect-2/3 w-full rounded-xl bg-surface-hover object-cover"
+             src="{{ card.image|image_or_placeholder }}"
+             loading="lazy"
+             decoding="async">
+      </a>
+    {% else %}
+      <img alt="{{ card.title }}"
+           class="aspect-2/3 w-full rounded-xl bg-surface-hover object-cover"
+           src="{{ card.image|image_or_placeholder }}"
+           loading="lazy"
+           decoding="async">
+    {% endif %}
+    <div class="pointer-events-none absolute inset-x-2 top-2 flex items-start justify-between gap-1">
+      {% if card.rank %}<span class="poster-badge static tabular">#{{ card.rank }}</span>{% endif %}
+      <span class="poster-badge static ml-auto">
+        {% if card.media_type == MediaTypes.MOVIE.value %}
+          Film
+        {% else %}
+          TV
+        {% endif %}
+      </span>
+    </div>
+  </div>
+
+  <div class="mt-2 min-w-0">
+    {% if card.media_id %}
+      <a href="{{ card|media_url }}"
+         class="block truncate text-[13px] font-semibold text-primary hover:text-accent"
+         title="{{ card.title }}">{{ card.title }}</a>
+    {% else %}
+      <div class="truncate text-[13px] font-semibold text-primary"
+           title="{{ card.title }}">{{ card.title }}</div>
+    {% endif %}
+    {% if card.year %}<div class="truncate text-xs text-muted tabular">{{ card.year }}</div>{% endif %}
+    {% if card.reason %}
+      <div class="truncate text-xs text-muted"
+           title="because you watched {{ card.reason|join:', ' }}">
+        because you watched {{ card.reason|join:", " }}
+      </div>
+    {% endif %}
+    {% if card.providers %}
+      <div class="mt-1.5 flex gap-1">
+        {% for provider in card.providers|slice:":3" %}
+          <img src="{{ provider.image }}"
+               alt="{{ provider.provider_name }}"
+               title="{{ provider.provider_name }}"
+               class="h-5 w-5 rounded"
+               loading="lazy"
+               decoding="async">
+        {% endfor %}
+      </div>
+    {% endif %}
+    {% if card.media_id %}
+      <div class="mt-2">
+        {% if card.tracked_status %}
+          <span class="inline-flex items-center gap-1.5 text-xs text-muted">
+            <span class="h-2 w-2 shrink-0 rounded-full {{ card.tracked_status|status_background_color }}"></span>
+            Tracked · {{ card.tracked_status }}
+          </span>
+        {% else %}
+          {# Placeholder: wired to the planning endpoint in a later change #}
+          <button type="button"
+                  class="btn-secondary w-full"
+                  data-discover-plan
+                  data-media-type="{{ card.media_type }}"
+                  data-media-id="{{ card.media_id }}"
+                  data-source="{{ card.source }}">+ Planning</button>
+        {% endif %}
+      </div>
+    {% endif %}
+  </div>
+</article>

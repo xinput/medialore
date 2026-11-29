@@ -1,0 +1,19 @@
+{% if failed %}
+  <div class="card flex flex-wrap items-center justify-between gap-3 px-4 py-3">
+    <div class="text-sm text-muted">Couldn't load this row.</div>
+    <button type="button"
+            class="btn-secondary"
+            hx-get="{% url 'discover_row' key %}"
+            hx-target="closest [data-discover-row]">Retry</button>
+  </div>
+{% elif cards %}
+  <div id="discover-rail-{{ key }}"
+       data-rail
+       class="no-scrollbar -mx-4 flex snap-x snap-mandatory scroll-px-4 gap-3 overflow-x-auto px-4 pb-1 lg:mx-0 lg:scroll-px-0 lg:px-0">
+    {% for card in cards %}
+      {% include "app/components/discover_card.html" with card=card %}
+    {% endfor %}
+  </div>
+{% else %}
+  <p class="text-sm text-muted">Nothing to show here yet.</p>
+{% endif %}

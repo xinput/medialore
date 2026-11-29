@@ -10,6 +10,8 @@ register_converter(converters.SourceChecker, "source")
 urlpatterns = [
     path("", views.home, name="home"),
     path("timeline", views.timeline, name="timeline"),
+    path("discover", views.discover, name="discover"),
+    path("discover/row/<str:key>", views.discover_row, name="discover_row"),
     # Old name of the Timeline page; kept so bookmarks keep working
     path(
         "recently-watched",
