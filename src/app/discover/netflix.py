@@ -211,6 +211,7 @@ def refresh(countries: set[str] | None = None) -> int:
                     "media_type": match[1] if match else None,
                 },
             )
-        cutoff = week - timedelta(weeks=RETENTION_WEEKS)
+        # Keep RETENTION_WEEKS weeks in all: the newest and the ones before it.
+        cutoff = week - timedelta(weeks=RETENTION_WEEKS - 1)
         NetflixTop10Entry.objects.filter(week__lt=cutoff).delete()
     return len(matched)

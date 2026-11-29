@@ -1,6 +1,6 @@
 """Tests for the Netflix top 10 refresh task and command."""
 
-from datetime import date
+from datetime import date, timedelta
 from io import StringIO
 from unittest.mock import MagicMock, patch
 
@@ -139,15 +139,18 @@ class RefreshTests(TestCase):
             self.assertEqual(netflix.refresh({"DE"}), 0)
         self.assertEqual(NetflixTop10Entry.objects.count(), 1)
 
-    def test_retention_deletes_older_than_8_weeks(self):
-        """Retention deletes older than 8 weeks."""
-        _stored(date(2026, 9, 21), rank=1)  # 9 weeks before newest
-        _stored(date(2026, 9, 28), rank=2)  # exactly 8 weeks, kept
+    def test_retention_keeps_exactly_8_weeks(self):
+        """The newest week and the 7 before it are kept, older weeks go."""
+        _stored(date(2026, 9, 28), rank=1)  # 8 weeks before newest: 9th week
+        for weeks_back in range(1, 8):  # 7 older weeks, kept
+            _stored(date(2026, 11, 23) - timedelta(weeks=weeks_back), rank=2)
         lines = _tsv(_line("DE", "2026-11-23", "TV", 1, "Show"))
         with self._get(_response(lines)):
             netflix.refresh({"DE"})
         weeks = set(NetflixTop10Entry.objects.values_list("week", flat=True))
-        self.assertEqual(weeks, {date(2026, 9, 28), date(2026, 11, 23)})
+        self.assertEqual(len(weeks), netflix.RETENTION_WEEKS)
+        self.assertEqual(min(weeks), date(2026, 10, 5))
+        self.assertNotIn(date(2026, 9, 28), weeks)
 
     def test_unmatched_stored_with_null_tmdb_id(self):
         """Unmatched stored with null tmdb id."""
