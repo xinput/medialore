@@ -5,7 +5,7 @@ import logging
 from django.conf import settings
 from django.core.cache import cache
 
-from app.models import SEASON_MEDIA_TYPES, Item, MediaTypes
+from app.models import SEASON_MEDIA_TYPES, Item, MediaTypes, Sources
 from app.providers import services, tmdb, tvdb
 
 logger = logging.getLogger(__name__)
@@ -38,19 +38,18 @@ def sync_item(source, media_type, media_id, season_number=None):
     Returns the display title of the synced item. Raises SyncTooSoonError when
     the cached metadata is only seconds old.
     """
-    cache_key = f"{source}_{media_type}_{media_id}"
-    if media_type in SEASON_MEDIA_TYPES:
-        cache_key += f"_{season_number}"
+    cache_keys = _metadata_cache_keys(source, media_type, media_id, season_number)
 
-    ttl = cache.ttl(cache_key)
-    logger.debug("%s - Cache TTL for: %s", cache_key, ttl)
+    ttl = cache.ttl(cache_keys[0])
+    logger.debug("%s - Cache TTL for: %s", cache_keys[0], ttl)
 
     if ttl is not None and ttl > (settings.CACHE_TIMEOUT - 3):
         msg = "The data was recently synced, please wait a few seconds."
         raise SyncTooSoonError(msg)
 
-    deleted = cache.delete(cache_key)
-    logger.debug("%s - Old cache deleted: %s", cache_key, deleted)
+    for cache_key in cache_keys:
+        deleted = cache.delete(cache_key)
+        logger.debug("%s - Old cache deleted: %s", cache_key, deleted)
 
     metadata = services.get_media_metadata(
         media_type,
@@ -81,6 +80,27 @@ def sync_item(source, media_type, media_id, season_number=None):
 
     item.fetch_releases(delay=False)
     return title
+
+
+def _metadata_cache_keys(source, media_type, media_id, season_number):
+    """Return the cache keys that hold an item's provider metadata.
+
+    TVDB anime seasons have no cache entry of their own: they are built from
+    the cached series data and episode list, so those are the keys to drop.
+    """
+    if source == Sources.TVDB.value and media_type in (
+        MediaTypes.ANIME_SERIES.value,
+        MediaTypes.ANIME_SEASON.value,
+    ):
+        return [
+            tvdb.series_cache_key(media_id),
+            tvdb.series_episodes_cache_key(media_id),
+        ]
+
+    cache_key = f"{source}_{media_type}_{media_id}"
+    if media_type in SEASON_MEDIA_TYPES:
+        cache_key += f"_{season_number}"
+    return [cache_key]
 
 
 def _sync_episode_items(

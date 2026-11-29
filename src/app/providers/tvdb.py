@@ -502,7 +502,7 @@ def get_official_seasons(seasons):
 
 def get_series_episodes(media_id):
     """Return every official-order episode for a series, across all pages, cached."""
-    cache_key = f"tvdb_series_episodes_{media_id}"
+    cache_key = series_episodes_cache_key(media_id)
     episodes = cache.get(cache_key)
     if episodes is not None:
         return episodes
@@ -649,9 +649,19 @@ def process_series(response, media_id):
     }
 
 
+def series_cache_key(media_id):
+    """Return the cache key of series() for a TVDB series."""
+    return f"{Sources.TVDB.value}_{MediaTypes.ANIME.value}_{media_id}"
+
+
+def series_episodes_cache_key(media_id):
+    """Return the cache key of get_series_episodes() for a TVDB series."""
+    return f"tvdb_series_episodes_{media_id}"
+
+
 def series(media_id):
     """Return the metadata for the selected anime series from TheTVDB."""
-    cache_key = f"{Sources.TVDB.value}_{MediaTypes.ANIME.value}_{media_id}"
+    cache_key = series_cache_key(media_id)
     data = cache.get(cache_key)
 
     if data is None:
