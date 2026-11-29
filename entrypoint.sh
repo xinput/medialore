@@ -4,6 +4,7 @@ set -e
 
 python manage.py migrate --noinput
 python manage.py ensure_vapid_keys
+python manage.py refresh_netflix_top10 --if-empty || true
 
 PUID=${PUID:-1000}
 PGID=${PGID:-1000}

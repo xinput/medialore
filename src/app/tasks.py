@@ -5,6 +5,7 @@ from celery import shared_task
 from django.conf import settings
 from django.utils import timezone
 
+from app.discover.netflix import refresh as netflix_refresh
 from app.models import UserMessage
 
 logger = logging.getLogger(__name__)
@@ -22,3 +23,9 @@ def cleanup_user_messages():
     logger.info("Deleted %s old shown user messages.", deleted_count)
 
     return deleted_count
+
+
+@shared_task(name="Refresh Netflix top 10")
+def refresh_netflix_top10():
+    """Refresh the stored Netflix top 10 for regions users have set."""
+    return netflix_refresh()

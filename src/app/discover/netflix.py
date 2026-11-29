@@ -1,14 +1,25 @@
 """Parser for Netflix's official weekly top 10 TSV."""
 
 import csv
+import logging
 import re
 import unicodedata
 from collections.abc import Iterable
 from dataclasses import dataclass
-from datetime import date
+from datetime import date, timedelta
+
+import requests
+from django.conf import settings
+from django.db import transaction
 
 from app.models import NetflixTop10Entry
 from app.providers import tmdb
+from users.models import User
+
+logger = logging.getLogger(__name__)
+
+NETFLIX_URL = "https://www.netflix.com/tudum/top10/data/all-weeks-countries.tsv"
+RETENTION_WEEKS = 8
 
 EXPECTED_HEADER = [
     "country_name",
@@ -134,3 +145,65 @@ def match_title(row: NetflixRow) -> tuple[str, str] | None:
     if stripped and stripped != row.show_title:
         return _search(media_type, stripped)
     return None
+
+
+def countries_in_use() -> set[str]:
+    """Return upper-cased regions users have set, excluding UNSET."""
+    regions = (
+        User.objects.exclude(watch_provider_region="UNSET")
+        .values_list("watch_provider_region", flat=True)
+        .distinct()
+    )
+    return {region.upper() for region in regions if region}
+
+
+def _download(countries: set[str]) -> list[NetflixRow]:
+    with requests.get(
+        NETFLIX_URL,
+        stream=True,
+        timeout=settings.REQUEST_TIMEOUT,
+    ) as response:
+        response.raise_for_status()
+        # utf-8-sig drops a BOM that would break the exact header check
+        response.encoding = "utf-8-sig"
+        return parse_latest_week(response.iter_lines(decode_unicode=True), countries)
+
+
+def refresh(countries: set[str] | None = None) -> int:
+    """Download the latest Netflix top 10 and store it. Return rows written."""
+    if countries is None:
+        countries = countries_in_use()
+    if not countries:
+        return 0
+
+    try:
+        rows = _download(countries)
+    except (requests.RequestException, NetflixFormatError, ValueError):
+        logger.exception("Netflix top 10 refresh failed; keeping stored rows")
+        return 0
+    if not rows:
+        return 0
+
+    week = rows[0].week
+    stored = set(
+        NetflixTop10Entry.objects.filter(week=week).values_list("country", flat=True),
+    )
+    matched = [(row, match_title(row)) for row in rows if row.country not in stored]
+
+    with transaction.atomic():
+        for row, match in matched:
+            NetflixTop10Entry.objects.update_or_create(
+                week=row.week,
+                country=row.country,
+                category=row.category,
+                rank=row.rank,
+                defaults={
+                    "show_title": row.show_title,
+                    "season_title": row.season_title,
+                    "tmdb_id": match[0] if match else None,
+                    "media_type": match[1] if match else None,
+                },
+            )
+        cutoff = week - timedelta(weeks=RETENTION_WEEKS)
+        NetflixTop10Entry.objects.filter(week__lt=cutoff).delete()
+    return len(matched)
