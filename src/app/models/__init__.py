@@ -13,6 +13,9 @@ from app.models.choices import (  # noqa: F401
     Status,
     UserMessageLevel,
 )
+from app.models.discover import (  # noqa: F401
+    NetflixTop10Entry,
+)
 from app.models.items import (  # noqa: F401
     Item,
 )
