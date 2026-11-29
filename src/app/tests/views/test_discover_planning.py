@@ -133,6 +133,37 @@ class DiscoverPlanTests(TestCase):
         self.assertEqual(movie.item.source, Sources.TMDB.value)
         self.assertFalse(Anime.objects.exists())
 
+    def test_plan_mapping_unavailable_writes_nothing(self, mock_index, _metadata):
+        """If the anime mapping cannot load, nothing is created under TMDB."""
+        mock_index.side_effect = Exception("mapping down")
+
+        for media_type, media_id in (
+            (MediaTypes.MOVIE.value, "129"),
+            (MediaTypes.TV.value, "65930"),
+        ):
+            with self.subTest(media_type=media_type):
+                response = self.plan(media_type, media_id)
+                self.assertEqual(response.status_code, 200)
+                self.assertContains(response, "Couldn't add")
+        self.assertFalse(Movie.objects.exists())
+        self.assertFalse(TV.objects.exists())
+        self.assertFalse(Anime.objects.exists())
+        self.assertFalse(AnimeSeries.objects.exists())
+        self.assertFalse(Item.objects.exists())
+
+    def test_plan_anime_disabled_skips_mapping(self, mock_index, _metadata):
+        """Anime-disabled users get a TMDB entry; the mapping is never loaded."""
+        self.user.anime_enabled = False
+        self.user.save()
+        mock_index.side_effect = Exception("mapping down")
+
+        response = self.plan(MediaTypes.MOVIE.value, "129")
+
+        self.assertContains(response, "✓ Planning")
+        movie = Movie.objects.get(user=self.user)
+        self.assertEqual(movie.item.source, Sources.TMDB.value)
+        mock_index.assert_not_called()
+
     def test_plan_twice_creates_one(self, _index, _metadata):
         """A second POST does not create a second entry."""
         self.plan(MediaTypes.MOVIE.value, "603")

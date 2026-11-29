@@ -9,7 +9,8 @@ from django.shortcuts import render
 from django.views.decorators.http import require_GET, require_POST
 
 from app import tracking
-from app.discover.anime import TrackKey, resolve
+from app.discover import anime
+from app.discover.anime import TrackKey
 from app.discover.rows import RowNotFound, build_row, row_specs
 from app.models import MediaTypes, Sources, Status
 from app.providers.services import ProviderAPIError
@@ -90,7 +91,21 @@ def discover_plan(request):
     tmdb_id = str(int(raw_id))
 
     context = {"media_type": media_type, "media_id": tmdb_id}
-    track_key = resolve(request.user, media_type, tmdb_id)
+    index: dict[str, TrackKey] = {}
+    if request.user.anime_enabled:
+        # Unlike row rendering, a write must not fall back to the TMDB key:
+        # that would file an anime title as a TMDB movie or show for good.
+        try:
+            index = anime.anime_index()
+        except Exception:
+            logger.warning(
+                "Anime mapping unavailable; not adding %s:%s to planning",
+                media_type,
+                tmdb_id,
+                exc_info=True,
+            )
+            return render(request, PLAN_BUTTON_TEMPLATE, {**context, "failed": True})
+    track_key = anime.key_from_index(index, media_type, tmdb_id)
     tmdb_key = (Sources.TMDB.value, media_type, tmdb_id)
     keys = [track_key] if track_key == tmdb_key else [track_key, tmdb_key]
 

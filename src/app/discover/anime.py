@@ -59,6 +59,14 @@ def anime_index() -> dict[str, TrackKey]:
     return index
 
 
+def key_from_index(
+    index: dict[str, TrackKey], media_type: str, tmdb_id: str
+) -> TrackKey:
+    """Return the anime key for a TMDB title, or its TMDB key when unmapped."""
+    tmdb_key = (Sources.TMDB.value, media_type, tmdb_id)
+    return index.get(f"{media_type}:{tmdb_id}", tmdb_key)
+
+
 def resolver(user) -> Callable[[str, str], TrackKey]:
     """Return a function mapping (media_type, tmdb_id) to a track key.
 
@@ -80,8 +88,7 @@ def resolver(user) -> Callable[[str, str], TrackKey]:
                     exc_info=True,
                 )
                 index = {}
-        tmdb_key = (Sources.TMDB.value, media_type, tmdb_id)
-        return index.get(f"{media_type}:{tmdb_id}", tmdb_key)
+        return key_from_index(index, media_type, tmdb_id)
 
     return resolve_key
 
