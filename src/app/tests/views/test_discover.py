@@ -191,6 +191,32 @@ class DiscoverRowTests(DiscoverTestCase):
 
         self.assertContains(response, "Nothing to show here yet")
 
+    @patch("app.views.discover.build_row", return_value=[])
+    @patch(
+        "app.discover.rows.tmdb.watch_provider_regions",
+        return_value=[("", "Disabled"), ("US", "United States of America")],
+    )
+    def test_netflix_row_empty_state_names_country(self, _regions, _rows):
+        """An empty Netflix row says which country has no top 10 yet."""
+        for key in ("netflix-tv", "netflix-film"):
+            with self.subTest(key=key):
+                response = self.client.get(reverse("discover_row", args=[key]))
+                self.assertContains(
+                    response, "No Netflix top 10 for United States of America yet"
+                )
+                self.assertNotContains(response, "Nothing to show here yet")
+
+    @patch("app.views.discover.build_row", return_value=[])
+    @patch(
+        "app.discover.rows.tmdb.watch_provider_regions",
+        side_effect=ProviderAPIError("tmdb", Exception("500")),
+    )
+    def test_netflix_row_empty_state_falls_back_to_code(self, _regions, _rows):
+        """Without region names the empty Netflix row shows the region code."""
+        response = self.client.get(reverse("discover_row", args=["netflix-tv"]))
+
+        self.assertContains(response, "No Netflix top 10 for US yet")
+
     @patch("app.views.discover.build_row")
     def test_row_tracked_badge_replaces_planning_button(self, build_row):
         """A tracked card shows its status instead of + Planning."""

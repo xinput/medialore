@@ -76,6 +76,16 @@ def watch_region(user) -> str | None:
     return region
 
 
+def country_name(region: str) -> str:
+    """Return the English name TMDB gives a region, or the code itself."""
+    try:
+        names = dict(tmdb.watch_provider_regions())
+    except ProviderAPIError:
+        logger.warning("Region names unavailable", exc_info=True)
+        return region
+    return names.get(region) or region
+
+
 def _services(user, region: str) -> list[tuple[int, str]]:
     """Return (provider id, name) for the user's services available in region.
 

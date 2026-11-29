@@ -15,5 +15,5 @@
     {% endfor %}
   </div>
 {% else %}
-  <p class="text-sm text-muted">Nothing to show here yet.</p>
+  <p class="text-sm text-muted">{{ empty_message|default:"Nothing to show here yet." }}</p>
 {% endif %}

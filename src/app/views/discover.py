@@ -15,6 +15,7 @@ from app.discover.rows import (
     RowNotFound,
     build_row,
     card_extra,
+    country_name,
     row_specs,
     watch_region,
 )
@@ -45,17 +46,17 @@ def discover_row(request, key):
             "app/components/discover_row.html",
             {"key": key, "failed": True},
         )
-    return render(
-        request,
-        "app/components/discover_row.html",
-        {
-            "key": key,
-            "cards": cards,
-            # Without a region there are no providers to show: skip the lazy
-            # per-card requests.
-            "lazy_extra": watch_region(request.user) is not None,
-        },
-    )
+    region = watch_region(request.user)
+    context = {
+        "key": key,
+        "cards": cards,
+        # Without a region there are no providers to show: skip the lazy
+        # per-card requests.
+        "lazy_extra": region is not None,
+    }
+    if not cards and key.startswith("netflix-") and region:
+        context["empty_message"] = f"No Netflix top 10 for {country_name(region)} yet"
+    return render(request, "app/components/discover_row.html", context)
 
 
 PLANNABLE_MEDIA_TYPES = {MediaTypes.MOVIE.value, MediaTypes.TV.value}
