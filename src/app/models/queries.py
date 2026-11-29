@@ -8,7 +8,7 @@ from django.db.models import (
     Prefetch,
     Window,
 )
-from django.db.models.functions import RowNumber
+from django.db.models.functions import Coalesce, RowNumber
 from django.utils import timezone
 
 import app
@@ -445,15 +445,260 @@ class MediaManager(models.Manager):
         offset=0,
         excluded_media_types=None,
     ):
-        """Return one page of recently_watched_entries as {items, total}."""
-        combined = self.recently_watched_entries(
-            user,
-            excluded_media_types=excluded_media_types,
+        """Return one page of recently_watched_entries as {items, total}.
+
+        Same entries, order and annotations as slicing
+        recently_watched_entries, without loading the whole history: each
+        source (watched episodes per season type, deduped rows per other
+        type) only fetches its newest offset+limit rows (plus any rows
+        tying the last one) as lightweight values, the merged window is
+        picked from those, and only the page's own media get loaded,
+        prefetched and annotated. total comes from COUNT queries.
+        """
+        media_types = self._recently_watched_media_types(user, excluded_media_types)
+        window_end = offset + items_limit
+
+        candidates = []
+        total = 0
+        for type_index, media_type in enumerate(media_types):
+            if media_type in SEASON_MEDIA_TYPES:
+                rows, count = self._recently_watched_episode_candidates(
+                    user,
+                    media_type,
+                    window_end,
+                )
+            else:
+                rows, count = self._recently_watched_media_candidates(
+                    user,
+                    media_type,
+                    window_end,
+                )
+            total += count
+            candidates.extend((type_index, media_type, row) for row in rows)
+
+        # Same key as recently_watched_entries' sort, then the order that
+        # sort's stability preserves there: media type, then the
+        # media_list's item order, then a season's episode order.
+        candidates.sort(
+            key=lambda candidate: (
+                -timezone.datetime.timestamp(candidate[2]["watched_at"]),
+                candidate[2]["title"].lower(),
+                candidate[0],
+                candidate[2]["item_id"],
+                candidate[2].get("episode_number", 0),
+                -timezone.datetime.timestamp(
+                    candidate[2].get("episode_created_at", candidate[2]["watched_at"]),
+                ),
+                candidate[2].get("episode_id", 0),
+            ),
         )
+        page = candidates[offset:window_end]
         return {
-            "items": combined[offset : offset + items_limit],
-            "total": len(combined),
+            "items": self._build_recently_watched_page(user, page),
+            "total": total,
         }
+
+    def _recently_watched_media_types(self, user, excluded_media_types):
+        """Return the media types recently watched lists are built from."""
+        media_types = self._get_media_types_to_process(user, specific_media_type=None)
+        if excluded_media_types is not None:
+            media_types = [
+                media_type
+                for media_type in media_types
+                if media_type not in excluded_media_types
+            ]
+        return media_types
+
+    def _deduped_media_ids(self, user, media_type):
+        """Return the pks get_media_list(status ALL) keeps, as a subquery."""
+        return self.get_media_list(
+            user=user,
+            media_type=media_type,
+            status_filter=users.models.MediaStatusChoices.ALL,
+            sort_filter=None,
+        ).values("pk")
+
+    def _recently_watched_episodes(self, user, season_type):
+        """Return the watched episodes recently_watched_entries expands.
+
+        Those are the episodes with an end_date of the seasons
+        get_media_list keeps whose progress is above 0. progress is a
+        Python rollup that is only 0 when the season's leading episode is
+        episode 0, so only seasons with an episode 0 get checked in Python.
+        """
+        season_model = apps.get_model(app_label="app", model_name=season_type)
+        episode_model = season_model._meta.get_field("episodes").related_model
+        season_ids = self._deduped_media_ids(user, season_type)
+        suspects = (
+            season_model.objects.filter(
+                pk__in=season_ids,
+                episodes__item__episode_number=0,
+            )
+            .distinct()
+            .prefetch_related(
+                Prefetch(
+                    "episodes",
+                    queryset=episode_model.objects.select_related("item"),
+                ),
+            )
+        )
+        no_progress = [season.pk for season in suspects if not season.progress > 0]
+        return episode_model.objects.filter(
+            related_season_id__in=season_ids,
+            end_date__isnull=False,
+        ).exclude(related_season_id__in=no_progress)
+
+    @staticmethod
+    def _newest_rows(queryset, field, window_end):
+        """Return rows within the newest window_end by field, plus ties."""
+        if window_end <= 0:
+            return queryset.none()
+        cutoff = (
+            queryset.order_by(F(field).desc())
+            .values_list(field, flat=True)[window_end - 1 : window_end]
+            .first()
+        )
+        if cutoff is None:
+            return queryset
+        return queryset.filter(**{f"{field}__gte": cutoff})
+
+    def _recently_watched_episode_candidates(self, user, season_type, window_end):
+        """Return (newest watched episode rows, watched episode count)."""
+        episodes = self._recently_watched_episodes(user, season_type)
+        rows = [
+            {
+                "watched_at": row["end_date"],
+                "title": row["related_season__item__title"],
+                "item_id": row["related_season__item_id"],
+                "season_id": row["related_season_id"],
+                "episode_id": row["pk"],
+                "episode_item_id": row["item_id"],
+                "episode_number": row["item__episode_number"],
+                "episode_created_at": row["created_at"],
+            }
+            for row in self._newest_rows(episodes, "end_date", window_end).values(
+                "pk",
+                "end_date",
+                "created_at",
+                "item_id",
+                "item__episode_number",
+                "related_season_id",
+                "related_season__item_id",
+                "related_season__item__title",
+            )
+        ]
+        return rows, episodes.count()
+
+    def _recently_watched_media_candidates(self, user, media_type, window_end):
+        """Return (newest engaged rows, engaged row count) of one media type.
+
+        Dedupes first, then applies progress>0 to the kept row, as
+        recently_watched_entries does (a filter next to the window filter
+        would run before the dedupe instead).
+        """
+        model = apps.get_model(app_label="app", model_name=media_type)
+        media = model.objects.filter(
+            pk__in=self._deduped_media_ids(user, media_type),
+            progress__gt=0,
+        ).annotate(
+            # progressed_at is a MonitorField, so the type needs spelling out.
+            recently_watched_at=Coalesce(
+                "end_date",
+                "progressed_at",
+                "created_at",
+                output_field=models.DateTimeField(),
+            ),
+        )
+        rows = [
+            {
+                "watched_at": row["recently_watched_at"],
+                "title": row["item__title"],
+                "item_id": row["item_id"],
+                "media_id": row["pk"],
+            }
+            for row in self._newest_rows(
+                media,
+                "recently_watched_at",
+                window_end,
+            ).values("pk", "item_id", "item__title", "recently_watched_at")
+        ]
+        return rows, media.count()
+
+    def _build_recently_watched_page(self, user, page):
+        """Load, wrap and annotate the media of one recently watched page."""
+        item_ids_by_type = {}
+        for _type_index, media_type, row in page:
+            item_ids_by_type.setdefault(media_type, set()).add(row["item_id"])
+
+        media_by_pk = {}
+        first_play = {}
+        for media_type, item_ids in item_ids_by_type.items():
+            # Filtering whole items keeps get_media_list's per-item window
+            # (and so its row pick and repeats count) intact.
+            media_list = list(
+                self.get_media_list(
+                    user=user,
+                    media_type=media_type,
+                    status_filter=users.models.MediaStatusChoices.ALL,
+                    sort_filter=None,
+                ).filter(item_id__in=item_ids),
+            )
+            self.annotate_max_progress(media_list, media_type)
+            media_by_pk.update(
+                {(media_type, media.pk): media for media in media_list},
+            )
+            if media_type in SEASON_MEDIA_TYPES:
+                first_play.update(
+                    self._first_plays(
+                        user,
+                        media_type,
+                        {
+                            row["episode_item_id"]
+                            for _index, row_type, row in page
+                            if row_type == media_type
+                        },
+                    ),
+                )
+
+        entries = []
+        for _type_index, media_type, row in page:
+            if media_type not in SEASON_MEDIA_TYPES:
+                entries.append(media_by_pk[(media_type, row["media_id"])])
+                continue
+            season = media_by_pk[(media_type, row["season_id"])]
+            episode = next(
+                episode
+                for episode in season.episodes.all()
+                if episode.pk == row["episode_id"]
+            )
+            entries.append(
+                RecentlyWatchedEpisodeEntry(
+                    season,
+                    episode,
+                    is_repeat=first_play[(media_type, episode.item_id)] != episode.pk,
+                ),
+            )
+
+        self._annotate_next_event(entries)
+        return entries
+
+    def _first_plays(self, user, season_type, episode_item_ids):
+        """Map (season_type, episode item) to the pk of its first play.
+
+        The first play is the earliest (end_date, pk) among all watched
+        episodes, same as _expand_recently_watched_episodes.
+        """
+        first = {}
+        plays = (
+            self._recently_watched_episodes(user, season_type)
+            .filter(item_id__in=episode_item_ids)
+            .values_list("item_id", "end_date", "pk")
+        )
+        for item_id, end_date, pk in plays:
+            key = (season_type, item_id)
+            if key not in first or (end_date, pk) < first[key]:
+                first[key] = (end_date, pk)
+        return {key: pk for key, (_end_date, pk) in first.items()}
 
     def recently_watched_entries(self, user, *, excluded_media_types=None):
         """Get a single flat, cross-media-type "recently watched" list.
@@ -465,17 +710,12 @@ class MediaManager(models.Manager):
         item) rather than the user's chosen sort_by.
 
         Episode-level expansion (see _expand_recently_watched_episodes)
-        means this list can run into the thousands, so callers page it:
-        get_recently_watched by a fixed offset window, the Timeline page
-        by month (see app.timeline).
+        means this list can run into the thousands. The Timeline page
+        builds it in full and pages it by month (see app.timeline);
+        get_recently_watched returns one offset window of it without
+        building the rest.
         """
-        media_types = self._get_media_types_to_process(user, specific_media_type=None)
-        if excluded_media_types is not None:
-            media_types = [
-                media_type
-                for media_type in media_types
-                if media_type not in excluded_media_types
-            ]
+        media_types = self._recently_watched_media_types(user, excluded_media_types)
         combined = []
 
         for media_type in media_types:
