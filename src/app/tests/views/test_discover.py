@@ -142,12 +142,6 @@ class DiscoverRowTests(DiscoverTestCase):
                 media_type=MediaTypes.TV.value,
                 title="Game of Thrones",
                 reason=["Andor"],
-                providers=[
-                    {
-                        "provider_name": "Max",
-                        "image": "https://image.tmdb.org/t/p/w92/max.jpg",
-                    },
-                ],
             ),
             Card(
                 media_type=MediaTypes.TV.value,
@@ -167,7 +161,8 @@ class DiscoverRowTests(DiscoverTestCase):
         self.assertContains(response, "because you watched Andor")
         self.assertContains(response, "The Matrix")
         self.assertContains(response, "1999")
-        self.assertContains(response, 'alt="Max"')
+        # Cards show no provider logos.
+        self.assertNotContains(response, "image.tmdb.org/t/p/w92")
         self.assertContains(response, "/details/tmdb/movie/603/")
         self.assertContains(response, "Unmatched Show")
         # Title-only card: no details link and no planning button.
@@ -312,8 +307,8 @@ class DiscoverCardExtraTests(DiscoverTestCase):
                 self.assertNotContains(response, 'hx-trigger="revealed"')
 
     @patch("app.discover.rows.tmdb.movie")
-    def test_extra_renders_year_and_logos(self, movie):
-        """The fragment shows the year and the region's providers."""
+    def test_extra_renders_year_without_logos(self, movie):
+        """The fragment shows the year and no provider logos."""
         self.user.streaming_services = [337]
         self.user.save()
         movie.return_value = {
@@ -343,11 +338,7 @@ class DiscoverCardExtraTests(DiscoverTestCase):
         self.assertEqual(response.status_code, 200)
         movie.assert_called_once_with("603")
         self.assertContains(response, "1999")
-        content = response.content.decode()
-        self.assertLess(
-            content.index('alt="Disney Plus"'),
-            content.index('alt="Netflix"'),
-        )
+        self.assertNotContains(response, "<img")
 
     @patch(
         "app.discover.rows.tmdb.tv",

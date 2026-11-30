@@ -305,39 +305,92 @@
         </div>
       </div>
 
-      {# Streaming services #}
-      <div class="mb-5" id="streaming-services">
-        <div class="p-3 bg-surface-input rounded-md">
-          <div class="flex items-center text-secondary mb-1">
-            {% include "app/icons/globe.svg" with classes="w-5 h-5 mr-2" %}
-            <span class="text-sm font-medium">My streaming services</span>
+      {# Streaming services: summary here, the long checkbox list in a popup #}
+      <div class="mb-5"
+           id="streaming-services"
+           x-data="{ open: false, query: '' }"
+           @keydown.escape.window="open = false">
+        <div class="flex flex-col @lg:flex-row @lg:items-center @lg:justify-between gap-3 p-3 bg-surface-input rounded-md">
+          <div class="flex-1 min-w-0">
+            <div class="flex items-center text-secondary mb-1">
+              {% include "app/icons/globe.svg" with classes="w-5 h-5 mr-2" %}
+              <span class="text-sm font-medium">My streaming services</span>
+            </div>
+            {% if streaming_providers %}
+              <p class="text-xs text-muted ml-7" data-streaming-summary>
+                {% if selected_streaming_names %}
+                  {{ selected_streaming_names|join:", " }}
+                {% else %}
+                  None chosen yet.
+                {% endif %}
+              </p>
+            {% elif region_disabled %}
+              <p class="text-xs text-muted ml-7">Set your region first to choose your streaming services.</p>
+            {% else %}
+              <p class="text-xs text-muted ml-7">Streaming services are unavailable right now.</p>
+            {% endif %}
           </div>
           {% if streaming_providers %}
-            <p class="text-xs text-muted ml-7 mb-3">
-              Choose the services you subscribe to. Save after changing the region to refresh this list.
-            </p>
-            <input type="hidden" name="streaming_services_present" value="1">
-            <div class="ml-7 grid grid-cols-1 @lg:grid-cols-2 gap-2">
-              {% for provider in streaming_providers %}
-                <label class="flex items-center gap-3 rounded-md border border-border px-3 py-2 text-sm text-primary">
-                  <input type="checkbox"
-                         name="streaming_services"
-                         value="{{ provider.provider_id }}"
-                         {% if provider.provider_id in user.streaming_services %}checked{% endif %}>
-                  <img src="{{ provider.image }}"
-                       alt=""
-                       class="w-6 h-6 rounded"
-                       loading="lazy">
-                  <span>{{ provider.provider_name }}</span>
-                </label>
-              {% endfor %}
-            </div>
-          {% elif region_disabled %}
-            <p class="text-xs text-muted ml-7">Set your region first to choose your streaming services.</p>
-          {% else %}
-            <p class="text-xs text-muted ml-7">Streaming services are unavailable right now.</p>
+            <button type="button"
+                    class="btn-secondary w-full @lg:w-auto"
+                    @click="open = true"
+                    data-streaming-open>Choose services</button>
           {% endif %}
         </div>
+
+        {% if streaming_providers %}
+          <input type="hidden" name="streaming_services_present" value="1">
+          {# x-show keeps the checkboxes in the form, so Save submits them #}
+          <div x-show="open"
+               x-cloak
+               class="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4"
+               role="dialog"
+               aria-modal="true"
+               aria-labelledby="streaming-services-title">
+            <div @click.outside="open = false"
+                 class="flex max-h-[90vh] w-full max-w-xl flex-col rounded-lg bg-surface-raised">
+              <div class="flex items-center justify-between gap-3 p-4 pb-3">
+                <h2 id="streaming-services-title" class="text-lg font-semibold">My streaming services</h2>
+                <button type="button"
+                        @click="open = false"
+                        aria-label="Close"
+                        class="text-muted hover:text-primary transition-colors cursor-pointer">
+                  {% include "app/icons/x.svg" with classes="w-6 h-6" %}
+                </button>
+              </div>
+              <div class="px-4 pb-3">
+                <input type="search"
+                       x-model="query"
+                       placeholder="Search services"
+                       aria-label="Search services"
+                       class="w-full p-2 bg-surface-input rounded-md text-primary text-sm border border-border focus:outline-none focus:ring-2 focus:ring-accent">
+              </div>
+              <div class="flex-1 overflow-y-auto px-4">
+                <div class="grid grid-cols-1 gap-2 sm:grid-cols-2">
+                  {% for provider in streaming_providers %}
+                    <label class="flex items-center gap-3 rounded-md border border-border px-3 py-2 text-sm text-primary"
+                           data-name="{{ provider.provider_name|lower }}"
+                           x-show="!query || $el.dataset.name.includes(query.toLowerCase())">
+                      <input type="checkbox"
+                             name="streaming_services"
+                             value="{{ provider.provider_id }}"
+                             {% if provider.provider_id in user.streaming_services %}checked{% endif %}>
+                      <img src="{{ provider.image }}"
+                           alt=""
+                           class="w-6 h-6 rounded"
+                           loading="lazy">
+                      <span>{{ provider.provider_name }}</span>
+                    </label>
+                  {% endfor %}
+                </div>
+              </div>
+              <div class="flex items-center justify-end gap-2 border-t border-border p-4">
+                <button type="button" class="btn-secondary" @click="open = false">Close</button>
+                <button type="submit" class="btn-primary">Save</button>
+              </div>
+            </div>
+          </div>
+        {% endif %}
       </div>
 
       {# Home section order #}

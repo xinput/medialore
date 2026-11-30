@@ -45,7 +45,6 @@ class Card:
     year: int | None = None
     rank: int | None = None
     reason: list[str] = field(default_factory=list)
-    providers: list[dict] = field(default_factory=list)
     track_key: TrackKey | None = None
     tracked_status: str | None = None
     is_anime: bool = False
@@ -254,16 +253,12 @@ def _year(details: dict) -> int | None:
     return None
 
 
-def _hydrate_card(card: Card, region: str, services: list[int]) -> None:
-    """Fill year, providers and a missing poster from the TMDB details."""
+def _hydrate_card(card: Card) -> None:
+    """Fill year and a missing poster from the TMDB details."""
     fetch = tmdb.movie if card.media_type == MediaTypes.MOVIE.value else tmdb.tv
     try:
         data = fetch(card.media_id)
-        providers = tmdb.filter_providers(data.get("providers"), region) or []
-        rank = {provider_id: i for i, provider_id in enumerate(services)}
-        providers.sort(key=lambda p: rank.get(p.get("provider_id"), len(rank)))
         card.year = _year(data.get("details") or {})
-        card.providers = providers
         if not card.image:
             card.image = data.get("image") or ""
     except Exception:
@@ -275,19 +270,18 @@ def _hydrate_card(card: Card, region: str, services: list[int]) -> None:
         )
 
 
-def _hydrate(user, region: str, cards: list[Card]) -> None:
+def _hydrate(cards: list[Card]) -> None:
     """Fetch TMDB details for every matched card, a few at a time.
 
     Only Netflix rows do this at row time: their stored entries carry no
-    poster. Other rows load year and providers per card later, through
+    poster. Other rows load the year per card later, through
     card_extra().
     """
     targets = [card for card in cards if card.media_id is not None]
     if not targets:
         return
-    services = list(user.streaming_services)
     with ThreadPoolExecutor(max_workers=HYDRATE_WORKERS) as executor:
-        list(executor.map(lambda c: _hydrate_card(c, region, services), targets))
+        list(executor.map(_hydrate_card, targets))
 
 
 def build_row(user, key: str) -> list[Card]:
@@ -303,7 +297,7 @@ def build_row(user, key: str) -> list[Card]:
         if category not in NETFLIX_CATEGORIES or region is None:
             raise RowNotFound(key)
         cards = _netflix_cards(user, region, category)
-        _hydrate(user, region, cards)
+        _hydrate(cards)
         return cards
     if key.startswith("popular-"):
         raw_id = key.removeprefix("popular-")
@@ -319,7 +313,7 @@ def build_row(user, key: str) -> list[Card]:
 
 
 def card_extra(user, media_type: str, media_id: str) -> Card:
-    """Return a card holding only the year and providers of one TMDB title.
+    """Return a card holding only the year of one TMDB title.
 
     Popular and personal rows render from their list payloads; each card then
     asks for this when it scrolls into view. A details failure leaves the
@@ -336,5 +330,5 @@ def card_extra(user, media_type: str, media_id: str) -> Card:
         title="",
         image="",
     )
-    _hydrate_card(card, region, list(user.streaming_services))
+    _hydrate_card(card)
     return card

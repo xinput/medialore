@@ -95,6 +95,24 @@ class StreamingServicesTests(TestCase):
         self.assertContains(response, 'name="streaming_services"')
         self.assertContains(response, "Disney Plus")
 
+    def test_get_shows_summary_and_popup_button(self, _regions, _providers):
+        """The page lists chosen services and hides the full list in a popup."""
+        self.user.watch_provider_region = "US"
+        self.user.streaming_services = [337]
+        self.user.save()
+        response = self.client.get(reverse("preferences"))
+        self.assertContains(response, "data-streaming-open")
+        self.assertContains(response, "Choose services")
+        self.assertEqual(response.context["selected_streaming_names"], ["Disney Plus"])
+        self.assertContains(response, 'x-show="open"')
+
+    def test_get_summary_when_none_chosen(self, _regions, _providers):
+        """With no services chosen the summary says so."""
+        self.user.watch_provider_region = "US"
+        self.user.save()
+        response = self.client.get(reverse("preferences"))
+        self.assertContains(response, "None chosen yet.")
+
     def test_region_change_keeps_valid_ids_only(self, _regions, _providers):
         """Changing region drops ids unavailable in the new region."""
         self.post("US", ["337", "8"])

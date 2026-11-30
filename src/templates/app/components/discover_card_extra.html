@@ -1,18 +1,6 @@
-{# A card's year and provider logos; empty when there is nothing to show. #}
-{% if card.year or card.providers %}
+{# A card's year; empty when there is nothing to show. #}
+{% if card.year %}
   <div data-discover-card-extra>
-    {% if card.year %}<div class="truncate text-xs text-muted tabular">{{ card.year }}</div>{% endif %}
-    {% if card.providers %}
-      <div class="mt-1.5 flex gap-1">
-        {% for provider in card.providers|slice:":3" %}
-          <img src="{{ provider.image }}"
-               alt="{{ provider.provider_name }}"
-               title="{{ provider.provider_name }}"
-               class="h-5 w-5 rounded"
-               loading="lazy"
-               decoding="async">
-        {% endfor %}
-      </div>
-    {% endif %}
+    <div class="truncate text-xs text-muted tabular">{{ card.year }}</div>
   </div>
 {% endif %}

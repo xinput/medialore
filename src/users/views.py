@@ -379,6 +379,11 @@ def preferences(request):
                 "instance_title_language_name": get_instance_title_language_name(),
                 "watch_provider_choices": watch_provider_regions,
                 "streaming_providers": streaming_providers,
+                "selected_streaming_names": [
+                    provider["provider_name"]
+                    for provider in streaming_providers
+                    if provider["provider_id"] in request.user.streaming_services
+                ],
                 "region_disabled": region_disabled(region),
                 "home_section_choices_json": json.dumps(
                     [

@@ -31,7 +31,7 @@
     </div>
   </div>
 
-  <div class="mt-2 min-w-0">
+  <div class="mt-2 flex min-w-0 flex-1 flex-col">
     {% if card.media_id %}
       <a href="{{ card|media_url }}"
          class="block truncate text-[13px] font-semibold text-primary hover:text-accent"
@@ -40,10 +40,10 @@
       <div class="truncate text-[13px] font-semibold text-primary"
            title="{{ card.title }}">{{ card.title }}</div>
     {% endif %}
-    {% if card.year or card.providers %}
+    {% if card.year %}
       {% include "app/components/discover_card_extra.html" with card=card only %}
     {% elif card.media_id and lazy_extra %}
-      {# Year and providers load when the card scrolls into view #}
+      {# The year loads when the card scrolls into view #}
       <div data-discover-card-extra
            hx-get="{% url 'discover_card_extra' card.media_type card.media_id %}"
            hx-trigger="revealed"
@@ -56,7 +56,8 @@
       </div>
     {% endif %}
     {% if card.media_id %}
-      <div class="mt-2">
+      {# mt-auto pins the button to the card bottom so buttons line up across a row #}
+      <div class="mt-auto pt-2">
         {% include "app/components/discover_plan_button.html" with media_type=card.media_type media_id=card.media_id status=card.tracked_status added=False failed=False csrf_token=csrf_token only %}
       </div>
     {% endif %}
