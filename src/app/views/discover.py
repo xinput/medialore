@@ -50,8 +50,8 @@ def discover_row(request, key):
     context = {
         "key": key,
         "cards": cards,
-        # Without a region there are no providers to show: skip the lazy
-        # per-card requests.
+        # card_extra() needs a region: without one, skip the lazy per-card
+        # requests.
         "lazy_extra": region is not None,
     }
     if not cards and key.startswith("netflix-") and region:
@@ -66,7 +66,7 @@ CARD_EXTRA_TEMPLATE = "app/components/discover_card_extra.html"
 
 @require_GET
 def discover_card_extra(request, media_type, media_id):
-    """Return one card's year and provider logos, loaded when it scrolls in.
+    """Return one card's year, loaded when it scrolls in.
 
     A TMDB failure renders an empty fragment so the card simply stays bare.
     """

@@ -34,7 +34,7 @@ PROVIDERS = [
 ]
 
 
-def _details(media_type, media_id, date="2021-05-04", providers=None):
+def _details(media_type, media_id, date="2021-05-04"):
     date_field = "release_date" if media_type == "movie" else "first_air_date"
     return {
         "media_id": media_id,
@@ -42,18 +42,6 @@ def _details(media_type, media_id, date="2021-05-04", providers=None):
         "title": f"{media_type}-{media_id}",
         "image": f"https://example.com/{media_id}.jpg",
         "details": {date_field: date},
-        "providers": providers or {},
-    }
-
-
-def _region(*provider_ids):
-    return {
-        "US": {
-            "flatrate": [
-                {"provider_id": pid, "logo_path": f"/{pid}.png", "display_priority": i}
-                for i, pid in enumerate(provider_ids)
-            ],
-        },
     }
 
 
@@ -183,7 +171,7 @@ class NetflixRowTests(RowsTestBase):
         self._entry(1, "Old Week", tmdb_id="555", week=WEEK - dt.timedelta(days=7))
         self._entry(1, "Other Country", tmdb_id="556", country="GB")
         self._entry(1, "A Film", tmdb_id="700", category="film")
-        details = _details("tv", 100, date="2024-01-02", providers=_region(8))
+        details = _details("tv", 100, date="2024-01-02")
         with patch.object(tmdb, "tv", return_value=details) as tv:
             cards = rows.build_row(self.user, "netflix-tv")
         tv.assert_called_once_with("100")
@@ -193,13 +181,11 @@ class NetflixRowTests(RowsTestBase):
         self.assertEqual(matched.media_id, "100")
         self.assertEqual(matched.year, 2024)
         self.assertEqual(matched.image, "https://example.com/100.jpg")
-        self.assertEqual([p["provider_id"] for p in matched.providers], [8])
         self.assertEqual(matched.track_key, ("tmdb", "tv", "100"))
         self.assertIsNone(unmatched.media_id)
         self.assertEqual(unmatched.title, "Unmatched Show")
         self.assertEqual(unmatched.media_type, "tv")
         self.assertIsNone(unmatched.year)
-        self.assertEqual(unmatched.providers, [])
         self.assertIsNone(unmatched.tracked_status)
 
     def test_netflix_row_badges_tracked(self):
@@ -253,7 +239,6 @@ class PopularRowTests(RowsTestBase):
         self.assertEqual([c.media_id for c in cards], ["1", "2"])
         self.assertEqual([c.tracked_status for c in cards], [None, Status.COMPLETED])
         self.assertEqual([c.year for c in cards], [None, None])
-        self.assertEqual([c.providers for c in cards], [[], []])
         self.assertEqual([c.rank for c in cards], [None, None])
 
     def test_popular_anime_mapped_badge(self):
@@ -310,16 +295,15 @@ class PopularRowTests(RowsTestBase):
 
 
 class CardExtraTests(RowsTestBase):
-    """Tests for card_extra(), the per-card year and providers lookup."""
+    """Tests for card_extra(), the per-card year lookup."""
 
-    def test_card_extra_orders_user_services_first(self):
-        """User services come first in their saved order, the rest after."""
-        details = _details("tv", 1, date="2019-03-01", providers=_region(2, 8, 9, 350))
+    def test_card_extra_reads_tv_year(self):
+        """TV shows read their year from the TMDB details."""
+        details = _details("tv", 1, date="2019-03-01")
         with patch.object(tmdb, "tv", return_value=details) as tv:
             card = rows.card_extra(self.user, "tv", "1")
         tv.assert_called_once_with("1")
         self.assertEqual(card.year, 2019)
-        self.assertEqual([p["provider_id"] for p in card.providers], [350, 8, 2, 9])
 
     def test_card_extra_movie_uses_movie_details(self):
         """Movies read their year from release_date."""
@@ -329,12 +313,11 @@ class CardExtraTests(RowsTestBase):
         self.assertEqual(card.year, 2021)
 
     def test_card_extra_provider_error_leaves_card_empty(self):
-        """A failing details call gives a card with no year and no providers."""
+        """A failing details call gives a card with no year."""
         error = ProviderAPIError(Sources.TMDB.value, Exception("500"))
         with patch.object(tmdb, "tv", side_effect=error):
             card = rows.card_extra(self.user, "tv", "1")
         self.assertIsNone(card.year)
-        self.assertEqual(card.providers, [])
 
     def test_card_extra_without_region_raises(self):
         """UNSET or disabled region: no lookup at all."""
@@ -355,7 +338,7 @@ class CardExtraTests(RowsTestBase):
         def tv(media_id):
             if media_id == "1":
                 raise error
-            return _details("tv", media_id, providers=_region(8))
+            return _details("tv", media_id)
 
         for rank, tmdb_id in ((1, "1"), (2, "2")):
             NetflixTop10Entry.objects.create(
@@ -370,9 +353,8 @@ class CardExtraTests(RowsTestBase):
         with patch.object(tmdb, "tv", side_effect=tv):
             cards = rows.build_row(self.user, "netflix-tv")
         self.assertEqual([c.media_id for c in cards], ["1", "2"])
-        self.assertEqual(cards[0].providers, [])
         self.assertIsNone(cards[0].year)
-        self.assertEqual([p["provider_id"] for p in cards[1].providers], [8])
+        self.assertEqual(cards[1].year, 2021)
 
     def test_personal_rows_make_no_details_calls(self):
         """Picked and byw rows render from their list payloads only."""
@@ -388,7 +370,6 @@ class CardExtraTests(RowsTestBase):
             for key in ("picked", "byw-tv-2"):
                 (card,) = rows.build_row(self.user, key)
                 self.assertEqual(card.reason, ["Alpha"])
-                self.assertEqual(card.providers, [])
                 self.assertIsNone(card.year)
         tv.assert_not_called()
         movie.assert_not_called()
