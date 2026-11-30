@@ -21,3 +21,7 @@ src/node_modules
 .DS_Store
 # Claude Code: personal settings stay local.
 .claude/settings.local.json
+
+# Local planning notes and agent specs: never published.
+.planning/
+docs/superpowers/

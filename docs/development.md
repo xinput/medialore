@@ -162,4 +162,4 @@ Do not bump the patch version by hand. To release a new minor or major version, 
 
 ## Planning documents
 
-Design specs and implementation plans live in `.planning/superpowers/specs/` and `.planning/superpowers/plans/`. Do not put them under `docs/`: every Markdown file there is published on the documentation site, even when it is not in the navigation.
+Keep design specs and implementation plans out of `docs/`: every Markdown file there is published on the documentation site, even when it is not in the navigation. `.planning/` is gitignored for local notes.

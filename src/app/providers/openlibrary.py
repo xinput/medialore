@@ -17,7 +17,7 @@ logger = logging.getLogger(__name__)
 
 base_url = "https://openlibrary.org/api"
 search_url = "https://openlibrary.org/search.json"
-headers = {"User-Agent": "Medialore/2.0 (github@fuzzygrim.com)"}
+headers = {"User-Agent": "Medialore/2.0 (+https://github.com/xinput/medialore)"}
 
 
 def handle_error(error):
