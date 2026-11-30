@@ -57,6 +57,11 @@ updates:
     directory: "/"
     schedule:
       interval: "monthly"
+    # A new PostgreSQL major cannot read the old data directory; it needs a
+    # dump and restore. Major upgrades are done by hand, with upgrade notes.
+    ignore:
+      - dependency-name: "postgres"
+        update-types: ["version-update:semver-major"]
     groups:
       minor-and-patch:
         applies-to: version-updates
