@@ -49,7 +49,7 @@ lint = [
 ]
 test = [
   "coverage>=7.13.5,<7.18.0",
-  "fakeredis[lua]>=2.35.1,<2.41.0",
+  "fakeredis[lua]>=2.35.1,<2.42.0",
   "pytest-django>=4.12,<4.15",
   "pytest-playwright>=0.7.2,<0.11.0",
   "pytest-recording~=0.13",
