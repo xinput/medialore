@@ -142,9 +142,9 @@ Most are one-off repairs for data from earlier bugs or from the flat anime model
 
 - Image: `ghcr.io/xinput/medialore:latest`. Copy the compose files from this repo, not from upstream.
 - Every push to `main` that changes code runs CI, then bumps the patch version, tags it, creates a GitHub release and builds the image (`.github/workflows/release.yml`). Images are built only for version tags.
-- All workflows run on the self-hosted runner `medialore` (`runs-on: [self-hosted, linux, x64, docker]`, defined in the homelab repo under `stacks/github-runners`).
+- All workflows run on GitHub-hosted runners (`ubuntu-latest`).
 - Gunicorn runs three workers by default (`WEB_CONCURRENCY`).
-- Upstream workflows removed: app tests, docs build, CodeQL and the stale-issue bot. Dependabot runs weekly.
+- Upstream workflows removed: app tests, docs build, CodeQL and the stale-issue bot. Dependabot runs monthly.
 - Docs dependencies (`mike`, `zensical`) are outside the default `uv sync` group.
 
 ### ⏳ Upstream changes not in Medialore

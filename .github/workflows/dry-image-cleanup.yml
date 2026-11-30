@@ -5,7 +5,7 @@ on:
 jobs:
   ghcr-cleanup-image:
     name: ghcr cleanup action
-    runs-on: [self-hosted, linux, x64, docker]
+    runs-on: ubuntu-latest
 
     steps:
       - uses: dataaxiom/ghcr-cleanup-action@v1

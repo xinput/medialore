@@ -1,7 +1,6 @@
 """Checks for the Medialore colour tokens in input.css.
 
-Values come from docs/superpowers/specs/2026-10-12-medialore-rebrand-design.md
-section B. Dark is the Tunelore palette; light is derived from it.
+Dark is the Tunelore palette; light is derived from it.
 """
 
 import re

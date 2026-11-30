@@ -1,7 +1,5 @@
 """One-time mechanical migration of legacy hardcoded Tailwind color classes
-to the semantic theme tokens defined in src/static/css/input.css (see
-.planning/superpowers/specs/2026-07-09-theme-switcher-design.md and
-.planning/superpowers/plans/2026-07-09-theme-switcher.md Task 1).
+to the semantic theme tokens defined in src/static/css/input.css.
 
 Every mapping below is an exact literal string substitution — this
 intentionally also rewrites hover:/focus:/group-hover: prefixed variants,
