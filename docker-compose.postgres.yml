@@ -1,7 +1,7 @@
 services:
   medialore:
     container_name: medialore
-    image: ghcr.io/xinput/medialore:main
+    image: ghcr.io/xinput/medialore:latest
     restart: unless-stopped
     depends_on:
       - db
