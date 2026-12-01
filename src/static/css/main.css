@@ -3006,11 +3006,11 @@
       --tw-gradient-via-position: 60%;
     }
   }
-  .md\:to-canvas\/30 {
+  .md\:to-canvas\/70 {
     @media (width >= 48rem) {
-      --tw-gradient-to: color-mix(in srgb, #0B0F14 30%, transparent);
+      --tw-gradient-to: color-mix(in srgb, #0B0F14 70%, transparent);
       @supports (color: color-mix(in lab, red, red)) {
-        --tw-gradient-to: color-mix(in oklab, var(--color-canvas) 30%, transparent);
+        --tw-gradient-to: color-mix(in oklab, var(--color-canvas) 70%, transparent);
       }
       --tw-gradient-stops: var(--tw-gradient-via-stops, var(--tw-gradient-position), var(--tw-gradient-from) var(--tw-gradient-from-position), var(--tw-gradient-to) var(--tw-gradient-to-position));
     }
@@ -3211,6 +3211,15 @@
   .xl\:grid-cols-3 {
     @media (width >= 80rem) {
       grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+  .xl\:to-canvas\/30 {
+    @media (width >= 80rem) {
+      --tw-gradient-to: color-mix(in srgb, #0B0F14 30%, transparent);
+      @supports (color: color-mix(in lab, red, red)) {
+        --tw-gradient-to: color-mix(in oklab, var(--color-canvas) 30%, transparent);
+      }
+      --tw-gradient-stops: var(--tw-gradient-via-stops, var(--tw-gradient-position), var(--tw-gradient-from) var(--tw-gradient-from-position), var(--tw-gradient-to) var(--tw-gradient-to-position));
     }
   }
   .\32 xl\:grid-cols-4 {

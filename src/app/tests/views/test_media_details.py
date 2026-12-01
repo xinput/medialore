@@ -706,3 +706,15 @@ class BackdropHeroTests(TestCase):
             'decoding="async"',
         ):
             self.assertIn(attr, img)
+
+    def test_backdrop_start_fade_is_stronger_below_xl(self, mock_get_metadata):
+        """At tablet widths the text spans the header, so the fade stays mostly opaque.
+
+        From xl the capped text column (max-w-2xl) leaves room, so more of the
+        image can show.
+        """
+        html = self._render(mock_get_metadata, backdrop=self.BACKDROP)
+        overlays = re.findall(r"<div[^>]*data-hero-overlay[^>]*>", html)
+        start_fade = next(o for o in overlays if "bg-linear-to-r" in o)
+        self.assertIn("md:to-canvas/70", start_fade)
+        self.assertIn("xl:to-canvas/30", start_fade)
