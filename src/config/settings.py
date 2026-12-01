@@ -249,7 +249,10 @@ CACHES = {
         "BACKEND": "django_redis.cache.RedisCache",
         "LOCATION": REDIS_URL,
         "TIMEOUT": CACHE_TIMEOUT,
-        "VERSION": 18,
+        # Bump when cached provider metadata changes shape, so pages stop
+        # reading stale dicts right after a deploy instead of up to 24 h later.
+        # app/tests/providers/test_cache_version.py fails until you do.
+        "VERSION": 19,
         "KEY_PREFIX": KEY_PREFIX,
         "OPTIONS": {
             "CLIENT_CLASS": "django_redis.client.DefaultClient",
