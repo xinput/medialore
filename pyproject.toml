@@ -29,6 +29,9 @@ dependencies = [
   "django-widget-tweaks>=1.5.1,<1.7.0",
   "gunicorn>=25.3,<27.1",
   "icalendar>=7.0.3,<7.4.0",
+  # kombu 5.7.0 imports packaging in its Redis transport but does not declare it.
+  # Without this the image lacks it and every broker connection fails.
+  "packaging>=26.1,<27.0",
   "pillow>=12.2,<13.1",
   "psycopg[binary,pool]~=3.3.4",
   "pywebpush>=2.1,<2.6",
