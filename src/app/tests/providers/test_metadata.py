@@ -72,6 +72,10 @@ class Metadata(TestCase):
         self.assertEqual(response["details"]["first_air_date"], "2008-01-20")
         self.assertEqual(response["details"]["status"], "Ended")
         self.assertEqual(response["details"]["episodes"], 62)
+        self.assertEqual(
+            response["backdrop"],
+            "https://image.tmdb.org/t/p/w1280/tsRy63Mu5cu8etL1X7ZLyf7UP1M.jpg",
+        )
 
     @patch("app.providers.tmdb.timezone.localdate")
     @patch("app.providers.tmdb.services.api_request")
@@ -299,6 +303,9 @@ class Metadata(TestCase):
         self.assertEqual(response["title"], "Perfect Blue")
         self.assertEqual(response["details"]["release_date"], "1998-02-28")
         self.assertEqual(response["details"]["status"], "Released")
+        self.assertTrue(
+            response["backdrop"].startswith("https://image.tmdb.org/t/p/w1280/"),
+        )
 
     @patch("requests.Session.get")
     def test_movie_unknown(self, mock_data):
