@@ -637,6 +637,13 @@ class TVDBProviderTests(TestCase):
                 "name": "Native Name",
                 "slug": "my-hero-academia",
                 "image": "https://artworks.thetvdb.com/banners/posters/305074-11.jpg",
+                "artworks": [
+                    {
+                        "type": 3,
+                        "image": "https://artworks.thetvdb.com/banners/fanart/original/305074-1.jpg",
+                        "score": 100,
+                    },
+                ],
                 "overview": "Native overview.",
                 "firstAired": "2016-04-03",
                 "lastAired": "2024-09-30",
@@ -680,6 +687,10 @@ class TVDBProviderTests(TestCase):
         result = tvdb.series(305074)
 
         self.assertEqual(result["title"], "My Hero Academia")
+        self.assertEqual(
+            result["backdrop"],
+            "https://artworks.thetvdb.com/banners/fanart/original/305074-1.jpg",
+        )
         self.assertEqual(result["synopsis"], "A hero story.")
         self.assertEqual(result["genres"], ["Action", "Anime"])
         self.assertEqual(
@@ -852,6 +863,7 @@ class TVDBProviderTests(TestCase):
             "title": "My Hero Academia",
             "synopsis": "A hero story.",
             "genres": ["Action", "Anime"],
+            "backdrop": "https://artworks.thetvdb.com/backgrounds/b.jpg",
             "related": {
                 "seasons": [
                     {"season_number": 1, "image": "s1.jpg"},
@@ -911,6 +923,10 @@ class TVDBProviderTests(TestCase):
         self.assertEqual(season["genres"], ["Action", "Anime"])
         self.assertEqual(season["media_type"], tvdb.MediaTypes.ANIME_SEASON.value)
         self.assertEqual(season["image"], "s1.jpg")
+        self.assertEqual(
+            season["backdrop"],
+            "https://artworks.thetvdb.com/backgrounds/b.jpg",
+        )
         self.assertEqual(season["max_progress"], 2)
         self.assertEqual(
             season["episodes"],
@@ -965,6 +981,7 @@ class TVDBProviderTests(TestCase):
         self.assertIsNone(season["synopsis"])
         self.assertIsNone(season["genres"])
         self.assertEqual(season["image"], settings.IMG_NONE)
+        self.assertEqual(season["backdrop"], "")
         self.assertEqual(season["episodes"], [])
 
     def test_series_with_seasons_returns_empty_for_no_seasons_requested(self):
@@ -1278,3 +1295,38 @@ class SeriesWithSeasonsTranslationFetchTests(TestCase):
 
         self.assertTrue(seen_cache_only)
         self.assertTrue(all(seen_cache_only))
+
+
+class GetBackdropTests(TestCase):
+    """Test choosing the series background artwork as the backdrop."""
+
+    def test_get_backdrop_picks_highest_scored_background(self):
+        """Test only type-3 artworks count and the highest score wins."""
+        artworks = [
+            {"type": 2, "image": "poster.jpg", "score": 999},
+            {"type": 3, "image": "low.jpg", "score": 10},
+            {"type": 3, "image": "high.jpg", "score": 50},
+        ]
+        self.assertEqual(tvdb.get_backdrop(artworks), "high.jpg")
+
+    def test_get_backdrop_treats_missing_score_as_zero(self):
+        """Test a missing or None score sorts as 0 instead of raising."""
+        artworks = [
+            {"type": 3, "image": "a.jpg"},
+            {"type": 3, "image": "b.jpg", "score": None},
+            {"type": 3, "image": "c.jpg", "score": 1},
+        ]
+        self.assertEqual(tvdb.get_backdrop(artworks), "c.jpg")
+
+    def test_get_backdrop_tie_keeps_first(self):
+        """Test equal scores keep the first artwork."""
+        artworks = [
+            {"type": 3, "image": "a.jpg", "score": 5},
+            {"type": 3, "image": "b.jpg", "score": 5},
+        ]
+        self.assertEqual(tvdb.get_backdrop(artworks), "a.jpg")
+
+    def test_get_backdrop_empty_without_backgrounds(self):
+        """Test no artworks or no type-3 artworks give an empty backdrop."""
+        self.assertEqual(tvdb.get_backdrop(None), "")
+        self.assertEqual(tvdb.get_backdrop([{"type": 2, "image": "p.jpg"}]), "")

@@ -629,3 +629,92 @@ class TrackButtonTargetTests(TestCase):
         )
         self.assertIsNotNone(match)
         self.assertEqual(html.count(f'id="{match.group(1)}"'), 1)
+
+
+@patch("app.providers.services.get_media_metadata")
+class BackdropHeroTests(TestCase):
+    """The details header shows the backdrop, or the blurred poster without one."""
+
+    BACKDROP = "https://image.tmdb.org/t/p/w1280/b.jpg"
+
+    def setUp(self):
+        """Create a user and log in."""
+        self.credentials = {"username": "test", "password": "12345"}
+        self.user = get_user_model().objects.create_user(**self.credentials)
+        self.client.login(**self.credentials)
+
+    def _render(self, mock_get_metadata, **extra):
+        mock_get_metadata.return_value = {
+            "media_id": "238",
+            "title": "Test Movie",
+            "media_type": MediaTypes.MOVIE.value,
+            "source": Sources.TMDB.value,
+            "image": "http://example.com/image.jpg",
+            "synopsis": "Test overview",
+            **extra,
+        }
+        response = self.client.get(
+            reverse(
+                "media_details",
+                kwargs={
+                    "source": Sources.TMDB.value,
+                    "media_type": MediaTypes.MOVIE.value,
+                    "media_id": "238",
+                    "title": "test-movie",
+                },
+            ),
+        )
+        self.assertEqual(response.status_code, 200)
+        return response.content.decode()
+
+    def test_details_with_backdrop_renders_backdrop_image(self, mock_get_metadata):
+        """A backdrop URL renders as the header image instead of the poster blur."""
+        html = self._render(mock_get_metadata, backdrop=self.BACKDROP)
+        self.assertIn("data-hero-backdrop", html)
+        self.assertIn(f'src="{self.BACKDROP}"', html)
+        self.assertNotIn("data-hero-fallback", html)
+
+    def test_details_with_empty_backdrop_uses_fallback(self, mock_get_metadata):
+        """An empty backdrop falls back to the blurred poster."""
+        html = self._render(mock_get_metadata, backdrop="")
+        self.assertIn("data-hero-fallback", html)
+        self.assertNotIn("data-hero-backdrop", html)
+
+    def test_details_without_backdrop_key_uses_fallback(self, mock_get_metadata):
+        """Metadata cached before backdrops existed falls back to the poster blur."""
+        html = self._render(mock_get_metadata)
+        self.assertIn("data-hero-fallback", html)
+        self.assertNotIn("data-hero-backdrop", html)
+
+    def test_backdrop_gradients_use_canvas_token(self, mock_get_metadata):
+        """The overlays fade to the theme's canvas colour, never a fixed dark one."""
+        html = self._render(mock_get_metadata, backdrop=self.BACKDROP)
+        overlays = re.findall(r"<div[^>]*data-hero-overlay[^>]*>", html)
+        self.assertEqual(len(overlays), 2)
+        for overlay in overlays:
+            self.assertIn("from-canvas", overlay)
+            self.assertNotRegex(overlay, r"#[0-9a-fA-F]{3,6}|black")
+
+    def test_backdrop_image_is_decorative(self, mock_get_metadata):
+        """The backdrop is hidden from assistive tech and loads with high priority."""
+        html = self._render(mock_get_metadata, backdrop=self.BACKDROP)
+        img = re.search(r"<img[^>]*data-hero-backdrop[^>]*>", html).group(0)
+        for attr in (
+            'alt=""',
+            'aria-hidden="true"',
+            'fetchpriority="high"',
+            'decoding="async"',
+        ):
+            self.assertIn(attr, img)
+
+    def test_backdrop_start_fade_is_stronger_below_xl(self, mock_get_metadata):
+        """At tablet widths the text spans the header, so the fade stays mostly opaque.
+
+        From xl the capped text column (max-w-2xl) leaves room, so more of the
+        image can show.
+        """
+        html = self._render(mock_get_metadata, backdrop=self.BACKDROP)
+        overlays = re.findall(r"<div[^>]*data-hero-overlay[^>]*>", html)
+        start_fade = next(o for o in overlays if "bg-linear-to-r" in o)
+        self.assertIn("md:to-canvas/70", start_fade)
+        self.assertIn("xl:to-canvas/30", start_fade)

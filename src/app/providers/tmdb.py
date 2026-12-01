@@ -224,6 +224,7 @@ def movie(media_id):
             "title_en": get_title_en(response.get("translations", {})),
             "max_progress": 1,
             "image": get_image_url(response["poster_path"]),
+            "backdrop": get_backdrop_url(response.get("backdrop_path")),
             "synopsis": get_synopsis(response["overview"]),
             "genres": get_genres(response["genres"]),
             "score": get_score(response["vote_average"]),
@@ -287,6 +288,7 @@ def enrich_season_with_tv_data(season_data, tv_data, media_id, season_number):
     season_data["tvdb_id"] = tv_data["tvdb_id"]
     season_data["external_links"] = tv_data["external_links"]
     season_data["genres"] = tv_data["genres"]
+    season_data["backdrop"] = tv_data.get("backdrop", "")
     if season_data["synopsis"] == "No synopsis available.":
         season_data["synopsis"] = tv_data["synopsis"]
     return season_data
@@ -441,6 +443,7 @@ def process_tv(response):
         "title_en": get_title_en(response.get("translations", {})),
         "max_progress": num_episodes,
         "image": get_image_url(response["poster_path"]),
+        "backdrop": get_backdrop_url(response.get("backdrop_path")),
         "synopsis": get_synopsis(response["overview"]),
         "genres": get_genres(response["genres"]),
         "score": get_score(response["vote_average"]),
@@ -533,6 +536,13 @@ def get_image_url(path):
     if path:
         return f"https://image.tmdb.org/t/p/w500{path}"
     return settings.IMG_NONE
+
+
+def get_backdrop_url(path):
+    """Return the w1280 backdrop URL, or "" when the media has none."""
+    if path:
+        return f"https://image.tmdb.org/t/p/w1280{path}"
+    return ""
 
 
 def get_title(response):

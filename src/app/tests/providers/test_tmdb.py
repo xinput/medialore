@@ -96,3 +96,50 @@ class ProcessSeasonTitleEnTests(TestCase):
             translations_response,
         )
         self.assertEqual(result["season_title_en"], "Season One")
+
+
+class BackdropTests(TestCase):
+    """Test backdrop URL building and season inheritance."""
+
+    def _tv_data(self, **extra):
+        return {
+            "title": "T",
+            "tvdb_id": None,
+            "external_links": {},
+            "genres": [],
+            "synopsis": "s",
+            **extra,
+        }
+
+    def test_get_backdrop_url_builds_w1280_url(self):
+        """Test a backdrop path becomes a w1280 TMDB image URL."""
+        self.assertEqual(
+            tmdb.get_backdrop_url("/abc.jpg"),
+            "https://image.tmdb.org/t/p/w1280/abc.jpg",
+        )
+
+    def test_get_backdrop_url_empty_for_none_and_blank(self):
+        """Test a missing backdrop path yields an empty string, not IMG_NONE."""
+        self.assertEqual(tmdb.get_backdrop_url(None), "")
+        self.assertEqual(tmdb.get_backdrop_url(""), "")
+
+    def test_enrich_season_copies_tv_backdrop(self):
+        """Test a season takes its show's backdrop."""
+        backdrop = "https://image.tmdb.org/t/p/w1280/b.jpg"
+        result = tmdb.enrich_season_with_tv_data(
+            {"synopsis": "x"},
+            self._tv_data(backdrop=backdrop),
+            1,
+            1,
+        )
+        self.assertEqual(result["backdrop"], backdrop)
+
+    def test_enrich_season_without_tv_backdrop(self):
+        """Test show data cached before backdrops existed gives an empty backdrop."""
+        result = tmdb.enrich_season_with_tv_data(
+            {"synopsis": "x"},
+            self._tv_data(),
+            1,
+            1,
+        )
+        self.assertEqual(result["backdrop"], "")
