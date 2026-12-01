@@ -291,7 +291,7 @@ def game(media_id):
         url = f"{base_url}/multiquery"
         multiquery = (
             'query games "GameData" {'
-            "fields name,cover.image_id,artworks.image_id,"
+            "fields name,cover.image_id,artworks.image_id,screenshots.image_id,"
             "url,summary,game_type,first_release_date,total_rating,total_rating_count,"
             "genres.name,themes.name,platforms.name,involved_companies.company.name,"
             "parent_game.name,parent_game.cover.image_id,"
@@ -362,6 +362,7 @@ def game(media_id):
             "title": game_response["name"],
             "max_progress": None,
             "image": get_image_url(game_response),
+            "backdrop": get_backdrop_url(game_response),
             "synopsis": game_response.get("summary", "No synopsis available."),
             "genres": get_list(game_response, "genres"),
             "score": get_score(game_response),
@@ -389,6 +390,18 @@ def game(media_id):
         }
         cache.set(cache_key, data)
     return data
+
+
+def get_backdrop_url(response):
+    """Return the first artwork, else the first screenshot, at 1080p, or ""."""
+    for field in ("artworks", "screenshots"):
+        images = response.get(field) or []
+        if images and images[0].get("image_id"):
+            return (
+                "https://images.igdb.com/igdb/image/upload/t_1080p/"
+                f"{images[0]['image_id']}.jpg"
+            )
+    return ""
 
 
 def get_image_url(response):

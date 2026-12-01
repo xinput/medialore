@@ -330,6 +330,10 @@ class Metadata(TestCase):
         """Test the metadata method for games."""
         response = igdb.game("1942")
         self.assertEqual(response["title"], "The Witcher 3: Wild Hunt")
+        self.assertEqual(
+            response["backdrop"],
+            "https://images.igdb.com/igdb/image/upload/t_1080p/ar6ijr.jpg",
+        )
         self.assertEqual(response["details"]["format"], "Main game")
         self.assertEqual(response["details"]["release_date"], "2015-05-19")
         self.assertEqual(
