@@ -20,6 +20,7 @@ ACCESS_TOKEN_CACHE_KEY = "tvdb_access_token"  # noqa: S105
 ACCESS_TOKEN_TIMEOUT = 60 * 60 * 24 * 29  # tokens are valid for 1 month
 TMDB_REMOTE_ID_TYPE = 12
 TMDB_REMOTE_ID_SOURCE_NAME = "TheMovieDB.com"
+BACKGROUND_ARTWORK_TYPE = 3  # TVDB artwork type id of a series background
 DEFAULT_TRANSLATION_LANG = "eng"
 # A season build fetches one translation per episode; doing them one after
 # another made a cold 26-episode season take ~11 s, so they run in parallel.
@@ -534,6 +535,19 @@ def search(query, page):
     return data
 
 
+def get_backdrop(artworks):
+    """Return the highest-scored series background (artwork type 3), or ""."""
+    backgrounds = [
+        artwork
+        for artwork in artworks or []
+        if artwork.get("type") == BACKGROUND_ARTWORK_TYPE
+    ]
+    if not backgrounds:
+        return ""
+    best = max(backgrounds, key=lambda artwork: artwork.get("score") or 0)
+    return best.get("image") or ""
+
+
 def get_genres(genres):
     """Return the genre names for the media."""
     if genres:
@@ -728,6 +742,7 @@ def process_series(response, media_id):
         "title": title,
         "max_progress": max_progress,
         "image": series_image,
+        "backdrop": get_backdrop(response.get("artworks")),
         "synopsis": synopsis,
         "genres": get_genres(response.get("genres")),
         "details": {
@@ -852,6 +867,7 @@ def series_with_seasons(media_id, season_numbers):
             "season_title": get_season_title(season_number),
             "season_number": season_number,
             "image": season_images.get(season_number, settings.IMG_NONE),
+            "backdrop": series_data.get("backdrop", "") if series_data else "",
             "first_air_date": get_season_first_air_date(
                 season_episodes,
                 season_number,
