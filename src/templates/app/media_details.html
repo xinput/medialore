@@ -11,16 +11,34 @@
 {% endblock title %}
 
 {% block content %}
-  {# Top section: hero with a blurred poster backdrop #}
-  <section class="relative isolate -mx-4 -mt-1 mb-10 overflow-hidden px-4 pt-6 pb-6 md:flex md:gap-10 lg:mx-0 lg:mt-0 lg:rounded-3xl lg:border lg:border-border lg:p-8">
-    {% if media.image != IMG_NONE %}
-      <img src="{{ media.image }}"
+  {% comment %}Top section: hero over the provider's backdrop image. Without one
+     (older cached metadata, or a provider that has none) it falls back to a blurred poster.{% endcomment %}
+  <section class="relative isolate -mx-4 -mt-1 mb-10 overflow-hidden px-4 pb-6 md:flex md:items-end md:gap-10 md:pt-6 lg:mx-0 lg:mt-0 lg:min-h-[560px] lg:rounded-3xl lg:p-8 {% if media.backdrop %}pt-[180px]{% else %}pt-6{% endif %}">
+    {% if media.backdrop %}
+      <img data-hero-backdrop
+           src="{{ media.backdrop }}"
            alt=""
            aria-hidden="true"
-           class="absolute inset-0 -z-20 h-full w-full scale-125 object-cover opacity-40 blur-2xl">
+           fetchpriority="high"
+           decoding="async"
+           class="absolute inset-x-0 top-0 -z-20 h-[300px] w-full object-cover object-[center_25%] md:h-full">
+      <div data-hero-overlay
+           class="absolute inset-0 -z-10 hidden md:block md:bg-linear-to-r md:from-canvas md:via-canvas/90 md:via-55% md:to-canvas/30">
+      </div>
+      <div data-hero-overlay
+           class="absolute inset-x-0 top-0 -z-10 h-[300px] bg-linear-to-b from-canvas/0 via-canvas/40 to-canvas md:inset-y-0 md:h-full md:via-transparent md:via-60%">
+      </div>
+    {% else %}
+      {% if media.image != IMG_NONE %}
+        <img data-hero-fallback
+             src="{{ media.image }}"
+             alt=""
+             aria-hidden="true"
+             class="absolute inset-0 -z-20 h-full w-full scale-125 object-cover opacity-40 blur-2xl">
+      {% endif %}
+      <div class="absolute inset-0 -z-10 bg-linear-to-b from-canvas/30 via-canvas/80 to-canvas lg:bg-linear-to-r lg:from-canvas/70 lg:via-canvas/85">
+      </div>
     {% endif %}
-    <div class="absolute inset-0 -z-10 bg-linear-to-b from-canvas/30 via-canvas/80 to-canvas lg:bg-linear-to-r lg:from-canvas/70 lg:via-canvas/85">
-    </div>
     <div class="mx-auto mb-6 w-full max-w-[180px] md:mx-0 md:mb-0 md:w-1/4 md:max-w-[220px] md:shrink-0">
       <img alt="{{ media.title }}"
            class="w-full rounded-2xl bg-surface-raised object-cover shadow-2xl"
@@ -63,7 +81,7 @@
     </div>
 
     {# Media details #}
-    <div class="min-w-0 md:flex-1">
+    <div class="min-w-0 md:flex-1 {% if media.backdrop %}lg:max-w-2xl{% endif %}">
       <div class="eyebrow mb-1 text-center md:text-start">
         {{ media.media_type|media_type_readable }} · {{ media.source|source_readable }}
       </div>
