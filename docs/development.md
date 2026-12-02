@@ -150,6 +150,12 @@ uv run playwright install chromium
 uv run pytest -m browser
 ```
 
+### Cache version
+
+Provider metadata is cached in Redis for 24 hours. When a provider adds, removes or renames a key in the metadata it returns, bump `CACHES["default"]["VERSION"]` in `src/config/settings.py`. Otherwise pages keep reading the old cached dicts, without the new key, for up to a day after the deploy.
+
+`app/tests/providers/test_cache_version.py` enforces this. It compares the keys each provider returns with a snapshot recorded for one cache version. When the keys change, it fails until you bump the version and update `CACHE_VERSION` and `EXPECTED_KEYS` in the test.
+
 ## Continuous integration
 
 The `CI` workflow (`.github/workflows/ci.yml`) runs on every push and pull request to `main`. It runs `ruff` on `src`, `djlint`, the missing-migrations check and the default pytest run. The `Release` workflow only starts after `CI` succeeds on `main`, so a failing commit is never tagged or published as an image.
