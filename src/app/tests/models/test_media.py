@@ -111,6 +111,23 @@ class MediaModel(TestCase):
             9,
         )
 
+    def test_new_unrated_repeat_keeps_existing_score(self):
+        """Logging a rewatch without a score must not wipe the item's rating.
+
+        The new row inherits the score the other repeats already carry.
+        """
+        self.anime.score = 8
+        self.anime.save()
+
+        repeat = Anime.objects.create(
+            item=self.anime.item,
+            user=self.user,
+            status=Status.PLANNING.value,
+        )
+
+        self.assertEqual(Anime.objects.get(id=self.anime.id).score, 8)
+        self.assertEqual(Anime.objects.get(id=repeat.id).score, 8)
+
     def test_fresh_completed_track_backdates_progressed_at_to_end_date(self):
         """A fresh Completed track with an explicit end_date backdates progressed_at.
 

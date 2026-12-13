@@ -84,8 +84,7 @@ class Media(models.Model):
         if self.tracker.has_changed("status"):
             self.process_status()
 
-        if self.tracker.has_changed("score"):
-            self.sync_score_to_repeats()
+        self.reconcile_score_with_repeats()
 
         progress_changed_internally = self.progress != progress_before_hooks
 
@@ -125,6 +124,27 @@ class Media(models.Model):
             progressed_at=self.end_date,
         )
         self.progressed_at = self.end_date
+
+    def reconcile_score_with_repeats(self):
+        """Keep this row's score in step with its other repeats before saving.
+
+        A fresh repeat saved without a score (a rewatch logged from the track
+        modal or a media-server webhook) inherits the rating the item already
+        has, so the rating stays one value per movie/show. Any explicit score
+        change, including a scored fresh repeat, is pushed to every repeat.
+        """
+        if self.pk is None and self.score is None:
+            self.score = (
+                self.__class__.objects.filter(
+                    user=self.user,
+                    item=self.item,
+                    score__isnull=False,
+                )
+                .values_list("score", flat=True)
+                .first()
+            )
+        elif self.tracker.has_changed("score"):
+            self.sync_score_to_repeats()
 
     def sync_score_to_repeats(self):
         """Propagate a score change to every repeat row of this user+item.

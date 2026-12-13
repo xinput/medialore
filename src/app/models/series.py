@@ -142,8 +142,7 @@ class SeriesMixin:
 
     def _save_and_sync_seasons(self, *args, **kwargs):
         """Save the series, then start, drop or complete its seasons."""
-        if self.tracker.has_changed("score"):
-            self.sync_score_to_repeats()
+        self.reconcile_score_with_repeats()
 
         super(Media, self).save(*args, **kwargs)
 
@@ -577,8 +576,7 @@ class SeasonMixin:
         if self.series_id is None:
             self.series = self.get_parent_series()
 
-        if self.tracker.has_changed("score"):
-            self.sync_score_to_repeats()
+        self.reconcile_score_with_repeats()
 
         super(Media, self).save(*args, **kwargs)
 
