@@ -338,6 +338,32 @@ class HelpersTest(TestCase):
         saved_episode = AnimeEpisode.objects.get(item=episode_item)
         self.assertEqual(saved_episode.related_season.item.id, season_item.id)
 
+    def test_bulk_create_media_unscored_repeat_inherits_item_score(self):
+        """An imported rewatch without a score takes the item's existing score."""
+        item = Item.objects.create(
+            media_id="602",
+            source=Sources.TMDB.value,
+            media_type=MediaTypes.MOVIE.value,
+            title="Independence Day",
+            image="http://example.com/image.jpg",
+        )
+        Movie.objects.create(
+            item=item,
+            user=self.user,
+            status=Status.PLANNING.value,
+            score=8,
+        )
+        imported = Movie(item=item, user=self.user, status=Status.PLANNING.value)
+
+        helpers.bulk_create_media({MediaTypes.MOVIE.value: [imported]}, self.user)
+
+        self.assertEqual(
+            sorted(
+                Movie.objects.filter(item=item).values_list("score", flat=True),
+            ),
+            [8, 8],
+        )
+
     def test_bulk_create_media_still_raises_for_a_truly_unsaved_relation(self):
         """The diagnostic wrapper must not swallow a genuine unsaved-FK error."""
         season_item = Item.objects.create(

@@ -327,6 +327,36 @@ MEDIA_TYPE_CREATION_ORDER = [
 ]
 
 
+def inherit_repeat_scores(bulk_media, model):
+    """Give unscored imported repeats the score their item already has.
+
+    bulk_create skips Media.save(), so reconcile_score_with_repeats never runs
+    for imported rows. Without this, an imported rewatch of an already-rated
+    movie would show up as "Not rated" next to its rated repeats.
+    """
+    if not any(field.name == "score" for field in model._meta.get_fields()):
+        return
+
+    unscored = [
+        media
+        for media in bulk_media
+        if media.score is None and media.item_id is not None
+    ]
+    if not unscored:
+        return
+
+    scores = {}
+    for user_id, item_id, score in model.objects.filter(
+        user_id__in={media.user_id for media in unscored},
+        item_id__in={media.item_id for media in unscored},
+        score__isnull=False,
+    ).values_list("user_id", "item_id", "score"):
+        scores.setdefault((user_id, item_id), score)
+
+    for media in unscored:
+        media.score = scores.get((media.user_id, media.item_id))
+
+
 def bulk_create_media(bulk_media_list, user):
     """Bulk create all media objects."""
     ordered_media_types = sorted(
@@ -363,6 +393,8 @@ def bulk_create_media(bulk_media_list, user):
                 "Updating references for anime episodes to existing anime seasons",
             )
             update_animeepisode_references(bulk_media, user)
+
+        inherit_repeat_scores(bulk_media, model)
 
         created = bulk_create_with_history(
             bulk_media,
