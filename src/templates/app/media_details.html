@@ -336,18 +336,8 @@
                 {% for user_media in user_medias|slice:"1:" %}
                   <div class="card p-4">
                     <div class="flex items-center justify-between mb-2">
-                      <div class="flex items-center">
-                        {% if user_media.score %}
-                          {% include "app/icons/star.svg" with classes="w-4 h-4 mr-2 text-star fill-star" %}
-                        {% else %}
-                          {% include "app/icons/star.svg" with classes="w-4 h-4 mr-2 text-muted fill-gray-400" %}
-                        {% endif %}
-                        {% if user_media.score %}
-                          <span class="text-sm font-medium text-secondary">{{ user_media.score }}</span>
-                        {% else %}
-                          <span class="text-sm font-medium text-muted">Not rated</span>
-                        {% endif %}
-                      </div>
+                      {# No rating here: it is one per item, set on the YOUR SCORE card #}
+                      <span class="text-sm font-medium text-secondary">{{ user_media.status|media_status_readable }}</span>
 
                       <div x-data="{ trackOpen: false }">
                         <button type="button" class="p-1 text-muted hover:text-primary transition-colors cursor-pointer"
@@ -371,8 +361,6 @@
                     </div>
 
                     <div class="space-y-2">
-                      <div class="text-xs text-muted">Status: {{ user_media.status|media_status_readable }}</div>
-
                       {% if media.media_type != MediaTypes.MOVIE.value %}
                         <div class="text-xs text-muted">
                           Progress: {{ user_media.formatted_progress }}
