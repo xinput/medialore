@@ -51,12 +51,12 @@
       showField(field) {
         // TV Show fields
         if (this.mediaType === 'tv') {
-          return ['title', 'image', 'score', 'status', 'notes'].includes(field);
+          return ['title', 'image', 'status', 'notes'].includes(field);
         }
     
         // Season fields
         else if (this.mediaType === 'season') {
-          return ['parentShow', 'image', 'seasonNumber', 'score', 'status', 'notes'].includes(field);
+          return ['parentShow', 'image', 'seasonNumber', 'status', 'notes'].includes(field);
         }
     
         // Episode fields
@@ -66,7 +66,7 @@
     
         // Movie, Anime, Manga, Game, Book fields
         else {
-          return ['title', 'image', 'score', 'progress', 'status', 'startDate', 'endDate', 'notes'].includes(field);
+          return ['title', 'image', 'progress', 'status', 'startDate', 'endDate', 'notes'].includes(field);
         }
       },
     
@@ -243,31 +243,6 @@
             </div>
             <!-- Hidden error icon template -->
             <div id="error-icon" class="hidden">{% include "app/icons/circle-x.svg" with classes="w-8 h-8 text-red-500" %}</div>
-          </div>
-        </div>
-
-        <!-- Score field (TV, Movie, Anime, Manga, Game, Book, Season) -->
-        <div x-show="showField('score')">
-          <label class="block text-sm font-medium mb-2 text-secondary">Score</label>
-          <div class="relative">
-            <input min="0"
-                   max="10"
-                   class="w-full p-2 pr-12 bg-surface-input rounded-md text-primary border border-border focus:outline-none focus:ring-2 focus:ring-accent [appearance:textfield] [&amp;::-webkit-outer-spin-button]:appearance-none [&amp;::-webkit-inner-spin-button]:appearance-none"
-                   name="score"
-                   type="number"
-                   placeholder="0-10">
-            <div class="absolute inset-y-0 right-0 flex flex-col border-l border-border">
-              <button type="button"
-                      onclick="this.parentElement.previousElementSibling.stepUp()"
-                      class="flex-1 px-2 hover:bg-surface-hover transition-colors rounded-tr-md border-t border-r border-border group">
-                {% include "app/icons/chevron-up.svg" with classes="w-3.5 h-3.5" %}
-              </button>
-              <button type="button"
-                      onclick="this.parentElement.previousElementSibling.stepDown()"
-                      class="flex-1 px-2 hover:bg-surface-hover transition-colors rounded-br-md border-b border-r border-border group">
-                {% include "app/icons/chevron-down.svg" with classes="w-3.5 h-3.5" %}
-              </button>
-            </div>
           </div>
         </div>
 

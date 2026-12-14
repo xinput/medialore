@@ -62,6 +62,48 @@ class MediaDetailsViewTests(TestCase):
         )
 
     @patch("app.providers.services.get_media_metadata")
+    def test_repeat_cards_show_no_rating(self, mock_get_metadata):
+        """Repeat cards in the history don't show a rating.
+
+        The rating is one per item and lives on the YOUR SCORE card.
+        """
+        mock_get_metadata.return_value = {
+            "media_id": "602",
+            "title": "Independence Day",
+            "media_type": MediaTypes.MOVIE.value,
+            "source": Sources.TMDB.value,
+            "image": "http://example.com/image.jpg",
+        }
+        item = Item.objects.create(
+            media_id="602",
+            source=Sources.TMDB.value,
+            media_type=MediaTypes.MOVIE.value,
+            title="Independence Day",
+            image="http://example.com/image.jpg",
+        )
+        for _ in range(2):
+            Movie.objects.create(
+                item=item,
+                user=self.user,
+                status=Status.PLANNING.value,
+            )
+
+        response = self.client.get(
+            reverse(
+                "media_details",
+                kwargs={
+                    "source": Sources.TMDB.value,
+                    "media_type": MediaTypes.MOVIE.value,
+                    "media_id": "602",
+                    "title": "independence-day",
+                },
+            ),
+        )
+
+        self.assertContains(response, "Show Repeats (1)")
+        self.assertNotContains(response, "Not rated")
+
+    @patch("app.providers.services.get_media_metadata")
     def test_media_details_hides_specials_when_enabled(self, mock_get_metadata):
         """Season 0 is excluded from the show page's related seasons when on."""
         self.user.hide_specials = True

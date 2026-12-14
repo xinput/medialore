@@ -215,7 +215,6 @@ class MediaForm(forms.ModelForm):
         """Define fields and input types."""
 
         fields = [
-            "score",
             "progress",
             "status",
             "start_date",
@@ -223,9 +222,6 @@ class MediaForm(forms.ModelForm):
             "notes",
         ]
         widgets = {
-            "score": forms.NumberInput(
-                attrs={"min": 0, "max": 10, "step": 0.1, "placeholder": "0-10"},
-            ),
             "progress": forms.NumberInput(attrs={"min": 0}),
             "start_date": forms.DateTimeInput(attrs={"type": "datetime-local"})
             if settings.TRACK_TIME
@@ -269,7 +265,7 @@ class AnimeseriesForm(MediaForm):
         """Bind form to model."""
 
         model = AnimeSeries
-        fields = ["score", "status", "notes"]
+        fields = ["status", "notes"]
 
 
 class MovieForm(MediaForm):
@@ -280,7 +276,6 @@ class MovieForm(MediaForm):
 
         model = Movie
         fields = [
-            "score",
             "status",
             "start_date",
             "end_date",
@@ -383,7 +378,7 @@ class TvForm(MediaForm):
         """Bind form to model."""
 
         model = TV
-        fields = ["score", "status", "notes"]
+        fields = ["status", "notes"]
 
 
 class SeasonForm(MediaForm):
@@ -396,7 +391,6 @@ class SeasonForm(MediaForm):
 
         model = Season
         fields = [
-            "score",
             "status",
             "notes",
         ]
@@ -438,7 +432,6 @@ class AnimeseasonForm(MediaForm):
 
         model = AnimeSeason
         fields = [
-            "score",
             "status",
             "notes",
         ]

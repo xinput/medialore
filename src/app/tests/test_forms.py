@@ -12,6 +12,7 @@ from app.forms import (
     ManualItemForm,
     SeasonForm,
     TvForm,
+    get_form_class,
 )
 from app.models import TV, Item, MediaTypes, Season, Sources, Status
 
@@ -522,3 +523,22 @@ class ManualItemFormTest(TestCase):
         self.assertNotEqual(item1.media_id, item2.media_id)
         self.assertTrue(item1.media_id)
         self.assertTrue(item2.media_id)
+
+
+class TrackFormsHaveNoScore(TestCase):
+    """Score is set on the details page only, never through a track form."""
+
+    def test_no_track_form_has_a_score_field(self):
+        """No media type's track form may edit score.
+
+        A ModelForm writes every field it lists, so a listed but blank score
+        would wipe the item's rating on every repeat on each save.
+        """
+        for media_type in MediaTypes.values:
+            if media_type == MediaTypes.EPISODE.value:
+                continue
+            with self.subTest(media_type=media_type):
+                form_class = get_form_class(media_type)
+                if form_class is None:
+                    continue
+                self.assertNotIn("score", form_class.base_fields)

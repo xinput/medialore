@@ -312,8 +312,13 @@ class EditMedia(TestCase):
         )
         self.client.login(**self.credentials)
 
-    def test_edit_movie_score(self):
-        """Test the editing of a movie score."""
+    def test_edit_form_ignores_posted_score(self):
+        """The track form no longer edits the score.
+
+        Score is one value per item, set only from the YOUR SCORE card on the
+        details page (update_media_score). A save from the track modal must
+        leave it untouched, and must never blank it on every repeat.
+        """
         item = Item.objects.create(
             media_id="10494",
             source=Sources.TMDB.value,
@@ -345,7 +350,7 @@ class EditMedia(TestCase):
                 "notes": "Nice",
             },
         )
-        self.assertEqual(Movie.objects.get(item__media_id="10494").score, 10)
+        self.assertEqual(Movie.objects.get(item__media_id="10494").score, 9)
 
     def test_cannot_edit_another_users_media(self):
         """Test users cannot edit another user's media by instance ID."""
