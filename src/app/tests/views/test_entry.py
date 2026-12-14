@@ -73,7 +73,7 @@ class CreateEntryViewTests(TestCase):
 
         movie = Movie.objects.get(item__title="Test Movie")
         self.assertEqual(movie.status, Status.COMPLETED.value)
-        self.assertEqual(movie.score, 8)
+        self.assertIsNone(movie.score)  # score is set on the details page only
         self.assertEqual(movie.progress, 1)
         self.assertEqual(movie.user, self.user)
 
@@ -99,7 +99,7 @@ class CreateEntryViewTests(TestCase):
 
         tv = TV.objects.get(item__title="Test TV Show")
         self.assertEqual(tv.status, Status.IN_PROGRESS.value)
-        self.assertEqual(tv.score, 7)
+        self.assertIsNone(tv.score)  # score is set on the details page only
         self.assertEqual(tv.user, self.user)
 
     def test_create_entry_post_season(self):
@@ -139,7 +139,7 @@ class CreateEntryViewTests(TestCase):
 
         season = Season.objects.get(item__title="TV Show")
         self.assertEqual(season.status, Status.IN_PROGRESS.value)
-        self.assertEqual(season.score, 7)
+        self.assertIsNone(season.score)  # score is set on the details page only
         self.assertEqual(season.user, self.user)
         self.assertEqual(season.related_tv, parent_tv)
 
