@@ -123,7 +123,45 @@
   pointer-events: auto;
 }
 
-.wr-close:hover {
+.wr-actions {
+  display: flex;
+  align-items: center;
+}
+
+.wr-share {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 99px;
+  color: var(--color-primary);
+  pointer-events: auto;
+}
+
+.wr-share:hover:not(:disabled) {
+  background: var(--wr-glass);
+}
+
+.wr-share:disabled {
+  opacity: 0.5;
+}
+
+.wr-toast {
+  position: absolute;
+  left: 50%;
+  bottom: 24px;
+  z-index: 5;
+  transform: translateX(-50%);
+  padding: 8px 14px;
+  border-radius: 99px;
+  background: var(--wr-glass);
+  color: var(--color-primary);
+  font-size: 0.875rem;
+  pointer-events: none;
+}
+
+.wr-close:hover,
+.wr-share:focus-visible {
   background: var(--wr-glass);
 }
 

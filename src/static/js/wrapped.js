@@ -11,6 +11,8 @@
   var TAP_MAX_MOVE = 12;
   var SWIPE_MIN = 40;
   var COUNT_UP_MS = 1500;
+  var TRANSPARENT_PIXEL =
+    'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=';
   var numberFormat = new Intl.NumberFormat('en-US');
 
   function prefersReducedMotion() {
@@ -44,6 +46,11 @@
     el._wrappedFrame = requestAnimationFrame(step);
   }
 
+  function stageColor(root) {
+    var stage = root.querySelector('.wr-stage');
+    return stage ? getComputedStyle(stage).backgroundColor : null;
+  }
+
   window.wrappedStory = function (options) {
     var settings = options || {};
 
@@ -53,6 +60,9 @@
       duration: settings.duration || 7000,
       elapsed: 0,
       held: false,
+      exporting: false,
+      message: '',
+      _messageTimer: null,
       autoplay: !prefersReducedMotion(),
       _press: null,
       _last: null,
@@ -145,6 +155,59 @@
         if (this.index >= this.count - 1 && this.elapsed >= this.duration) return;
         this.elapsed += now - last;
         if (this.elapsed >= this.duration) this.next();
+      },
+
+      // Render the open slide to a PNG, then share it or download it.
+      share: async function () {
+        if (this.exporting || !window.modernScreenshot) return;
+        var slide = this.slides()[this.index];
+        if (!slide) return;
+        var year = this.$root.dataset.year || '';
+        var name = 'medialore-wrapped-' + year + '-' + slide.dataset.slide + '.png';
+        var wasHeld = this.held;
+        this.exporting = true;
+        this.hold(true);
+        document.documentElement.dataset.exporting = '1';
+        try {
+          // Settle the final numbers before the picture is taken
+          slide.querySelectorAll('[data-count-to]').forEach(countUp);
+          var blob = await window.modernScreenshot.domToBlob(slide, {
+            type: 'image/png',
+            scale: 2,
+            // Slides are see-through over the stage: paint the stage colour
+            backgroundColor: stageColor(this.$root),
+            // A poster that cannot be fetched (CORS) becomes an empty area
+            fetch: { placeholderImage: TRANSPARENT_PIXEL }
+          });
+          if (!blob) throw new Error('empty image');
+          var file = new File([blob], name, { type: 'image/png' });
+          if (navigator.canShare && navigator.canShare({ files: [file] })) {
+            await navigator.share({ files: [file] });
+          } else {
+            var url = URL.createObjectURL(blob);
+            var link = document.createElement('a');
+            link.href = url;
+            link.download = name;
+            document.body.appendChild(link);
+            link.click();
+            link.remove();
+            setTimeout(function () { URL.revokeObjectURL(url); }, 10000);
+          }
+        } catch (error) {
+          // Closing the share sheet is not a failure
+          if (!error || error.name !== 'AbortError') this.notify("Couldn't create the image");
+        } finally {
+          delete document.documentElement.dataset.exporting;
+          this.exporting = false;
+          this.hold(wasHeld);
+        }
+      },
+
+      notify: function (text) {
+        var self = this;
+        this.message = text;
+        clearTimeout(this._messageTimer);
+        this._messageTimer = setTimeout(function () { self.message = ''; }, 4000);
       },
 
       pointerDown: function (event) {

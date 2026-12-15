@@ -261,6 +261,18 @@ class WrappedStoryTests(TestCase):
         self.assertEqual(response.status_code, 200)
         return response.content.decode()
 
+    def test_share_button_and_vendored_script(self):
+        """The chrome has a share button and loads modern-screenshot."""
+        html = self._get()
+        self.assertIn("js/libraries/modern-screenshot-4.7.0.min.js", html)
+        self.assertIn('data-year="2025"', html)
+        self.assertRegex(
+            html,
+            r'<button[^>]*type="button"[^>]*aria-label="Share this slide as an image"'
+            r'[^>]*@click="share\(\)"',
+        )
+        self.assertLess(html.index("wr-share"), html.index('class="wr-slides"'))
+
     def test_every_field_has_a_slide_in_order(self):
         """A full year renders every slide, in the story order."""
         html = self._get()

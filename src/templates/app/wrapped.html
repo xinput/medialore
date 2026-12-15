@@ -10,6 +10,7 @@
   {% if not is_empty %}
     <link rel="stylesheet"
           href="{% static 'css/wrapped.css' %}{% get_static_file_mtime 'css/wrapped.css' %}">
+    <script src="{% static 'js/libraries/modern-screenshot-4.7.0.min.js' %}"></script>
     {# Before Alpine (deferred), so wrappedStory exists when it starts #}
     <script src="{% static 'js/wrapped.js' %}{% get_static_file_mtime 'js/wrapped.js' %}"></script>
   {% endif %}
@@ -23,6 +24,7 @@
     <div class="wr-root"
          x-data="wrappedStory({count: {{ slides|length }}, duration: 7000})"
          data-home-url="{% url 'home' %}"
+         data-year="{{ year }}"
          @keydown.window="onKey($event)">
       <button type="button"
               class="wr-side-nav wr-side-nav--prev"
@@ -49,12 +51,26 @@
             <span class="wr-brand">
               {% include "app/components/brand_lockup.html" with size="sm" id_suffix="wrapped" %}
             </span>
-            <a href="{% url 'home' %}" class="wr-close" aria-label="Close">
-              {% include "app/icons/x.svg" with classes="w-5 h-5" %}
-            </a>
+            <span class="wr-actions">
+              <button type="button"
+                      class="wr-share"
+                      aria-label="Share this slide as an image"
+                      @click="share()"
+                      :disabled="exporting">
+                {% include "app/icons/share.svg" with classes="w-5 h-5" %}
+              </button>
+              <a href="{% url 'home' %}" class="wr-close" aria-label="Close">
+                {% include "app/icons/x.svg" with classes="w-5 h-5" %}
+              </a>
+            </span>
           </div>
         </div>
 
+        <p class="wr-toast"
+           role="status"
+           x-show="message"
+           x-text="message"
+           x-cloak></p>
         <p class="sr-only" aria-live="polite" x-text="`Slide ${index + 1} of ${count}`"></p>
 
         <div class="wr-slides"
