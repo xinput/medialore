@@ -611,6 +611,10 @@ CELERY_BEAT_SCHEDULE = {
         "task": "Refresh Netflix top 10",
         "schedule": 60 * 60 * 24,  # every 24 hours
     },
+    "backfill_item_facts": {
+        "task": "Backfill item facts",
+        "schedule": 60 * 15,  # every 15 minutes
+    },
 }
 
 IS_PROD = not any(cmd in sys.argv for cmd in ("runserver", "test"))

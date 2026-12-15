@@ -1,10 +1,16 @@
 """Extract per-item facts (runtime, release year, genres) from provider metadata."""
 
+import logging
 import re
+import time
+from datetime import timedelta
 
+from django.db.models import Exists, OuterRef, Q
 from django.utils import timezone
 
-from app.models.choices import MediaTypes
+from app.models.choices import MediaTypes, Sources
+
+logger = logging.getLogger(__name__)
 
 RUNTIME_MEDIA_TYPES = frozenset(
     {
@@ -16,6 +22,12 @@ RUNTIME_MEDIA_TYPES = frozenset(
 )
 
 MAX_GENRES = 10
+RETRY_AFTER = timedelta(days=7)
+SEASON_FETCH_TYPES = {
+    MediaTypes.EPISODE.value: "tv_with_seasons",
+    MediaTypes.ANIME_EPISODE.value: "anime_series_with_seasons",
+}
+FACT_FIELDS = ["runtime_minutes", "release_year", "genres", "facts_checked_at"]
 EPISODE_MEDIA_TYPES = frozenset(
     {MediaTypes.EPISODE.value, MediaTypes.ANIME_EPISODE.value},
 )
@@ -143,3 +155,152 @@ def apply_facts(item, media_type, metadata, *, episode_number=None, save=True):
             ],
         )
     return item
+
+
+def _referenced_items():
+    """Return Items referenced by any user media or tracked episode row."""
+    from app import models  # noqa: PLC0415
+
+    referencing = (
+        models.Movie,
+        models.Anime,
+        models.Game,
+        models.Book,
+        models.Comic,
+        models.Manga,
+        models.BoardGame,
+        models.TV,
+        models.Season,
+        models.AnimeSeries,
+        models.AnimeSeason,
+        models.Episode,
+        models.AnimeEpisode,
+    )
+    condition = Q()
+    for model in referencing:
+        condition |= Exists(model.objects.filter(item=OuterRef("pk")))
+    return models.Item.objects.filter(condition)
+
+
+def items_needing_facts(now):
+    """Return tracked items whose facts were never checked or need a retry.
+
+    Manual items are excluded: they have no provider to ask.
+    """
+    return (
+        _referenced_items()
+        .exclude(source=Sources.MANUAL.value)
+        .filter(
+            Q(facts_checked_at__isnull=True)
+            | Q(
+                runtime_minutes__isnull=True,
+                media_type__in=RUNTIME_MEDIA_TYPES,
+                facts_checked_at__lt=now - RETRY_AFTER,
+            ),
+        )
+        .order_by("pk")
+    )
+
+
+def _fetch_metadata(item):
+    from app.providers import services  # noqa: PLC0415
+
+    season_numbers = (
+        [item.season_number]
+        if item.media_type in (MediaTypes.SEASON.value, MediaTypes.ANIME_SEASON.value)
+        else None
+    )
+    return services.get_media_metadata(
+        item.media_type,
+        item.media_id,
+        item.source,
+        season_numbers,
+    )
+
+
+def _fetch_season_metadata(media_type, media_id, source, season_number):
+    from app.providers import services  # noqa: PLC0415
+
+    series = services.get_media_metadata(
+        SEASON_FETCH_TYPES[media_type],
+        media_id,
+        source,
+        [season_number],
+    )
+    return series[f"season/{season_number}"]
+
+
+def _stamp(items, now):
+    from app.models import Item  # noqa: PLC0415
+
+    Item.objects.filter(pk__in=[item.pk for item in items]).update(
+        facts_checked_at=now,
+    )
+
+
+def backfill_batch(limit=50, pause=0.5):
+    """Fill facts for up to ``limit`` tracked items and return how many ran.
+
+    Episodes of one season share a single provider call. Provider errors
+    stamp the items as checked so one bad item cannot block the queue; the
+    7-day retry rule picks up runtime types again later.
+    """
+    from app.models import Item  # noqa: PLC0415
+
+    now = timezone.now()
+    # Manual items have no provider: just mark them checked.
+    Item.objects.filter(
+        pk__in=_referenced_items().filter(
+            source=Sources.MANUAL.value,
+            facts_checked_at__isnull=True,
+        ),
+    ).update(facts_checked_at=now)
+
+    items = list(items_needing_facts(now)[:limit])
+
+    episode_groups = {}
+    singles = []
+    for item in items:
+        if item.media_type in EPISODE_MEDIA_TYPES and item.season_number is not None:
+            key = (item.media_type, item.media_id, item.source, item.season_number)
+            episode_groups.setdefault(key, []).append(item)
+        else:
+            singles.append(item)
+
+    calls = 0
+
+    def _pause():
+        nonlocal calls
+        if calls and pause:
+            time.sleep(pause)
+        calls += 1
+
+    for key, group in episode_groups.items():
+        _pause()
+        try:
+            metadata = _fetch_season_metadata(*key)
+        except Exception:
+            logger.exception("Could not fetch season facts for %s", key)
+            _stamp(group, now)
+            continue
+        for item in group:
+            apply_facts(
+                item,
+                item.media_type,
+                metadata,
+                episode_number=item.episode_number,
+                save=False,
+            )
+        Item.objects.bulk_update(group, FACT_FIELDS)
+
+    for item in singles:
+        _pause()
+        try:
+            metadata = _fetch_metadata(item)
+        except Exception:
+            logger.exception("Could not fetch facts for item %s", item.pk)
+            _stamp([item], now)
+            continue
+        apply_facts(item, item.media_type, metadata)
+
+    return len(items)
