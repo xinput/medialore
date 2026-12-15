@@ -6,7 +6,7 @@
     <h2 class="wr-headline">{{ first.title }}</h2>
     {% with at=first.local|iso_date %}
       <p class="wr-lead">
-        Your first of {{ year }}, on {{ at|date:"j F" }} at {{ at|local_time:user }}.
+        Your first of {{ year }}, on {{ at|date:"j F" }}{% if first.timed %} at {{ at|local_time:user }}{% endif %}.
       </p>
     {% endwith %}
   </div>

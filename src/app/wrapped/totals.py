@@ -47,6 +47,8 @@ def first(acts):
         "image": item.image,
         "media_type": act.media_type,
         "local": act.at.strftime("%Y-%m-%d %H:%M"),
+        # False for date-only activities: their midnight time is not real.
+        "timed": act.timed,
     }
 
 

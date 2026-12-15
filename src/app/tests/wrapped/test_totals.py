@@ -45,6 +45,7 @@ def act(
     at=None,
     pk=None,
     units=1,
+    timed=True,
 ):
     """Build an Activity without the database."""
     return Activity(
@@ -54,7 +55,7 @@ def act(
         parent_item=parent,
         minutes=minutes,
         units=units,
-        timed=True,
+        timed=timed,
         media_type=kind,
         media_pk=pk or next(_ids),
         finished=finished,
@@ -188,7 +189,13 @@ class ByTypeFirstTests(SimpleTestCase):
         result = totals.first(acts)
         self.assertEqual(result["title"], "Early")
         self.assertEqual(result["local"], "2026-01-02 09:05")
+        self.assertTrue(result["timed"])
         self.assertIsNone(totals.first([]))
+
+    def test_first_untimed(self):
+        """A date-only first activity is marked untimed."""
+        result = totals.first([act(timed=False)])
+        self.assertFalse(result["timed"])
 
 
 @override_settings(TIME_ZONE="Europe/Berlin")

@@ -41,7 +41,7 @@
           {% elif fact.kind == "rewatched" %}
             You came back to {{ movie.title }} in {{ fact.year }}.
           {% elif fact.kind == "big_year" %}
-            Your biggest year: {{ entry.minutes|whole_hours|thousands }} hours.
+            Your biggest year up to {{ year }}: {{ entry.minutes|whole_hours|thousands }} hours.
           {% elif entry.minutes %}
             {{ entry.minutes|whole_hours|thousands }} hours with your media.
           {% endif %}

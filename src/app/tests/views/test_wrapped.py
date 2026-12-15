@@ -169,6 +169,7 @@ def _full_year(year=2025):
             "image": "https://example.com/first.jpg",
             "media_type": "episode",
             "local": f"{year}-01-02 21:15",
+            "timed": True,
         },
         "hours": {
             "minutes": 1234,
@@ -284,6 +285,16 @@ class WrappedStoryTests(TestCase):
         machine = html.find('id="time-machine"')
         self.assertGreater(machine, positions[SLIDE_ORDER.index("top_rated")])
         self.assertLess(machine, positions[SLIDE_ORDER.index("summary")])
+
+    def test_first_slide_time(self):
+        """The first slide shows the time only for a timed activity."""
+        html = self._get()
+        self.assertRegex(html, r"Your first of 2025, on 2 January at \S+")
+
+        self.data["first"]["timed"] = False
+        html = self._get()
+        self.assertIn("Your first of 2025, on 2 January.", html)
+        self.assertNotRegex(html, r"on 2 January at")
 
     def test_null_fields_have_no_slide(self):
         """Fields without enough data render no slide."""
@@ -450,12 +461,13 @@ class WrappedTimeMachineViewTests(TestCase):
         self.addCleanup(cache.clear)
         self.url = reverse("wrapped_time_machine", args=[2025])
 
-    def _movie(self, user, title, year):
+    def _movie(self, user, title, year, runtime=None):
         item = Item.objects.create(
             media_id=title,
             source=Sources.MANUAL.value,
             media_type=MediaTypes.MOVIE.value,
             title=title,
+            runtime_minutes=runtime,
         )
         end = dt.datetime(year, 3, 1, 20, tzinfo=dt.UTC)
         movie = Movie(user=user, item=item, status=Status.COMPLETED.value, end_date=end)
@@ -495,6 +507,15 @@ class WrappedTimeMachineViewTests(TestCase):
         self.assertNotIn("Theirs 2022", html)
         self.assertNotIn("time_machine_2025", html)
         self.assertIn("Mine 2023", html)
+
+    def test_big_year_copy_is_bounded_by_story_year(self):
+        """The biggest-year fact only claims the years up to the story year."""
+        self._movie(self.user, "Long 2023", 2023, runtime=600)
+        self._movie(self.user, "Short 2025", 2025, runtime=120)
+
+        html = self.client.get(self.url).content.decode()
+
+        self.assertIn("Your biggest year up to 2025: 10 hours.", html)
 
     def test_no_earlier_years_is_empty(self):
         """Nothing before the story year gives an empty 200."""

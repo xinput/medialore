@@ -6,7 +6,7 @@ from app.wrapped import highlights, totals
 from app.wrapped.activities import collect
 from app.wrapped.period import year_range
 
-WRAPPED_DATA_VERSION = 2
+WRAPPED_DATA_VERSION = 3
 
 
 def is_empty(data):
