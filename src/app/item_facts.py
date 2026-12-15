@@ -69,15 +69,17 @@ def _runtime(media_type, details, episode):
     )
 
 
-def _year(metadata, details, episode):
+def _year(media_type, metadata, details, episode):
+    episode_air_date = (episode or {}).get("air_date")
     candidates = (
+        episode_air_date if media_type in EPISODE_MEDIA_TYPES else None,
         details.get("release_date"),
         details.get("publish_date"),
         details.get("year"),
         metadata.get("year"),
         details.get("start_date"),
         details.get("first_air_date"),
-        (episode or {}).get("air_date"),
+        episode_air_date,
     )
     for value in candidates:
         if value in (None, ""):
@@ -114,6 +116,6 @@ def facts_from_metadata(media_type, metadata, *, episode_number=None):
     episode = _find_episode(metadata, episode_number)
     return {
         "runtime_minutes": _runtime(media_type, details, episode),
-        "release_year": _year(metadata, details, episode),
+        "release_year": _year(media_type, metadata, details, episode),
         "genres": _genres(metadata),
     }

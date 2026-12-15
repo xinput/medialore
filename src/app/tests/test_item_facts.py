@@ -126,3 +126,14 @@ class FactsFromMetadataTests(SimpleTestCase):
             RUNTIME_MEDIA_TYPES,
             {"movie", "episode", "animeepisode", "anime"},
         )
+
+    def test_episode_year_prefers_episode_air_date(self):
+        """Test an episode's own air_date beats the season's first_air_date."""
+        meta = {
+            "details": {"first_air_date": "2010-01-01"},
+            "episodes": [{"episode_number": 1, "air_date": "2012-03-04"}],
+        }
+        for media_type in (MediaTypes.EPISODE.value, MediaTypes.ANIME_EPISODE.value):
+            with self.subTest(media_type=media_type):
+                facts = facts_from_metadata(media_type, meta, episode_number=1)
+                self.assertEqual(facts["release_year"], 2012)
