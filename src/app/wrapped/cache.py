@@ -7,8 +7,10 @@ backfill that filled in item facts). Only the user's active media types count,
 following the same rules as :func:`app.wrapped.activities.collect`.
 """
 
+from decimal import Decimal
+
 from django.core.cache import cache
-from django.db.models import Count, Max, Q
+from django.db.models import Count, Max, Q, Sum
 from django.db.models.functions import ExtractYear
 from django.utils import timezone
 
@@ -56,61 +58,106 @@ def cache_key(user, year):
     return f"wrapped:v{WRAPPED_DATA_VERSION}:{user.pk}:{year}"
 
 
-def _facts(items):
-    """Return ``(max facts_checked_at, unchecked count)`` over an Item queryset."""
-    stats = items.aggregate(
-        latest=Max("facts_checked_at"),
+def _item_facts(item_subqueries):
+    """Return fact-value aggregates over the union of Item id subqueries.
+
+    ``[runtime count, runtime sum, release year count, items with genres,
+    unchecked count]``. Values, not ``facts_checked_at``: a retry that finds
+    nothing new restamps the check date and must not rebuild the year.
+    """
+    if not item_subqueries:
+        return [0, 0, 0, 0, 0]
+    condition = Q()
+    for subquery in item_subqueries:
+        condition |= Q(pk__in=subquery)
+    stats = Item.objects.filter(condition).aggregate(
+        runtimes=Count("runtime_minutes"),
+        runtime_sum=Sum("runtime_minutes"),
+        years=Count("release_year"),
+        genres=Count("pk", filter=~Q(genres=[])),
         unchecked=Count("pk", filter=Q(facts_checked_at__isnull=True)),
     )
-    return stats["latest"], stats["unchecked"]
+    return [
+        stats["runtimes"],
+        stats["runtime_sum"] or 0,
+        stats["years"],
+        stats["genres"],
+        stats["unchecked"],
+    ]
 
 
 class _Fingerprint:
-    """Accumulate the four fingerprint parts across models."""
+    """Accumulate the fingerprint parts across models."""
 
     def __init__(self):
         self.count = 0
-        self.history = []
-        self.facts = []
-        self.unchecked = 0
+        self.items = []
+        self.scored = 0
+        self.score_sum = Decimal(0)
+        self.episode_history = 0
+        self.episode_latest = []
 
-    def add_history(self, model, ids):
-        """Add the latest history date of the rows ``ids`` (any date)."""
-        latest = model.history.filter(id__in=ids).aggregate(
+    def add_items(self, item_subquery):
+        """Add the items of ``item_subquery`` (a ``values("item")`` queryset)."""
+        self.items.append(item_subquery)
+
+    def add_rows(self, rows, *, count=False):
+        """Add score aggregates of the media rows ``rows``.
+
+        With ``count``, the rows also count as activities (same query).
+        """
+        stats = rows.aggregate(
+            rows=Count("id"),
+            scored=Count("score"),
+            total=Sum("score"),
+        )
+        if count:
+            self.count += stats["rows"]
+        self.scored += stats["scored"]
+        self.score_sum += stats["total"] or 0
+
+    def add_episode_history(self, model, episodes):
+        """Add the history of the episode rows ``episodes`` (edited watches)."""
+        stats = model.history.filter(id__in=episodes.values("id")).aggregate(
+            records=Count("history_id"),
             latest=Max("history_date"),
-        )["latest"]
-        self.history.append(latest)
-
-    def add_items(self, item_ids):
-        """Add facts state of the items ``item_ids``."""
-        latest, unchecked = _facts(Item.objects.filter(pk__in=item_ids))
-        self.facts.append(latest)
-        self.unchecked += unchecked
+        )
+        self.episode_history += stats["records"]
+        self.episode_latest.append(stats["latest"])
 
     def result(self):
         """Return the fingerprint as a JSON-friendly list."""
-
-        def newest(values):
-            values = [value for value in values if value is not None]
-            return max(values).isoformat() if values else None
-
+        latest = [value for value in self.episode_latest if value is not None]
         return [
             self.count,
-            newest(self.history),
-            newest(self.facts),
-            self.unchecked,
+            *_item_facts(self.items),
+            self.scored,
+            str(self.score_sum.normalize()) if self.scored else "0",
+            self.episode_history,
+            max(latest).isoformat() if latest else None,
         ]
 
 
 def fingerprint(user, year):
-    """Return ``[activity_count, max_history_date, max_facts_checked_at, unchecked]``.
+    """Return the fingerprint list of ``user``'s ``year``.
+
+    ``[activity count, runtime count, runtime sum, release year count, items
+    with genres, unchecked items, scored rows, score sum, episode history
+    records, latest episode history date]``.
 
     Built from aggregate queries only (never ``collect()``). The activity count
     is an upper bound proxy: episode rows and finishes in the year plus history
-    records in the year of games, flat anime and books. The history date covers
-    every history record of the rows with activity in the year, so later edits
-    such as scores also change it, including the show and season rows of
-    watched episodes.
+    records in the year of games, flat anime and books. Item facts are value
+    aggregates over the involved items, so a retry that only restamps
+    ``facts_checked_at`` does not rebuild the year.
+
+    The spec fingerprints the max ``history_date`` of every row with activity
+    in the year. That is deliberately replaced by score aggregates over those
+    rows (including the show and season rows of watched episodes) plus the
+    history of the year's episode rows: a long-running show or book keeps
+    getting history records while it is in progress, and those must not
+    rebuild every earlier year it was active in. A score edit or a moved
+    episode watch still does.
     """
     start, end, _ = year_range(year)
     active = active_kinds(user)
@@ -131,30 +178,22 @@ def fingerprint(user, year):
             related_season__user=user,
         )
         fp.count += episodes.count()
+        fp.add_episode_history(episode_model, episodes)
         season_ids = episodes.values("related_season")
         series_field = "related_tv" if series_model is TV else "related_series"
-        series_ids = season_model.objects.filter(id__in=season_ids).values(
-            series_field,
-        )
-        fp.add_items(
-            set(episodes.values_list("item", flat=True))
-            | set(
-                series_model.objects.filter(id__in=series_ids).values_list(
-                    "item",
-                    flat=True,
-                ),
-            ),
-        )
-        fp.add_history(season_model, season_ids)
-        fp.add_history(series_model, series_ids)
+        seasons = season_model.objects.filter(id__in=season_ids)
+        series = series_model.objects.filter(id__in=seasons.values(series_field))
+        fp.add_items(episodes.values("item"))
+        fp.add_items(series.values("item"))
+        fp.add_rows(seasons)
+        fp.add_rows(series)
 
     for model, media_type in FINISH_ONLY:
         if media_type not in active:
             continue
         rows = model.objects.filter(in_range, user=user)
-        fp.count += rows.count()
-        fp.add_items(rows.values_list("item", flat=True))
-        fp.add_history(model, rows.values("id"))
+        fp.add_rows(rows, count=True)
+        fp.add_items(rows.values("item"))
 
     for model, media_type in PROGRESSING:
         if media_type not in active:
@@ -167,8 +206,8 @@ def fingerprint(user, year):
         )
         fp.count += own.filter(in_range).count() + gained.count()
         rows = own.filter(Q(in_range) | Q(id__in=gained.values("id")))
-        fp.add_items(rows.values_list("item", flat=True))
-        fp.add_history(model, rows.values("id"))
+        fp.add_rows(rows)
+        fp.add_items(rows.values("item"))
 
     return fp.result()
 

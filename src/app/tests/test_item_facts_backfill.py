@@ -82,6 +82,17 @@ class BackfillTests(TestCase):
             [unchecked, stale_movie],
         )
 
+    def test_old_releases_without_runtime_are_not_retried(self):
+        """A null runtime is retried only for releases from last year on."""
+        now = timezone.now()
+        stale = now - timedelta(days=8)
+        old = self._movie("1", facts_checked_at=stale, release_year=now.year - 2)
+        recent = self._movie("2", facts_checked_at=stale, release_year=now.year - 1)
+        undated = self._movie("3", facts_checked_at=stale)
+
+        self.assertCountEqual(items_needing_facts(now), [recent, undated])
+        self.assertNotIn(old, items_needing_facts(now))
+
     def test_manual_items_marked_checked_not_fetched(self):
         """Manual items are never fetched but get stamped."""
         item = Item.objects.create(

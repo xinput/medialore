@@ -186,17 +186,23 @@ def _referenced_items():
 def items_needing_facts(now):
     """Return tracked items whose facts were never checked or need a retry.
 
-    Manual items are excluded: they have no provider to ask.
+    Manual items are excluded: they have no provider to ask. A missing runtime
+    is retried only for undated items and releases from last year on: older
+    releases will not gain one, and retrying them forever would keep moving
+    their facts for nothing.
     """
     return (
         _referenced_items()
         .exclude(source=Sources.MANUAL.value)
         .filter(
             Q(facts_checked_at__isnull=True)
-            | Q(
-                runtime_minutes__isnull=True,
-                media_type__in=RUNTIME_MEDIA_TYPES,
-                facts_checked_at__lt=now - RETRY_AFTER,
+            | (
+                Q(
+                    runtime_minutes__isnull=True,
+                    media_type__in=RUNTIME_MEDIA_TYPES,
+                    facts_checked_at__lt=now - RETRY_AFTER,
+                )
+                & (Q(release_year__isnull=True) | Q(release_year__gte=now.year - 1))
             ),
         )
         .order_by("pk")

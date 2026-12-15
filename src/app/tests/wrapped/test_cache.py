@@ -198,6 +198,63 @@ class WrappedCacheTests(TestCase):
 
         self.assertEqual(builds, 1)
 
+    def test_facts_restamp_does_not_rebuild(self):
+        """A retry that finds nothing new (only facts_checked_at moves) is ignored."""
+        movie = self._movie(local(2025, 3, 1, 20), facts_checked_at=local(2026, 1, 1))
+        self._get_counting_builds(2025)
+
+        Item.objects.filter(pk=movie.item_id).update(facts_checked_at=timezone.now())
+        _, builds = self._get_counting_builds(2025)
+
+        self.assertEqual(builds, 0)
+
+    def test_runtime_fill_rebuilds(self):
+        """A backfill that finds a runtime for an involved item rebuilds."""
+        movie = self._movie(local(2025, 3, 1, 20), facts_checked_at=local(2026, 1, 1))
+        self._get_counting_builds(2025)
+
+        Item.objects.filter(pk=movie.item_id).update(runtime_minutes=95)
+        _, builds = self._get_counting_builds(2025)
+
+        self.assertEqual(builds, 1)
+
+    def test_genres_fill_rebuilds(self):
+        """A backfill that finds genres for an involved item rebuilds."""
+        movie = self._movie(local(2025, 3, 1, 20), facts_checked_at=local(2026, 1, 1))
+        self._get_counting_builds(2025)
+
+        Item.objects.filter(pk=movie.item_id).update(genres=["Drama"])
+        _, builds = self._get_counting_builds(2025)
+
+        self.assertEqual(builds, 1)
+
+    def test_later_show_progress_does_not_rebuild(self):
+        """A later save of a watched show without a score change keeps the year."""
+        tv, season = self._show()
+        self._watch(season, local(2025, 3, 1, 20), 1)
+        self._get_counting_builds(2025)
+
+        tv.status = Status.COMPLETED.value
+        tv._history_date = timezone.now() + dt.timedelta(minutes=5)
+        tv.save()
+        season._history_date = timezone.now() + dt.timedelta(minutes=5)
+        season.save()
+        _, builds = self._get_counting_builds(2025)
+
+        self.assertEqual(builds, 0)
+
+    def test_episode_end_date_edit_rebuilds(self):
+        """Moving a watch to another day of the same year rebuilds."""
+        _, season = self._show()
+        episode = self._watch(season, local(2025, 3, 1, 20), 1)
+        self._get_counting_builds(2025)
+
+        episode.end_date = local(2025, 3, 5, 20)
+        Episode.save_base(episode)
+        _, builds = self._get_counting_builds(2025)
+
+        self.assertEqual(builds, 1)
+
     def test_disabled_type_is_ignored(self):
         """Activity of a disabled media type does not move the fingerprint."""
         self.user.movie_enabled = False
@@ -209,7 +266,7 @@ class WrappedCacheTests(TestCase):
         self.assertEqual(wrapped_cache.fingerprint(self.user, 2025), before)
 
     def test_fingerprint_shape_and_query_count(self):
-        """The fingerprint has four parts; queries do not grow with the rows."""
+        """The fingerprint has ten parts; queries do not grow with the rows."""
         self._movie(local(2025, 3, 1, 20))
 
         with CaptureQueriesContext(connection) as one:
@@ -219,11 +276,8 @@ class WrappedCacheTests(TestCase):
         with CaptureQueriesContext(connection) as many:
             wrapped_cache.fingerprint(self.user, 2025)
 
-        self.assertEqual(len(fingerprint), 4)
-        self.assertEqual(fingerprint[0], 1)
-        self.assertIsInstance(fingerprint[1], str)
-        self.assertIsNone(fingerprint[2])
-        self.assertEqual(fingerprint[3], 1)
+        # count, 5 item facts, scored rows, score sum, episode history (2)
+        self.assertEqual(fingerprint, [1, 0, 0, 0, 0, 1, 0, "0", 0, None])
         self.assertEqual(len(one), len(many))
 
     def test_current_year_expires_after_six_hours(self):
