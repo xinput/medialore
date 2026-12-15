@@ -1,0 +1,31 @@
+{% load app_tags wrapped_tags %}
+{# One ranked row: poster thumb, title, a meta line by kind, and the score. #}
+<li class="wr-row">
+  <span class="wr-rank">{{ rank }}</span>
+  {% with src=entry.image|poster %}
+    {% if src %}
+      <img class="wr-thumb" src="{{ src }}" alt="" decoding="async">
+    {% else %}
+      <span class="wr-thumb wr-thumb--empty" aria-hidden="true"></span>
+    {% endif %}
+  {% endwith %}
+  <span class="wr-row-text">
+    <span class="wr-row-title">{{ entry.title }}</span>
+    {% if kind == "show" %}
+      <span class="wr-row-meta">
+        {{ entry.episodes }} episode{{ entry.episodes|pluralize }}
+        {% if entry.minutes %}· {{ entry.minutes|short_duration }}{% endif %}
+      </span>
+    {% elif kind == "movie" and entry.rewatches %}
+      <span class="wr-row-meta">Watched {{ entry.watches }} times</span>
+    {% elif kind == "rated" %}
+      <span class="wr-row-meta">{{ entry.media_type|media_type_readable }}</span>
+    {% endif %}
+  </span>
+  {% if entry.score is not None %}
+    <span class="wr-score">
+      {% include "app/icons/star.svg" with classes="w-3.5 h-3.5" %}
+      {{ entry.score|floatformat:"-1" }}
+    </span>
+  {% endif %}
+</li>

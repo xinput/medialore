@@ -1,0 +1,10 @@
+<div class="wr-glow wr-glow--gold" aria-hidden="true"></div>
+<div class="wr-body wr-rise">
+  <p class="wr-kicker">Top marks</p>
+  <h2 class="wr-headline">What you rated highest</h2>
+  <ol class="wr-list">
+    {% for entry in data.top_rated %}
+      {% include "app/wrapped/slides/_list.html" with entry=entry rank=forloop.counter kind="rated" %}
+    {% endfor %}
+  </ol>
+</div>

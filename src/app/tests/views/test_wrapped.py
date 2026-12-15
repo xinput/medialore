@@ -102,3 +102,296 @@ class WrappedViewTests(TestCase):
         response = self.client.get("/wrapped/1899")
 
         self.assertEqual(response.status_code, 404)
+
+
+SLIDE_ORDER = [
+    "intro",
+    "first",
+    "hours",
+    "by_type",
+    "genres",
+    "show_fact_3",
+    "show_fact_2",
+    "show_fact_1",
+    "top_shows",
+    "top_movies",
+    "games_books",
+    "binge_day",
+    "streak",
+    "clock",
+    "era",
+    "top_rated",
+    "summary",
+]
+
+
+def _show(title, episodes, fact=None):
+    entry = {
+        "title": title,
+        "image": f"https://example.com/{title}.jpg",
+        "episodes": episodes,
+        "minutes": episodes * 45,
+    }
+    if fact is not None:
+        entry["fact"] = fact
+    return entry
+
+
+def _full_year(year=2025):
+    """Return a Wrapped data dict with every field filled."""
+    data = {
+        "version": 1,
+        "year": year,
+        "partial": False,
+        "first": {
+            "title": "Opening Show",
+            "image": "https://example.com/first.jpg",
+            "media_type": "episode",
+            "local": f"{year}-01-02 21:15",
+        },
+        "hours": {
+            "minutes": 1234,
+            "watching": 1000,
+            "playing": 234,
+            "coverage": 0.95,
+            "at_least": False,
+        },
+        "previous_year_minutes": 600,
+        "by_type": {"episodes": 40, "shows": 3, "movies": 2, "games": 1},
+        "genres": {
+            "distinct": 7,
+            "top": [{"name": "Drama", "share": 0.5}, {"name": "Comedy", "share": 0.25}],
+        },
+        "era": {
+            "average_year": 2011,
+            "decades": [
+                {"label": "1990s", "share": 0.25},
+                {"label": "2010s", "share": 0.75},
+            ],
+        },
+        "top_shows": [
+            _show(
+                "Show One",
+                20,
+                {"kind": "binge", "value": 6, "date": f"{year}-04-05"},
+            ),
+            _show("Show Two", 12, {"kind": "streak", "value": 5}),
+            _show("Show Three", 8, {"kind": "started", "value": 8, "month": 3}),
+            _show("Show Four", 5),
+        ],
+        "top_movies": [
+            {
+                "title": "Film One",
+                "image": "https://example.com/film.jpg",
+                "watches": 2,
+                "rewatches": 1,
+                "score": 9.0,
+            },
+        ],
+        "games_books": {
+            "top_game": {
+                "title": "Game One",
+                "image": "https://example.com/game.jpg",
+                "minutes": 234,
+            },
+            "games": 1,
+            "books_finished": 2,
+            "pages": 300,
+        },
+        "binge_day": {"date": f"{year}-04-05", "episodes": 6},
+        "streak": {"days": 9},
+        "clock": {"hours": [1] * 24, "peak_hour": 21, "late_share": 0.4},
+        "top_rated": [
+            {
+                "title": "Film One",
+                "image": "https://example.com/film.jpg",
+                "score": 9.0,
+                "media_type": "movie",
+            },
+        ],
+    }
+    data["summary"] = {
+        "minutes": 1234,
+        "top_genre": "Drama",
+        "top_show": "Show One",
+        "top_movie": "Film One",
+        "top_game": "Game One",
+    }
+    return data
+
+
+class WrappedStoryTests(TestCase):
+    """Slides of the Wrapped story, rendered from the year dict."""
+
+    def setUp(self):
+        """Log in and serve a crafted year dict instead of building one."""
+        self.credentials = {"username": "test", "password": "12345"}
+        self.user = get_user_model().objects.create_user(**self.credentials)
+        self.client.login(**self.credentials)
+        self.data = _full_year()
+        get_year = patch("app.views.wrapped.wrapped_cache.get_year").start()
+        get_year.side_effect = lambda _user, _year: self.data
+        active = patch("app.views.wrapped.wrapped_cache.active_years").start()
+        active.return_value = [2025, 2024]
+        self.addCleanup(patch.stopall)
+
+    def _get(self):
+        response = self.client.get(reverse("wrapped_year", args=[2025]))
+        self.assertEqual(response.status_code, 200)
+        return response.content.decode()
+
+    def test_every_field_has_a_slide_in_order(self):
+        """A full year renders every slide, in the story order."""
+        html = self._get()
+
+        positions = [html.find(f'data-slide="{slide}"') for slide in SLIDE_ORDER]
+
+        self.assertNotIn(-1, positions, dict(zip(SLIDE_ORDER, positions, strict=True)))
+        self.assertEqual(positions, sorted(positions))
+        machine = html.find('id="time-machine"')
+        self.assertGreater(machine, positions[SLIDE_ORDER.index("top_rated")])
+        self.assertLess(machine, positions[SLIDE_ORDER.index("summary")])
+
+    def test_null_fields_have_no_slide(self):
+        """Fields without enough data render no slide."""
+        self.data.update(
+            {
+                "first": None,
+                "hours": None,
+                "genres": None,
+                "era": None,
+                "top_movies": [],
+                "games_books": None,
+                "binge_day": None,
+                "streak": None,
+                "clock": None,
+                "top_rated": [],
+            },
+        )
+
+        html = self._get()
+
+        for slide in (
+            "first",
+            "hours",
+            "genres",
+            "era",
+            "top_movies",
+            "games_books",
+            "binge_day",
+            "streak",
+            "clock",
+            "top_rated",
+        ):
+            self.assertNotIn(f'data-slide="{slide}"', html, slide)
+        self.assertIn('data-slide="intro"', html)
+        self.assertIn('data-slide="summary"', html)
+
+    def test_show_facts_count_down(self):
+        """Show facts play #3, then #2, then #1."""
+        html = self._get()
+
+        third = html.find('data-slide="show_fact_3"')
+        second = html.find('data-slide="show_fact_2"')
+        first = html.find('data-slide="show_fact_1"')
+
+        self.assertTrue(0 < third < second < first)
+        self.assertLess(html.find("Show Three", third), second)
+
+    def test_two_shows_have_two_facts(self):
+        """With two shows there is no #3 fact slide."""
+        self.data["top_shows"] = self.data["top_shows"][:2]
+
+        html = self._get()
+
+        self.assertNotIn('data-slide="show_fact_3"', html)
+        self.assertIn('data-slide="show_fact_2"', html)
+        self.assertIn('data-slide="show_fact_1"', html)
+
+    def test_no_shows_no_show_slides(self):
+        """Without shows there are no show slides."""
+        self.data["top_shows"] = []
+
+        html = self._get()
+
+        self.assertNotIn('data-slide="show_fact', html)
+        self.assertNotIn('data-slide="top_shows"', html)
+
+    def test_hours_count_up_target(self):
+        """The hours number counts up to whole hours."""
+        html = self._get()
+
+        self.assertIn('data-count-to="20"', html)
+        self.assertNotIn("at least", html)
+
+    def test_hours_at_least(self):
+        """Low runtime coverage says "at least"."""
+        self.data["hours"]["at_least"] = True
+
+        html = self._get()
+
+        self.assertIn("at least", html)
+
+    def test_fact_dates_use_month_names(self):
+        """Fact dates and months are written out."""
+        html = self._get()
+
+        self.assertIn("5 April", html)
+        self.assertIn("March", html)
+
+    def test_year_picker(self):
+        """The intro links to the other active years."""
+        html = self._get()
+
+        self.assertIn(f'href="{reverse("wrapped_year", args=[2024])}"', html)
+
+    def test_player_component(self):
+        """The story is driven by the wrappedStory component."""
+        html = self._get()
+
+        self.assertIn("wrappedStory(", html)
+        self.assertIn("js/wrapped.js", html)
+        self.assertIn("css/wrapped.css", html)
+        self.assertIn(f'href="{reverse("home")}"', html)
+
+
+class WrappedEntryPointTests(TestCase):
+    """Nav item and the Home card."""
+
+    def setUp(self):
+        """Log in."""
+        self.credentials = {"username": "test", "password": "12345"}
+        self.user = get_user_model().objects.create_user(**self.credentials)
+        self.client.login(**self.credentials)
+
+    def _home(self, day):
+        with patch("django.utils.timezone.localdate", return_value=day):
+            response = self.client.get(reverse("home"))
+        self.assertEqual(response.status_code, 200)
+        return response.content.decode()
+
+    def test_nav_links_to_wrapped(self):
+        """The navigation has a Wrapped link."""
+        html = self._home(dt.date(2026, 3, 10))
+
+        self.assertIn(f'href="{reverse("wrapped")}"', html)
+
+    def test_home_card_in_december(self):
+        """In December Home offers this year's Wrapped."""
+        html = self._home(dt.date(2026, 12, 10))
+
+        self.assertIn("data-wrapped-card", html)
+        self.assertIn(f'href="{reverse("wrapped_year", args=[2026])}"', html)
+
+    def test_home_card_in_january(self):
+        """In January Home offers last year's Wrapped."""
+        html = self._home(dt.date(2027, 1, 10))
+
+        self.assertIn("data-wrapped-card", html)
+        self.assertIn(f'href="{reverse("wrapped_year", args=[2026])}"', html)
+
+    def test_no_home_card_in_march(self):
+        """Outside December and January there is no card."""
+        html = self._home(dt.date(2026, 3, 10))
+
+        self.assertNotIn("data-wrapped-card", html)

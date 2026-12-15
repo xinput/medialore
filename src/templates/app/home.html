@@ -29,6 +29,10 @@
 
     {% include "app/components/install_prompt.html" %}
 
+    {% if wrapped_card_year %}
+      {% include "app/components/wrapped_card.html" %}
+    {% endif %}
+
     {% include "app/components/now_playing.html" with now_playing=now_playing %}
 
     {% for section in home_sections %}

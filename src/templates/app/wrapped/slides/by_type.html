@@ -1,0 +1,14 @@
+{% load wrapped_tags %}
+<div class="wr-glow wr-glow--blue" aria-hidden="true"></div>
+<div class="wr-body wr-rise">
+  <p class="wr-kicker">The year in numbers</p>
+  <h2 class="wr-headline">Everything you logged</h2>
+  <div class="wr-tiles">
+    {% for key, count in data.by_type.items %}
+      <div class="wr-tile">
+        <span class="wr-tile-value">{{ count|thousands }}</span>
+        <span class="wr-tile-label">{{ key|type_label:count }}</span>
+      </div>
+    {% endfor %}
+  </div>
+</div>

@@ -1,0 +1,10 @@
+{% include "app/wrapped/slides/_backdrop.html" with image=data.top_shows.0.image faint=True %}
+<div class="wr-body wr-rise">
+  <p class="wr-kicker">On repeat</p>
+  <h2 class="wr-headline">Your top shows</h2>
+  <ol class="wr-list">
+    {% for show in data.top_shows %}
+      {% include "app/wrapped/slides/_list.html" with entry=show rank=forloop.counter kind="show" %}
+    {% endfor %}
+  </ol>
+</div>

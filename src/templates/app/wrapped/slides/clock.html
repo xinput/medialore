@@ -1,0 +1,23 @@
+{% load wrapped_tags %}
+{% with clock=data.clock %}
+  <div class="wr-glow wr-glow--night" aria-hidden="true"></div>
+  <div class="wr-body wr-rise">
+    <p class="wr-kicker">Around the clock</p>
+    <h2 class="wr-headline">Your peak hour was {{ clock.peak_hour|hour_label:user }}</h2>
+    <div class="wr-clock" role="img" aria-label="Activity by hour of day">
+      {% for bar in clock.hours|clock_bars %}
+        <span class="wr-clock-bar {% if bar.is_peak %}is-peak{% endif %}"
+              style="height: {{ bar.height }}%"></span>
+      {% endfor %}
+    </div>
+    <div class="wr-clock-axis" aria-hidden="true">
+      <span>{{ 0|hour_label:user }}</span>
+      <span>{{ 6|hour_label:user }}</span>
+      <span>{{ 12|hour_label:user }}</span>
+      <span>{{ 18|hour_label:user }}</span>
+    </div>
+    <p class="wr-fact">
+      <strong>{{ clock.late_share|percent }}%</strong> of it happened between {{ 20|hour_label:user }} and {{ 4|hour_label:user }}.
+    </p>
+  </div>
+{% endwith %}

@@ -1,0 +1,16 @@
+{% include "app/wrapped/slides/_backdrop.html" with image=data.top_movies.0.image faint=True %}
+<div class="wr-body wr-rise">
+  <p class="wr-kicker">Big screen, small screen</p>
+  <h2 class="wr-headline">
+    {% if data.top_movies|length == 1 %}
+      Your film of the year
+    {% else %}
+      Your top films
+    {% endif %}
+  </h2>
+  <ol class="wr-list">
+    {% for movie in data.top_movies %}
+      {% include "app/wrapped/slides/_list.html" with entry=movie rank=forloop.counter kind="movie" %}
+    {% endfor %}
+  </ol>
+</div>

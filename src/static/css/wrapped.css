@@ -1,0 +1,728 @@
+/* Wrapped story. Plain CSS on top of main.css, loaded only on the Wrapped
+   page. The story always uses the dark palette (posters sit under a dark
+   scrim), so the theme tokens are pinned to their dark values inside it;
+   everything below reads them through var(--color-…). */
+
+.wr-root {
+  --color-canvas: #0B0F14;
+  --color-surface: #0F141A;
+  --color-surface-raised: #1A1F26;
+  --color-surface-hover: #232A33;
+  --color-border: #262D36;
+  --color-primary: #E5E7EB;
+  --color-secondary: #C9CDD3;
+  --color-muted: #9CA3AF;
+  --color-faint: #848C99;
+  --color-accent: #00E5AB;
+  --color-accent-2: #3B82F6;
+  --color-star: #e7a63e;
+  --color-on-accent: #0B0F14;
+  --gradient-accent: linear-gradient(135deg, var(--color-accent), var(--color-accent-2));
+  --wordmark-e-from: #00E5AB;
+  --wordmark-e-to: #3B82F6;
+  --wr-glass: color-mix(in srgb, var(--color-primary) 7%, transparent);
+  --wr-glass-line: color-mix(in srgb, var(--color-primary) 10%, transparent);
+  --wr-ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 28px;
+  overflow: hidden;
+  color: var(--color-primary);
+  background:
+    radial-gradient(60vmax 60vmax at 15% 10%, color-mix(in srgb, var(--color-accent) 14%, transparent), transparent 60%),
+    radial-gradient(60vmax 60vmax at 85% 90%, color-mix(in srgb, var(--color-accent-2) 16%, transparent), transparent 60%),
+    #05080B;
+  color-scheme: dark;
+  overscroll-behavior: none;
+}
+
+/* Stage: full screen on phones, a 9:16 card centred on larger screens */
+.wr-stage {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: var(--color-canvas);
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+
+@media (min-width: 640px) {
+  .wr-stage {
+    width: auto;
+    height: min(calc(100dvh - 48px), 920px);
+    aspect-ratio: 9 / 16;
+    border-radius: 28px;
+    box-shadow:
+      0 0 0 1px var(--wr-glass-line),
+      0 40px 120px -20px rgb(0 0 0 / 0.7);
+  }
+}
+
+/* Top chrome: progress bars, brand, close */
+.wr-chrome {
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: 3;
+  padding: calc(env(safe-area-inset-top) + 12px) 14px 0;
+  transition: opacity 200ms ease 150ms;
+  pointer-events: none;
+}
+
+.wr-stage.is-held .wr-chrome {
+  opacity: 0;
+}
+
+.wr-progress {
+  display: flex;
+  gap: 4px;
+}
+
+.wr-progress-segment {
+  flex: 1;
+  height: 3px;
+  overflow: hidden;
+  border-radius: 99px;
+  background: color-mix(in srgb, var(--color-primary) 25%, transparent);
+}
+
+.wr-progress-fill {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--color-primary);
+  transform-origin: left center;
+}
+
+.wr-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 10px;
+}
+
+.wr-brand {
+  opacity: 0.9;
+}
+
+.wr-close {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  margin-right: -8px;
+  border-radius: 99px;
+  color: var(--color-primary);
+  pointer-events: auto;
+}
+
+.wr-close:hover {
+  background: var(--wr-glass);
+}
+
+/* Prev/next buttons beside the stage on larger screens */
+.wr-side-nav {
+  display: none;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  flex-shrink: 0;
+  border: 1px solid var(--wr-glass-line);
+  border-radius: 99px;
+  color: var(--color-primary);
+  background: var(--wr-glass);
+  cursor: pointer;
+  transition: background 150ms ease, opacity 150ms ease;
+}
+
+.wr-side-nav:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--color-primary) 14%, transparent);
+}
+
+.wr-side-nav:disabled {
+  opacity: 0.3;
+  cursor: default;
+}
+
+@media (min-width: 640px) {
+  .wr-side-nav {
+    display: grid;
+  }
+}
+
+/* Slides */
+.wr-slides {
+  position: absolute;
+  inset: 0;
+}
+
+.wr-slide {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  padding: calc(env(safe-area-inset-top) + 92px) 28px calc(env(safe-area-inset-bottom) + 40px);
+}
+
+.wr-slide[hidden] {
+  display: none;
+}
+
+#time-machine {
+  display: contents;
+}
+
+.wr-body {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 10px;
+  flex: 1;
+  min-height: 0;
+  /* sits a little above the middle */
+  padding-bottom: 6%;
+}
+
+.wr-body--center {
+  justify-content: center;
+  text-align: center;
+  align-items: center;
+}
+
+.wr-body--end {
+  justify-content: flex-end;
+  padding-bottom: 0;
+}
+
+/* Backgrounds: poster with a dark scrim, or a soft brand glow */
+.wr-backdrop {
+  position: absolute;
+  inset: 0;
+}
+
+.wr-backdrop img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.wr-backdrop::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to bottom,
+    rgb(5 8 11 / 0.7) 0%,
+    rgb(5 8 11 / 0.2) 30%,
+    rgb(5 8 11 / 0.55) 55%,
+    rgb(5 8 11 / 0.95) 80%,
+    #05080B 100%
+  );
+}
+
+.wr-backdrop--faint img {
+  filter: blur(24px) saturate(1.2);
+  transform: scale(1.2);
+  opacity: 0.45;
+}
+
+.wr-backdrop--faint::after {
+  background: linear-gradient(to bottom, rgb(5 8 11 / 0.55), rgb(5 8 11 / 0.9));
+}
+
+.wr-glow {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(80% 50% at 20% 15%, color-mix(in srgb, var(--color-accent) 28%, transparent), transparent 70%),
+    radial-gradient(80% 50% at 85% 85%, color-mix(in srgb, var(--color-accent-2) 30%, transparent), transparent 70%);
+}
+
+.wr-glow--intro {
+  background:
+    radial-gradient(70% 45% at 50% 30%, color-mix(in srgb, var(--color-accent) 35%, transparent), transparent 70%),
+    radial-gradient(90% 55% at 50% 100%, color-mix(in srgb, var(--color-accent-2) 40%, transparent), transparent 70%);
+}
+
+.wr-glow--hours {
+  background:
+    radial-gradient(70% 40% at 50% 50%, color-mix(in srgb, var(--color-accent) 30%, transparent), transparent 70%),
+    radial-gradient(60% 40% at 90% 0%, color-mix(in srgb, var(--color-accent-2) 30%, transparent), transparent 70%);
+}
+
+.wr-glow--teal {
+  background: radial-gradient(90% 60% at 0% 100%, color-mix(in srgb, var(--color-accent) 32%, transparent), transparent 70%);
+}
+
+.wr-glow--blue {
+  background: radial-gradient(90% 60% at 100% 0%, color-mix(in srgb, var(--color-accent-2) 38%, transparent), transparent 70%);
+}
+
+.wr-glow--gold {
+  background:
+    radial-gradient(80% 45% at 80% 10%, color-mix(in srgb, var(--color-star) 30%, transparent), transparent 70%),
+    radial-gradient(80% 45% at 10% 100%, color-mix(in srgb, var(--color-accent-2) 22%, transparent), transparent 70%);
+}
+
+.wr-glow--night {
+  background:
+    radial-gradient(90% 50% at 50% 0%, color-mix(in srgb, var(--color-accent-2) 34%, transparent), transparent 70%),
+    radial-gradient(60% 40% at 50% 100%, color-mix(in srgb, var(--color-accent) 18%, transparent), transparent 70%);
+}
+
+/* Type */
+.wr-kicker {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-accent);
+}
+
+.wr-headline {
+  font-family: var(--font-display);
+  font-size: clamp(26px, 7.4vw, 34px);
+  font-weight: 800;
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+
+.wr-lead {
+  font-size: 17px;
+  line-height: 1.45;
+  color: var(--color-secondary);
+  text-wrap: pretty;
+}
+
+.wr-note {
+  font-size: 15px;
+  line-height: 1.45;
+  color: var(--color-muted);
+}
+
+.wr-fact {
+  font-size: 19px;
+  line-height: 1.4;
+  color: var(--color-secondary);
+  text-wrap: pretty;
+}
+
+.wr-fact strong,
+.wr-split strong {
+  color: var(--color-primary);
+  font-weight: 700;
+}
+
+.wr-big,
+.wr-year {
+  font-family: var(--font-display);
+  font-weight: 800;
+  line-height: 0.95;
+  letter-spacing: -0.04em;
+  font-variant-numeric: tabular-nums;
+  background: var(--gradient-accent);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.wr-big {
+  font-size: clamp(76px, 26vw, 124px);
+  padding-bottom: 4px;
+}
+
+.wr-year {
+  font-size: clamp(96px, 34vw, 156px);
+}
+
+.wr-date {
+  font-family: var(--font-display);
+  font-size: clamp(24px, 7vw, 30px);
+  font-weight: 700;
+}
+
+.wr-hint {
+  position: relative;
+  z-index: 1;
+  text-align: center;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--color-muted);
+  animation: wr-pulse 2.4s ease-in-out infinite;
+}
+
+.wr-rank-badge {
+  font-family: var(--font-display);
+  font-size: 64px;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  color: transparent;
+  -webkit-text-stroke: 1.5px var(--color-primary);
+}
+
+/* Intro year picker */
+.wr-years {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 18px;
+}
+
+.wr-year-pill {
+  min-width: 64px;
+  padding: 9px 14px;
+  border: 1px solid var(--wr-glass-line);
+  border-radius: 99px;
+  background: var(--wr-glass);
+  font-size: 14px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--color-secondary);
+}
+
+.wr-year-pill:hover {
+  color: var(--color-primary);
+  border-color: color-mix(in srgb, var(--color-primary) 30%, transparent);
+}
+
+.wr-year-pill.is-active {
+  border-color: transparent;
+  background: var(--gradient-accent);
+  color: var(--color-on-accent);
+}
+
+/* Hours split */
+.wr-split {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 6px;
+}
+
+.wr-split span {
+  padding: 7px 14px;
+  border-radius: 99px;
+  background: var(--wr-glass);
+  border: 1px solid var(--wr-glass-line);
+  font-size: 14px;
+  color: var(--color-muted);
+}
+
+/* Number tiles */
+.wr-tiles {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.wr-tile {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 14px 16px;
+  border: 1px solid var(--wr-glass-line);
+  border-radius: 18px;
+  background: var(--wr-glass);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.wr-tile-value {
+  font-family: var(--font-display);
+  font-size: 30px;
+  font-weight: 800;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+}
+
+.wr-tile-label {
+  font-size: 14px;
+  color: var(--color-muted);
+}
+
+/* Share bars (genres, decades) */
+.wr-bars {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-top: 14px;
+}
+
+.wr-bar-label {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  margin-bottom: 6px;
+}
+
+.wr-bar-name {
+  flex: 1;
+  min-width: 0;
+  font-weight: 600;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.wr-bar-value {
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+  color: var(--color-muted);
+}
+
+.wr-bar {
+  height: 8px;
+  border-radius: 99px;
+  background: var(--wr-glass);
+}
+
+.wr-bar span {
+  display: block;
+  height: 100%;
+  min-width: 8px;
+  border-radius: inherit;
+  background: var(--gradient-accent);
+  transform-origin: left center;
+}
+
+/* Ranked lists */
+.wr-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.wr-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px;
+  border: 1px solid var(--wr-glass-line);
+  border-radius: 16px;
+  background: var(--wr-glass);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.wr-rank {
+  width: 18px;
+  flex-shrink: 0;
+  text-align: center;
+  font-family: var(--font-display);
+  font-weight: 800;
+  color: var(--color-accent);
+  font-variant-numeric: tabular-nums;
+}
+
+.wr-thumb {
+  width: 40px;
+  height: 60px;
+  flex-shrink: 0;
+  border-radius: 8px;
+  object-fit: cover;
+  background: var(--color-surface-raised);
+}
+
+.wr-row-text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  flex: 1;
+}
+
+.wr-row-title {
+  font-weight: 700;
+  line-height: 1.25;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.wr-row-meta {
+  margin-top: 2px;
+  font-size: 13px;
+  color: var(--color-muted);
+}
+
+.wr-score {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding-right: 6px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--color-star);
+}
+
+.wr-score svg {
+  fill: currentColor;
+}
+
+/* Clock */
+.wr-clock {
+  display: flex;
+  align-items: flex-end;
+  gap: 3px;
+  height: 168px;
+  margin-top: 22px;
+}
+
+.wr-clock-bar {
+  flex: 1;
+  min-height: 3px;
+  border-radius: 4px 4px 2px 2px;
+  background: color-mix(in srgb, var(--color-primary) 22%, transparent);
+  transform-origin: bottom center;
+}
+
+.wr-clock-bar.is-peak {
+  background: var(--gradient-accent);
+}
+
+/* 24 columns like the bars; each label starts at its hour */
+.wr-clock-axis {
+  display: grid;
+  grid-template-columns: repeat(24, minmax(0, 1fr));
+  column-gap: 3px;
+  margin: 8px 0 18px;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  color: var(--color-faint);
+}
+
+.wr-clock-axis span {
+  grid-column: span 6;
+  white-space: nowrap;
+}
+
+/* Summary */
+.wr-summary {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin: 14px 0 6px;
+}
+
+.wr-summary > div {
+  min-width: 0;
+  padding: 14px 16px;
+  border: 1px solid var(--wr-glass-line);
+  border-radius: 18px;
+  background: var(--wr-glass);
+}
+
+.wr-summary dt {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-muted);
+}
+
+.wr-summary dd {
+  margin-top: 4px;
+  font-family: var(--font-display);
+  font-size: 18px;
+  font-weight: 800;
+  line-height: 1.2;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+}
+
+.wr-summary .wr-summary-hero {
+  grid-column: 1 / -1;
+  background:
+    linear-gradient(var(--color-canvas), var(--color-canvas)) padding-box,
+    var(--gradient-accent) border-box;
+  border-color: transparent;
+}
+
+.wr-summary .wr-summary-hero dd {
+  font-size: 44px;
+  line-height: 1;
+  background: var(--gradient-accent);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Motion: content rises in when a slide opens */
+.wr-slide[data-active] .wr-rise > * {
+  animation: wr-rise 600ms var(--wr-ease) both;
+}
+
+.wr-slide[data-active] .wr-rise > :nth-child(2) { animation-delay: 80ms; }
+.wr-slide[data-active] .wr-rise > :nth-child(3) { animation-delay: 160ms; }
+.wr-slide[data-active] .wr-rise > :nth-child(4) { animation-delay: 240ms; }
+.wr-slide[data-active] .wr-rise > :nth-child(5) { animation-delay: 320ms; }
+.wr-slide[data-active] .wr-rise > :nth-child(n + 6) { animation-delay: 400ms; }
+
+.wr-slide[data-active] .wr-backdrop:not(.wr-backdrop--faint) img {
+  animation: wr-drift 9s ease-out both;
+}
+
+.wr-slide[data-active] .wr-bar span {
+  animation: wr-grow-x 900ms var(--wr-ease) 300ms both;
+}
+
+.wr-slide[data-active] .wr-clock-bar {
+  animation: wr-grow-y 900ms var(--wr-ease) both;
+}
+
+@keyframes wr-rise {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes wr-drift {
+  from { transform: scale(1.12); }
+  to { transform: scale(1); }
+}
+
+@keyframes wr-grow-x {
+  from { transform: scaleX(0); }
+}
+
+@keyframes wr-grow-y {
+  from { transform: scaleY(0); }
+}
+
+@keyframes wr-pulse {
+  50% { opacity: 0.45; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wr-root *,
+  .wr-root *::before,
+  .wr-root *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+html[data-exporting] .wr-root * {
+  animation: none !important;
+  transition: none !important;
+}
