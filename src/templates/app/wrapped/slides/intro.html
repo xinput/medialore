@@ -1,0 +1,22 @@
+<div class="wr-glow wr-glow--intro" aria-hidden="true"></div>
+<div class="wr-body wr-body--center wr-rise">
+  <p class="wr-kicker">Medialore Wrapped</p>
+  <h1 class="wr-year">{{ year }}</h1>
+  <p class="wr-lead">
+    {% if data.partial %}
+      Your year so far: what you watched, played and read.
+    {% else %}
+      Your year: what you watched, played and read.
+    {% endif %}
+  </p>
+  {% if active_years|length > 1 %}
+    <nav class="wr-years" aria-label="Wrapped years">
+      {% for active_year in active_years %}
+        <a href="{% url 'wrapped_year' active_year %}"
+           class="wr-year-pill {% if active_year == year %}is-active{% endif %}"
+           {% if active_year == year %}aria-current="page"{% endif %}>{{ active_year }}</a>
+      {% endfor %}
+    </nav>
+  {% endif %}
+</div>
+<p class="wr-hint">Tap to start</p>

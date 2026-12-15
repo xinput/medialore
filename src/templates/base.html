@@ -134,6 +134,7 @@
       {% url 'home' as home_url %}
       {% url 'create_entry' as create_entry_url %}
       {% url 'statistics' as statistics_url %}
+      {% url 'wrapped' as wrapped_url %}
       {% url 'discover' as discover_url %}
       {% url 'lists' as lists_url %}
       {% url 'calendar' as calendar_url %}
@@ -255,6 +256,11 @@
                   {% include "app/icons/bars-pyramid.svg" with classes="w-[18px] h-[18px]" %}
                   <span>Statistics</span>
                 </a>
+                <a href="{{ wrapped_url }}"
+                   class="nav-item {% if url_name == 'wrapped' or url_name == 'wrapped_year' %}is-active{% endif %}">
+                  {% include "app/icons/ribbon.svg" with classes="w-[18px] h-[18px]" %}
+                  <span>Wrapped</span>
+                </a>
                 <a href="{{ lists_url }}"
                    class="nav-item {% if url_name == 'lists' or url_name == 'list_detail' %}is-active{% endif %}">
                   {% include "app/icons/folder-plus.svg" with classes="w-[18px] h-[18px]" %}
@@ -354,7 +360,7 @@
                           @click="isMoreOpen = !isMoreOpen"
                           :aria-expanded="isMoreOpen.toString()"
                           aria-controls="more-sheet"
-                          class="tabbar-item cursor-pointer {% if url_name == 'discover' or url_name == 'statistics' or url_name == 'lists' or url_name == 'list_detail' or url_name == 'create_entry' or '/settings/' in request.path %}is-active{% endif %}"
+                          class="tabbar-item cursor-pointer {% if url_name == 'discover' or url_name == 'statistics' or url_name == 'wrapped' or url_name == 'wrapped_year' or url_name == 'lists' or url_name == 'list_detail' or url_name == 'create_entry' or '/settings/' in request.path %}is-active{% endif %}"
                           :class="isMoreOpen && 'is-active'">
                     {% include "app/icons/ellipsis.svg" with classes="w-[22px] h-[22px]" %}
                     More
@@ -397,6 +403,9 @@
                   <a href="{{ statistics_url }}" class="sheet-row">
                     {% include "app/icons/bars-pyramid.svg" with classes="w-5 h-5 text-muted" %}
                   Statistics</a>
+                  <a href="{{ wrapped_url }}" class="sheet-row">
+                    {% include "app/icons/ribbon.svg" with classes="w-5 h-5 text-muted" %}
+                  Wrapped</a>
                   <a href="{{ lists_url }}" class="sheet-row">
                     {% include "app/icons/folder-plus.svg" with classes="w-5 h-5 text-muted" %}
                   Lists</a>

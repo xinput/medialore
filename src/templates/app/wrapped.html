@@ -1,0 +1,123 @@
+{% extends "base.html" %}
+{% load static %}
+{% load app_tags %}
+
+{% block title %}
+  Wrapped {{ year }} - Medialore
+{% endblock title %}
+
+{% block extra_head %}
+  {% if not is_empty %}
+    <link rel="stylesheet"
+          href="{% static 'css/wrapped.css' %}{% get_static_file_mtime 'css/wrapped.css' %}">
+    <script src="{% static 'js/libraries/modern-screenshot-4.7.0.min.js' %}"></script>
+    {# Before Alpine (deferred), so wrappedStory exists when it starts #}
+    <script src="{% static 'js/wrapped.js' %}{% get_static_file_mtime 'js/wrapped.js' %}"></script>
+  {% endif %}
+{% endblock extra_head %}
+
+{% block body %}
+  {% if is_empty %}
+    {{ block.super }}
+  {% else %}
+    {# Full-screen story: no sidebar or tab bar, closes back to Home #}
+    <div class="wr-root"
+         x-data="wrappedStory({count: {{ slides|length }}, duration: 7000})"
+         data-home-url="{% url 'home' %}"
+         data-year="{{ year }}"
+         @keydown.window="onKey($event)">
+      <button type="button"
+              class="wr-side-nav wr-side-nav--prev"
+              aria-label="Previous slide"
+              @click="prev()"
+              :disabled="index === 0">
+        {% include "app/icons/chevron-left.svg" with classes="w-6 h-6" %}
+      </button>
+
+      <div class="wr-stage"
+           :class="held && 'is-held'"
+           role="region"
+           aria-roledescription="story"
+           aria-label="Wrapped {{ year }}">
+        <div class="wr-chrome">
+          <div class="wr-progress" aria-hidden="true">
+            <template x-for="i in count" :key="i">
+              <span class="wr-progress-segment">
+                <span class="wr-progress-fill" :style="`transform: scaleX(${fill(i - 1)})`"></span>
+              </span>
+            </template>
+          </div>
+          <div class="wr-topbar">
+            <span class="wr-brand">
+              {% include "app/components/brand_lockup.html" with size="sm" id_suffix="wrapped" %}
+            </span>
+            <span class="wr-actions">
+              <button type="button"
+                      class="wr-share"
+                      aria-label="Share this slide as an image"
+                      @click="share()"
+                      :disabled="exporting">
+                {% include "app/icons/share.svg" with classes="w-5 h-5" %}
+              </button>
+              <a href="{% url 'home' %}" class="wr-close" aria-label="Close">
+                {% include "app/icons/x.svg" with classes="w-5 h-5" %}
+              </a>
+            </span>
+          </div>
+        </div>
+
+        <p class="wr-toast"
+           role="status"
+           x-show="message"
+           x-text="message"
+           x-cloak></p>
+        <p class="sr-only" aria-live="polite" x-text="`Slide ${index + 1} of ${count}`"></p>
+
+        <div class="wr-slides"
+             @pointerdown="pointerDown($event)"
+             @pointerup="pointerUp($event)"
+             @pointercancel="hold(false)"
+             @lostpointercapture="hold(false)">
+          {% for slide in slides %}
+            {% if slide.id == "summary" %}
+              {# Filled with earlier years by the time machine (loaded later) #}
+              <div id="time-machine"
+                   hx-get="{% url 'wrapped_time_machine' year %}"
+                   hx-trigger="load"
+                   hx-swap="innerHTML"></div>
+            {% endif %}
+            <section class="wr-slide"
+                     data-slide="{{ slide.id }}"
+                     {% if not forloop.first %}hidden{% endif %}>
+              {% include slide.template %}
+            </section>
+          {% endfor %}
+        </div>
+      </div>
+
+      <button type="button"
+              class="wr-side-nav wr-side-nav--next"
+              aria-label="Next slide"
+              @click="next()"
+              :disabled="index >= count - 1">
+        {% include "app/icons/chevron-right.svg" with classes="w-6 h-6" %}
+      </button>
+    </div>
+  {% endif %}
+{% endblock body %}
+
+{% block content %}
+  <div class="mb-6">
+    <div class="eyebrow">Your year</div>
+    <h1 class="page-title">Wrapped {{ year }}</h1>
+  </div>
+  <p class="text-muted">Nothing tracked in {{ year }} yet.</p>
+  {% if other_years %}
+    <nav class="mt-6 flex flex-wrap gap-2" aria-label="Wrapped years">
+      {% for active_year in other_years %}
+        <a href="{% url 'wrapped_year' active_year %}"
+           class="btn-secondary h-10">{{ active_year }}</a>
+      {% endfor %}
+    </nav>
+  {% endif %}
+{% endblock content %}

@@ -1,0 +1,32 @@
+{% load wrapped_tags %}
+{% with hours=data.hours %}
+  <div class="wr-glow wr-glow--hours" aria-hidden="true"></div>
+  <div class="wr-body wr-body--center wr-rise">
+    <p class="wr-kicker">Time well spent</p>
+    <p class="wr-lead">
+      {% if hours.at_least %}You spent at least{% else %}You spent{% endif %}
+    </p>
+    <p class="wr-big">
+      <span data-count-to="{{ hours.minutes|whole_hours }}">{{ hours.minutes|whole_hours|thousands }}</span>
+    </p>
+    <p class="wr-headline">hours with your media</p>
+    {% if hours.watching and hours.playing %}
+      <div class="wr-split">
+        <span><strong>{{ hours.watching|short_duration }}</strong> watching</span>
+        <span><strong>{{ hours.playing|short_duration }}</strong> playing</span>
+      </div>
+    {% endif %}
+    {% if slide.days %}<p class="wr-note">That is {{ slide.days }} full days.</p>{% endif %}
+    {% if slide.compare %}
+      <p class="wr-note">
+        {% if slide.compare.same %}
+          About the same as {{ year|add:"-1" }}.
+        {% else %}
+          {{ slide.compare.hours|thousands }} hour{{ slide.compare.hours|pluralize }}
+          {% if slide.compare.more %}more{% else %}less{% endif %}
+          than {% if data.partial %}by this time in{% else %}in{% endif %} {{ year|add:"-1" }}.
+        {% endif %}
+      </p>
+    {% endif %}
+  </div>
+{% endwith %}

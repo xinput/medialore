@@ -1,0 +1,30 @@
+{% load wrapped_tags %}
+{% with show=slide.show fact=slide.show.fact %}
+  {% include "app/wrapped/slides/_backdrop.html" with image=show.image %}
+  <div class="wr-body wr-body--end wr-rise">
+    <p class="wr-rank-badge">#{{ slide.rank }}</p>
+    <p class="wr-kicker">
+      {% if slide.rank == 1 %}
+        Your show of the year
+      {% else %}
+        Your number {{ slide.rank }} show
+      {% endif %}
+    </p>
+    <h2 class="wr-headline">{{ show.title }}</h2>
+    <p class="wr-fact">
+      {% if fact.kind == "binge" %}
+        <strong>{{ fact.value }} episodes</strong> in one day, on {{ fact.date|iso_date|date:"j F" }}
+      {% elif fact.kind == "streak" %}
+        <strong>{{ fact.value }} days</strong> in a row
+      {% elif fact.kind == "started" %}
+        New this year: you started it in {{ fact.month|month_name }} and watched <strong>{{ fact.value }} episode{{ fact.value|pluralize }}</strong>
+      {% else %}
+        <strong>{{ fact.value }} episode{{ fact.value|pluralize }}</strong> this year
+      {% endif %}
+    </p>
+    <p class="wr-note">
+      {{ show.episodes }} episode{{ show.episodes|pluralize }}
+      {% if show.minutes %}· {{ show.minutes|short_duration }}{% endif %}
+    </p>
+  </div>
+{% endwith %}

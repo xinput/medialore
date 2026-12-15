@@ -1,0 +1,27 @@
+{# Home card for the yearly Wrapped, in December and January. Dismissed per year in this browser. #}
+<div data-wrapped-card
+     x-data="{
+       key: 'medialore-wrapped-card-dismissed',
+       year: '{{ wrapped_card_year }}',
+       shown: true,
+       init() { try { this.shown = localStorage.getItem(this.key) !== this.year } catch (e) {} },
+       dismiss() { this.shown = false; try { localStorage.setItem(this.key, this.year) } catch (e) {} },
+     }"
+     x-show="shown"
+     x-cloak
+     class="card relative flex items-start gap-4 p-4 pr-12">
+  <span class="grid h-12 w-12 shrink-0 place-items-center rounded-xl text-on-accent"
+        style="background-image: var(--gradient-accent)"
+        aria-hidden="true">{% include "app/icons/ribbon.svg" with classes="w-6 h-6" %}</span>
+  <div class="min-w-0 flex-1">
+    <div class="font-semibold">Your {{ wrapped_card_year }} Wrapped is ready</div>
+    <p class="mt-0.5 text-sm text-muted">The shows, films, games and books of your year, in a few taps.</p>
+    <a href="{% url 'wrapped_year' wrapped_card_year %}" class="btn-primary mt-3">Open Wrapped</a>
+  </div>
+  <button type="button"
+          class="absolute right-2 top-2 grid h-9 w-9 place-items-center rounded-lg text-muted hover:bg-surface-hover hover:text-primary cursor-pointer"
+          aria-label="Dismiss"
+          @click="dismiss()">
+    {% include "app/icons/x.svg" with classes="w-4 h-4" %}
+  </button>
+</div>

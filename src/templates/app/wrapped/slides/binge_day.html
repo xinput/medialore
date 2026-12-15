@@ -1,0 +1,11 @@
+{% load wrapped_tags %}
+{% with day=data.binge_day %}
+  <div class="wr-glow wr-glow--blue" aria-hidden="true"></div>
+  <div class="wr-body wr-body--center wr-rise">
+    <p class="wr-kicker">Your biggest day</p>
+    <h2 class="wr-date">{{ day.date|iso_date|date:"l, j F" }}</h2>
+    <p class="wr-big">{{ day.episodes }}</p>
+    <p class="wr-headline">episodes in one day</p>
+    <p class="wr-note">No regrets.</p>
+  </div>
+{% endwith %}

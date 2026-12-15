@@ -1,0 +1,22 @@
+{% load wrapped_tags %}
+{% with era=data.era %}
+  <div class="wr-glow wr-glow--intro" aria-hidden="true"></div>
+  <div class="wr-body wr-rise">
+    <p class="wr-kicker">Time travel</p>
+    <p class="wr-lead">On average, what you picked came out in</p>
+    <p class="wr-big">{{ era.average_year }}</p>
+    <ol class="wr-bars">
+      {% for decade in era.decades|bar_widths %}
+        <li class="wr-bar-row">
+          <div class="wr-bar-label">
+            <span class="wr-bar-name">{{ decade.label }}</span>
+            <span class="wr-bar-value">{{ decade.share|percent }}%</span>
+          </div>
+          <div class="wr-bar">
+            <span style="width: {{ decade.width }}%"></span>
+          </div>
+        </li>
+      {% endfor %}
+    </ol>
+  </div>
+{% endwith %}

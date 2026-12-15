@@ -1,0 +1,10 @@
+{% load wrapped_tags %}
+{% with src=image|poster %}
+  {% if src %}
+    <div class="wr-backdrop{% if faint %} wr-backdrop--faint{% endif %}" aria-hidden="true">
+      <img src="{{ src }}" alt="" decoding="async">
+    </div>
+  {% else %}
+    <div class="wr-glow" aria-hidden="true"></div>
+  {% endif %}
+{% endwith %}

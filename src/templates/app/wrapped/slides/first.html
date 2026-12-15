@@ -1,0 +1,13 @@
+{% load wrapped_tags %}
+{% with first=data.first %}
+  {% include "app/wrapped/slides/_backdrop.html" with image=first.image %}
+  <div class="wr-body wr-body--end wr-rise">
+    <p class="wr-kicker">Where it started</p>
+    <h2 class="wr-headline">{{ first.title }}</h2>
+    {% with at=first.local|iso_date %}
+      <p class="wr-lead">
+        Your first of {{ year }}, on {{ at|date:"j F" }}{% if first.timed %} at {{ at|local_time:user }}{% endif %}.
+      </p>
+    {% endwith %}
+  </div>
+{% endwith %}

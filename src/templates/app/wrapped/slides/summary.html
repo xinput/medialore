@@ -1,0 +1,61 @@
+{% load wrapped_tags %}
+{% with s=data.summary %}
+  <div class="wr-glow wr-glow--intro" aria-hidden="true"></div>
+  <div class="wr-body wr-rise">
+    <p class="wr-kicker">Wrapped {{ year }}</p>
+    <h2 class="wr-headline">
+      {% if data.partial %}
+        Your {{ year }} so far
+      {% else %}
+        That was your {{ year }}
+      {% endif %}
+    </h2>
+    <dl class="wr-summary">
+      {% if s.minutes %}
+        <div class="wr-summary-hero">
+          <dt>Hours</dt>
+          <dd>{{ s.minutes|whole_hours|thousands }}</dd>
+        </div>
+      {% endif %}
+      {% if s.top_show %}
+        <div>
+          <dt>Top show</dt>
+          <dd>{{ s.top_show }}</dd>
+        </div>
+      {% endif %}
+      {% if s.top_movie %}
+        <div>
+          <dt>Top film</dt>
+          <dd>{{ s.top_movie }}</dd>
+        </div>
+      {% endif %}
+      {% if s.top_game %}
+        <div>
+          <dt>Top game</dt>
+          <dd>{{ s.top_game }}</dd>
+        </div>
+      {% endif %}
+      {% if s.top_genre %}
+        <div>
+          <dt>Top genre</dt>
+          <dd>{{ s.top_genre }}</dd>
+        </div>
+      {% endif %}
+      {% for key, count in data.by_type.items %}
+        {% if forloop.counter <= 2 %}
+          <div>
+            <dt>{{ key|type_label:count|capfirst }}</dt>
+            <dd>{{ count|thousands }}</dd>
+          </div>
+        {% endif %}
+      {% endfor %}
+    </dl>
+    <p class="wr-note">
+      {% if data.partial %}
+        The year is not over yet.
+      {% else %}
+        See you in {{ year|add:"1" }}.
+      {% endif %}
+    </p>
+  </div>
+{% endwith %}

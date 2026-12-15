@@ -19,6 +19,7 @@ from app.models import (
 )
 from app.models.queries import RecentlyWatchedEpisodeEntry
 from app.providers import services
+from app.views.wrapped import wrapped_card_year
 from events.models import NowPlaying
 from users.models import (
     HomeSortChoices,
@@ -213,6 +214,7 @@ def home(request):
         "sort_choices": HomeSortChoices.choices,
         "items_limit": items_limit,
         "now_playing": playing,
+        "wrapped_card_year": wrapped_card_year(),
     }
     return render(request, "app/home.html", context)
 

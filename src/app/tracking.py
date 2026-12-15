@@ -4,6 +4,7 @@ import logging
 
 from django.apps import apps
 
+from app.item_facts import apply_facts
 from app.metadata_sync import upsert_item
 from app.models import (
     ANIME_HIERARCHY_MEDIA_TYPES,
@@ -104,6 +105,7 @@ def get_or_create_season(user, *, media_type, media_id, source, season_number):
             "image": season_metadata["image"],
         },
     )
+    apply_facts(item, item.media_type, season_metadata)
     season = season_model.objects.create(
         item=item,
         user=user,

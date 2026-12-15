@@ -1,0 +1,35 @@
+{% load wrapped_tags %}
+{% with gb=data.games_books %}
+  {% include "app/wrapped/slides/_backdrop.html" with image=gb.top_game.image %}
+  <div class="wr-body wr-body--end wr-rise">
+    <p class="wr-kicker">Played and read</p>
+    {% if gb.top_game %}
+      <h2 class="wr-headline">{{ gb.top_game.title }}</h2>
+      <p class="wr-fact">
+        Your most played game, <strong>{{ gb.top_game.minutes|short_duration }}</strong> this year
+      </p>
+    {% else %}
+      <h2 class="wr-headline">Games and books</h2>
+    {% endif %}
+    <div class="wr-tiles">
+      {% if gb.games %}
+        <div class="wr-tile">
+          <span class="wr-tile-value">{{ gb.games|thousands }}</span>
+          <span class="wr-tile-label">game{{ gb.games|pluralize }} played</span>
+        </div>
+      {% endif %}
+      {% if gb.books_finished %}
+        <div class="wr-tile">
+          <span class="wr-tile-value">{{ gb.books_finished|thousands }}</span>
+          <span class="wr-tile-label">book{{ gb.books_finished|pluralize }} finished</span>
+        </div>
+      {% endif %}
+      {% if gb.pages %}
+        <div class="wr-tile">
+          <span class="wr-tile-value">{{ gb.pages|thousands }}</span>
+          <span class="wr-tile-label">page{{ gb.pages|pluralize }} read</span>
+        </div>
+      {% endif %}
+    </div>
+  </div>
+{% endwith %}
