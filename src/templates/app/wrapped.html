@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}
+  Wrapped {{ year }} - Medialore
+{% endblock title %}
+{% block content %}
+  <div class="mb-6">
+    <div class="eyebrow">Your year</div>
+    <h1 class="page-title">Wrapped {{ year }}</h1>
+  </div>
+  {% if is_empty %}
+    <p class="text-muted">Nothing tracked in {{ year }} yet.</p>
+  {% else %}
+    <div id="wrapped-story" data-year="{{ year }}"></div>
+  {% endif %}
+  {% if active_years|length > 1 %}
+    <nav class="mt-6 flex flex-wrap gap-2" aria-label="Wrapped years">
+      {% for active_year in active_years %}
+        <a href="{% url 'wrapped_year' active_year %}"
+           class="btn-secondary h-10">{{ active_year }}</a>
+      {% endfor %}
+    </nav>
+  {% endif %}
+{% endblock content %}

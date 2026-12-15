@@ -90,6 +90,15 @@ def progress_gains(media_qs, start, end):
     return gains
 
 
+def active_kinds(user):
+    """Return the set of media type values that count for ``user``.
+
+    TV episodes need TV enabled and anime episodes need anime series enabled
+    (season types are always enabled and so are not a usable switch).
+    """
+    return set(user.get_active_media_types())
+
+
 def collect(user, start, end):
     """Return the user's activities in ``[start, end)``, sorted by time.
 
@@ -97,7 +106,7 @@ def collect(user, start, end):
     anime episodes need anime series enabled (season types are always enabled
     and so are not a usable switch).
     """
-    active = set(user.get_active_media_types())
+    active = active_kinds(user)
     collector = _Collector(start, end)
     in_range = Q(end_date__gte=start, end_date__lt=end)
 

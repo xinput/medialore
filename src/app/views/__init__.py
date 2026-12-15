@@ -48,3 +48,6 @@ from app.views.pwa import (  # noqa: F401
 from app.views.statistics import (  # noqa: F401
     statistics,
 )
+from app.views.wrapped import (  # noqa: F401
+    wrapped,
+)
