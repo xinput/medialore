@@ -22,14 +22,24 @@ def _one_year_earlier(moment):
         return moment.replace(year=moment.year - 1, day=28)
 
 
-def build_year(user, year, now=None):
-    """Return the Wrapped data dict for ``user`` and ``year``."""
+def build_year(user, year, now=None, previous_minutes=None):
+    """Return the Wrapped data dict for ``user`` and ``year``.
+
+    The partial current year compares against the same span of last year.
+    A finished year takes last year's minutes from ``previous_minutes()``
+    when given (the cache passes last year's cached hours), else it collects
+    the whole previous year.
+    """
     start, end, partial = year_range(year, now=now)
     acts = collect(user, start, end)
 
-    previous_start = dt.datetime(year - 1, 1, 1, tzinfo=start.tzinfo)
-    previous_end = _one_year_earlier(end) if partial else start
-    previous = collect(user, previous_start, previous_end)
+    if not partial and previous_minutes is not None:
+        previous_year_minutes = previous_minutes()
+    else:
+        previous_start = dt.datetime(year - 1, 1, 1, tzinfo=start.tzinfo)
+        previous_end = _one_year_earlier(end) if partial else start
+        previous = collect(user, previous_start, previous_end)
+        previous_year_minutes = totals.total_minutes(previous) if previous else None
 
     last_day = (end - dt.timedelta(seconds=1)).date()
     data = {
@@ -38,7 +48,7 @@ def build_year(user, year, now=None):
         "partial": partial,
         "first": totals.first(acts),
         "hours": totals.hours(acts),
-        "previous_year_minutes": (totals.total_minutes(previous) if previous else None),
+        "previous_year_minutes": previous_year_minutes,
         "by_type": totals.by_type(acts),
         "genres": totals.genres(acts),
         "era": totals.era(acts),

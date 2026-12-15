@@ -212,8 +212,38 @@ def fingerprint(user, year):
     return fp.result()
 
 
+def _minutes(data):
+    """Return a year's hours slide minutes, or ``None`` without one."""
+    hours = data.get("hours")
+    return hours["minutes"] if hours else None
+
+
+def _no_previous():
+    return None
+
+
+def _past_year(user, year, previous_minutes):
+    """Return a finished year's data, rebuilt when its fingerprint changed."""
+    key = cache_key(user, year)
+    current = fingerprint(user, year)
+    stored = cache.get(key)
+    if (
+        isinstance(stored, dict)
+        and stored.get("fingerprint") == current
+        and stored.get("data", {}).get("partial") is False
+    ):
+        return stored["data"]
+    data = build_year(user, year, previous_minutes=previous_minutes)
+    cache.set(key, {"fingerprint": current, "data": data}, timeout=None)
+    return data
+
+
 def get_year(user, year):
-    """Return the Wrapped data of ``user`` for ``year``, building it if needed."""
+    """Return the Wrapped data of ``user`` for ``year``, building it if needed.
+
+    A finished year's ``previous_year_minutes`` is read from last year's
+    cached data on every call, so it follows later changes to last year.
+    """
     key = cache_key(user, year)
     _, _, partial = year_range(year)
 
@@ -227,16 +257,11 @@ def get_year(user, year):
             cache.set(key, data, timeout=CURRENT_YEAR_TIMEOUT)
         return data
 
-    current = fingerprint(user, year)
-    stored = cache.get(key)
-    if (
-        isinstance(stored, dict)
-        and stored.get("fingerprint") == current
-        and stored.get("data", {}).get("partial") is False
-    ):
-        return stored["data"]
-    data = build_year(user, year)
-    cache.set(key, {"fingerprint": current, "data": data}, timeout=None)
+    # Last year is built without its own previous minutes (one level only).
+    previous = _minutes(_past_year(user, year - 1, _no_previous))
+    data = _past_year(user, year, lambda: previous)
+    if data["previous_year_minutes"] != previous:
+        data = {**data, "previous_year_minutes": previous}
     return data
 
 

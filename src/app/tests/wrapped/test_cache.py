@@ -115,7 +115,7 @@ class WrappedCacheTests(TestCase):
         _, first = self._get_counting_builds(2025)
         data, second = self._get_counting_builds(2025)
 
-        self.assertEqual(first, 1)
+        self.assertEqual(first, 2)  # 2025 and, for its comparison, 2024
         self.assertEqual(second, 0)
         self.assertEqual(data["year"], 2025)
         key = f"wrapped:v{WRAPPED_DATA_VERSION}:{self.user.pk}:2025"
@@ -137,7 +137,7 @@ class WrappedCacheTests(TestCase):
         self._movie(local(2025, 3, 1, 20))
         self._get_counting_builds(2025)
 
-        self._movie(local(2024, 3, 1, 20))
+        self._movie(local(2023, 3, 1, 20))
         _, builds = self._get_counting_builds(2025)
 
         self.assertEqual(builds, 0)
@@ -254,6 +254,30 @@ class WrappedCacheTests(TestCase):
         _, builds = self._get_counting_builds(2025)
 
         self.assertEqual(builds, 1)
+
+    def test_previous_year_minutes_follow_last_year(self):
+        """A past year compares against last year's current cached hours."""
+        earlier = self._movie(local(2024, 3, 1, 20), runtime_minutes=120)
+        self._movie(local(2025, 3, 1, 20), runtime_minutes=90)
+        self.assertEqual(
+            wrapped_cache.get_year(self.user, 2025)["previous_year_minutes"],
+            120,
+        )
+
+        Item.objects.filter(pk=earlier.item_id).update(runtime_minutes=200)
+        data, builds = self._get_counting_builds(2025)
+
+        self.assertEqual(data["previous_year_minutes"], 200)
+        self.assertEqual(builds, 1)  # only 2024 is rebuilt
+
+    def test_previous_year_minutes_none_without_hours(self):
+        """Last year without an hours slide gives None."""
+        self._movie(local(2024, 3, 1, 20), runtime_minutes=30)
+        self._movie(local(2025, 3, 1, 20), runtime_minutes=90)
+
+        data = wrapped_cache.get_year(self.user, 2025)
+
+        self.assertIsNone(data["previous_year_minutes"])
 
     def test_disabled_type_is_ignored(self):
         """Activity of a disabled media type does not move the fingerprint."""
