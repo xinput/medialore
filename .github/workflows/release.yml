@@ -72,18 +72,9 @@ jobs:
           echo "bumped=true" >> "$GITHUB_OUTPUT"
 
       - name: Build release notes
-        run: |
-          set -euo pipefail
-          prev_tag=$(git describe --tags --abbrev=0 2>/dev/null || echo "")
-          if [ -n "$prev_tag" ]; then
-            range="${prev_tag}..HEAD"
-          else
-            range="HEAD"
-          fi
-          git log "$range" --pretty=format:'- %s' --no-merges > release_notes.txt
-          if [ ! -s release_notes.txt ]; then
-            echo "- chore: version bump" > release_notes.txt
-          fi
+        # Markdown notes grouped into Features, Fixes, Performance,
+        # Documentation and Maintenance (see the script header).
+        run: bash .github/scripts/release-notes.sh "release_notes.txt"
 
       - name: Configure git identity
         run: |
@@ -102,7 +93,7 @@ jobs:
         run: |
           set -euo pipefail
           tag="v${{ steps.bump.outputs.version }}"
-          git tag -a "$tag" -F release_notes.txt
+          git tag -a --cleanup=verbatim "$tag" -F release_notes.txt
           git push origin "$tag"
 
       - name: Create GitHub release
