@@ -1,12 +1,15 @@
 """Cache Wrapped year data, with a cheap fingerprint for past years.
 
-A past year never expires on its own. It is stored together with a
-fingerprint, recomputed with aggregate queries on every open, and rebuilt when
-the fingerprint differs (new activity, a later edit such as a score, or a
-backfill that filled in item facts). Only the user's active media types count,
-following the same rules as :func:`app.wrapped.activities.collect`.
+A past year is kept for 180 days. It is stored together with a fingerprint,
+recomputed with aggregate queries on open (at most every 5 minutes), and
+rebuilt when the fingerprint differs (new activity, a later edit such as a
+score, or a backfill that filled in item facts). Builds run under a per-user
+and year lock so parallel requests do not build the same year twice. Only the
+user's active media types count, following the same rules as
+:func:`app.wrapped.activities.collect`.
 """
 
+import time
 from decimal import Decimal
 
 from django.core.cache import cache
@@ -36,6 +39,13 @@ from app.wrapped.build import WRAPPED_DATA_VERSION, build_year
 from app.wrapped.period import server_timezone, year_range
 
 CURRENT_YEAR_TIMEOUT = 6 * 3600
+PAST_YEAR_TIMEOUT = 180 * 24 * 3600
+# A past year whose fingerprint matched this recently is served unchecked.
+FINGERPRINT_MEMO_SECONDS = 300
+BUILD_LOCK_TIMEOUT = 120
+# A request that finds the build lock taken polls ~10 s, then builds itself.
+LOCK_POLL_SECONDS = 0.25
+LOCK_WAIT_STEPS = 40
 
 # (model, media type) pairs whose rows are dated by ``end_date`` alone.
 FINISH_ONLY = (
@@ -222,20 +232,78 @@ def _no_previous():
     return None
 
 
+def _build_once(key, ready, build):
+    """Return ``build()``, run under a per-key lock.
+
+    When another request holds the lock, poll for the entry it is building
+    (``ready(cache.get(key))`` returns the data once usable) and fall back to
+    an own build after about 10 seconds.
+    """
+    lock_key = f"{key}:lock"
+    if not cache.add(lock_key, 1, timeout=BUILD_LOCK_TIMEOUT):
+        for _ in range(LOCK_WAIT_STEPS):
+            time.sleep(LOCK_POLL_SECONDS)
+            data = ready(cache.get(key))
+            if data is not None:
+                return data
+        return build()
+    try:
+        return build()
+    finally:
+        cache.delete(lock_key)
+
+
+def _finished_entry(stored):
+    """Return whether ``stored`` is a past-year entry of the current shape."""
+    return (
+        isinstance(stored, dict)
+        and isinstance(stored.get("data"), dict)
+        and stored["data"].get("partial") is False
+    )
+
+
+def _matching(stored, current):
+    """Return the stored data when its fingerprint is ``current``, else None."""
+    if _finished_entry(stored) and stored.get("fingerprint") == current:
+        return stored["data"]
+    return None
+
+
 def _past_year(user, year, previous_minutes):
-    """Return a finished year's data, rebuilt when its fingerprint changed."""
+    """Return a finished year's data, rebuilt when its fingerprint changed.
+
+    A fingerprint that matched within ``FINGERPRINT_MEMO_SECONDS`` is trusted
+    without recomputing it, so a time machine opened twice in a row costs no
+    aggregate queries.
+    """
     key = cache_key(user, year)
-    current = fingerprint(user, year)
     stored = cache.get(key)
     if (
-        isinstance(stored, dict)
-        and stored.get("fingerprint") == current
-        and stored.get("data", {}).get("partial") is False
+        _finished_entry(stored)
+        and time.time() - stored.get("checked_at", 0) < FINGERPRINT_MEMO_SECONDS
     ):
         return stored["data"]
-    data = build_year(user, year, previous_minutes=previous_minutes)
-    cache.set(key, {"fingerprint": current, "data": data}, timeout=None)
-    return data
+
+    current = fingerprint(user, year)
+    data = _matching(stored, current)
+    if data is not None:
+        cache.set(
+            key,
+            {**stored, "checked_at": time.time()},
+            timeout=PAST_YEAR_TIMEOUT,
+        )
+        return data
+
+    def build():
+        data = build_year(user, year, previous_minutes=previous_minutes)
+        cache.set(
+            key,
+            {"fingerprint": current, "data": data, "checked_at": time.time()},
+            timeout=PAST_YEAR_TIMEOUT,
+        )
+        return data
+
+    return _build_once(key, lambda entry: _matching(entry, current), build)
 
 
 def get_year(user, year):
@@ -253,8 +321,13 @@ def get_year(user, year):
         key = f"{key}:partial"
         data = cache.get(key)
         if data is None:
-            data = build_year(user, year)
-            cache.set(key, data, timeout=CURRENT_YEAR_TIMEOUT)
+
+            def build():
+                data = build_year(user, year)
+                cache.set(key, data, timeout=CURRENT_YEAR_TIMEOUT)
+                return data
+
+            data = _build_once(key, lambda entry: entry, build)
         return data
 
     # Last year is built without its own previous minutes (one level only).

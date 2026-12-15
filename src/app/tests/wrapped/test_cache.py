@@ -1,6 +1,7 @@
 """Tests for the cached Wrapped year data."""
 
 import datetime as dt
+import time
 from unittest.mock import patch
 from zoneinfo import ZoneInfo
 
@@ -23,9 +24,13 @@ from app.models import (
 )
 from app.wrapped import cache as wrapped_cache
 from app.wrapped.build import WRAPPED_DATA_VERSION, build_year
+from app.wrapped.time_machine import time_machine
 
 User = get_user_model()
 BERLIN = ZoneInfo("Europe/Berlin")
+# A warm time machine over 5 past years ran 12 queries (all in active_years);
+# pinned with a small margin.
+WARM_TIME_MACHINE_QUERIES = 14
 
 
 def local(*args):
@@ -45,6 +50,8 @@ class WrappedCacheTests(TestCase):
         metadata = patch("app.providers.services.get_media_metadata").start()
         metadata.return_value = {"max_progress": None}
         patch("app.models.items.Item.fetch_releases").start()
+        # Recompute the fingerprint on every open unless a test turns it on.
+        patch.object(wrapped_cache, "FINGERPRINT_MEMO_SECONDS", 0).start()
         self.addCleanup(patch.stopall)
         self.addCleanup(cache.clear)
         self.next_id = 0
@@ -119,7 +126,7 @@ class WrappedCacheTests(TestCase):
         self.assertEqual(second, 0)
         self.assertEqual(data["year"], 2025)
         key = f"wrapped:v{WRAPPED_DATA_VERSION}:{self.user.pk}:2025"
-        self.assertEqual(set(cache.get(key)), {"fingerprint", "data"})
+        self.assertEqual(set(cache.get(key)), {"fingerprint", "data", "checked_at"})
 
     def test_new_episode_watch_rebuilds(self):
         """A new episode watch in a past year changes the fingerprint."""
@@ -335,12 +342,90 @@ class WrappedCacheTests(TestCase):
 
         self.assertFalse(data["partial"])
 
-    def test_past_year_has_no_timeout(self):
-        """A past year never expires on its own."""
+    def test_past_year_has_long_timeout(self):
+        """A past year is kept for 180 days."""
         with patch.object(cache, "set", wraps=cache.set) as cache_set:
             wrapped_cache.get_year(self.user, 2020)
 
-        self.assertIsNone(cache_set.call_args.kwargs["timeout"])
+        self.assertEqual(cache_set.call_args.kwargs["timeout"], 180 * 24 * 3600)
+
+    def test_fingerprint_memo(self):
+        """A past year checked within 5 minutes skips the fingerprint."""
+        self._movie(local(2025, 3, 1, 20))
+        with patch.object(wrapped_cache, "FINGERPRINT_MEMO_SECONDS", 300):
+            wrapped_cache.get_year(self.user, 2025)
+            start = time.time()
+            with patch.object(
+                wrapped_cache,
+                "fingerprint",
+                wraps=wrapped_cache.fingerprint,
+            ) as fingerprint:
+                with patch("app.wrapped.cache.time.time", return_value=start + 299):
+                    wrapped_cache.get_year(self.user, 2025)
+                memo_calls = fingerprint.call_count
+                with patch("app.wrapped.cache.time.time", return_value=start + 301):
+                    wrapped_cache.get_year(self.user, 2025)
+
+        self.assertEqual(memo_calls, 0)
+        self.assertEqual(fingerprint.call_count, 2)  # 2025 and 2024
+
+    def test_build_lock_waits_for_other_build(self):
+        """While another request builds the year, wait for its entry."""
+        year = timezone.localdate().year
+        key = f"{wrapped_cache.cache_key(self.user, year)}:partial"
+        cache.add(f"{key}:lock", 1)
+        built = {"year": year, "partial": True, "marker": True}
+
+        def other_request_finishes(_seconds):
+            cache.set(key, built)
+
+        with patch.object(wrapped_cache.time, "sleep", other_request_finishes):
+            data, builds = self._get_counting_builds(year)
+
+        self.assertEqual(builds, 0)
+        self.assertEqual(data, built)
+
+    def test_build_lock_falls_back_to_building(self):
+        """A lock that never yields an entry ends in an own build."""
+        cache.add(f"{wrapped_cache.cache_key(self.user, 2025)}:lock", 1)
+
+        with patch.object(wrapped_cache.time, "sleep") as sleep:
+            data, builds = self._get_counting_builds(2025)
+
+        self.assertEqual(builds, 2)  # 2025 after waiting, 2024 straight away
+        self.assertEqual(data["year"], 2025)
+        self.assertAlmostEqual(
+            sum(c.args[0] for c in sleep.call_args_list),
+            10,
+            delta=0.5,
+        )
+
+    def test_build_lock_released(self):
+        """The lock is released after a build, also a failed one."""
+        lock = f"{wrapped_cache.cache_key(self.user, 2025)}:lock"
+        wrapped_cache.get_year(self.user, 2025)
+        self.assertIsNone(cache.get(lock))
+
+        cache.clear()
+        with (
+            patch.object(wrapped_cache, "build_year", side_effect=RuntimeError),
+            self.assertRaises(RuntimeError),
+        ):
+            wrapped_cache.get_year(self.user, 2025)
+        self.assertIsNone(cache.get(lock))
+
+    def test_warm_time_machine_query_count(self):
+        """A warm time machine over 5 past years stays under a query budget."""
+        for year in range(2020, 2026):
+            self._movie(local(year, 3, 1, 20), runtime_minutes=120)
+        with patch.object(wrapped_cache, "FINGERPRINT_MEMO_SECONDS", 300):
+            entries = time_machine(self.user, 2025)
+            with CaptureQueriesContext(connection) as queries:
+                again = time_machine(self.user, 2025)
+
+        self.assertEqual(len(entries), 5)
+        self.assertEqual(again, entries)
+        self.assertLessEqual(len(queries), WARM_TIME_MACHINE_QUERIES)
 
     def test_active_years(self):
         """active_years() lists years with activity, newest first, local time."""
