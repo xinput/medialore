@@ -2,7 +2,7 @@
 
 import datetime as dt
 
-from app.wrapped import totals
+from app.wrapped import highlights, totals
 from app.wrapped.activities import collect
 from app.wrapped.period import year_range
 
@@ -26,7 +26,8 @@ def build_year(user, year, now=None):
     previous_end = _one_year_earlier(end) if partial else start
     previous = collect(user, previous_start, previous_end)
 
-    return {
+    last_day = (end - dt.timedelta(seconds=1)).date()
+    data = {
         "version": WRAPPED_DATA_VERSION,
         "year": year,
         "partial": partial,
@@ -36,4 +37,13 @@ def build_year(user, year, now=None):
         "by_type": totals.by_type(acts),
         "genres": totals.genres(acts),
         "era": totals.era(acts),
+        "top_shows": highlights.top_shows(acts, user),
+        "top_movies": highlights.top_movies(acts),
+        "games_books": highlights.games_books(acts),
+        "binge_day": highlights.binge_day(acts),
+        "streak": highlights.streak(acts, last_day),
+        "clock": highlights.clock(acts),
+        "top_rated": highlights.top_rated(user, acts),
     }
+    data["summary"] = highlights.summary(data)
+    return data
