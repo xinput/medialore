@@ -79,6 +79,27 @@ class WrappedViewTests(TestCase):
         self.assertEqual(response.status_code, 200)
         self.assertContains(response, "Nothing tracked in 2026 yet")
 
+    def test_empty_year_nav_lists_only_other_years(self):
+        """The empty state links to other years, never only to itself."""
+        with patch(
+            "app.views.wrapped.wrapped_cache.active_years",
+            return_value=[2026],
+        ):
+            alone = self.client.get(reverse("wrapped_year", args=[2026]))
+        with patch(
+            "app.views.wrapped.wrapped_cache.active_years",
+            return_value=[2026, 2024],
+        ):
+            others = self.client.get(reverse("wrapped_year", args=[2026]))
+
+        self.assertNotContains(alone, 'aria-label="Wrapped years"')
+        self.assertContains(others, 'aria-label="Wrapped years"')
+        self.assertContains(others, f'href="{reverse("wrapped_year", args=[2024])}"')
+        self.assertNotContains(
+            others,
+            f'href="{reverse("wrapped_year", args=[2026])}"',
+        )
+
     def test_other_users_data_never_shown(self):
         """Another user's activity does not leak into this user's page."""
         self._movie(self.other, "Secret Film")

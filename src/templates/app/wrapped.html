@@ -60,7 +60,8 @@
         <div class="wr-slides"
              @pointerdown="pointerDown($event)"
              @pointerup="pointerUp($event)"
-             @pointercancel="hold(false)">
+             @pointercancel="hold(false)"
+             @lostpointercapture="hold(false)">
           {% for slide in slides %}
             {% if slide.id == "summary" %}
               {# Filled with earlier years by the time machine (loaded later) #}
@@ -92,9 +93,9 @@
     <h1 class="page-title">Wrapped {{ year }}</h1>
   </div>
   <p class="text-muted">Nothing tracked in {{ year }} yet.</p>
-  {% if active_years %}
+  {% if other_years %}
     <nav class="mt-6 flex flex-wrap gap-2" aria-label="Wrapped years">
-      {% for active_year in active_years %}
+      {% for active_year in other_years %}
         <a href="{% url 'wrapped_year' active_year %}"
            class="btn-secondary h-10">{{ active_year }}</a>
       {% endfor %}

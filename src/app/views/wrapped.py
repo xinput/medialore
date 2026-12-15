@@ -98,6 +98,7 @@ def wrapped(request, year=None):
     data = wrapped_cache.get_year(request.user, year)
     is_empty = not data["by_type"] and data["first"] is None
     slides = [] if is_empty else story_slides(data)
+    active_years = wrapped_cache.active_years(request.user)
     return render(
         request,
         "app/wrapped.html",
@@ -105,7 +106,8 @@ def wrapped(request, year=None):
             "year": year,
             "data": data,
             "is_empty": is_empty,
-            "active_years": wrapped_cache.active_years(request.user),
+            "active_years": active_years,
+            "other_years": [y for y in active_years if y != year],
             "slides": slides,
         },
     )

@@ -56,22 +56,32 @@
       autoplay: !prefersReducedMotion(),
       _press: null,
       _last: null,
+      _frame: null,
 
       init: function () {
         var self = this;
-        this.refresh();
-        this.show();
-        this.$root.addEventListener('htmx:afterSwap', function () {
+        this._onSwap = function () {
           self.refresh();
-        });
-        document.addEventListener('visibilitychange', function () {
+        };
+        this._onVisibility = function () {
           self._last = null;
-        });
+        };
+        this.$root.addEventListener('htmx:afterSwap', this._onSwap);
+        document.addEventListener('visibilitychange', this._onVisibility);
+        this.refresh();
         var tick = function (now) {
           self.tick(now);
-          requestAnimationFrame(tick);
+          self._frame = requestAnimationFrame(tick);
         };
-        requestAnimationFrame(tick);
+        this._frame = requestAnimationFrame(tick);
+      },
+
+      // Alpine calls this when the component is removed.
+      destroy: function () {
+        if (this._frame) cancelAnimationFrame(this._frame);
+        this._frame = null;
+        document.removeEventListener('visibilitychange', this._onVisibility);
+        this.$root.removeEventListener('htmx:afterSwap', this._onSwap);
       },
 
       slides: function () {
@@ -120,9 +130,11 @@
         var current = this.index;
         this.slides().forEach(function (slide, n) {
           var active = n === current;
+          // Count up only when a slide opens, not when an open one is shown again
+          var opening = active && !slide.hasAttribute('data-active');
           slide.hidden = !active;
           slide.toggleAttribute('data-active', active);
-          if (active) slide.querySelectorAll('[data-count-to]').forEach(countUp);
+          if (opening) slide.querySelectorAll('[data-count-to]').forEach(countUp);
         });
       },
 
@@ -138,6 +150,11 @@
       pointerDown: function (event) {
         if (event.button > 0 || event.target.closest('a, button')) return;
         this._press = { x: event.clientX, y: event.clientY, at: Date.now() };
+        // Keep receiving pointerup when the finger or mouse leaves the slides,
+        // so a press that ends outside still releases the hold.
+        try {
+          event.currentTarget.setPointerCapture(event.pointerId);
+        } catch (e) {}
         this.hold(true);
       },
 
