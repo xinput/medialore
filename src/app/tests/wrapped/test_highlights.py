@@ -154,6 +154,7 @@ class TopShowsTests(PatchedDbMixin, TestCase):
         self.assertEqual(result[0]["episodes"], 7)
         self.assertEqual(result[0]["minutes"], 210)
         self.assertEqual(result[0]["image"], shows[0].image)
+        self.assertEqual(result[0]["item_id"], shows[0].pk)
         self.assertTrue(all("fact" in r for r in result[:3]))
         self.assertTrue(all("fact" not in r for r in result[3:]))
 

@@ -18,6 +18,7 @@ pytestmark = pytest.mark.browser
 PHONE = {"width": 390, "height": 844}
 DESKTOP = {"width": 1440, "height": 900}
 YEAR = 2025
+PAST_YEARS = [2024, 2023, 2022]
 HOLD_SECONDS = 8
 STATE = "(el) => Alpine.$data(el)"
 
@@ -45,7 +46,7 @@ class WrappedBrowserTest(StaticLiveServerTestCase):
         cache.clear()
         self.addCleanup(cache.clear)
         user = get_user_model().objects.create_user(username="test")
-        for n in range(4):
+        for n, year in enumerate([YEAR] * 4 + PAST_YEARS):
             item = Item.objects.create(
                 media_id=f"m{n}",
                 source=Sources.MANUAL.value,
@@ -53,7 +54,7 @@ class WrappedBrowserTest(StaticLiveServerTestCase):
                 title=f"Movie {n}",
                 image="",
             )
-            end = dt.datetime(YEAR, 3, 1 + n, 20, tzinfo=dt.UTC)
+            end = dt.datetime(year, 3, 1 + n, 20, tzinfo=dt.UTC)
             movie = Movie(
                 user=user,
                 item=item,
@@ -131,3 +132,53 @@ class WrappedBrowserTest(StaticLiveServerTestCase):
             f"medialore-wrapped-{YEAR}-intro.png",
         )
         self.assertEqual(errors, [])
+
+    def test_time_machine_slides_load_before_summary(self):
+        """Slides arrive after load, before the summary, without moving the viewer."""
+        page, errors = self.open_story(PHONE)
+        page.wait_for_selector(
+            'section[data-slide="time_machine_2022"]',
+            state="attached",
+        )
+        self.assertEqual(
+            page.eval_on_selector_all(
+                "section[data-slide]",
+                "(els) => els.map((el) => el.dataset.slide).slice(-5)",
+            ),
+            [
+                "time_machine_intro",
+                "time_machine_2024",
+                "time_machine_2023",
+                "time_machine_2022",
+                "summary",
+            ],
+        )
+        self.assertEqual(
+            self.state(page, "count"),
+            page.locator("section[data-slide]").count(),
+        )
+        self.assertEqual(errors, [])
+
+    def test_slides_arriving_keep_current_slide(self):
+        """Being on slide 2 when the slides are inserted keeps slide 2 open."""
+        page, _ = self.open_story(PHONE)
+        page.evaluate(
+            """() => {
+              const root = document.querySelector('.wr-root');
+              const data = Alpine.$data(root);
+              data.goTo(2);
+              const before = document.querySelector('[data-active]').dataset.slide;
+              const el = document.createElement('section');
+              el.className = 'wr-slide';
+              el.dataset.slide = 'early';
+              el.hidden = true;
+              root.querySelector('.wr-slides').prepend(el);
+              data.refresh();
+              window.__before = before;
+            }""",
+        )
+        self.assertEqual(self.state(page, "index"), 3)
+        self.assertEqual(
+            page.eval_on_selector("[data-active]", "(el) => el.dataset.slide"),
+            page.evaluate("window.__before"),
+        )

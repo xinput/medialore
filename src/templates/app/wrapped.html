@@ -81,7 +81,10 @@
           {% for slide in slides %}
             {% if slide.id == "summary" %}
               {# Filled with earlier years by the time machine (loaded later) #}
-              <div id="time-machine"></div>
+              <div id="time-machine"
+                   hx-get="{% url 'wrapped_time_machine' year %}"
+                   hx-trigger="load"
+                   hx-swap="innerHTML"></div>
             {% endif %}
             <section class="wr-slide"
                      data-slide="{{ slide.id }}"

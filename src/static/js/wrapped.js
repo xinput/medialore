@@ -100,7 +100,13 @@
 
       // Count the slides again (after slides were added or removed).
       refresh: function () {
-        this.count = this.slides().length;
+        var slides = this.slides();
+        // Slides can arrive before the open one: keep showing the same slide
+        var open = slides.findIndex(function (slide) {
+          return slide.hasAttribute('data-active');
+        });
+        this.count = slides.length;
+        if (open >= 0) this.index = open;
         if (this.index > this.count - 1) this.index = Math.max(0, this.count - 1);
         this.show();
       },

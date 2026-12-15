@@ -129,6 +129,7 @@ def top_shows(acts, user):
     result = []
     for index, (show, episodes) in enumerate(ranked):
         entry = {
+            "item_id": show.pk,
             "title": show.title,
             "image": show.image,
             "episodes": len(episodes),
@@ -164,6 +165,7 @@ def top_movies(acts):
     )
     return [
         {
+            "item_id": item.pk,
             "title": item.title,
             "image": item.image,
             "watches": watches,

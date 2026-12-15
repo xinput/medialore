@@ -1,0 +1,52 @@
+{% load wrapped_tags %}
+{# Time machine slides, swapped into #time-machine before the summary slide #}
+<section class="wr-slide" data-slide="time_machine_intro" hidden>
+  <div class="wr-glow wr-glow--night" aria-hidden="true"></div>
+  <div class="wr-body wr-body--center wr-rise">
+    <p class="wr-kicker">Time machine</p>
+    <h2 class="wr-headline">Your years in Medialore</h2>
+    <p class="wr-lead">A look back before {{ year }}.</p>
+  </div>
+</section>
+{% for entry in entries %}
+  <section class="wr-slide"
+           data-slide="time_machine_{{ entry.year }}"
+           hidden>
+    {% with show=entry.top_show movie=entry.top_movie fact=entry.fact %}
+      {% if show %}
+        {% include "app/wrapped/slides/_backdrop.html" with image=show.image %}
+      {% elif movie %}
+        {% include "app/wrapped/slides/_backdrop.html" with image=movie.image %}
+      {% else %}
+        <div class="wr-glow wr-glow--gold" aria-hidden="true"></div>
+      {% endif %}
+      <div class="wr-body wr-body--end wr-rise">
+        <p class="wr-kicker">Back in</p>
+        <h2 class="wr-year wr-year--small">{{ entry.year }}</h2>
+        {% if show %}
+          <p class="wr-fact">
+            Top show: <strong>{{ show.title }}</strong>
+            <span class="wr-note">· {{ show.episodes }} episode{{ show.episodes|pluralize }}</span>
+          </p>
+        {% endif %}
+        {% if movie %}
+          <p class="wr-fact">
+            Top film: <strong>{{ movie.title }}</strong>
+            {% if movie.watches > 1 %}<span class="wr-note">· watched {{ movie.watches }} times</span>{% endif %}
+          </p>
+        {% endif %}
+        <p class="wr-note">
+          {% if fact.kind == "still_watching" %}
+            You are still watching {{ show.title }}: {{ fact.episodes }} episode{{ fact.episodes|pluralize }} in {{ year }}.
+          {% elif fact.kind == "rewatched" %}
+            You came back to {{ movie.title }} in {{ fact.year }}.
+          {% elif fact.kind == "big_year" %}
+            Your biggest year: {{ entry.minutes|whole_hours|thousands }} hours.
+          {% elif entry.minutes %}
+            {{ entry.minutes|whole_hours|thousands }} hours with your media.
+          {% endif %}
+        </p>
+      </div>
+    {% endwith %}
+  </section>
+{% endfor %}

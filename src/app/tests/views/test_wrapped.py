@@ -428,3 +428,95 @@ class WrappedEntryPointTests(TestCase):
         html = self._home(dt.date(2026, 3, 10))
 
         self.assertNotIn("data-wrapped-card", html)
+
+
+class WrappedTimeMachineViewTests(TestCase):
+    """The /wrapped/<year>/time-machine partial."""
+
+    def setUp(self):
+        """Create two users, log in the first and empty the cache."""
+        cache.clear()
+        self.credentials = {"username": "test", "password": "12345"}
+        self.user = get_user_model().objects.create_user(**self.credentials)
+        self.other = get_user_model().objects.create_user(
+            username="other",
+            password="12345",  # noqa: S106
+        )
+        self.client.login(**self.credentials)
+        metadata = patch("app.providers.services.get_media_metadata").start()
+        metadata.return_value = {"max_progress": None}
+        patch("app.models.items.Item.fetch_releases").start()
+        self.addCleanup(patch.stopall)
+        self.addCleanup(cache.clear)
+        self.url = reverse("wrapped_time_machine", args=[2025])
+
+    def _movie(self, user, title, year):
+        item = Item.objects.create(
+            media_id=title,
+            source=Sources.MANUAL.value,
+            media_type=MediaTypes.MOVIE.value,
+            title=title,
+        )
+        end = dt.datetime(year, 3, 1, 20, tzinfo=dt.UTC)
+        movie = Movie(user=user, item=item, status=Status.COMPLETED.value, end_date=end)
+        movie._history_date = end
+        movie.save()
+
+    def test_url(self):
+        """The path has no trailing slash."""
+        self.assertEqual(self.url, "/wrapped/2025/time-machine")
+
+    def test_anonymous_redirects_to_login(self):
+        """Anonymous users are sent to the login page."""
+        self.client.logout()
+
+        response = self.client.get(self.url)
+
+        self.assertEqual(response.status_code, 302)
+        self.assertIn("login", response["Location"])
+
+    def test_post_not_allowed(self):
+        """Only GET is allowed."""
+        self.assertEqual(self.client.post(self.url).status_code, 405)
+
+    def test_slides_for_own_earlier_years_only(self):
+        """Own earlier years render slides; another user's years do not."""
+        self._movie(self.user, "Mine 2023", 2023)
+        self._movie(self.other, "Theirs 2022", 2022)
+        self._movie(self.user, "Story year", 2025)
+
+        response = self.client.get(self.url)
+
+        self.assertEqual(response.status_code, 200)
+        html = response.content.decode()
+        self.assertIn('data-slide="time_machine_intro"', html)
+        self.assertIn('data-slide="time_machine_2023"', html)
+        self.assertNotIn("time_machine_2022", html)
+        self.assertNotIn("Theirs 2022", html)
+        self.assertNotIn("time_machine_2025", html)
+        self.assertIn("Mine 2023", html)
+
+    def test_no_earlier_years_is_empty(self):
+        """Nothing before the story year gives an empty 200."""
+        self._movie(self.user, "Story year", 2025)
+
+        response = self.client.get(self.url)
+
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(response.content, b"")
+
+    def test_year_out_of_range(self):
+        """A future year is a 404."""
+        self.assertEqual(self.client.get("/wrapped/3000/time-machine").status_code, 404)
+
+    def test_story_page_loads_it_with_htmx(self):
+        """The placeholder fetches the partial on load."""
+        self._movie(self.user, "Story year", 2025)
+
+        html = self.client.get(reverse("wrapped_year", args=[2025])).content.decode()
+
+        self.assertRegex(
+            html,
+            r'id="time-machine"\s+hx-get="/wrapped/2025/time-machine"\s+'
+            r'hx-trigger="load"\s+hx-swap="innerHTML"',
+        )

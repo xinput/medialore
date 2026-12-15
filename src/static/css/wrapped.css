@@ -764,3 +764,7 @@ html[data-exporting] .wr-root * {
   animation: none !important;
   transition: none !important;
 }
+
+.wr-year--small {
+  font-size: clamp(64px, 22vw, 96px);
+}

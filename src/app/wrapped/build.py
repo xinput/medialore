@@ -6,7 +6,12 @@ from app.wrapped import highlights, totals
 from app.wrapped.activities import collect
 from app.wrapped.period import year_range
 
-WRAPPED_DATA_VERSION = 1
+WRAPPED_DATA_VERSION = 2
+
+
+def is_empty(data):
+    """Return whether a year's data has no activity at all."""
+    return not data["by_type"] and data["first"] is None
 
 
 def _one_year_earlier(moment):

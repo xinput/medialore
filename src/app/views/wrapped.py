@@ -1,12 +1,14 @@
 """Wrapped page."""
 
 from django.contrib.auth.decorators import login_required
-from django.http import Http404
+from django.http import Http404, HttpResponse
 from django.shortcuts import render
 from django.utils import timezone
 from django.views.decorators.http import require_GET
 
 from app.wrapped import cache as wrapped_cache
+from app.wrapped.build import is_empty
+from app.wrapped.time_machine import time_machine
 
 MIN_YEAR = 1900
 FACT_SHOWS = 3
@@ -96,8 +98,8 @@ def wrapped(request, year=None):
         raise Http404
 
     data = wrapped_cache.get_year(request.user, year)
-    is_empty = not data["by_type"] and data["first"] is None
-    slides = [] if is_empty else story_slides(data)
+    empty = is_empty(data)
+    slides = [] if empty else story_slides(data)
     active_years = wrapped_cache.active_years(request.user)
     return render(
         request,
@@ -105,9 +107,25 @@ def wrapped(request, year=None):
         {
             "year": year,
             "data": data,
-            "is_empty": is_empty,
+            "is_empty": empty,
             "active_years": active_years,
             "other_years": [y for y in active_years if y != year],
             "slides": slides,
         },
+    )
+
+
+@login_required
+@require_GET
+def wrapped_time_machine(request, year):
+    """Return the time machine slides (htmx partial) of the current user."""
+    if year < MIN_YEAR or year > timezone.localdate().year:
+        raise Http404
+    entries = time_machine(request.user, year)
+    if not entries:
+        return HttpResponse()
+    return render(
+        request,
+        "app/wrapped/time_machine.html",
+        {"year": year, "entries": entries},
     )

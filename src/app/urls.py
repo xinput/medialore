@@ -119,6 +119,11 @@ urlpatterns = [
     path("statistics", views.statistics, name="statistics"),
     path("wrapped", views.wrapped, name="wrapped"),
     path("wrapped/<int:year>", views.wrapped, name="wrapped_year"),
+    path(
+        "wrapped/<int:year>/time-machine",
+        views.wrapped_time_machine,
+        name="wrapped_time_machine",
+    ),
     path("serviceworker.js", views.service_worker, name="service_worker"),
     path("offline", views.offline, name="offline"),
     path("sw.js", views.service_worker_kill_switch, name="service_worker_kill_switch"),
