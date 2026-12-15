@@ -13,7 +13,7 @@ import time
 from decimal import Decimal
 
 from django.core.cache import cache
-from django.db.models import Count, Max, Q, Sum
+from django.db.models import Count, F, Max, OuterRef, Q, Subquery, Sum
 from django.db.models.functions import ExtractYear
 from django.utils import timezone
 
@@ -371,8 +371,17 @@ def active_years(user):
         own = model.objects.filter(user=user)
         collect_years(own.filter(end_date__isnull=False), "end_date")
         if model in progressing:
+            # A row's first history record is a baseline (an import or the
+            # entry's creation), never gained progress: skip it.
+            baseline = (
+                model.history.filter(id=OuterRef("id"))
+                .order_by("history_date")
+                .values("history_date")[:1]
+            )
             collect_years(
-                model.history.filter(id__in=own.values("id")),
+                model.history.filter(id__in=own.values("id"))
+                .annotate(baseline=Subquery(baseline))
+                .filter(history_date__gt=F("baseline")),
                 "history_date",
             )
 

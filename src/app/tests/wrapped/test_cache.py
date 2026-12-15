@@ -15,6 +15,7 @@ from django.utils import timezone
 from app.models import (
     TV,
     Episode,
+    Game,
     Item,
     MediaTypes,
     Movie,
@@ -437,6 +438,24 @@ class WrappedCacheTests(TestCase):
 
         self.assertEqual(wrapped_cache.active_years(self.user), [2026, 2025, 2023])
         self.assertEqual(wrapped_cache.active_years(self.other), [2022])
+
+    def test_active_years_skip_baseline_history(self):
+        """An import's first history record does not make its year active."""
+        game = Game(
+            user=self.user,
+            item=self._item(MediaTypes.GAME.value),
+            status=Status.IN_PROGRESS.value,
+            progress=600,
+        )
+        game._history_date = local(2022, 5, 1, 20)
+        game.save()
+        self.assertEqual(wrapped_cache.active_years(self.user), [])
+
+        game.progress = 660
+        game._history_date = local(2024, 5, 1, 20)
+        game.save()
+
+        self.assertEqual(wrapped_cache.active_years(self.user), [2024])
 
     def test_active_years_empty(self):
         """A user with no activity has no active years."""
