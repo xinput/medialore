@@ -7,6 +7,10 @@
 (function () {
   'use strict';
 
+  // The story is always dark: pin the browser bar colour, whatever the theme.
+  // Loaded in <head> before themeSwitcher.js, which reads this attribute.
+  document.documentElement.dataset.themeColor = '#05080B';
+
   var TAP_MAX_MS = 400;
   var TAP_MAX_MOVE = 12;
   var SWIPE_MIN = 40;
