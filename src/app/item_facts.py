@@ -2,6 +2,8 @@
 
 import re
 
+from django.utils import timezone
+
 from app.models.choices import MediaTypes
 
 RUNTIME_MEDIA_TYPES = frozenset(
@@ -119,3 +121,25 @@ def facts_from_metadata(media_type, metadata, *, episode_number=None):
         "release_year": _year(media_type, metadata, details, episode),
         "genres": _genres(metadata),
     }
+
+
+def apply_facts(item, media_type, metadata, *, episode_number=None, save=True):
+    """Set an item's facts from metadata already in hand and stamp the check.
+
+    A known fact is never replaced by ``None`` or ``[]``.
+    """
+    facts = facts_from_metadata(media_type, metadata, episode_number=episode_number)
+    for field, value in facts.items():
+        if value not in (None, []):
+            setattr(item, field, value)
+    item.facts_checked_at = timezone.now()
+    if save:
+        item.save(
+            update_fields=[
+                "runtime_minutes",
+                "release_year",
+                "genres",
+                "facts_checked_at",
+            ],
+        )
+    return item

@@ -5,6 +5,7 @@ import logging
 from django.conf import settings
 from django.core.cache import cache
 
+from app.item_facts import apply_facts
 from app.models import SEASON_MEDIA_TYPES, Item, MediaTypes, Sources
 from app.providers import services, tmdb, tvdb
 
@@ -28,7 +29,7 @@ def upsert_item(metadata, *, media_id, source, media_type, season_number=None):
             "image": metadata["image"],
         },
     )
-    return item
+    return apply_facts(item, media_type, metadata)
 
 
 def sync_item(source, media_type, media_id, season_number=None):
@@ -140,6 +141,13 @@ def _sync_episode_items(
         if episode_item is not None:
             episode_item.title = metadata["title"]
             episode_item.image = episode_data["image"]
+            apply_facts(
+                episode_item,
+                episode_media_type,
+                metadata,
+                episode_number=episode_data["episode_number"],
+                save=False,
+            )
             episodes_to_update.append(episode_item)
 
     logger.info(
@@ -151,7 +159,14 @@ def _sync_episode_items(
     if episodes_to_update:
         updated_count = Item.objects.bulk_update(
             episodes_to_update,
-            ["title", "image"],
+            [
+                "title",
+                "image",
+                "runtime_minutes",
+                "release_year",
+                "genres",
+                "facts_checked_at",
+            ],
             batch_size=100,
         )
         logger.info(
