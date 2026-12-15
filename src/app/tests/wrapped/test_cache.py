@@ -234,6 +234,29 @@ class WrappedCacheTests(TestCase):
 
         self.assertEqual(cache_set.call_args.kwargs["timeout"], 21600)
 
+    def test_year_rollover_rebuilds_non_partial(self):
+        """A cached current year is rebuilt as a finished year after New Year."""
+        self._movie(local(2026, 3, 1, 20))
+        with patch("django.utils.timezone.now", return_value=local(2026, 12, 31, 20)):
+            partial = wrapped_cache.get_year(self.user, 2026)
+        self.assertTrue(partial["partial"])
+
+        with patch("django.utils.timezone.now", return_value=local(2027, 1, 1, 1)):
+            data = wrapped_cache.get_year(self.user, 2026)
+            again = wrapped_cache.get_year(self.user, 2026)
+
+        self.assertFalse(data["partial"])
+        self.assertEqual(again, data)
+
+    def test_old_shaped_entry_is_ignored_for_past_year(self):
+        """A bare data dict under the past-year key is rebuilt, not a crash."""
+        key = wrapped_cache.cache_key(self.user, 2020)
+        cache.set(key, {"partial": True, "year": 2020})
+
+        data = wrapped_cache.get_year(self.user, 2020)
+
+        self.assertFalse(data["partial"])
+
     def test_past_year_has_no_timeout(self):
         """A past year never expires on its own."""
         with patch.object(cache, "set", wraps=cache.set) as cache_set:

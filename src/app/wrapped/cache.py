@@ -10,6 +10,7 @@ following the same rules as :func:`app.wrapped.activities.collect`.
 from django.core.cache import cache
 from django.db.models import Count, Max, Q
 from django.db.models.functions import ExtractYear
+from django.utils import timezone
 
 from app.models import (
     TV,
@@ -34,10 +35,20 @@ from app.wrapped.period import server_timezone, year_range
 
 CURRENT_YEAR_TIMEOUT = 6 * 3600
 
-# (model, kind) pairs whose rows are dated by ``end_date`` alone.
-FINISH_ONLY = (Movie, Comic, Manga, BoardGame)
+# (model, media type) pairs whose rows are dated by ``end_date`` alone.
+FINISH_ONLY = (
+    (Movie, MediaTypes.MOVIE.value),
+    (Comic, MediaTypes.COMIC.value),
+    (Manga, MediaTypes.MANGA.value),
+    (BoardGame, MediaTypes.BOARDGAME.value),
+)
 # Rows that also get activity from history progress gains.
-PROGRESSING = (Game, Anime, Book)
+PROGRESSING = (
+    (Game, MediaTypes.GAME.value),
+    (Anime, MediaTypes.ANIME.value),
+    (Book, MediaTypes.BOOK.value),
+)
+MIN_YEAR = 1900
 
 
 def cache_key(user, year):
@@ -137,16 +148,16 @@ def fingerprint(user, year):
         fp.add_history(season_model, season_ids)
         fp.add_history(series_model, series_ids)
 
-    for model in FINISH_ONLY:
-        if model.__name__.lower() not in active:
+    for model, media_type in FINISH_ONLY:
+        if media_type not in active:
             continue
         rows = model.objects.filter(in_range, user=user)
         fp.count += rows.count()
         fp.add_items(rows.values_list("item", flat=True))
         fp.add_history(model, rows.values("id"))
 
-    for model in PROGRESSING:
-        if model.__name__.lower() not in active:
+    for model, media_type in PROGRESSING:
+        if media_type not in active:
             continue
         own = model.objects.filter(user=user)
         gained = model.history.filter(
@@ -168,6 +179,9 @@ def get_year(user, year):
     _, _, partial = year_range(year)
 
     if partial:
+        # Own key: once the year ends the old entry must never be read as a
+        # finished year (different shape, ``partial`` data).
+        key = f"{key}:partial"
         data = cache.get(key)
         if data is None:
             data = build_year(user, year)
@@ -176,7 +190,11 @@ def get_year(user, year):
 
     current = fingerprint(user, year)
     stored = cache.get(key)
-    if stored is not None and stored["fingerprint"] == current:
+    if (
+        isinstance(stored, dict)
+        and stored.get("fingerprint") == current
+        and stored.get("data", {}).get("partial") is False
+    ):
         return stored["data"]
     data = build_year(user, year)
     cache.set(key, {"fingerprint": current, "data": data}, timeout=None)
@@ -209,16 +227,20 @@ def active_years(user):
                 ),
                 "end_date",
             )
-    for model in (*FINISH_ONLY, *PROGRESSING):
-        if model.__name__.lower() not in active:
+    progressing = {model for model, _ in PROGRESSING}
+    for model, media_type in (*FINISH_ONLY, *PROGRESSING):
+        if media_type not in active:
             continue
         own = model.objects.filter(user=user)
         collect_years(own.filter(end_date__isnull=False), "end_date")
-        if model in PROGRESSING:
+        if model in progressing:
             collect_years(
                 model.history.filter(id__in=own.values("id")),
                 "history_date",
             )
 
-    years.discard(None)
-    return sorted(years, reverse=True)
+    current = timezone.localdate().year
+    return sorted(
+        (year for year in years if year and MIN_YEAR <= year <= current),
+        reverse=True,
+    )
