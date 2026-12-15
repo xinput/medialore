@@ -42,6 +42,11 @@ class Item(CalendarTriggerMixin, models.Model):
     image = models.URLField()  # if add default, custom media entry will show the value
     season_number = models.PositiveIntegerField(null=True, blank=True)
     episode_number = models.PositiveIntegerField(null=True, blank=True)
+    # Facts denormalised from provider metadata (see app.item_facts).
+    runtime_minutes = models.PositiveIntegerField(null=True, blank=True)
+    release_year = models.PositiveSmallIntegerField(null=True, blank=True)
+    genres = models.JSONField(default=list, blank=True)
+    facts_checked_at = models.DateTimeField(null=True, blank=True, db_index=True)
 
     class Meta:
         """Meta options for the model."""
