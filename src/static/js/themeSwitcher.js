@@ -22,7 +22,9 @@
     }
     var meta = document.querySelector('meta[name="theme-color"]');
     if (meta) {
-      meta.setAttribute('content', META_COLORS[effectiveTheme(pref)]);
+      // A page can pin the colour (the always-dark Wrapped story does)
+      var pinned = root.dataset.themeColor;
+      meta.setAttribute('content', pinned || META_COLORS[effectiveTheme(pref)]);
     }
   }
 

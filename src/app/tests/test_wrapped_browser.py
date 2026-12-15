@@ -75,9 +75,9 @@ class WrappedBrowserTest(StaticLiveServerTestCase):
             "url": self.live_server_url,
         }
 
-    def open_story(self, viewport):
+    def open_story(self, viewport, color_scheme="dark"):
         """Open the Wrapped page; return the page and its collected errors."""
-        context = self.browser.new_context(viewport=viewport)
+        context = self.browser.new_context(viewport=viewport, color_scheme=color_scheme)
         self.addCleanup(context.close)
         context.add_cookies([self.session_cookie])
         page = context.new_page()
@@ -94,6 +94,28 @@ class WrappedBrowserTest(StaticLiveServerTestCase):
     def state(self, page, key):
         """Return one Alpine state value of the story component."""
         return page.eval_on_selector(".wr-root", f"(el) => Alpine.$data(el).{key}")
+
+    def test_light_theme_stays_dark_edge_to_edge(self):
+        """In light mode the page behind the story and the bar colour stay dark."""
+        page, errors = self.open_story(PHONE, color_scheme="light")
+
+        theme_color = page.eval_on_selector(
+            'meta[name="theme-color"]', "(el) => el.content"
+        )
+        self.assertEqual(theme_color, "#05080B")
+        for selector in ("html", "body"):
+            background = page.eval_on_selector(
+                selector, "(el) => getComputedStyle(el).backgroundColor"
+            )
+            self.assertEqual(background, "rgb(5, 8, 11)", selector)
+        root_z = page.eval_on_selector(
+            ".wr-root", "(el) => getComputedStyle(el).zIndex"
+        )
+        scrim_z = page.eval_on_selector(
+            ".statusbar-scrim", "(el) => getComputedStyle(el).zIndex"
+        )
+        self.assertGreater(int(root_z), int(scrim_z))
+        self.assertEqual(errors, [])
 
     def test_story_tap_hold_and_no_errors(self):
         """Tap advances, hold pauses past one slide duration, no console errors."""

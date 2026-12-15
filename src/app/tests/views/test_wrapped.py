@@ -262,6 +262,12 @@ class WrappedStoryTests(TestCase):
         self.assertEqual(response.status_code, 200)
         return response.content.decode()
 
+    def test_intro_has_no_year_list(self):
+        """The intro slide shows the year only, not a list of every year."""
+        html = self._get()
+        self.assertNotIn('aria-label="Wrapped years"', html)
+        self.assertNotIn(f'href="{reverse("wrapped_year", args=[2024])}"', html)
+
     def test_share_button_and_vendored_script(self):
         """The chrome has a share button and loads modern-screenshot."""
         html = self._get()
@@ -382,12 +388,6 @@ class WrappedStoryTests(TestCase):
 
         self.assertIn("5 April", html)
         self.assertIn("March", html)
-
-    def test_year_picker(self):
-        """The intro links to the other active years."""
-        html = self._get()
-
-        self.assertIn(f'href="{reverse("wrapped_year", args=[2024])}"', html)
 
     def test_player_component(self):
         """The story is driven by the wrappedStory component."""

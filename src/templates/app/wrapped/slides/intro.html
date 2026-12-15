@@ -9,14 +9,5 @@
       Your year: what you watched, played and read.
     {% endif %}
   </p>
-  {% if active_years|length > 1 %}
-    <nav class="wr-years" aria-label="Wrapped years">
-      {% for active_year in active_years %}
-        <a href="{% url 'wrapped_year' active_year %}"
-           class="wr-year-pill {% if active_year == year %}is-active{% endif %}"
-           {% if active_year == year %}aria-current="page"{% endif %}>{{ active_year }}</a>
-      {% endfor %}
-    </nav>
-  {% endif %}
 </div>
 <p class="wr-hint">Tap to start</p>
