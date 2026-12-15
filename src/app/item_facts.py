@@ -22,6 +22,7 @@ RUNTIME_MEDIA_TYPES = frozenset(
 )
 
 MAX_GENRES = 10
+DEFAULT_BATCH_LIMIT = 50
 RETRY_AFTER = timedelta(days=7)
 SEASON_FETCH_TYPES = {
     MediaTypes.EPISODE.value: "tv_with_seasons",
@@ -238,7 +239,48 @@ def _stamp(items, now):
     )
 
 
-def backfill_batch(limit=50, pause=0.5):
+def _backfill_group(key, group, now):
+    """Fill one season's episode items from a single provider call."""
+    from app.models import Item  # noqa: PLC0415
+
+    try:
+        metadata = _fetch_season_metadata(*key)
+    except Exception:
+        logger.exception("Could not fetch season facts for %s", key)
+        _stamp(group, now)
+        return
+    try:
+        for item in group:
+            apply_facts(
+                item,
+                item.media_type,
+                metadata,
+                episode_number=item.episode_number,
+                save=False,
+            )
+        Item.objects.bulk_update(group, FACT_FIELDS)
+    except Exception:
+        logger.exception("Could not store season facts for %s", key)
+        _stamp(group, now)
+
+
+def _backfill_single(pk, group, now):
+    """Fill one non-episode item from its own provider call."""
+    (item,) = group
+    try:
+        metadata = _fetch_metadata(item)
+    except Exception:
+        logger.exception("Could not fetch facts for item %s", pk)
+        _stamp(group, now)
+        return
+    try:
+        apply_facts(item, item.media_type, metadata)
+    except Exception:
+        logger.exception("Could not store facts for item %s", pk)
+        _stamp(group, now)
+
+
+def backfill_batch(limit=DEFAULT_BATCH_LIMIT, pause=0.5):
     """Fill facts for up to ``limit`` tracked items and return how many ran.
 
     Episodes of one season share a single provider call. Provider errors
@@ -260,47 +302,26 @@ def backfill_batch(limit=50, pause=0.5):
 
     episode_groups = {}
     singles = []
+    unfetchable = []
     for item in items:
-        if item.media_type in EPISODE_MEDIA_TYPES and item.season_number is not None:
+        if item.media_type in EPISODE_MEDIA_TYPES:
+            if item.season_number is None:
+                unfetchable.append(item)
+                continue
             key = (item.media_type, item.media_id, item.source, item.season_number)
             episode_groups.setdefault(key, []).append(item)
         else:
             singles.append(item)
 
-    calls = 0
+    if unfetchable:
+        # No season to ask the provider about: only stamp them.
+        _stamp(unfetchable, now)
 
-    def _pause():
-        nonlocal calls
-        if calls and pause:
+    jobs = [(_backfill_group, key, group) for key, group in episode_groups.items()]
+    jobs += [(_backfill_single, item.pk, [item]) for item in singles]
+    for index, (job, key, group) in enumerate(jobs):
+        if index and pause:
             time.sleep(pause)
-        calls += 1
-
-    for key, group in episode_groups.items():
-        _pause()
-        try:
-            metadata = _fetch_season_metadata(*key)
-        except Exception:
-            logger.exception("Could not fetch season facts for %s", key)
-            _stamp(group, now)
-            continue
-        for item in group:
-            apply_facts(
-                item,
-                item.media_type,
-                metadata,
-                episode_number=item.episode_number,
-                save=False,
-            )
-        Item.objects.bulk_update(group, FACT_FIELDS)
-
-    for item in singles:
-        _pause()
-        try:
-            metadata = _fetch_metadata(item)
-        except Exception:
-            logger.exception("Could not fetch facts for item %s", item.pk)
-            _stamp([item], now)
-            continue
-        apply_facts(item, item.media_type, metadata)
+        job(key, group, now)
 
     return len(items)

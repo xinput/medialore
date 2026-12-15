@@ -10,9 +10,13 @@ from django.core.management import call_command
 from django.test import TestCase
 from django.utils import timezone
 
+from app import item_facts, tasks
 from app.item_facts import backfill_batch, items_needing_facts
 from app.models import (
     TV,
+    AnimeEpisode,
+    AnimeSeason,
+    AnimeSeries,
     Episode,
     Game,
     Item,
@@ -199,3 +203,116 @@ class BackfillTests(TestCase):
         self.assertEqual(items_needing_facts(timezone.now()).count(), 2)
         call_command("backfill_item_facts", stdout=StringIO())
         self.assertEqual(items_needing_facts(timezone.now()).count(), 0)
+
+    def _anime_season(self):
+        series_item = Item.objects.create(
+            media_id="777",
+            source=Sources.TVDB.value,
+            media_type=MediaTypes.ANIME_SERIES.value,
+            title="A",
+            image="x",
+            facts_checked_at=timezone.now(),
+        )
+        series = AnimeSeries.objects.bulk_create(
+            [
+                AnimeSeries(
+                    item=series_item, user=self.user, status=Status.PLANNING.value
+                )
+            ],
+        )[0]
+        season_item = Item.objects.create(
+            media_id="777",
+            source=Sources.TVDB.value,
+            media_type=MediaTypes.ANIME_SEASON.value,
+            title="A",
+            image="x",
+            season_number=1,
+            facts_checked_at=timezone.now(),
+        )
+        return AnimeSeason.objects.bulk_create(
+            [
+                AnimeSeason(
+                    related_series=series,
+                    item=season_item,
+                    user=self.user,
+                    status=Status.PLANNING.value,
+                ),
+            ],
+        )[0]
+
+    @patch(GET_METADATA)
+    def test_anime_episodes_use_anime_series_call(self, mock_metadata):
+        """Anime episode items are filled via anime_series_with_seasons."""
+        season = self._anime_season()
+        items = []
+        for number in (1, 2):
+            item = Item.objects.create(
+                media_id="777",
+                source=Sources.TVDB.value,
+                media_type=MediaTypes.ANIME_EPISODE.value,
+                title="A",
+                image="x",
+                season_number=1,
+                episode_number=number,
+            )
+            AnimeEpisode.objects.bulk_create(
+                [AnimeEpisode(item=item, related_season=season)],
+            )
+            items.append(item)
+        mock_metadata.return_value = {
+            "season/1": {
+                "genres": [{"name": "Action"}],
+                "episodes": [
+                    {"episode_number": n, "runtime": 20 + n, "air_date": "2019-04-06"}
+                    for n in (1, 2)
+                ],
+            },
+        }
+        self.assertEqual(backfill_batch(pause=0), 2)
+        mock_metadata.assert_called_once_with(
+            "anime_series_with_seasons",
+            "777",
+            "tvdb",
+            [1],
+        )
+        for number, item in zip((1, 2), items, strict=True):
+            item.refresh_from_db()
+            self.assertEqual(item.runtime_minutes, 20 + number)
+            self.assertEqual(item.genres, ["Action"])
+
+    @patch("app.tasks.backfill_batch", return_value=7)
+    def test_task_calls_backfill_batch(self, mock_batch):
+        """The celery task runs one batch and returns its count."""
+        self.assertEqual(tasks.backfill_item_facts(), 7)
+        mock_batch.assert_called_once_with()
+
+    @patch(GET_METADATA, return_value={"details": {"runtime": 95}})
+    def test_stale_item_reprocessed_gets_fresh_stamp(self, _mock):
+        """A stale null-runtime movie is refetched and restamped."""
+        old = timezone.now() - timedelta(days=8)
+        item = self._movie("20", facts_checked_at=old)
+        self.assertEqual(backfill_batch(pause=0), 1)
+        item.refresh_from_db()
+        self.assertEqual(item.runtime_minutes, 95)
+        self.assertGreater(item.facts_checked_at, old + timedelta(days=7))
+
+    @patch(GET_METADATA, return_value={"details": {"runtime": 95}})
+    def test_apply_failure_stamps_and_continues(self, _mock):
+        """A failure while storing one item does not block the next."""
+        first = self._movie("30")
+        second = self._movie("31")
+        real_apply = item_facts.apply_facts
+
+        def flaky(item, *args, **kwargs):
+            if item.pk == first.pk:
+                msg = "db broke"
+                raise RuntimeError(msg)
+            return real_apply(item, *args, **kwargs)
+
+        with patch("app.item_facts.apply_facts", side_effect=flaky):
+            self.assertEqual(backfill_batch(pause=0), 2)
+        first.refresh_from_db()
+        second.refresh_from_db()
+        self.assertIsNotNone(first.facts_checked_at)
+        self.assertIsNone(first.runtime_minutes)
+        self.assertEqual(second.runtime_minutes, 95)

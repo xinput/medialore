@@ -1,8 +1,6 @@
 from django.core.management.base import BaseCommand
 
-from app.item_facts import backfill_batch
-
-BATCH_SIZE = 50
+from app.item_facts import DEFAULT_BATCH_LIMIT, backfill_batch
 
 
 class Command(BaseCommand):
@@ -24,8 +22,12 @@ class Command(BaseCommand):
         limit = options["limit"]
         total = 0
         while limit is None or total < limit:
-            size = BATCH_SIZE if limit is None else min(BATCH_SIZE, limit - total)
-            processed = backfill_batch(limit=size)
+            if limit is None:
+                processed = backfill_batch()
+            else:
+                processed = backfill_batch(
+                    limit=min(DEFAULT_BATCH_LIMIT, limit - total)
+                )
             if not processed:
                 break
             total += processed
