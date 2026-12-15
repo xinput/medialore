@@ -133,6 +133,13 @@ class WrappedBrowserTest(StaticLiveServerTestCase):
         )
         self.assertEqual(errors, [])
 
+    def test_share_without_library_notifies(self):
+        """Without the screenshot library the share button says so."""
+        page, _ = self.open_story(DESKTOP)
+        page.evaluate("delete window.modernScreenshot")
+        page.get_by_label("Share this slide as an image").click()
+        self.assertEqual(self.state(page, "message"), "Couldn't create the image")
+
     def test_time_machine_slides_load_before_summary(self):
         """Slides arrive after load, before the summary, without moving the viewer."""
         page, errors = self.open_story(PHONE)

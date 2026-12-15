@@ -165,7 +165,11 @@
 
       // Render the open slide to a PNG, then share it or download it.
       share: async function () {
-        if (this.exporting || !window.modernScreenshot) return;
+        if (this.exporting) return;
+        if (!window.modernScreenshot) {
+          this.notify("Couldn't create the image");
+          return;
+        }
         var slide = this.slides()[this.index];
         if (!slide) return;
         var year = this.$root.dataset.year || '';
