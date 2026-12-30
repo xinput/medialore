@@ -1,7 +1,5 @@
 import logging
 
-from django.utils import timezone
-
 import app
 from app.models import MediaTypes, Sources, Status
 
@@ -82,7 +80,7 @@ class AnimeEpisodeWebhookMixin:
 
         episode_item = related_season.get_episode_item(episode_number, season_metadata)
 
-        now = timezone.now().replace(second=0, microsecond=0)
+        now = self._played_at(payload)
         if not claim_play(user, episode_item):
             logger.info(
                 "Skipping duplicate anime episode record: %s S%02dE%02d",

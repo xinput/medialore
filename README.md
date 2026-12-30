@@ -50,7 +50,7 @@ On a phone, Medialore installs as an app with a bottom tab bar:
 - 📅 A release calendar (grid or list), also as an iCalendar (.ics) feed.
 - 🔔 Release reminders as Web Push notifications or through Apprise (Discord, Telegram, ntfy, Slack, email and more).
 - 📊 Statistics: activity, scores, time spent, and media types.
-- 🦀 Automatic tracking from [Jellyfin](https://jellyfin.org/), [Plex](https://plex.tv/) and [Emby](https://emby.media/) webhooks, and requests from Seerr (Overseerr/Jellyseerr) as Planning.
+- 🦀 Automatic tracking from [Jellyfin](https://jellyfin.org/), [Plex](https://plex.tv/) and [Emby](https://emby.media/) webhooks and the [Silo plugin](https://github.com/xinput/silo-plugin-watchprovider-medialore), and requests from Seerr (Overseerr/Jellyseerr) as Planning.
 - 📥 Imports from [Trakt](https://trakt.tv/), [Simkl](https://simkl.com/), [MyAnimeList](https://myanimelist.net/), [AniList](https://anilist.co/), [Kitsu](https://kitsu.app/), and Marquee, with periodic automatic imports. CSV export and import.
 - 📱 An installable PWA: bottom tab bar on phones, offline page, update prompt, iOS launch screens. Light, dark and system themes.
 - 👥 Several users with their own tracking. Login with a password, OIDC or 100+ social providers via django-allauth.
@@ -98,7 +98,7 @@ Web Push notifications and installing the app on a phone need HTTPS.
 
 1. **Track something:** search from the sidebar (or the Search tab on a phone), open a title and set a status. TV seasons and episodes have their own progress.
 2. **Import your history:** Settings › Import data. Trakt, Simkl, MyAnimeList, AniList, Kitsu, IMDb, Goodreads, HowLongToBeat, Steam and CSV are supported. Some need API keys; see [`docs/media-imports.md`](docs/media-imports.md).
-3. **Connect your media server:** Settings › Integrations shows a webhook URL for Plex, Jellyfin and Emby. Plays then show up as Now Playing and are logged when you finish an episode or movie. Seerr (Overseerr/Jellyseerr) requests can land in Planning.
+3. **Connect your media server:** Settings › Integrations shows a webhook URL for Plex, Jellyfin and Emby, and setup for the Silo plugin. Plays then show up as Now Playing and are logged when you finish an episode or movie. Seerr (Overseerr/Jellyseerr) requests can land in Planning.
 4. **Set up notifications:** Settings › Notifications for Web Push or any [Apprise](https://github.com/caronc/apprise) URL (Discord, Telegram, ntfy, email, ...).
 5. **Close registration** once everyone has an account: `REGISTRATION=False`.
 
@@ -176,7 +176,7 @@ Medialore was forked from Yamtrack `dev` at commit [`32f47fe`](https://github.co
 - **Recently watched** is one rail across all media types, sorted by the real watch date. Each episode is its own card with its still and title; rewatches get a "Rewatching" badge. "See all" opens `/recently-watched`.
 - **Planning** is one rail across media types (games excluded).
 - Users can reorder the home sections in Preferences.
-- **Now Playing**: Plex and Jellyfin webhooks drive a live "playing / paused" card per user.
+- **Now Playing**: Plex, Jellyfin and Silo drive a live "playing / paused" card per user.
 - Home renders from cached metadata only, so it opens fast after the cache expired; missing episode names load after the page.
 
 ### 🎌 Anime: TVDB-backed series
@@ -197,6 +197,7 @@ Yamtrack tracks anime as flat MyAnimeList entries (one entry per MAL season or c
 
 ### 🔌 Integrations
 
+- **Silo** (new): the [Silo plugin](https://github.com/xinput/silo-plugin-watchprovider-medialore) posts playback to `/webhook/silo/<token>`. Watches are dated when they happened, and Silo's retries are not logged twice.
 - **Seerr webhook** (new): approved requests become Planning items, at `/webhook/seerr/<token>` with the same per-user token as the media-server webhooks.
 - **Plex, Jellyfin, Emby**: TVDB anime episodes, anime movie detection, Now Playing (Plex and Jellyfin), and no repeated completion toast when you rewatch a finished show.
 - **Trakt import**: largely rewritten. It reconciles watch history without duplicates, reuses existing TV and season rows, imports anime into TVDB anime series and detects anime movies.
