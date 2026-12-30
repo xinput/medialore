@@ -7,7 +7,7 @@ from django.utils import timezone
 
 from app.models import MediaTypes
 
-from . import now_playing
+from . import now_playing, resume
 from .base import BaseWebhookProcessor
 
 logger = logging.getLogger(__name__)
@@ -133,9 +133,9 @@ class JellyfinWebhookProcessor(BaseWebhookProcessor):
 
     def _update_now_playing(self, payload, user, event_type):
         """Create, update, or delete the user's live now-playing row."""
-        if event_type in {JellyfinEvent.STOP, JellyfinEvent.SCROBBLE}:
+        stopped = event_type in {JellyfinEvent.STOP, JellyfinEvent.SCROBBLE}
+        if stopped:
             now_playing.clear_now_playing(user)
-            return
 
         item = payload.get("Item") or {}
         media_type = self.MEDIA_TYPE_MAPPING.get(item.get("Type"))
@@ -159,6 +159,28 @@ class JellyfinWebhookProcessor(BaseWebhookProcessor):
         progress = position / runtime if runtime and position is not None else 0
 
         series_ids = (payload.get("Series") or {}).get("ProviderIds") or {}
+        season, episode = None, None
+        if media_type == MediaTypes.TV.value:
+            season, episode = item.get("ParentIndexNumber"), item.get("IndexNumber")
+        if stopped:
+            # Where playback stopped is the resume point; a stop at the end
+            # (or a Scrobble) removes it.
+            resume.record(
+                user,
+                media_type=media_type,
+                fraction=1 if event_type == JellyfinEvent.SCROBBLE else progress,
+                ids=self._extract_external_ids(payload),
+                series_ids={
+                    "tmdb": series_ids.get("Tmdb"),
+                    "tvdb": series_ids.get("Tvdb"),
+                },
+                season=season,
+                episode=episode,
+                title=title,
+                year=item.get("ProductionYear"),
+            )
+            return
+
         now_playing.save_now_playing(
             user,
             media_type=media_type,
@@ -172,6 +194,9 @@ class JellyfinWebhookProcessor(BaseWebhookProcessor):
                 session.get("DeviceName"),
                 session.get("Client"),
             ),
+            season=season,
+            episode=episode,
+            year=item.get("ProductionYear"),
         )
 
     def _is_supported_event(self, event_type, user=None):

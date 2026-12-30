@@ -5,7 +5,7 @@ per event to /webhook/silo/<token>:
 
     {
       "event_id": "…",            stable across retries; repeats are ignored
-      "event": "start" | "pause" | "stop",
+      "event": "start" | "pause" | "stop" | "watched",
       "occurred_at": "2026-12-30T20:15:00Z",   optional, ISO 8601
       "completed": true,          stop only: Silo counts the playback finished
       "position_seconds": 600, "duration_seconds": 6000,   optional
@@ -19,6 +19,10 @@ per event to /webhook/silo/<token>:
       }
     }
 
+"watched" is a title marked watched in Silo, not live playback: it logs a
+play dated "occurred_at" unless one is already logged close to that time,
+and leaves the Now Playing banner alone.
+
 Unlike media-server webhooks, Silo decides itself whether playback finished,
 sends when it happened, and retries with the same event id, so this processor
 trusts "completed", dates watches with "occurred_at", and ignores repeats.
@@ -28,17 +32,18 @@ import logging
 from datetime import timedelta
 
 from django.core.cache import cache
+from django.db.models import Q
 from django.utils import timezone
 from django.utils.dateparse import parse_datetime
 
-from app.models import MediaTypes
+from app.models import Episode, MediaTypes, Movie, Sources, Status
 
-from . import now_playing
+from . import now_playing, resume
 from .base import BaseWebhookProcessor
 
 logger = logging.getLogger(__name__)
 
-EVENTS = {"start", "pause", "stop"}
+EVENTS = {"start", "pause", "stop", "watched"}
 MEDIA_TYPES = {"movie": MediaTypes.MOVIE.value, "episode": MediaTypes.TV.value}
 
 # How long an event id is remembered. Silo retries a failed event for far
@@ -50,6 +55,9 @@ NOW_PLAYING_MAX_AGE = timedelta(minutes=10)
 # A clock running ahead on the Silo host must not date a watch in the future.
 MAX_CLOCK_SKEW = timedelta(minutes=5)
 MAX_EVENT_ID_LENGTH = 200
+# A "watched" mark this close to a logged play is that play, e.g. the one a
+# scrobbled stop already logged.
+SAME_PLAY_WINDOW = timedelta(hours=3)
 
 APPLIED = "applied"
 DUPLICATE = "duplicate"
@@ -81,10 +89,14 @@ class SiloWebhookProcessor(BaseWebhookProcessor):
 
     def _apply(self, payload, user):
         event = payload["event"]
+        if event == "watched":
+            self._apply_watched(payload, user)
+            return
         if event == "stop":
             now_playing.clear_now_playing(user)
         elif self._is_recent(payload):
             self._update_now_playing(payload, user)
+        self._record_resume_point(payload, user)
 
         # A pause changes nothing in the history. A start or an unfinished
         # stop marks the title in progress, a finished stop logs the watch.
@@ -97,6 +109,90 @@ class SiloWebhookProcessor(BaseWebhookProcessor):
             return
         self._process_media(payload, user, ids)
 
+    def _apply_watched(self, payload, user):
+        ids = self._extract_external_ids(payload)
+        if not any(ids.values()):
+            logger.warning("Ignoring Silo watched mark without a usable id")
+            return
+        resume.clear(user, **self._resume_identity(payload))
+        if self._has_play_near(payload, user):
+            logger.info("Silo watched mark matches a logged play; skipping")
+            return
+        self._process_media(payload, user, ids)
+
+    def _has_play_near(self, payload, user):
+        """Return True if a play of the title is logged near occurred_at."""
+        media = payload["media"]
+        when = self._played_at(payload)
+        window = Q(end_date__gte=when - SAME_PLAY_WINDOW) & Q(
+            end_date__lte=when + SAME_PLAY_WINDOW,
+        )
+        if media["type"] == "movie":
+            tmdb_id = _id((media.get("ids") or {}).get("tmdb"))
+            if not tmdb_id:
+                return False
+            return Movie.objects.filter(
+                window,
+                user=user,
+                status=Status.COMPLETED.value,
+                item__media_id=tmdb_id,
+                item__source=Sources.TMDB.value,
+            ).exists()
+        series_ids = (media.get("series") or {}).get("ids") or {}
+        lookups = [
+            (Sources.TMDB.value, _id(series_ids.get("tmdb"))),
+            (Sources.TVDB.value, _id(series_ids.get("tvdb"))),
+        ]
+        match = Q()
+        for source, media_id in lookups:
+            if media_id:
+                match |= Q(item__source=source, item__media_id=media_id)
+        if not match:
+            return False
+        return Episode.objects.filter(
+            match,
+            window,
+            related_season__user=user,
+            item__season_number=int(media["season"]),
+            item__episode_number=int(media["episode"]),
+        ).exists()
+
+    def _resume_identity(self, payload):
+        media = payload["media"]
+        is_episode = media["type"] == "episode"
+        return {
+            "media_type": media["type"],
+            "ids": media.get("ids") or {},
+            "series_ids": (media.get("series") or {}).get("ids")
+            if is_episode
+            else None,
+            "season": int(media["season"]) if is_episode else None,
+            "episode": int(media["episode"]) if is_episode else None,
+        }
+
+    def _record_resume_point(self, payload, user):
+        """Keep where playback stopped; a finished stop removes the point."""
+        identity = self._resume_identity(payload)
+        if self._is_played(payload):
+            resume.clear(user, **identity)
+            return
+        position = payload.get("position_seconds")
+        duration = payload.get("duration_seconds")
+        if not (_is_number(position) and _is_number(duration) and duration > 0):
+            return
+        media = payload["media"]
+        title = media.get("title", "")
+        if media["type"] == "episode":
+            title = (media.get("series") or {}).get("title") or title
+        resume.record(
+            user,
+            fraction=min(max(position / duration, 0), 1),
+            title=title,
+            year=media.get("year") if media["type"] == "movie" else None,
+            at=_parse_time(payload.get("occurred_at")) or timezone.now(),
+            **identity,
+        )
+
     def _validate(self, payload):
         event_id = payload.get("event_id")
         if not isinstance(event_id, str) or not event_id.strip():
@@ -106,7 +202,7 @@ class SiloWebhookProcessor(BaseWebhookProcessor):
             msg = "event_id is too long"
             raise SiloPayloadError(msg)
         if payload.get("event") not in EVENTS:
-            msg = "event must be start, pause or stop"
+            msg = "event must be start, pause, stop or watched"
             raise SiloPayloadError(msg)
 
         media = payload.get("media")
@@ -163,6 +259,7 @@ class SiloWebhookProcessor(BaseWebhookProcessor):
             ids=self._extract_external_ids(payload),
             series_tmdb_id=series_tmdb_id,
             device=now_playing.device_label(payload.get("device"), "Silo"),
+            record_resume=False,
         )
 
     def _played_at(self, payload):
@@ -176,6 +273,8 @@ class SiloWebhookProcessor(BaseWebhookProcessor):
         return event_type in EVENTS
 
     def _is_played(self, payload):
+        if payload["event"] == "watched":
+            return True
         return payload["event"] == "stop" and payload.get("completed") is True
 
     def _extract_external_ids(self, payload):

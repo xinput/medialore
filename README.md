@@ -197,7 +197,7 @@ Yamtrack tracks anime as flat MyAnimeList entries (one entry per MAL season or c
 
 ### 🔌 Integrations
 
-- **Silo** (new): the [Silo plugin](https://github.com/xinput/silo-plugin-watchprovider-medialore) posts playback to `/webhook/silo/<token>`. Watches are dated when they happened, and Silo's retries are not logged twice.
+- **Silo** (new): the [Silo plugin](https://github.com/xinput/silo-plugin-watchprovider-medialore) posts playback to `/webhook/silo/<token>`. Watches are dated when they happened, and Silo's retries are not logged twice. Silo also imports your Medialore history and resume points from `/webhook/silo/<token>/state`, and titles marked watched in Silo are logged here. Resume points come from where you stopped in Silo, Jellyfin or Plex.
 - **Seerr webhook** (new): approved requests become Planning items, at `/webhook/seerr/<token>` with the same per-user token as the media-server webhooks.
 - **Plex, Jellyfin, Emby**: TVDB anime episodes, anime movie detection, Now Playing (Plex and Jellyfin), and no repeated completion toast when you rewatch a finished show.
 - **Trakt import**: largely rewritten. It reconciles watch history without duplicates, reuses existing TV and season rows, imports anime into TVDB anime series and detects anime movies.
