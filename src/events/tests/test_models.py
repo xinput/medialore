@@ -415,3 +415,47 @@ class EventManagerAnimeTests(TestCase):
 
         self.assertNotIn(self.season_one_event, events)
         self.assertNotIn(self.season_two_event, events)
+
+    def _add_specials_event(self):
+        """Track season 0 of the series and give it an upcoming event."""
+        specials_item = Item.objects.create(
+            media_id="305074",
+            source=Sources.TVDB.value,
+            media_type=MediaTypes.ANIME_SEASON.value,
+            title="My Hero Academia",
+            season_number=0,
+        )
+        return Event.objects.create(
+            item=specials_item,
+            content_number=1,
+            datetime=self.tomorrow,
+        )
+
+    def test_get_user_events_includes_specials_by_default(self):
+        """Season 0 events appear while hide_specials is off."""
+        specials_event = self._add_specials_event()
+        today = self.base_date.date()
+
+        events = Event.objects.get_user_events(
+            self.user,
+            today,
+            today + dt.timedelta(days=7),
+        )
+
+        self.assertIn(specials_event, events)
+
+    def test_get_user_events_excludes_specials_when_hidden(self):
+        """hide_specials drops season 0 events from the calendar."""
+        specials_event = self._add_specials_event()
+        self.user.hide_specials = True
+        self.user.save(update_fields=["hide_specials"])
+        today = self.base_date.date()
+
+        events = Event.objects.get_user_events(
+            self.user,
+            today,
+            today + dt.timedelta(days=7),
+        )
+
+        self.assertNotIn(specials_event, events)
+        self.assertIn(self.season_two_event, events)

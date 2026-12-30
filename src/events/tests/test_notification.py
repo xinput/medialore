@@ -631,6 +631,50 @@ class NotificationTests(TestCase):
         self.assertTrue(season1_event_found)
         self.assertFalse(season2_event_found)
 
+    def _specials_release(self):
+        """Create a released season 0 event of the tracked TV show."""
+        specials_item = Item.objects.create(
+            media_id="1668",
+            source=Sources.TMDB.value,
+            media_type=MediaTypes.SEASON.value,
+            title="Test TV Show - Specials",
+            season_number=0,
+            image="http://example.com/tv.jpg",
+        )
+        specials_event = Event.objects.create(
+            item=specials_item,
+            content_number=51,
+            datetime=timezone.now() - timedelta(minutes=10),
+            notification_sent=False,
+        )
+        target_events = {
+            (specials_item.id, specials_event.content_number): specials_event,
+            (
+                self.season1_event.item.id,
+                self.season1_event.content_number,
+            ): self.season1_event,
+        }
+        return specials_event, target_events
+
+    def test_get_user_releases_includes_specials_by_default(self):
+        """Season 0 releases are notified while hide_specials is off."""
+        specials_event, target_events = self._specials_release()
+
+        user_releases = get_user_releases([self.user1], target_events)
+
+        self.assertIn(specials_event, user_releases[self.user1.id])
+
+    def test_get_user_releases_skips_specials_when_hidden(self):
+        """hide_specials stops season 0 release notifications."""
+        specials_event, target_events = self._specials_release()
+        self.user1.hide_specials = True
+        self.user1.save(update_fields=["hide_specials"])
+
+        user_releases = get_user_releases([self.user1], target_events)
+
+        self.assertNotIn(specials_event, user_releases[self.user1.id])
+        self.assertIn(self.season1_event, user_releases[self.user1.id])
+
     def test_is_user_tracking_item(self):
         """Test the is_user_tracking_item function."""
         # Create tracking data
