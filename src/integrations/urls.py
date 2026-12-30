@@ -56,6 +56,11 @@ urlpatterns = [
         name="silo_webhook",
     ),
     path(
+        "webhook/silo/<str:token>/state",
+        views.silo_state,
+        name="silo_state",
+    ),
+    path(
         "webhook/seerr/<str:token>",
         views.seerr_webhook,
         name="seerr_webhook",

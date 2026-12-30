@@ -5,7 +5,7 @@ from enum import StrEnum
 
 from app.models import MediaTypes
 
-from . import now_playing
+from . import now_playing, resume
 from .base import BaseWebhookProcessor
 
 logger = logging.getLogger(__name__)
@@ -71,9 +71,9 @@ class PlexWebhookProcessor(BaseWebhookProcessor):
 
     def _update_now_playing(self, payload, user, event_type):
         """Create, update, or delete the user's live now-playing row."""
-        if event_type in {PlexEvent.MEDIA_STOP, PlexEvent.MEDIA_SCROBBLE}:
+        stopped = event_type in {PlexEvent.MEDIA_STOP, PlexEvent.MEDIA_SCROBBLE}
+        if stopped:
             now_playing.clear_now_playing(user)
-            return
 
         media_type = self._get_media_type(payload)
         if not media_type:
@@ -93,6 +93,23 @@ class PlexWebhookProcessor(BaseWebhookProcessor):
         duration = metadata.get("duration")
         view_offset = metadata.get("viewOffset")
         progress = view_offset / duration if duration and view_offset is not None else 0
+        season, episode = None, None
+        if media_type == MediaTypes.TV.value:
+            season, episode = metadata.get("parentIndex"), metadata.get("index")
+        if stopped:
+            # Where playback stopped is the resume point; a stop at the end
+            # (or a scrobble) removes it.
+            resume.record(
+                user,
+                media_type=media_type,
+                fraction=1 if event_type == PlexEvent.MEDIA_SCROBBLE else progress,
+                ids=self._extract_external_ids(payload),
+                season=season,
+                episode=episode,
+                title=title,
+                year=metadata.get("year"),
+            )
+            return
 
         now_playing.save_now_playing(
             user,
@@ -105,6 +122,9 @@ class PlexWebhookProcessor(BaseWebhookProcessor):
             device=now_playing.device_label(
                 (payload.get("Player") or {}).get("title"),
             ),
+            season=season,
+            episode=episode,
+            year=metadata.get("year"),
         )
 
     def _is_supported_event(self, event_type):

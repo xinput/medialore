@@ -380,6 +380,56 @@ class NowPlaying(models.Model):
         return self.title
 
 
+class ResumePoint(models.Model):
+    """Where a user stopped a movie or episode part way, per title.
+
+    Written by the media-server webhooks while a title plays and when it is
+    paused or stopped unfinished; removed once it is played to the end. The
+    Silo plugin imports these as resume points. Titles are identified by
+    their external ids, so no metadata lookup is needed to store one.
+    """
+
+    class MediaType(models.TextChoices):
+        """Kinds of title a resume point can belong to."""
+
+        MOVIE = "movie", "Movie"
+        EPISODE = "episode", "Episode"
+
+    user = models.ForeignKey(
+        settings.AUTH_USER_MODEL,
+        on_delete=models.CASCADE,
+        related_name="resume_points",
+    )
+    # Stable per title, built by integrations.webhooks.resume.title_key.
+    key = models.CharField(max_length=120)
+    media_type = models.CharField(max_length=10, choices=MediaType)
+    title = models.TextField(blank=True)
+    year = models.PositiveSmallIntegerField(null=True, blank=True)
+    # External ids by namespace (tmdb, imdb, tvdb); an episode's own ids.
+    ids = models.JSONField(default=dict, blank=True)
+    # The series' ids, for an episode.
+    series_ids = models.JSONField(default=dict, blank=True)
+    season = models.PositiveIntegerField(null=True, blank=True)
+    episode = models.PositiveIntegerField(null=True, blank=True)
+    # Share of the runtime played, from 0 up to (not including) 100.
+    percent = models.FloatField()
+    updated_at = models.DateTimeField()
+
+    class Meta:
+        """Meta options for the model."""
+
+        constraints = [
+            UniqueConstraint(
+                fields=["user", "key"],
+                name="events_resumepoint_unique_user_key",
+            ),
+        ]
+
+    def __str__(self):
+        """Return a readable label."""
+        return f"{self.key} at {self.percent:.0f}%"
+
+
 class PushSubscription(models.Model):
     """A browser's Web Push subscription for a user."""
 

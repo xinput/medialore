@@ -23,6 +23,7 @@ from django.views.decorators.http import (
 import users
 from app import helpers as app_helpers
 from integrations import exports, tasks
+from integrations import silo_state as silo_state_module
 from integrations.imports import anilist, helpers, simkl, trakt
 from integrations.webhooks import emby, jellyfin, plex, seerr, silo
 
@@ -645,3 +646,28 @@ def silo_webhook(request, token):
         logger.warning("Silo webhook: %s", error)
         return JsonResponse({"error": str(error)}, status=400)
     return JsonResponse({"status": status})
+
+
+@login_not_required
+@require_GET
+def silo_state(request, token):
+    """List watch state for the Silo Medialore plugin to import.
+
+    See integrations.silo_state for the query and the answer.
+    """
+    try:
+        user = users.models.User.objects.get(token=token)
+    except ObjectDoesNotExist:
+        logger.warning("Could not answer Silo state request: invalid token")
+        return JsonResponse({"error": "invalid token"}, status=401)
+
+    try:
+        page = silo_state_module.list_state(
+            user,
+            request.GET.get("kind", ""),
+            page=request.GET.get("page"),
+            limit=silo_state_module.parse_limit(request.GET.get("limit")),
+        )
+    except silo_state_module.StateRequestError as error:
+        return JsonResponse({"error": str(error)}, status=400)
+    return JsonResponse(page)

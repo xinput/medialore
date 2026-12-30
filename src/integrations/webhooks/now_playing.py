@@ -9,6 +9,8 @@ from app.models import MediaTypes, Sources
 from app.providers import services as provider_services
 from app.providers import tvdb as tvdb_provider
 
+from . import resume
+
 logger = logging.getLogger(__name__)
 
 
@@ -88,8 +90,28 @@ def save_now_playing(
     ids,
     series_tmdb_id=None,
     device="",
+    season=None,
+    episode=None,
+    year=None,
+    record_resume=True,
 ):
-    """Create or update the user's banner."""
+    """Create or update the user's banner.
+
+    Unless record_resume is False, the position is also kept as the title's
+    resume point.
+    """
+    if record_resume:
+        resume.record(
+            user,
+            media_type=media_type,
+            fraction=progress,
+            ids=ids,
+            series_ids={"tmdb": series_tmdb_id},
+            season=season,
+            episode=episode,
+            title=title,
+            year=year,
+        )
     events.models.NowPlaying.objects.update_or_create(
         user=user,
         defaults={
