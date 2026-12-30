@@ -9,18 +9,22 @@ from django.conf import settings
 from django.contrib import messages
 from django.contrib.auth.decorators import login_not_required
 from django.core.exceptions import ObjectDoesNotExist
-from django.http import HttpResponse, StreamingHttpResponse
+from django.http import HttpResponse, JsonResponse, StreamingHttpResponse
 from django.shortcuts import redirect
 from django.urls import reverse
 from django.utils import timezone
 from django.views.decorators.csrf import csrf_exempt
-from django.views.decorators.http import require_GET, require_POST
+from django.views.decorators.http import (
+    require_GET,
+    require_http_methods,
+    require_POST,
+)
 
 import users
 from app import helpers as app_helpers
 from integrations import exports, tasks
 from integrations.imports import anilist, helpers, simkl, trakt
-from integrations.webhooks import emby, jellyfin, plex, seerr
+from integrations.webhooks import emby, jellyfin, plex, seerr, silo
 
 logger = logging.getLogger(__name__)
 
@@ -608,3 +612,36 @@ def seerr_webhook(request, token):
         return HttpResponse("Missing payload", status=400)
 
     return _process_webhook(seerr.SeerrWebhookProcessor(), data, user, "Seerr")
+
+
+@login_not_required
+@csrf_exempt
+@require_http_methods(["GET", "POST"])
+def silo_webhook(request, token):
+    """Handle playback events from the Silo Medialore plugin.
+
+    GET checks the token and names the account; POST applies one event.
+    """
+    try:
+        user = users.models.User.objects.get(token=token)
+    except ObjectDoesNotExist:
+        logger.warning("Could not process Silo webhook: invalid token")
+        return JsonResponse({"error": "invalid token"}, status=401)
+
+    if request.method == "GET":
+        return JsonResponse({"username": user.username, "version": settings.VERSION})
+
+    request.user = user
+    try:
+        payload = json.loads(request.body)
+    except (TypeError, ValueError):
+        return JsonResponse({"error": "payload is not JSON"}, status=400)
+    if not isinstance(payload, dict):
+        return JsonResponse({"error": "payload is not a JSON object"}, status=400)
+
+    try:
+        status = silo.SiloWebhookProcessor().process_payload(payload, user)
+    except silo.SiloPayloadError as error:
+        logger.warning("Silo webhook: %s", error)
+        return JsonResponse({"error": str(error)}, status=400)
+    return JsonResponse({"status": status})

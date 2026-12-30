@@ -15,6 +15,8 @@
   {% absolute_app_url emby_webhook_path as emby_webhook_url %}
   {% url 'seerr_webhook' request.user.token as seerr_webhook_path %}
   {% absolute_app_url seerr_webhook_path as seerr_webhook_url %}
+  {% url 'home' as home_path %}
+  {% absolute_app_url home_path as medialore_url %}
   <div class="space-y-6">
     <div class="bg-surface-raised rounded-lg p-6">
       <div class="flex items-center mb-4">
@@ -88,6 +90,15 @@
                   :aria-selected="activeIntegration === 'emby'">
             {% include "app/icons/server.svg" with classes="w-4 h-4 mr-2" %}
             Emby
+          </button>
+          <button type="button"
+                  class="flex items-center px-4 py-2 rounded-md transition-colors text-sm cursor-pointer"
+                  :class="activeIntegration === 'silo' ? 'bg-accent text-on-accent' : 'bg-surface-input text-secondary hover:bg-surface-hover'"
+                  @click="activeIntegration = 'silo'"
+                  role="tab"
+                  :aria-selected="activeIntegration === 'silo'">
+            {% include "app/icons/server.svg" with classes="w-4 h-4 mr-2" %}
+            Silo
           </button>
         </div>
         <div x-cloak x-show="activeIntegration === 'jellyfin'" role="tabpanel">
@@ -346,6 +357,52 @@
                       <li>Events: Play and Stop</li>
                       <li>Limit user events to: Your Emby User</li>
                       <li>"Limit library events to" and "Limit devices events to" are optional</li>
+                    </ul>
+                  </li>
+                </ol>
+              </div>
+            </div>
+          </div>
+          <div x-cloak x-show="activeIntegration === 'silo'" role="tabpanel">
+            <div class="bg-surface-input p-5 rounded-lg mb-6">
+              <div class="flex items-center mb-3">
+                {% include "app/icons/server.svg" with classes="w-5 h-5 text-accent mr-2" %}
+                <h3 class="text-base font-medium">Silo</h3>
+              </div>
+              <p class="text-muted mb-4 text-sm">
+                Connect Silo with the Medialore watch-provider plugin. Silo sends when it finished playback, so watches get the time you watched them.
+              </p>
+              <div class="bg-canvas p-4 rounded-md">
+                <h4 class="text-sm font-medium mb-3">Setup Instructions</h4>
+                <ol class="list-decimal list-inside space-y-2 text-sm text-secondary">
+                  <li>
+                    Install the plugin from
+                    <a href="https://github.com/xinput/silo-plugin-watchprovider-medialore/releases/latest"
+                       target="_blank"
+                       rel="noopener noreferrer"
+                       class="text-accent hover:underline">its latest release</a>
+                    by uploading the binary for your Silo server in Silo's plugin settings.
+                  </li>
+                  <li>
+                    In the Silo profile's watch-provider settings, connect Medialore with:
+                    <ul class="list-disc list-inside ml-6 mt-2 space-y-2 text-muted">
+                      {# djlint:off #}
+                  <li>
+                    <div class="inline-flex items-center gap-2 w-[calc(100%-30px)]">Server URL:
+                      <input readonly
+                             id="silo-medialore-url"
+                             class="w-full bg-canvas rounded-md text-muted text-sm border-0 focus:ring-0 outline-none font-mono"
+                             type="text"
+                             value="{{ medialore_url }}">
+                      <span class="flex items-center cursor-pointer group"
+                            title="Copy"
+                            data-copy-target="#silo-medialore-url">
+                        {% include "app/icons/copy.svg" with classes="w-5 h-5 text-muted group-hover:text-accent transition-colors" %}
+                      </span>
+                    </div>
+                  </li>
+                      {# djlint:on #}
+                      <li>Token: the token at the top of this page</li>
                     </ul>
                   </li>
                 </ol>

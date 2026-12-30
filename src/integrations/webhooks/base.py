@@ -1,5 +1,7 @@
 import logging
 
+from django.utils import timezone
+
 from app.models import MediaTypes
 from app.providers import tvdb as tvdb_provider  # noqa: F401
 
@@ -35,6 +37,14 @@ class BaseWebhookProcessor(
     def _is_played(self, payload):
         """Check if media is marked as played."""
         raise NotImplementedError
+
+    def _played_at(self, _payload):
+        """Return when the event happened, to the minute.
+
+        Media servers send no event time, so this is the time the webhook
+        arrives. Senders that do send one override it.
+        """
+        return timezone.now().replace(second=0, microsecond=0)
 
     def _is_unplayed(self, _payload):
         """Check if media is marked as unplayed."""

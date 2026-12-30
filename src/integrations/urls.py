@@ -51,6 +51,11 @@ urlpatterns = [
         name="emby_webhook",
     ),
     path(
+        "webhook/silo/<str:token>",
+        views.silo_webhook,
+        name="silo_webhook",
+    ),
+    path(
         "webhook/seerr/<str:token>",
         views.seerr_webhook,
         name="seerr_webhook",
