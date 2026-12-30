@@ -87,6 +87,9 @@ class EventManager(models.Manager):
             datetime__lte=end_datetime,
         ).select_related("item")
 
+        if user.hide_specials:
+            queryset = queryset.exclude(item__season_number=0)
+
         return self.sort_with_sentinel_last(queryset)
 
     def _build_tv_query(self, user, enabled_types):

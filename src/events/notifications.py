@@ -256,6 +256,10 @@ def get_user_releases(users, target_events):
             if event.item.media_type not in enabled_types:
                 continue
 
+            # Skip season 0 (specials) for users who hide them
+            if user.hide_specials and event.item.season_number == 0:
+                continue
+
             # Check if user is tracking this item
             if is_user_tracking_item(
                 user,
